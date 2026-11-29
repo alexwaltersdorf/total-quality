@@ -38,7 +38,7 @@ log de servidor, histórico de navegador e cabeçalho `Referer`.
 
 ```sh
 curl -s -H "x-senha: <a senha>" \
-     "https://ajwhrmjzvfdjwsqynbzt.supabase.co/functions/v1/historico?modo=tudo" \
+     "https://supabase.srv1554023.hstgr.cloud/functions/v1/historico?modo=tudo" \
      -o dados.json
 python3 leads-historico.py dados.json
 ```
