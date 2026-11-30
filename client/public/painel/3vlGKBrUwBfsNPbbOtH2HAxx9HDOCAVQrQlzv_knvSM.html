@@ -308,7 +308,7 @@ select.estado option{background:var(--papel);color:var(--tinta);font-weight:500}
 </div>
 
 <script>
-const API = 'https://ajwhrmjzvfdjwsqynbzt.supabase.co/functions/v1/jornada';
+const API = 'https://supabase.srv1554023.hstgr.cloud/functions/v1/jornada';
 const TOKEN = '3vlGKBrUwBfsNPbbOtH2HAxx9HDOCAVQrQlzv_knvSM';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -577,7 +577,7 @@ carregar(false);
 // ───────────────── pacientes e conversas, atras de senha ─────────────────
 // A lista vem sem as mensagens (650 kB). O historico de cada um e buscado
 // quando a linha e aberta, e fica guardado na memoria ate recarregar a pagina.
-const API_H = 'https://ajwhrmjzvfdjwsqynbzt.supabase.co/functions/v1/historico';
+const API_H = 'https://supabase.srv1554023.hstgr.cloud/functions/v1/historico';
 const STATUS = ['Agendou', 'Não Agendou', 'Não Aplica', 'Encerrado'];
 const ESTADO = {'Agendou':'e-ok','Não Agendou':'e-at','Não Aplica':'e-gr','Encerrado':''};
 const CLSC = {'Agendada':'c-ag','Escalada':'c-esc','Bot pausado':'c-bot',

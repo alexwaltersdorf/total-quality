@@ -93,6 +93,7 @@ export async function auditMigration({ fetcher = fetch, seeds = inventory.urls, 
   for (const seed of seeds) for (const source of seed.sources) discover(seed.url, source);
   const robots = await read(OLD + '/robots.txt');
   if (robots.unavailable) unavailable.push({ url: robots.url, error: robots.unavailable });
+  else if (robots.finalStatus !== 200 && !robots.chain[0]?.location) unavailable.push({ url: robots.url, status: robots.finalStatus, error: 'robots indisponivel; status HTTP observado, nao falha de rede' });
   const pending = new Set([OLD + '/sitemap.xml']);
   if (!robots.unavailable) for (const m of robots.body.matchAll(/^Sitemap:\s*(\S+)/gim)) {
     try { if (new URL(m[1]).origin === OLD) pending.add(m[1]); }
@@ -148,6 +149,12 @@ export async function auditMigration({ fetcher = fetch, seeds = inventory.urls, 
   if (done.size < discovered.size) unavailable.push({ error: 'limite de paginas atingido; inventario parcial' });
   const observed = pages.filter(p => !p.unavailable);
   const migrated = observed.filter(p => p.matchesPreparedRule).length;
+  // A missing legacy route must not disappear from failures once redirects are active.
+  if (observed.some(p => p.chain[0]?.location)) {
+    for (const p of observed.filter(p => !p.matchesPreparedRule && !p.chain[0]?.location)) {
+      errors.push({ url: p.url, error: 'URL antiga difere da regra durante migracao parcial', expected: p.expected, chain: p.chain });
+    }
+  }
   const state = !observed.length ? 'unobservable' : migrated === observed.length ? 'active' : migrated ? 'partial' : 'inactive';
   if (state !== 'active') warnings.push({ error: 'migracao nao comprovada para todas as URLs; nenhuma alteracao de DNS/hospedagem realizada', state });
   return { checkedAt: new Date().toISOString(), state, discoveryComplete: unavailable.length === 0, scope: 'sitemaps e links consultados, mais inventario historico conhecido; nao garante todas as URLs historicas', robots: { ...robots, body: robots.body?.slice(0, 10000) }, sitemaps: sitemapReports, pages, errors, unavailable, warnings };

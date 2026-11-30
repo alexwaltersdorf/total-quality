@@ -88,4 +88,15 @@ describe('Inventario publico da migracao do blog', () => {
     const r = await auditMigration({seeds:[], fetcher:async (url: string) => url === main+'/blog' ? response(html.replace('</head>', '<meta name="robots" content="noindex"></head>')) : fetcher('active')(url)});
     expect(r.errors.some(e=>e.error.includes('noindex'))).toBe(true);
   });
+  it('registra 404 de rota historica como erro quando outros redirects ja estao ativos', async () => {
+    const path = '/category/exames-de-imagem';
+    const r = await auditMigration({seeds:[{url:old+path,sources:['fixture']}], fetcher:async (url: string) => url === old+path ? response('not found',404) : fetcher('active')(url)});
+    expect(r.state).toBe('partial');
+    expect(r.errors.some(e=>e.url === old+path && e.chain[0].status === 404)).toBe(true);
+  });
+  it('registra robots 404 como HTTP observado, sem inventar bloqueio de rede', async () => {
+    const r = await auditMigration({seeds:[],fetcher:async (url: string) => url.endsWith('/robots.txt') ? response('not found',404) : fetcher('active')(url)});
+    expect(r.discoveryComplete).toBe(false);
+    expect(r.unavailable.some(e=>e.url === old+'/robots.txt' && e.status === 404)).toBe(true);
+  });
 });

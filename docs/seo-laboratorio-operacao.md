@@ -1,5 +1,13 @@
 # Operação de SEO e conteúdo laboratorial
 
+## Estado verificado em 30/11/2026
+
+Migração agora parcial: host antigo responde pela Hostinger, mas quatro das oito
+URLs conhecidas divergem do contrato. Sitemap/robots antigos retornam 404.
+Artigos de tireoide e tirzepatida já publicados na main pelo #110; destinos
+preparados agora são os artigos. O #109 foi atualizado, sem publicação automática.
+Ver [auditoria de 30/11](seo-auditoria-2026-11-30.md).
+
 ## Estado verificado em 23/11/2026
 
 PRs #94 e #101 integrados em 18/11. O workflow diário já está na main e suas
