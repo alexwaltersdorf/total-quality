@@ -19,11 +19,11 @@ export type Faq = { q: string; a: string };
 export const LAB_FAQS: Faq[] = [
   {
     q: "Preciso agendar para fazer exames de sangue?",
-    a: "Para a maioria dos exames laboratoriais não é necessário agendamento: basta comparecer com o pedido médico e documento com foto, de segunda a sexta das 7h30 às 18h. Exames de imagem e procedimentos especiais podem ser agendados pelo WhatsApp (12) 3887-3535.",
+    a: "Para a maioria dos exames laboratoriais não é necessário agendamento: basta comparecer com o pedido médico e documento com foto, de segunda a sexta das 7h30 às 18h. Exames de imagem e procedimentos especiais podem ser agendados pelo WhatsApp (12) 99774-3535.",
   },
   {
     q: "Quais convênios são aceitos?",
-    a: `Atendemos ${CONVENIOS_TEXTO}. Fora deles, o atendimento é particular, com tabela própria. Tire dúvidas pelo WhatsApp (12) 3887-3535.`,
+    a: `Atendemos ${CONVENIOS_TEXTO}. Fora deles, o atendimento é particular, com tabela própria. Tire dúvidas pelo WhatsApp (12) 99774-3535.`,
   },
   {
     q: "Em quanto tempo sai o resultado?",
@@ -31,7 +31,7 @@ export const LAB_FAQS: Faq[] = [
   },
   {
     q: "Vocês fazem coleta domiciliar?",
-    a: "Sim. Realizamos coleta domiciliar de exames laboratoriais em Caraguatatuba. Agende pelo WhatsApp (12) 3887-3535 para confirmar disponibilidade, horários e valores.",
+    a: "Sim. Realizamos coleta domiciliar de exames laboratoriais em Caraguatatuba. Agende pelo WhatsApp (12) 99774-3535 para confirmar disponibilidade, horários e valores.",
   },
   // Fase 3 (15/11/2026): do artigo publicado resultado-de-exames-online-seguranca.
   {
@@ -145,11 +145,11 @@ export const HOME_FAQS: Faq[] = [
   },
   {
     q: "Como agendar exames no laboratório em Caraguatatuba?",
-    a: "Exames laboratoriais e de sangue não precisam de agendamento: o atendimento é por ordem de chegada, de segunda a sexta, das 07h30 às 18h. Exames de imagem e procedimentos especiais podem ser agendados pelo WhatsApp ou telefone (12) 3887-3535, ou pelo site totalquality.med.br.",
+    a: "Exames laboratoriais e de sangue não precisam de agendamento: o atendimento é por ordem de chegada, de segunda a sexta, das 07h30 às 18h. Exames de imagem e procedimentos especiais podem ser agendados pelo WhatsApp (12) 99774-3535 ou telefone (12) 3887-3535, ou pelo site totalquality.med.br.",
   },
   {
     q: "O laboratório em Caraguatatuba aceita convênios?",
-    a: `Atendemos ${CONVENIOS_TEXTO}. Fora desses três, o atendimento é particular, com tabela própria. Tire dúvidas pelo WhatsApp (12) 3887-3535.`,
+    a: `Atendemos ${CONVENIOS_TEXTO}. Fora desses três, o atendimento é particular, com tabela própria. Tire dúvidas pelo WhatsApp (12) 99774-3535.`,
   },
 ];
 
@@ -229,7 +229,7 @@ export const PAGINA_CHECKUP: ConteudoPagina = {
     duracao: "Todos os exames do plano em um único dia",
     resultado: "Laboratoriais em curto prazo, com acesso online; exames de imagem com laudo geralmente em poucos dias",
     pedidoMedico: "Não é necessário para os pacotes de check-up",
-    atendimento: "Com agendamento pelo WhatsApp (12) 3887-3535 ou telefone, de segunda a sexta, das 7h30 às 18h",
+    atendimento: "Com agendamento pelo WhatsApp (12) 99774-3535 ou telefone, de segunda a sexta, das 7h30 às 18h",
   },
   // TODO(alex): convenios no check-up — o dado nao diz se os pacotes sao
   // cobertos pelo Cartao de Todos, Solumedi ou Leader. Linha fora do resumo.
@@ -287,7 +287,7 @@ export const PAGINA_BIOIMPEDANCIA: ConteudoPagina = {
     duracao: "De 5 a 10 minutos",
     resultado: "Na hora, com laudo da composição corporal",
     pedidoMedico: "Não é obrigatório",
-    atendimento: "Agendamento pelo WhatsApp (12) 3887-3535, de segunda a sexta, das 7h30 às 18h",
+    atendimento: "Agendamento pelo WhatsApp (12) 99774-3535, de segunda a sexta, das 7h30 às 18h",
   },
   // TODO(alex): convenios na bioimpedancia — o dado nao diz se o exame e
   // coberto. Linha fora do resumo. Sem foto do aparelho em /images (a pagina

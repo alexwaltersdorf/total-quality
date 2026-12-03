@@ -271,7 +271,7 @@ export default function BlogPost() {
           <div className="mt-12 p-8 bg-surface-light border border-black/5 text-center">
             <h2 className="heading-display text-3xl text-text mb-3">FALE COM A TOTAL QUALITY</h2>
             <p className="text-text-light text-sm mb-6 max-w-md mx-auto">
-              Coleta laboratorial sem agendamento, por ordem de chegada, de segunda a sexta, das 7h30 às 18h. Exames de imagem com hora marcada pelo WhatsApp (12) 3887-3535.
+              Coleta laboratorial sem agendamento, por ordem de chegada, de segunda a sexta, das 7h30 às 18h. Exames de imagem com hora marcada pelo WhatsApp (12) 99774-3535.
             </p>
             <CtaWhatsApp
               mensagem={`Olá! Li o artigo sobre ${post.title} e tenho uma dúvida.`}

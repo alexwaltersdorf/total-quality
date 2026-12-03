@@ -19,7 +19,7 @@
 import { CONVENIOS_TEXTO } from "@shared/const";
 import { REVISAO_FASE_3, type ConteudoPagina } from "../modeloPagina";
 
-const HORA_MARCADA_CONSULTA = "Consulta com hora marcada pelo WhatsApp (12) 3887-3535; dias e horários do especialista são confirmados no atendimento";
+const HORA_MARCADA_CONSULTA = "Consulta com hora marcada pelo WhatsApp (12) 99774-3535; dias e horários do especialista são confirmados no atendimento";
 const CONVENIOS_CONSULTA = `Particular ou pelos convênios ${CONVENIOS_TEXTO}`;
 const FOTO_RECEPCAO = {
   slug: "recepcao",
@@ -148,7 +148,7 @@ export const PAGINAS_ESPECIALIDADES: Record<string, ConteudoPagina> = {
       preparo: "Empresa: descrição das funções e dos riscos. Trabalhador: documento com foto e encaminhamento da empresa",
       duracao: "Avaliação clínica de 20 a 30 minutos; exames complementares no mesmo local",
       resultado: "ASO ao final de cada exame ocupacional; o toxicológico sai à parte, em 5 dias úteis",
-      atendimento: "Agendamento pelo WhatsApp (12) 3887-3535, de segunda a sexta, das 7h30 às 18h",
+      atendimento: "Agendamento pelo WhatsApp (12) 99774-3535, de segunda a sexta, das 7h30 às 18h",
     },
     // TODO(alex): sem foto real de atendimento ocupacional em /images (a do PR
     // #87 depende da sua aprovacao).
@@ -289,7 +289,7 @@ export const PAGINAS_ESPECIALIDADES: Record<string, ConteudoPagina> = {
         id: "como-agendar",
         titulo: "Como agendar a consulta com pediatra?",
         paragrafos: [
-          "Pelo WhatsApp (12) 3887-3535 ou pelo telefone. A clínica funciona de segunda a sexta, das 7h30 às 18h, e fecha aos sábados e domingos. Leve exames anteriores da criança e a lista dos remédios em uso, se houver.",
+          "Pelo WhatsApp (12) 99774-3535 ou pelo telefone. A clínica funciona de segunda a sexta, das 7h30 às 18h, e fecha aos sábados e domingos. Leve exames anteriores da criança e a lista dos remédios em uso, se houver.",
         ],
       },
       {

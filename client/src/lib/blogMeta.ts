@@ -182,13 +182,13 @@ export function textoContato(horaMarcada?: boolean): string[] {
   const convenios = "Convênios: Cartão de Todos, Solumedi e Leader. Fora deles, o atendimento é particular.";
   return horaMarcada
     ? [
-        "Na unidade da Rua Padre Anchieta, 1010 – Centro, este exame é feito com hora marcada pelo WhatsApp (12) 3887-3535, de segunda a sexta, das 7h30 às 18h. Traga o pedido médico e um documento com foto.",
+        "Na unidade da Rua Padre Anchieta, 1010 – Centro, este exame é feito com hora marcada pelo WhatsApp (12) 99774-3535, de segunda a sexta, das 7h30 às 18h. Traga o pedido médico e um documento com foto.",
         "A coleta de exames laboratoriais do mesmo pedido é sem agendamento, por ordem de chegada. Dúvidas de preparo e convênio também pelo WhatsApp.",
         convenios,
       ]
     : [
         "Na unidade da Rua Padre Anchieta, 1010 – Centro, a coleta de exames laboratoriais é sem agendamento, por ordem de chegada, de segunda a sexta, das 7h30 às 18h. Traga o pedido médico e um documento com foto.",
-        "Também fazemos coleta domiciliar: área atendida, horário e valor são confirmados pelo WhatsApp (12) 3887-3535, que também tira dúvidas de preparo e convênio.",
+        "Também fazemos coleta domiciliar: área atendida, horário e valor são confirmados pelo WhatsApp (12) 99774-3535, que também tira dúvidas de preparo e convênio.",
         convenios,
       ];
 }
