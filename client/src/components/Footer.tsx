@@ -169,7 +169,7 @@ export default function Footer({ laboratory = false }: { laboratory?: boolean })
                 onClick={() => { trackWhatsAppClick("footer"); openWhatsApp("footer_contact", mensagemContato); }}
               >
                 <MessageCircle className="w-4 h-4 text-brand" />
-                (12) 3887-3535
+                (12) 99774-3535
               </CtaWhatsApp>
             </div>
           </div>

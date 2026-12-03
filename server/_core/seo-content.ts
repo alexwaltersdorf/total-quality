@@ -590,7 +590,7 @@ function conveniosHtml(): string {
     <p>A Total Quality Medicina Diagnóstica atende Cartão de Todos, Solumedi e Leader em Caraguatatuba – SP, para <a href="/exames/exames-de-sangue">exames de sangue</a>, <a href="/laboratorio-caraguatatuba">exames laboratoriais</a>, <a href="/exames/tomografia-computadorizada">tomografia</a>, <a href="/exames/ultrassonografia">ultrassonografia</a> e <a href="/checkup">check-up</a>.</p>
     <h2>Convênios e cartões atendidos</h2>
     <ul>${lista}</ul>
-    <p>Não trabalhamos com outros convênios ou planos de saúde: fora dessa lista, o atendimento é particular. Confirme condições e valores pelo WhatsApp <a href="${NAP.whatsappHref}">(12) 3887-3535</a> antes de vir.</p>
+    <p>Não trabalhamos com outros convênios ou planos de saúde: fora dessa lista, o atendimento é particular. Confirme condições e valores pelo WhatsApp <a href="${NAP.whatsappHref}">(12) 99774-3535</a> antes de vir.</p>
     ${coletaDomiciliarLinkHtml()}
     ${faqSectionHtml(CONVENIOS_FAQS)}
     ${napHtml("Confirme seu convênio pelo WhatsApp — a coleta laboratorial é sem agendamento, por ordem de chegada, de segunda a sexta, das 7h30 às 18h; exames de imagem com hora marcada.")}
@@ -613,10 +613,10 @@ const homeHtml = `
       <li>Mais de 400 avaliações no Google</li>
     </ul>
     <h2>Como funciona o laboratório</h2>
-    <p>Para <a href="/exames/exames-de-sangue">exames de sangue</a> e demais exames laboratoriais, basta vir com o pedido médico e um documento com foto, de segunda a sexta, das 7h30 às 18h — o atendimento é por ordem de chegada. Antes, confira as <a href="/blog/alimentacao-e-exames-laboratoriais">orientações de preparo e jejum</a>. Quem não pode se deslocar pode pedir a coleta domiciliar pelo WhatsApp (12) 3887-3535, que confirma área atendida, horário e valor. Os resultados ficam disponíveis online.</p>
+    <p>Para <a href="/exames/exames-de-sangue">exames de sangue</a> e demais exames laboratoriais, basta vir com o pedido médico e um documento com foto, de segunda a sexta, das 7h30 às 18h — o atendimento é por ordem de chegada. Antes, confira as <a href="/blog/alimentacao-e-exames-laboratoriais">orientações de preparo e jejum</a>. Quem não pode se deslocar pode pedir a coleta domiciliar pelo WhatsApp (12) 99774-3535, que confirma área atendida, horário e valor. Os resultados ficam disponíveis online.</p>
     <p>Exames de imagem e cardiológicos, como tomografia, ultrassonografia, MAPA e Holter, são agendados pelo WhatsApp ou telefone, porque dependem de horário com o médico e de preparo específico.</p>
     ${faqSectionHtml(HOME_FAQS)}
-    ${napHtml("Agende seus exames pelo WhatsApp (12) 3887-3535 ou visite-nos no Centro de Caraguatatuba.")}
+    ${napHtml("Agende seus exames pelo WhatsApp (12) 99774-3535 ou visite-nos no Centro de Caraguatatuba.")}
     ${internalLinksHtml("/")}`;
 
 /**
@@ -665,7 +665,7 @@ export function notFoundHtml(): string {
       <li><a href="/blog">Blog: saúde e diagnóstico</a></li>
       <li><a href="/">Página inicial da Total Quality</a></li>
     </ul>
-    ${napHtml("Não encontrou? Fale com a nossa equipe pelo WhatsApp (12) 3887-3535.")}`);
+    ${napHtml("Não encontrou? Fale com a nossa equipe pelo WhatsApp (12) 99774-3535.")}`);
 }
 
 const privacidadeHtml = `

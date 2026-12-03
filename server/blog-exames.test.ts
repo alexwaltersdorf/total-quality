@@ -183,7 +183,7 @@ describe("GUARD-RAIL: artigos de exame laboratorial (out/2026)", () => {
     [/R\$|\bpre[çc]o\b|promo[çc][ãa]o|desconto/i, "preco ou promocao"],
     [/s[áa]bado|domingo/i, "horario fora de seg-sex"],
     [/\bCRM\b/, "sigla do conselho"],
-    [/wa\.me|99774|\(12\) (?!3887-3535)\d/i, "telefone fora do oficial"],
+    [/wa\.me|\(12\) (?!3887-3535|99774-3535)\d/i, "telefone fora do oficial"],
     [/resson[âa]ncia|ecocardiograma|ergom[ée]trico/i, "servico nao prestado"],
     // \b obrigatorio: sem ele "Amil" casa dentro de "familiar".
     [/\b(Unimed|Bradesco|SulAm[ée]rica|Amil|Porto Seguro|NotreDame|Hapvida|Cassi|Geap|Postal Sa[úu]de|Economus|Funasa)\b/i, "convenio nao atendido"],
@@ -480,14 +480,16 @@ describe("GUARD-RAIL: do artigo para o exame (system prompt do blog, fase 3)", (
     const html = getSeoContentForPath(`/blog/${slug}`)!;
     expect(html.match(/<aside>/g)?.length ?? 0, "quadro no meio e no fim").toBeGreaterThanOrEqual(2);
     for (const href of post.examPages!) expect(html).toContain(`<a href="${href}">`);
-    expect(html).toContain("https://api.whatsapp.com/send?phone=551238873535&amp;text=Ol%C3%A1!%20Vim%20pelo%20blog");
+    expect(html).toContain("https://api.whatsapp.com/send?phone=5512997743535&amp;text=Ol%C3%A1!%20Vim%20pelo%20blog");
   });
 });
 
 describe("GUARD-RAIL: um formato de link de WhatsApp (system prompt do blog, regra 3)", () => {
-  // Contato unico: api.whatsapp.com com o fixo (12) 3887-3535, montado por
-  // whatsappUrl() em shared/const.ts. Nunca wa.me nem o celular antigo.
-  it("nenhum codigo do site monta link wa.me ou usa o celular antigo", () => {
+  // Contato unico: api.whatsapp.com com o celular (12) 99774-3535 montado por
+  // whatsappUrl() em shared/const.ts. Desde 03/12/2026 o fixo (12) 3887-3535 foi
+  // bloqueado no WhatsApp (decisão do Alex): ele segue só para ligações (tel:) e
+  // não pode voltar a aparecer em link de WhatsApp. Nunca wa.me.
+  it("nenhum codigo do site monta link wa.me ou WhatsApp no fixo bloqueado", () => {
     const raiz = nodePath.resolve(import.meta.dirname, "..");
     const dirs = ["client/src", "server/_core", "shared", "client/index.html"];
     const arquivos: string[] = [];
@@ -503,7 +505,7 @@ describe("GUARD-RAIL: um formato de link de WhatsApp (system prompt do blog, reg
       const achados: string[] = [];
       // utmTracker le "wa.me" no REFERRER de quem chega, nao monta link.
       if (/wa\.me\//.test(texto) && !f.endsWith("utmTracker.ts")) achados.push(`${f}: wa.me`);
-      if (/99774/.test(texto)) achados.push(`${f}: celular antigo`);
+      if (/phone=551238873535|WHATSAPP_PHONE = "551238873535"/.test(texto)) achados.push(`${f}: WhatsApp no fixo bloqueado`);
       return achados;
     });
     expect(ofensores).toEqual([]);
