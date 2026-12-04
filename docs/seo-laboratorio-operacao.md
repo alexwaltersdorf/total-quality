@@ -54,6 +54,10 @@ node scripts/audit-seo.mjs --origin http://localhost:3000 --output /tmp/seo-audi
 
 ## Ciclo semanal de análise e correção
 
+Desde 04/12/2026 o ciclo roda como tarefa agendada (segundas-feiras). Os dados vêm do
+workflow `gsc-semanal.yml` (branch `seo-dados`, arquivo `docs/seo-dados/ultimo.md`) e a
+fila de trabalho, os formatos a replicar e os limites estão em `docs/seo-base-organica.md`.
+
 1. Atualizar checkout e ler CLAUDE.md, SEO_STANDARDS.md e PRs abertos.
 2. Ler o diagnóstico e reproduzir falhas; distinguir rede/CDN de defeito no código.
 3. Com acesso disponível, comparar Search Console por consulta, URL, dispositivo
