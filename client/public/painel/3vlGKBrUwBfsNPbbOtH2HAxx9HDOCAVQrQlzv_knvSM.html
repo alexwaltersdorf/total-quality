@@ -266,21 +266,8 @@ select.estado option{background:var(--papel);color:var(--tinta);font-weight:500}
 <h2>Onde as pessoas somem</h2>
 <div id="cxFunil"><div class="vazio">Carregando o funil…</div></div>
 
-<h2>Pacientes e conversas <span class="hojetag">pede senha — dado de paciente</span></h2>
-<div id="cxLeads">
-  <div class="trava" id="trava">
-    <p><b>Nome, telefone, exame procurado e a conversa inteira de cada paciente.</b>
-       É dado sensível de saúde pelo art. 11 da LGPD, então não vem junto com o
-       resto do painel: a senha é conferida no servidor, e quem tem só o link
-       desta página não abre esta seção.</p>
-    <form id="formSenha" autocomplete="off">
-      <input type="password" id="senha" placeholder="Senha" aria-label="Senha"
-             autocomplete="current-password" required>
-      <button type="submit" class="principal">Abrir</button>
-      <span class="recado" id="recadoSenha"></span>
-    </form>
-  </div>
-</div>
+<h2>Pacientes e conversas</h2>
+<div id="cxLeads"><div class="vazio" id="lcarrega">Carregando os pacientes…</div></div>
 
 <h2>Quanto a Ana demora para responder</h2>
 <div class="tiles" id="tempos"><div class="vazio" style="grid-column:1/-1">Carregando os tempos…</div></div>
@@ -643,34 +630,32 @@ const fone = t => {
   return t;
 };
 const pedir = async (qs, corpo) => {
-  const r = await fetch(`${API_H}?${qs}`, corpo === undefined
-    ? { headers: { 'x-senha': SENHA } }
+  // Leitura (lista e conversa): basta o token desta pagina, que ja vai no link.
+  // Escrita (mudar o status): continua pedindo a senha, porque mexe na regua
+  // de mensagens da Ana.
+  if (corpo !== undefined && !SENHA) {
+    SENHA = window.prompt('Para mudar o status, digite a senha da recepção:') || '';
+    if (!SENHA) throw new Error('senha');
+  }
+  const url = `${API_H}?${qs}${corpo === undefined ? '&k=' + encodeURIComponent(TOKEN) : ''}`;
+  const r = await fetch(url, corpo === undefined ? {}
     : { method: 'POST', headers: { 'x-senha': SENHA, 'content-type': 'application/json' },
         body: JSON.stringify(corpo) });
-  if (r.status === 401) throw new Error('senha');
+  if (r.status === 401) { SENHA = ''; throw new Error('senha'); }
   if (!r.ok) throw new Error('rede');
   return await r.json();
 };
 
-document.getElementById('formSenha').addEventListener('submit', async e => {
-  e.preventDefault();
-  const campo = el('senha'), recado = el('recadoSenha');
-  SENHA = campo.value;
-  recado.className = 'recado ok'; recado.textContent = 'Conferindo…';
+async function abrirLista() {
   try {
     const d = await pedir('modo=lista');
     LEADS = d.leads.map(r => ({ ...r, tr: r.t, t: fone(r.t),
       c: r.c.replace('clinica', 'clínica'), det: acentos(r.det) }));
-    try { sessionStorage.setItem('tq_h', SENHA); } catch {}
-    campo.value = '';
     montarLeads(d.gerado_em);
-  } catch (err) {
-    SENHA = '';
-    recado.className = 'recado';
-    recado.textContent = err.message === 'senha'
-      ? 'Senha não confere.' : 'Não consegui buscar os dados.';
+  } catch {
+    el('cxLeads').innerHTML = '<div class="vazio">Não consegui buscar os pacientes agora. Recarregue a página.</div>';
   }
-});
+}
 
 function montarLeads(geradoEm) {
   const porSit = {};
@@ -694,7 +679,7 @@ function montarLeads(geradoEm) {
       <input type="search" id="lbusca" placeholder="Buscar em qualquer coluna…" autocomplete="off">
       <button type="button" id="llimpar">Limpar filtros</button>
       <button type="button" id="lcsv">Baixar CSV</button>
-      <button type="button" id="lfechar" title="Esquece a senha nesta aba">Fechar</button>
+      <button type="button" id="lfechar" title="Busca a lista de novo">Atualizar</button>
     </div>
     <p class="lconta" id="lconta"></p>
     <div class="quadro"><table id="tbLeads">
@@ -749,8 +734,6 @@ function montarLeads(geradoEm) {
   });
   el('lcsv').addEventListener('click', baixarCsv);
   el('lfechar').addEventListener('click', () => {
-    SENHA = ''; LEADS = []; CONVERSAS.clear(); abertas.clear();
-    try { sessionStorage.removeItem('tq_h'); } catch {}
     location.reload();
   });
   document.querySelectorAll('#tilesSit .t.clica').forEach(b =>
@@ -893,7 +876,7 @@ async function aoTrocarStatus(e) {
     });
     const aviso = el('lconta');
     const texto = aviso.textContent;
-    aviso.textContent = 'Não consegui gravar o status. Nada foi alterado.';
+    aviso.textContent = 'Não consegui gravar o status (senha incorreta ou sem conexão). Nada foi alterado.';
     setTimeout(() => aviso.textContent = texto, 2500);
     return;
   }
@@ -938,18 +921,8 @@ function baixarCsv() {
   a.click(); URL.revokeObjectURL(a.href);
 }
 
-// senha guardada so nesta aba: sobrevive ao filtro, nao ao fechar o navegador
-try {
-  const guardada = sessionStorage.getItem('tq_h');
-  if (guardada) {
-    SENHA = guardada;
-    pedir('modo=lista').then(d => {
-      LEADS = d.leads.map(r => ({ ...r, tr: r.t, t: fone(r.t),
-        c: r.c.replace('clinica', 'clínica'), det: acentos(r.det) }));
-      montarLeads(d.gerado_em);
-    }).catch(() => { SENHA = ''; sessionStorage.removeItem('tq_h'); });
-  }
-} catch {}
+// a lista abre sozinha: so a gravacao de status pede senha
+abrirLista();
 </script>
 
 </body>

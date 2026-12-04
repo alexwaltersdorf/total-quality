@@ -93,26 +93,59 @@ UPDATE ana_config SET valor = '<novo token>' WHERE chave = 'jornada_token';
 Depois trocar o token no fonte da pagina e renomear o arquivo, porque o nome do
 arquivo e o mesmo token.
 
-## Pacientes e conversas: a secao com senha
+## Pacientes e conversas: abre pelo link, sem senha
 
-A secao **Pacientes e conversas**, logo abaixo do funil, e a unica que mostra nome,
-telefone, exame procurado e o teor das conversas. Isso e dado sensivel de saude pelo
-art. 11 da LGPD, e por isso ela **nao** anda junto com o link da pagina:
+**Decisao do Alex em 04/12/2026: a leitura nao pede mais senha.** A secao
+**Pacientes e conversas** mostra nome, telefone, exame procurado e o teor das
+conversas — dado sensivel de saude, art. 11 da LGPD. Quem tem o link do painel
+le tudo isso. O link e o token vao no fonte da pagina; trate o endereco como
+segredo (nao postar em grupo, nao mandar por canal aberto).
 
-- a senha vai no cabecalho `x-senha`, nunca na query string (que entra em log de
-  servidor, historico de navegador e cabecalho `Referer`)
-- quem confere e a Edge Function `historico`, contra um hash **PBKDF2-SHA256 de
-  200.000 iteracoes** guardado em `ana_config.historico_senha`. Sem senha certa o
-  servidor devolve 401 e nenhum dado sai
-- as 200.000 iteracoes custam ~100ms por tentativa, o que inviabiliza forca bruta
-  contra uma senha aleatoria de 20 caracteres mesmo sem contador de tentativas
-- o CORS so aceita `https://totalquality.med.br`: outra origem recebe
-  `access-control-allow-origin: null` e o navegador barra a leitura
-- a senha fica em `sessionStorage`, entao sobrevive a um filtro mas nao a fechar o
-  navegador. O botao **Fechar** apaga na hora
+- **Leitura** (`modo=lista` e `modo=conversa`): a pagina chama a Edge Function
+  `historico` com `?k=<token>`, o mesmo token da funcao `jornada`
+  (`ana_config.jornada_token`). Sem token certo, 404 — nao confirma que existe
+  algo ali. A comparacao e de tempo constante.
+- **Escrita** (`modo=status`) e **`modo=tudo`** continuam atras de senha, no
+  cabecalho `x-senha`, conferida contra o hash PBKDF2-SHA256 de 200.000
+  iteracoes em `ana_config.historico_senha`. Gravar status mexe na regua da Ana
+  (`Follow-Up` recoloca o lead na fila) e `modo=tudo` despeja todas as
+  conversas, entao nao foram abertos. A pagina so pede a senha quando alguem
+  tenta mudar um status, e guarda na memoria da aba.
+- O CORS aceita so `https://totalquality.med.br`, mas isso so vale para navegador:
+  quem tem o token le com `curl`. O que protege e o token.
+- A lista chega sem as mensagens (~1,1 MB para ~1,5 mil pacientes). O historico de
+  cada um e buscado quando a linha e aberta.
 
-A lista chega sem as mensagens (~650 kB para 1.517 pacientes). O historico de cada um
-e buscado quando a linha e aberta, e so fica na memoria daquela aba.
+Para **voltar a pedir senha na leitura**: apagar a linha `jornada_token` de
+`ana_config` faz a leitura cair na senha (401); ou restaurar a versao 10 da
+funcao e o `painel/<token>.html` anterior (commit `ddb5e02`).
+
+> **Aviso (migracao):** em 29/11/2026 o Supabase foi para a VPS da Hostinger. A
+> Edge Function `historico` e a `jornada` que esta pagina chama ainda moram no
+> **projeto antigo** (`ajwhrmjzvfdjwsqynbzt.supabase.co`), cujos dados pararam em
+> 29/11. O painel mostra o retrato daquele dia, nao o de hoje, ate as duas funcoes
+> serem recriadas no Supabase novo e o `API`/`API_H` da pagina apontarem para la.
+
+### Trocar a senha da escrita
+
+Gerar o hash e gravar:
+
+```python
+import secrets, hashlib, base64
+senha = '-'.join(''.join(secrets.choice('abcdefghijkmnopqrstuvwxyz23456789')
+                         for _ in range(5)) for _ in range(4))
+sal, it = secrets.token_bytes(16), 200_000
+h = hashlib.pbkdf2_hmac('sha256', senha.encode(), sal, it, dklen=32)
+b64 = lambda b: base64.b64encode(b).decode()
+print(senha, f'pbkdf2${it}${b64(sal)}${b64(h)}', sep='\n')
+```
+
+```sql
+UPDATE ana_config SET valor = '<o hash>' WHERE chave = 'historico_senha';
+```
+
+Apagar a linha, ou deixa-la vazia, desliga a escrita e o `modo=tudo`: a funcao passa
+a devolver 401 para qualquer senha.
 
 ### Status: automatico com a palavra final de quem atende
 
@@ -141,9 +174,9 @@ pessoa que atende, nao a conversa. Se depois aparecer uma regra clara — por
 exemplo, opt-out vira encerrado —, ela entra em `edge-historico.ts`, no mesmo
 bloco que decide os outros tres.
 
-A gravacao passa pela mesma senha e pelo mesmo CORS da leitura, aceita so os
-quatro valores da lista e so telefone que ja existe em `ana_leads` (404 caso
-contrario). Falha de rede nao altera a tela: o seletor volta ao valor anterior
+A gravacao passa pela senha (a leitura nao precisa mais), pelo mesmo CORS da leitura,
+aceita so os valores da lista (os quatro mais `Follow-Up`) e so telefone que ja existe
+em `ana_leads` (404 caso contrario). Falha de rede nao altera a tela: o seletor volta ao valor anterior
 e a pagina avisa que nada foi gravado.
 
 ### Trocar a senha
