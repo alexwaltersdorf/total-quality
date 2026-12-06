@@ -295,7 +295,7 @@ select.estado option{background:var(--papel);color:var(--tinta);font-weight:500}
 </div>
 
 <script>
-const API = 'https://ajwhrmjzvfdjwsqynbzt.supabase.co/functions/v1/jornada';
+const API = 'https://n8n-edqm.srv1554023.hstgr.cloud/webhook/painel-jornada?modo=jornada';  // n8n da clinica, banco novo (Supabase na VPS)
 const TOKEN = '3vlGKBrUwBfsNPbbOtH2HAxx9HDOCAVQrQlzv_knvSM';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -502,7 +502,7 @@ function mostrarFalha(msg) {
 async function carregar(recalcular) {
   habilitar(false);
   try {
-    const r = await fetch(API + '?k=' + encodeURIComponent(TOKEN) + (recalcular ? '&refresh=1' : ''));
+    const r = await fetch(API + '&k=' + encodeURIComponent(TOKEN) + (recalcular ? '&refresh=1' : ''));
     if (!r.ok) throw new Error('O servidor respondeu ' + r.status + '.');
     D = await r.json();
     if (!D || !D.funil || !D.funil.length) throw new Error('Vieram dados vazios.');
@@ -564,7 +564,7 @@ carregar(false);
 // ───────────────── pacientes e conversas, atras de senha ─────────────────
 // A lista vem sem as mensagens (650 kB). O historico de cada um e buscado
 // quando a linha e aberta, e fica guardado na memoria ate recarregar a pagina.
-const API_H = 'https://ajwhrmjzvfdjwsqynbzt.supabase.co/functions/v1/historico';
+const API_H = 'https://n8n-edqm.srv1554023.hstgr.cloud/webhook/painel-jornada';
 const STATUS = ['Agendou', 'Não Agendou', 'Não Aplica', 'Encerrado'];
 const ESTADO = {'Agendou':'e-ok','Não Agendou':'e-at','Não Aplica':'e-gr','Encerrado':''};
 const CLSC = {'Agendada':'c-ag','Escalada':'c-esc','Bot pausado':'c-bot',
@@ -631,17 +631,10 @@ const fone = t => {
 };
 const pedir = async (qs, corpo) => {
   // Leitura (lista e conversa): basta o token desta pagina, que ja vai no link.
-  // Escrita (mudar o status): continua pedindo a senha, porque mexe na regua
-  // de mensagens da Ana.
-  if (corpo !== undefined && !SENHA) {
-    SENHA = window.prompt('Para mudar o status, digite a senha da recepção:') || '';
-    if (!SENHA) throw new Error('senha');
-  }
-  const url = `${API_H}?${qs}${corpo === undefined ? '&k=' + encodeURIComponent(TOKEN) : ''}`;
-  const r = await fetch(url, corpo === undefined ? {}
-    : { method: 'POST', headers: { 'x-senha': SENHA, 'content-type': 'application/json' },
-        body: JSON.stringify(corpo) });
-  if (r.status === 401) { SENHA = ''; throw new Error('senha'); }
+  // Gravar status ficou desligado na migracao para o banco novo: o endereco novo
+  // so le. Quando houver endpoint de gravacao, ele volta a pedir a senha.
+  if (corpo !== undefined) throw new Error('escrita');
+  const r = await fetch(`${API_H}?${qs}&k=${encodeURIComponent(TOKEN)}`);
   if (!r.ok) throw new Error('rede');
   return await r.json();
 };
@@ -876,7 +869,7 @@ async function aoTrocarStatus(e) {
     });
     const aviso = el('lconta');
     const texto = aviso.textContent;
-    aviso.textContent = 'Não consegui gravar o status (senha incorreta ou sem conexão). Nada foi alterado.';
+    aviso.textContent = 'Mudar o status está desligado por enquanto (painel migrando para o banco novo). Nada foi alterado.';
     setTimeout(() => aviso.textContent = texto, 2500);
     return;
   }

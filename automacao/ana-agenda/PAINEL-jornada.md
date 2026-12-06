@@ -120,11 +120,26 @@ Para **voltar a pedir senha na leitura**: apagar a linha `jornada_token` de
 `ana_config` faz a leitura cair na senha (401); ou restaurar a versao 10 da
 funcao e o `painel/<token>.html` anterior (commit `ddb5e02`).
 
-> **Aviso (migracao):** em 29/11/2026 o Supabase foi para a VPS da Hostinger. A
-> Edge Function `historico` e a `jornada` que esta pagina chama ainda moram no
-> **projeto antigo** (`ajwhrmjzvfdjwsqynbzt.supabase.co`), cujos dados pararam em
-> 29/11. O painel mostra o retrato daquele dia, nao o de hoje, ate as duas funcoes
-> serem recriadas no Supabase novo e o `API`/`API_H` da pagina apontarem para la.
+> **Migracao (06/12/2026):** em 29/11 o Supabase foi para a VPS da Hostinger. A pagina
+> deixou de chamar as Edge Functions do projeto antigo (`ajwhrmjzvfdjwsqynbzt`, parado
+> em 29/11) e passou a chamar o **n8n da clinica**, que le o banco novo:
+>
+> ```
+> GET https://n8n-edqm.srv1554023.hstgr.cloud/webhook/painel-jornada
+>     ?modo=jornada&k=<token>[&refresh=1]     numeros agregados (ana_jornada_cache)
+>     ?modo=lista&k=<token>                   pacientes, sem as mensagens
+>     ?modo=conversa&fone=55...&k=<token>     conversa de um contato
+> ```
+>
+> Workflow **PAINEL — API da jornada (banco novo)** (`88wAoFlfaEkB0rm3`). O token e o
+> de `ana_config.jornada_token`; sem ele, 404. O CORS aceita so `totalquality.med.br`.
+> O cache `ana_jornada_cache` continua sendo recalculado todo dia as 00:03 pelo
+> pg_cron do banco novo.
+>
+> **Gravar status ficou desligado**: o endereco novo so le. As Edge Functions
+> `jornada` e `historico` do projeto antigo nao sao mais usadas por esta pagina e
+> podem ser removidas junto com o projeto antigo. Para religar a gravacao de status
+> falta um endpoint de escrita no n8n com a senha da recepcao.
 
 ### Trocar a senha da escrita
 
