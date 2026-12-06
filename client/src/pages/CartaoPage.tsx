@@ -10,6 +10,7 @@ import LeadsFormModal from "@/components/LeadsFormModal";
 import { cartaoPlanos, mainBenefitsData, faqs } from "@/lib/cartaoPlanos";
 import { useMetaDescription } from "@/components/SEOHead";
 import { useWhatsAppRedirect } from "@/contexts/ContatoLeadContext";
+import { CARTAO_DESCRIPTION } from "@shared/const";
 
 export default function CartaoPage() {
   const openWhatsApp = useWhatsAppRedirect();
@@ -17,9 +18,8 @@ export default function CartaoPage() {
     document.title = "Cartão Total Quality Care | Benefícios e Cashback";
   }, []);
 
-  useMetaDescription(
-    "Cartão Total Quality Care: benefícios, cashback, planos e preços. Saúde preventiva com vantagens financeiras."
-  );
+  // Mesma description do servidor (routes-metadata.ts) — auditoria de 06/12/2026.
+  useMetaDescription(CARTAO_DESCRIPTION);
 
   const [selectedPlan, setSelectedPlan] = useState<string | null>(null);
   const [expandedFaq, setExpandedFaq] = useState<number | null>(null);

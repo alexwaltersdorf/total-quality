@@ -198,7 +198,7 @@ export default function BlogPost() {
         </div>
       </header>
 
-      {/* Hero Image */}
+      {/* Hero Image — tambem no HTML do servidor (auditoria de 06/12/2026) */}
       <div className="container max-w-5xl mx-auto mb-12">
         <img
           src={post.image}
@@ -206,7 +206,10 @@ export default function BlogPost() {
           width={1024}
           height={576}
           fetchPriority="high"
-          decoding="async"
+          // LCP do artigo: decodificacao sincrona. A mesma foto ja vem no HTML do
+          // servidor (seo-content.ts, capaArtigoHtml); com "sync" a troca do
+          // pre-render pelo React pinta a foto (ja em cache) no mesmo quadro.
+          decoding="sync"
           className="w-full aspect-[16/9] object-cover"
         />
       </div>

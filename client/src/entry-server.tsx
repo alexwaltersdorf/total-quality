@@ -21,6 +21,7 @@ import superjson from "superjson";
 import { trpc } from "@/lib/trpc";
 import { AppShell, type PageMap } from "./AppShell";
 import ExamePage from "./pages/ExamePage";
+import ExamesHub from "./pages/ExamesHub";
 import EspecialidadesHub from "./pages/EspecialidadesHub";
 import LaboratorioCaraguatatuba from "./pages/LaboratorioCaraguatatuba";
 import CheckUp from "./pages/CheckUp";
@@ -39,7 +40,9 @@ const SSR_PAGES: PageMap = {
   Bioimpedancia,
   Blog: Nada,
   BlogPost: Nada,
-  ExamesHub: Nada,
+  // Indice /exames (auditoria externa de 06/12/2026): SSR + hidratacao, como
+  // as paginas de exame — a tabela "Preparo e jejum" sai igual dos dois lados.
+  ExamesHub,
   ExamePage,
   EspecialidadesHub,
   LaboratorioCaraguatatuba,
@@ -61,7 +64,7 @@ const ESPECIALIDADE_SLUGS = new Set(especialidadesData.map((e) => e.slug));
 /** Caminho normalizado (sem barra final e sem query) se a rota e de SSR. */
 export function isSsrPath(pathname: string): boolean {
   const path = pathname.split("?")[0].replace(/\/$/, "") || "/";
-  if (["/laboratorio-caraguatatuba", "/checkup", "/bioimpedancia", "/sobre", "/contato", ESPECIALIDADES_BASE].includes(path)) return true;
+  if (["/exames", "/laboratorio-caraguatatuba", "/checkup", "/bioimpedancia", "/sobre", "/contato", ESPECIALIDADES_BASE].includes(path)) return true;
   const exame = path.match(/^\/exames\/([a-z0-9-]+)$/);
   if (exame) return EXAM_SLUGS.has(exame[1]);
   const esp = path.match(new RegExp(`^${ESPECIALIDADES_BASE}/([a-z0-9-]+)$`));

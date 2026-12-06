@@ -22,12 +22,14 @@ import {
   ESPECIALIDADES_DESCRIPTION,
   BLOG_TITLE,
   BLOG_DESCRIPTION,
+  CARTAO_DESCRIPTION,
 } from "@shared/const";
 import blogIndex from "../../client/src/content/blog/index.json";
 import { blogDateIso, blogModifiedIso, isPublished, type BlogPostMeta } from "../../client/src/lib/blogMeta";
 import { especialidadesData, ESPECIALIDADES_BASE } from "../../client/src/lib/especialidadesData";
 import { examesData } from "../../client/src/lib/examesData";
 import { conteudoDaRota } from "../../client/src/lib/paginasCatalogo";
+import { FOTO_HERO_HOME, srcSetFoto } from "../../client/src/lib/fotoHeroHome";
 
 export interface RouteMetadata {
   title: string;
@@ -516,7 +518,7 @@ const staticRoutes: Record<string, RouteMetadata> = {
 
   "/cartao": {
     title: "Cartão Total Quality Care | Benefícios e Cashback",
-    description: "Cartão Total Quality Care: benefícios, cashback, planos e preços. Saúde preventiva com vantagens financeiras.",
+    description: CARTAO_DESCRIPTION,
     ogTitle: "Cartão Total Quality Care | Benefícios e Cashback",
     ogDescription: "Cartão de saúde com cashback e benefícios exclusivos para sua família.",
     canonical: "https://totalquality.med.br/cartao",
@@ -547,7 +549,10 @@ const LASTMOD_ESTATICO: Record<string, string> = {
   "/sobre": "2026-11-15", // pagina criada na Fase 2
   "/contato": "2026-11-15", // pagina criada na Fase 2
   "/convenios": "2026-10-31", // client/src/lib/conveniosData.ts
-  "/cartao": "2026-10-27", // CartaoPage.tsx / cartaoPlanos.ts
+  "/cartao": "2026-12-06", // pre-render e description novos (auditoria de 06/12/2026); pagina React igual
+  // /exames: introducoes por categoria e tabela "Preparo e jejum" (06/12/2026).
+  // Vale a mais recente entre esta data e a das paginas que o indice lista.
+  "/exames": "2026-12-06",
   "/privacidade": "2026-09-20", // Privacidade.tsx
 };
 
@@ -558,8 +563,9 @@ function lastmodDaRota(path: string, meta: RouteMetadata): string | undefined {
   if (meta.lastmod) return meta.lastmod;
   const modelo = conteudoDaRota(path);
   if (modelo) return modelo.atualizadoEm;
+  if (path === "/exames")
+    return maxData([LASTMOD_ESTATICO[path], ...examesData.map((e) => conteudoDaRota(`/exames/${e.slug}`)?.atualizadoEm)]);
   if (LASTMOD_ESTATICO[path]) return LASTMOD_ESTATICO[path];
-  if (path === "/exames") return maxData(examesData.map((e) => conteudoDaRota(`/exames/${e.slug}`)?.atualizadoEm));
   if (path === ESPECIALIDADES_BASE)
     return maxData(especialidadesData.map((e) => conteudoDaRota(`${ESPECIALIDADES_BASE}/${e.slug}`)?.atualizadoEm));
   if (path === "/blog") return maxData(blogPostsMeta.filter(isPublished).map((p) => blogModifiedIso(p)));
@@ -789,8 +795,11 @@ export function injectMetaTags(html: string, metadata: RouteMetadata): string {
 /** Marcador no index.html onde entra o preload da imagem LCP da rota. */
 export const LCP_MARCADOR = "<!-- lcp-preload -->";
 
-/** Foto da recepcao: LCP da home (HeroSection.tsx). So na home. */
-export const LCP_PRELOAD_HOME = `<link rel="preload" as="image" type="image/avif" href="/images/recepcao-1024.avif" imagesrcset="/images/recepcao-480.avif 480w, /images/recepcao-768.avif 768w, /images/recepcao-1024.avif 1024w" imagesizes="(max-width: 1024px) 100vw, 55vw" fetchpriority="high" />`;
+/**
+ * Foto da recepcao: LCP da home (HeroSection.tsx). So na home. Gerado de
+ * lib/fotoHeroHome.ts, a mesma fonte do <picture> do React e do pre-render.
+ */
+export const LCP_PRELOAD_HOME = `<link rel="preload" as="image" type="image/avif" href="/images/${FOTO_HERO_HOME.slug}-${FOTO_HERO_HOME.widths.at(-1)}.avif" imagesrcset="${srcSetFoto(FOTO_HERO_HOME.slug, FOTO_HERO_HOME.widths, "avif")}" imagesizes="${FOTO_HERO_HOME.sizes}" fetchpriority="high" />`;
 
 /**
  * Resposta 404 (Fase 6): sem canonical (a pagina nao existe — antes saia o
