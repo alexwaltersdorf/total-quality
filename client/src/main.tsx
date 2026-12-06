@@ -2,9 +2,11 @@ import { trpc } from "@/lib/trpc";
 import { UNAUTHED_ERR_MSG } from '@shared/const';
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { httpBatchLink, TRPCClientError } from "@trpc/client";
+import { startTransition } from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import superjson from "superjson";
 import App, { preloadRotaInicial, preloadSsrRoute } from "./App";
+import type { PageMap } from "./AppShell";
 import { getLoginUrl } from "./const";
 import "./index.css";
 
@@ -52,10 +54,10 @@ const trpcClient = trpc.createClient({
   ],
 });
 
-const arvore = (
+const arvore = (pages?: PageMap) => (
   <trpc.Provider client={trpcClient} queryClient={queryClient}>
     <QueryClientProvider client={queryClient}>
-      <App />
+      <App pages={pages} />
     </QueryClientProvider>
   </trpc.Provider>
 );
@@ -75,7 +77,7 @@ if (root.hasAttribute("data-ssr")) {
   preloadSsrRoute(window.location.pathname)
     .catch(() => undefined)
     .then(() => {
-      hydrateRoot(root, arvore);
+      hydrateRoot(root, arvore());
     });
 } else {
   // A animacao de entrada (.reveal) so esconde com esta classe; aqui nao ha
@@ -83,9 +85,15 @@ if (root.hasAttribute("data-ssr")) {
   document.documentElement.classList.add("reveal-on");
   // Fase 6: a Home e um chunk proprio; buscado antes do render para o
   // pre-render da home nao ser trocado por uma tela vazia de Suspense.
+  // 06/12/2026: tambem o artigo do blog e o /cartao, e o componente entra ja
+  // resolvido no mapa (sem lazy) — ver preloadRotaInicial em App.tsx.
   preloadRotaInicial(window.location.pathname)
     .catch(() => undefined)
-    .then(() => {
-      createRoot(root).render(arvore);
+    .then((pages) => {
+      // Em transicao: o React fatia a montagem em tarefas curtas (o
+      // pre-render fica na tela ate a pagina estar pronta). Sem isso a
+      // montagem da pagina inteira virava uma tarefa longa so (TBT).
+      const reactRoot = createRoot(root);
+      startTransition(() => reactRoot.render(arvore(pages ?? undefined)));
     });
 }

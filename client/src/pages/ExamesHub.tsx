@@ -12,34 +12,79 @@ import WhatsAppFAB from "@/components/WhatsAppFAB";
 import { useCanonical, useMetaDescription } from "@/components/SEOHead";
 import { examesData, type ExamData } from "@/lib/examesData";
 import { especialidadesData, ESPECIALIDADES_BASE } from "@/lib/especialidadesData";
+import { HORARIO_ATENDIMENTO, linhasPreparo } from "@/lib/preparoExames";
 
+/*
+ * Introducao curta por categoria (auditoria externa de 06/12/2026): so fato
+ * que ja esta no "Resumo rapido" das paginas dos exames (lib/paginas/exames.ts).
+ * Sai o "coleta rapida" e o "24 horas" (era duracao do Holter/MAPA, mas lia
+ * como prazo).
+ */
 const CATEGORIES: Array<{ key: ExamData["category"]; label: string; blurb: string }> = [
   {
     key: "laboratorio",
     label: "Exames Laboratoriais",
-    blurb: "Análises clínicas com coleta rápida e resultados online em curto prazo para a maioria dos exames.",
+    blurb: `Coleta sem agendamento, por ordem de chegada, ${HORARIO_ATENDIMENTO}, e resultados online em curto prazo para a maioria dos exames.`,
   },
   {
     key: "imagem",
     label: "Diagnóstico por Imagem",
-    blurb: "Tomografia, ultrassom e raio-X com hora marcada, sem precisar sair do Litoral Norte.",
+    blurb: "Tomografia, ultrassonografia e raio-X com hora marcada pelo WhatsApp; o preparo depende do exame e da região estudada.",
   },
   {
     key: "cardiologia",
     label: "Cardiologia",
-    blurb: "Do eletrocardiograma ao monitoramento de 24 horas do ritmo e da pressão.",
+    blurb: "Eletrocardiograma, Holter e MAPA com hora marcada; nenhum dos três pede jejum.",
   },
   {
     key: "neurologia",
     label: "Neurologia",
-    blurb: "Exames neurológicos não invasivos com equipe especializada.",
+    blurb: "Eletroencefalograma com agendamento pelo WhatsApp; o preparo começa na véspera, com a lavagem dos cabelos.",
   },
   {
     key: "outros",
     label: "Medicina Ocupacional e Outros",
-    blurb: "Exames admissionais, periódicos, demissionais e ASO para empresas da região.",
+    blurb: "Exame admissional e ASO para empresas, exame toxicológico e espirometria, com agendamento ou horário confirmado pelo WhatsApp.",
   },
 ];
+
+/** "Preparo e jejum" — o mesmo resumo das paginas dos exames (lib/preparoExames.ts). */
+function TabelaPreparo() {
+  const linhas = linhasPreparo();
+  return (
+    <section id="preparo-e-jejum" className="mb-16">
+      <h2 className="heading-display text-3xl text-text mb-2">Preparo e jejum dos exames</h2>
+      <p className="text-text-light mb-8">
+        O mesmo resumo que aparece na página de cada exame. Atendimento {HORARIO_ATENDIMENTO}. Onde aparece “—”, a
+        orientação completa está na página do exame.
+      </p>
+      <div className="overflow-x-auto border border-border rounded-2xl">
+        <table className="w-full min-w-[48rem] text-left text-sm">
+          <thead className="bg-surface-light/50">
+            <tr>
+              <th scope="col" className="p-4 font-semibold text-text">Exame</th>
+              <th scope="col" className="p-4 font-semibold text-text">Jejum</th>
+              <th scope="col" className="p-4 font-semibold text-text">Preparo</th>
+              <th scope="col" className="p-4 font-semibold text-text">Agendamento</th>
+            </tr>
+          </thead>
+          <tbody>
+            {linhas.map((l) => (
+              <tr key={l.slug} className="border-t border-border align-top">
+                <th scope="row" className="p-4 font-semibold">
+                  <Link href={l.href} className="text-brand underline underline-offset-2">{l.exame}</Link>
+                </th>
+                <td className="p-4 text-text-light">{l.jejum ?? "—"}</td>
+                <td className="p-4 text-text-light">{l.preparo ?? "—"}</td>
+                <td className="p-4 text-text-light">{l.agendamento ?? "—"}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}
 
 function ExamCard({ exam }: { exam: ExamData }) {
   return (
@@ -94,6 +139,8 @@ export default function ExamesHub() {
               </section>
             );
           })}
+
+          <TabelaPreparo />
 
           <section className="mb-8">
             <h2 className="heading-display text-3xl text-text mb-8">Também na Total Quality</h2>

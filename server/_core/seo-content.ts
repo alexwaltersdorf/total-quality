@@ -24,6 +24,8 @@ import { SCHEMA_EXAMES } from "./schema-exames";
 import { linkifyText } from "../../client/src/lib/internalLinkTargets";
 import { blogLinksFor, examesDeSangueLista } from "../../client/src/lib/examBlogLinks";
 import { CONVENIOS_FAQS } from "../../client/src/lib/conveniosData";
+import { cartaoPlanos, faqs as CARTAO_FAQS } from "../../client/src/lib/cartaoPlanos";
+import { FOTO_HERO_HOME, srcSetFoto } from "../../client/src/lib/fotoHeroHome";
 import { BAIRROS_TITULO, BAIRROS_INTRO, BAIRROS_GRUPOS, BAIRROS_PARAGRAFOS } from "../../client/src/lib/bairrosAtendidos";
 import blogIndex from "../../client/src/content/blog/index.json";
 import {
@@ -498,6 +500,7 @@ function ssrJsonLd(path: string): object[] {
   if (path === "/laboratorio-caraguatatuba") return laboratorioJsonLd();
   if (path === "/bioimpedancia") return bioimpedanciaJsonLd();
   if (path === "/checkup") return checkupJsonLd();
+  if (path === "/exames") return examesHubJsonLd();
   const exame = path.match(/^\/exames\/([a-z0-9\-]+)$/);
   if (exame) {
     const e = examesData.find((x) => x.slug === exame[1]);
@@ -603,7 +606,26 @@ function conveniosHtml(): string {
     ])}`;
 }
 
+/*
+ * Foto do topo da home no HTML do servidor (auditoria externa de 06/12/2026):
+ * o mesmo <picture> do ResponsiveImage do HeroSection (AVIF, WebP, srcset,
+ * sizes, width/height, alt) com fetchpriority alto e carregamento imediato,
+ * para o navegador pintar a foto sem esperar o JavaScript. Dados de
+ * lib/fotoHeroHome.ts, a mesma fonte do React e do preload da home. O CSS
+ * (.hero-home em client/index.html) poe a foto ao lado do texto no desktop,
+ * como no React, e com pelo menos o tamanho dela.
+ */
+function fotoHeroHomeHtml(): string {
+  const f = FOTO_HERO_HOME;
+  return `<picture class="foto-hero-home">
+      <source type="image/avif" srcset="${srcSetFoto(f.slug, f.widths, "avif")}" sizes="${f.sizes}" />
+      <source type="image/webp" srcset="${srcSetFoto(f.slug, f.widths, "webp")}" sizes="${f.sizes}" />
+      <img src="/images/${f.slug}-${f.widths.at(-1)}.webp" alt="${escapeHtml(f.alt)}" width="${f.width}" height="${f.height}" loading="eager" fetchpriority="high" decoding="sync" />
+    </picture>`;
+}
+
 const homeHtml = `
+    <div class="hero-home"><div>
     <h1>${HOME_H1}</h1>
     <p>Há mais de ${anosDeAtuacao()} anos no Litoral Norte, a Total Quality reúne em um só lugar <a href="/laboratorio-caraguatatuba">análises clínicas</a> e centro de diagnóstico por imagem em Caraguatatuba – SP: mais de 3.000 tipos de <a href="/exames/exames-de-sangue">exames de sangue</a>, <a href="/exames/tomografia-computadorizada">tomografia computadorizada</a>, <a href="/exames/ultrassonografia">ultrassonografia com Doppler</a>, <a href="/exames/raio-x">raio-X</a>, <a href="/exames/mapa">MAPA</a>, <a href="/exames/holter">Holter 24h</a>, <a href="/exames/eletrocardiograma">eletrocardiograma</a>, <a href="/exames/eletroencefalograma">eletroencefalograma</a>, <a href="/exames/espirometria">espirometria</a>, <a href="/exames/exame-toxicologico">exame toxicológico</a>, <a href="/bioimpedancia">bioimpedância</a>, <a href="/checkup">check-up preventivo</a> e <a href="/exames/exame-admissional">medicina ocupacional</a>. Também oferece <a href="/especialidades/medicina-do-trabalho">medicina do trabalho</a> para empresas, com PCMSO e ASO, e <a href="/especialidades">consultas</a> com <a href="/especialidades/cardiologista">cardiologista</a>, <a href="/especialidades/endocrinologista">endocrinologista</a>, <a href="/especialidades/gastroenterologista">gastroenterologista</a> e <a href="/especialidades/pediatra">pediatra</a>.</p>
     <ul>
@@ -612,12 +634,62 @@ const homeHtml = `
       <li>Atendimento particular, empresas e os convênios ${CONVENIOS_TEXTO}</li>
       <li>Mais de 400 avaliações no Google</li>
     </ul>
+    </div>
+    ${fotoHeroHomeHtml()}
+    </div>
     <h2>Como funciona o laboratório</h2>
     <p>Para <a href="/exames/exames-de-sangue">exames de sangue</a> e demais exames laboratoriais, basta vir com o pedido médico e um documento com foto, de segunda a sexta, das 7h30 às 18h — o atendimento é por ordem de chegada. Antes, confira as <a href="/blog/alimentacao-e-exames-laboratoriais">orientações de preparo e jejum</a>. Quem não pode se deslocar pode pedir a coleta domiciliar pelo WhatsApp (12) 99774-3535, que confirma área atendida, horário e valor. Os resultados ficam disponíveis online.</p>
     <p>Exames de imagem e cardiológicos, como tomografia, ultrassonografia, MAPA e Holter, são agendados pelo WhatsApp ou telefone, porque dependem de horário com o médico e de preparo específico.</p>
     ${faqSectionHtml(HOME_FAQS)}
     ${napHtml("Agende seus exames pelo WhatsApp (12) 99774-3535 ou visite-nos no Centro de Caraguatatuba.")}
     ${internalLinksHtml("/")}`;
+
+/*
+ * /cartao (auditoria externa de 06/12/2026): ate aqui a rota chegava ao
+ * Google com o #root vazio e sem <h1> — era a unica URL do sitemap sem
+ * pre-render. A pagina React NAO muda (decisao do Alex); este bloco e o texto
+ * que ela ja mostra, tirado das mesmas fontes (cartaoPlanos.ts e os titulos de
+ * CartaoPage.tsx), e o React o substitui ao montar, como na home e no blog.
+ *
+ * So entra o que a pagina mostra E que cabe na Resolucao CFM 2.336/2023:
+ * ficam de fora do HTML do servidor precos, percentuais de desconto,
+ * depoimentos, comparativo "com x sem cartao", selos ("MAIS POPULAR",
+ * "MELHOR ESCOLHA", "100% satisfacao") e promessas ("24/7", garantia de
+ * reembolso). Esses trechos continuam na pagina React — pendencia de decisao
+ * do Alex, registrada em docs/historico-de-atualizacoes.md (06/12/2026).
+ */
+const VEDADO_NO_PRERENDER_CARTAO = /R\$|%|\bat[ée]\s|24\/7|m[áa]xim|ideal|perfeit|melhor/i;
+
+function cartaoHtml(): string {
+  const planos = cartaoPlanos
+    .map((plano) => {
+      const itens = plano.benefits
+        .filter((b) => !VEDADO_NO_PRERENDER_CARTAO.test(b))
+        .map((b) => `<li>${escapeHtml(b)}</li>`)
+        .join("");
+      return `<h3>${escapeHtml(plano.name)}</h3><p>${escapeHtml(plano.subtitle)}</p>${itens ? `<ul>${itens}</ul>` : ""}`;
+    })
+    .join("");
+  const perguntas = CARTAO_FAQS.filter((f) => !VEDADO_NO_PRERENDER_CARTAO.test(`${f.question} ${f.answer}`))
+    .map((f) => `<h3>${escapeHtml(f.question)}</h3><p>${escapeHtml(f.answer)}</p>`)
+    .join("");
+  return `
+    <h1>TOTAL QUALITY CARE</h1>
+    <p>Acesso a telemedicina, descontos em exames, cashback em PIX e muito mais.</p>
+    <h2>Escolha seu plano</h2>
+    <p>Todos os planos incluem acesso ao aplicativo Total Quality Health com cashback em PIX e benefícios em milhares de marcas parceiras.</p>
+    ${planos}
+    <h2>Perguntas frequentes</h2>
+    ${perguntas}
+    ${napHtml("Dúvidas sobre os planos do Total Quality Care? Fale com a nossa equipe pelo WhatsApp (12) 99774-3535.")}
+    ${internalLinksHtml("/cartao")}
+    ${jsonLd([
+      breadcrumbLd([
+        ["Início", "/"],
+        ["Cartão Total Quality Care", "/cartao"],
+      ]),
+    ])}`;
+}
 
 /**
  * Retorna o HTML SEO da rota, ou null para rotas sem pré-renderização.
@@ -631,11 +703,11 @@ export function getSeoContentForPath(pathname: string): string | null {
   const ssr = getSsrPage(path);
   if (ssr) return `${ssr.body}\n${ssr.jsonLd}`;
 
-  if (path === "/") return wrap(homeHtml);
+  if (path === "/") return wrap(homeHtml, "seo-prerender--home");
 
   if (path === "/privacidade") return wrap(privacidadeHtml);
   if (path === "/convenios") return wrap(conveniosHtml());
-  if (path === "/exames") return wrap(examesHubHtml());
+  if (path === "/cartao") return wrap(cartaoHtml());
 
   if (path === "/blog") return wrap(blogIndexHtml());
 
@@ -683,34 +755,14 @@ const privacidadeHtml = `
     <p>Você pode confirmar a existência de tratamento, acessar, corrigir, anonimizar ou excluir seus dados, revogar consentimento e solicitar portabilidade. Para exercer qualquer desses direitos, fale com a gente pelo telefone (12) 3887-3535 ou pelo e-mail contato@totalquality.med.br.</p>
     ${napHtml("Dúvidas sobre o tratamento dos seus dados? Fale com a nossa equipe.")}`;
 
-function examesHubHtml(): string {
-  const categorias: Array<[string, string]> = [
-    ["laboratorio", "Exames laboratoriais e análises clínicas"],
-    ["imagem", "Diagnóstico por imagem"],
-    ["cardiologia", "Exames cardiológicos"],
-    ["neurologia", "Neurologia"],
-    ["outros", "Medicina ocupacional e outros"],
-  ];
-  const sections = categorias
-    .map(([cat, label]) => {
-      const items = examesData
-        .filter((e) => e.category === cat)
-        .map((e) => `<li><a href="/exames/${e.slug}">${escapeHtml(e.shortTitle)}</a> — ${escapeHtml(e.description)}</li>`)
-        .join("");
-      return items ? `<h2>${escapeHtml(label)}</h2><ul>${items}</ul>` : "";
-    })
-    .join("");
-  return `
-    <h1>Exames Laboratoriais e de Imagem em Caraguatatuba</h1>
-    <p>A Total Quality reúne em um só endereço, no Centro de Caraguatatuba, mais de 3.000 tipos de exames laboratoriais, exames de imagem, cardiológicos e ocupacionais — com resultados online em curto prazo para a maioria dos exames laboratoriais e equipe especializada há mais de ${anosDeAtuacao()} anos no Litoral Norte.</p>
-    ${sections}
-    <p><a href="/bioimpedancia">Bioimpedância</a> — análise completa de composição corporal.</p>
-    <p><a href="/checkup">Check-up preventivo</a> — planos Básico, Select e Premium.</p>
-    <h2>Consultas e medicina do trabalho</h2>
-    <ul>${especialidadesData.map((e) => `<li><a href="${ESPECIALIDADES_BASE}/${e.slug}">${escapeHtml(e.shortTitle)}</a> — ${escapeHtml(e.description)}</li>`).join("")}</ul>
-    <p><a href="${ESPECIALIDADES_BASE}">Todas as especialidades</a></p>
-    ${napHtml("Não encontrou o exame que procura? Fale com a gente pelo WhatsApp — realizamos mais de 3.000 tipos de exames.")}
-    ${jsonLd([colecaoLd("/exames", "Exames Laboratoriais e de Imagem em Caraguatatuba"), breadcrumbLd([["Início", "/"], ["Exames", "/exames"]])])}`;
+/*
+ * Indice /exames: desde 06/12/2026 (auditoria externa) e o proprio
+ * ExamesHub.tsx renderizado no servidor e hidratado (entry-server.tsx), com
+ * as introducoes por categoria e a tabela "Preparo e jejum". Aqui fica so o
+ * JSON-LD da rota.
+ */
+function examesHubJsonLd(): object[] {
+  return [colecaoLd("/exames", "Exames Laboratoriais e de Imagem em Caraguatatuba"), breadcrumbLd([["Início", "/"], ["Exames", "/exames"]])];
 }
 
 function blogIndexHtml(): string {
@@ -871,6 +923,20 @@ function blogFooterHtml(post: BlogPost): string {
     </footer>`;
 }
 
+/*
+ * Foto de capa do artigo no HTML do servidor (auditoria externa de
+ * 06/12/2026). E o elemento LCP do artigo, e ate aqui so existia depois que o
+ * JavaScript montava a pagina. Mesmo src, alt e dimensoes do <img> de
+ * BlogPost.tsx; fetchpriority alto e sem decoding="async" (e o LCP). O CSS
+ * .capa-artigo (client/index.html) deixa a foto do pre-render com pelo menos o
+ * tamanho da do React: quando o React troca o bloco, a foto ja esta em cache e
+ * nao vira um novo candidato a LCP.
+ */
+function capaArtigoHtml(post: BlogPost): string {
+  if (!post.image) return "";
+  return `<img class="capa-artigo" src="${escapeHtml(post.image)}" alt="${escapeHtml(post.imageAlt ?? post.title)}" width="1024" height="576" fetchpriority="high" />`;
+}
+
 function renderBlogHtml(post: BlogPost): string {
   const currentPath = `/blog/${post.slug}`;
   const cta = post.examName ? examCtaHtml(post.examName, post.horaMarcada, post.examPages) : "";
@@ -901,6 +967,7 @@ function renderBlogHtml(post: BlogPost): string {
       <p>${escapeHtml(post.author)} · ${escapeHtml(post.authorRole)} · ${escapeHtml(post.readTime)} de leitura</p>
       <p>${escapeHtml(linhaRevisao(post))}</p>
       <p>${datasHtml}</p>
+      ${capaArtigoHtml(post)}
       ${tocHtml}
       ${bodyHtml}
       ${cta}
@@ -920,9 +987,9 @@ function renderBlogHtml(post: BlogPost): string {
     ])}`;
 }
 
-function wrap(inner: string): string {
+function wrap(inner: string, extraClass = ""): string {
   // Markup semântico simples; o React substitui este bloco ao montar.
-  return `<main class="seo-prerender">${inner}</main>`;
+  return `<main class="seo-prerender${extraClass ? ` ${extraClass}` : ""}">${inner}</main>`;
 }
 
 /**

@@ -37,6 +37,8 @@ const ROTAS = process.argv.length > 3 ? process.argv.slice(3) : [
   "/especialidades/endocrinologista",
   "/laboratorio-caraguatatuba",
   "/checkup",
+  // Indice com a tabela "Preparo e jejum" (auditoria externa de 06/12/2026).
+  "/exames",
 ];
 const IPHONE =
   "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1";
@@ -137,7 +139,8 @@ for (const rota of ROTAS) {
   problemas.push(...diff("FAQPage x FAQ visivel", servidor.faqLd, servidor.faq));
   // /sobre e /contato (Fase 2) sao institucionais: sem FAQ nem "Onde fazer".
   // /especialidades (Fase 3) e um indice: tem "Onde fazer", sem FAQ.
-  const institucional = rota === "/sobre" || rota === "/contato" || rota === "/especialidades";
+  // /exames (SSR desde 06/12/2026) e o indice dos exames: sem FAQ nem "Onde fazer".
+  const institucional = ["/sobre", "/contato", "/especialidades", "/exames"].includes(rota);
   if (!institucional) {
     if (!servidor.faq.length) problemas.push("  sem FAQ visivel");
     if (servidor.faq.some((f) => f.a.length < 20)) problemas.push("  resposta do FAQ ausente do HTML do servidor");
