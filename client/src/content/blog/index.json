@@ -1458,5 +1458,44 @@
       "hemograma-completo-o-que-avalia"
     ],
     "lastReviewed": "2026-11-25"
+  },
+  {
+    "id": "54",
+    "slug": "saude-metabolica-microbiota-intestinal",
+    "title": "Saúde Metabólica e Microbiota Intestinal: Fibras, Prebióticos e Novas Terapias para o Peso",
+    "metaTitle": "Microbiota Intestinal e Saúde Metabólica | Total Quality",
+    "metaDescription": "Como a microbiota intestinal se liga ao metabolismo, o papel de fibras e prebióticos, o que a ciência diz das novas terapias para o peso e quais exames ajudam.",
+    "subtitle": "O que a ciência já sabe sobre intestino e metabolismo, como aumentar as fibras, o que esperar da nutrição personalizada e dos medicamentos para obesidade",
+    "excerpt": "Microbiota intestinal e saúde metabólica: o papel de fibras, prebióticos e probióticos, os limites da nutrição personalizada, as novas terapias para o peso e os exames que ajudam.",
+    "category": "Nutrição",
+    "author": "Equipe Total Quality",
+    "authorRole": "Total Quality Medicina Diagnóstica",
+    "date": "06 Dez 2026",
+    "readTime": "11 min",
+    "image": "https://totalquality.med.br/images/recepcao-1024.webp",
+    "imageAlt": "Recepção da Total Quality Medicina Diagnóstica, no Centro de Caraguatatuba, onde é feita a coleta dos exames de sangue",
+    "tags": [
+      "microbiota intestinal",
+      "saúde metabólica",
+      "fibras",
+      "prebióticos",
+      "obesidade",
+      "exames de sangue"
+    ],
+    "draft": false,
+    "reviewStatus": "aprovado",
+    "dateModified": "2026-12-06",
+    "examName": "exames de sangue",
+    "examType": "exames-de-sangue",
+    "examPages": [
+      "/exames/exames-de-sangue",
+      "/checkup"
+    ],
+    "related": [
+      "tirzepatida-exames-e-falsificacao",
+      "alimentacao-e-exames-laboratoriais",
+      "check-up-medico-quais-exames-fazer"
+    ],
+    "lastReviewed": "2026-12-06"
   }
 ]
