@@ -1411,6 +1411,9 @@ describe("GUARD-RAIL: cada artigo tem a sua propria imagem (out/2026)", () => {
   const FOTO_DA_CLINICA: Record<string, string> = {
     "como-escolher-laboratorio-analises-clinicas": "laboratorio-1024.webp",
     "diferenca-ultrassom-comum-doppler": "cardiologia-1024.webp",
+    // 06/12/2026: foto real da recepcao (a mesma do topo da home). Pedido do
+    // Alex: sem imagem nova gerada ou baixada; nenhum outro artigo usa esta.
+    "saude-metabolica-microbiota-intestinal": "recepcao-1024.webp",
   };
 
   async function imagemDoArtigo(slug: string): Promise<string> {
