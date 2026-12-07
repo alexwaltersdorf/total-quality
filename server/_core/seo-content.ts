@@ -40,6 +40,8 @@ import {
   rotuloPaginaExame,
   IDENTIFICACAO,
   CTA_MARKER,
+  FOTO_CORPO,
+  fotoDoBloco,
   extractFaqs,
   headingId,
   isoToBr,
@@ -858,6 +860,11 @@ function renderBlogBodyHtml(content: string[], currentPath: string, ctaHtml = ""
         return `<h3>${renderInlineHtml(trimmed.slice(4), currentPath, usedHrefs)}</h3>`;
       }
       if (trimmed.trim() === CTA_MARKER) return ctaHtml;
+      // Foto no meio do texto — o mesmo <figure> do renderBlogContent.tsx.
+      const foto = fotoDoBloco(trimmed);
+      if (foto) {
+        return `<figure><img src="${escapeHtml(foto.src)}" alt="${escapeHtml(foto.alt)}" width="${FOTO_CORPO.width}" height="${FOTO_CORPO.height}" loading="lazy" decoding="async" /></figure>`;
+      }
       if (trimmed.startsWith("## ")) {
         return `<h2 id="${headingId(trimmed.slice(3))}">${renderInlineHtml(trimmed.slice(3), currentPath, usedHrefs)}</h2>`;
       }

@@ -71,6 +71,22 @@ export interface BlogPost extends BlogPostMeta {
 /** Bloco do corpo que vira o quadro de contato (ExamCTA) no meio do artigo. */
 export const CTA_MARKER = "[[cta]]";
 
+/**
+ * Foto no meio do corpo (07/12/2026, pedido do Alex: "inclua fotos
+ * relacionado ao tema"). Bloco sozinho no array, no formato markdown
+ * "![texto alternativo](/images/blog/<arquivo>.webp)". So aceita arquivo do
+ * proprio dominio em /images/blog/, e todos tem 1024x640 (a mesma convencao
+ * das capas): width/height fixos no <img> reservam o espaco, sem CLS. O
+ * cliente (renderBlogContent.tsx) e o pre-render (seo-content.ts) desenham o
+ * mesmo <figure>, com loading="lazy" — a foto do LCP continua sendo a capa.
+ */
+export const FOTO_CORPO = { width: 1024, height: 640 } as const;
+
+export function fotoDoBloco(block: string): { src: string; alt: string } | null {
+  const m = block.trim().match(/^!\[([^\]]+)\]\((\/images\/blog\/[a-z0-9-]+\.webp)\)$/);
+  return m ? { alt: m[1].trim(), src: m[2] } : null;
+}
+
 /** Artigos com mais palavras que isto ganham sumario com ancoras dos H2. */
 export const TOC_MIN_WORDS = 1000;
 
@@ -117,7 +133,7 @@ export function rotuloPaginaExame(href: string): string {
 export const CTA_FRACAO_MAX = 1 / 3;
 
 function palavrasDoBloco(block: string): number {
-  if (block.trim() === CTA_MARKER) return 0;
+  if (block.trim() === CTA_MARKER || fotoDoBloco(block)) return 0;
   return stripInlineMarkdown(block).replace(/[#|*-]/g, " ").split(/\s+/).filter(Boolean).length;
 }
 
@@ -381,7 +397,7 @@ export function headingId(text: string): string {
 /** Contagem de palavras do corpo, sem marcacao. */
 export function wordCount(content: string[]): number {
   return content
-    .filter((b) => b.trim() !== CTA_MARKER)
+    .filter((b) => b.trim() !== CTA_MARKER && !fotoDoBloco(b))
     .map((b) => stripInlineMarkdown(b).replace(/[#|*-]/g, " "))
     .join(" ")
     .split(/\s+/)

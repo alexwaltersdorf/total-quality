@@ -8,6 +8,11 @@ e **a linha correspondente entra nesta tabela**. Há um guard-rail em
 `server/seo-content.test.ts` que quebra o build se um artigo ficar sem imagem
 própria ou se duas imagens se repetirem.
 
+Foto no meio do texto (desde 07/12/2026): bloco sozinho no `content` do
+artigo, `![texto alternativo](/images/blog/<slug>-<assunto>.webp)`, arquivo de
+1024×640 como as capas. Também precisa de linha nesta tabela, com o nome do
+arquivo, e não pode repetir foto de outro artigo — o mesmo guard-rail confere.
+
 ## Fotos da própria clínica
 
 Preferidas sempre que servirem ao assunto: são a Total Quality de verdade, e
@@ -17,7 +22,6 @@ isso vale mais para SEO local e para E-E-A-T do que qualquer banco de imagens.
 |---|---|---|
 | `como-escolher-laboratorio-analises-clinicas` | `laboratorio-1024.webp` | bancada de laboratório |
 | `diferenca-ultrassom-comum-doppler` | `cardiologia-1024.webp` | ultrassom com Doppler colorido |
-| `saude-metabolica-microbiota-intestinal` | `recepcao-1024.webp` | recepção da clínica, com a sala de espera (a mesma foto do topo da home) |
 
 > O nome `cardiologia-*.webp` engana: a foto é de **ultrassom com Doppler**, não
 > de cardiologia. Foi por causa desse nome que ela foi parar, em set/2026, nos
@@ -69,6 +73,9 @@ original.
 | `exames-diagnostico-hipertensao` | `photo-1615486511484-92e172cc4fe0` | medidor digital de pressão com braçadeira no braço |
 | `exames-diagnostico-diabetes` | `photo-1576169210859-6796c4b93c32` | mãos enluvadas com seringa e estojo de glicosímetro |
 | `aplicativo-total-quality-health-cashback` | `photo-1483478550801-ceba5fe50e8e` | mão segurando celular com a tela iluminada, fundo de luzes desfocadas (sem marca nem rosto) |
+| `saude-metabolica-microbiota-intestinal` | `photo-1512621776951-a57141f2eefd` | capa: tigela com grão-de-bico, abacate, batata-doce, tomate-cereja, repolho roxo, alface e brotos (07/12/2026, no lugar da foto da recepção) |
+| `saude-metabolica-microbiota-intestinal` (no corpo) | `photo-1581868164904-77b124b80242` | pote de vidro com leite fermentando, coberto por pano, como no kefir caseiro (arquivo `saude-metabolica-microbiota-intestinal-kefir.webp`, na seção de fibras, prebióticos e probióticos) |
+| `saude-metabolica-microbiota-intestinal` (no corpo) | `photo-1466637574441-749b8f19452f` | tábua de corte com abacate, tomates-cereja, cogumelos, ovos, espinafre e cebolinha, sem pessoas (arquivo `saude-metabolica-microbiota-intestinal-preparo.webp`, na seção de como aumentar as fibras) |
 
 ## Imagens geradas por IA — Airticles
 

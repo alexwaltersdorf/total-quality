@@ -15,7 +15,7 @@
 import type { ReactNode } from "react";
 import { Link } from "wouter";
 import { linkifyText } from "@/lib/internalLinkTargets";
-import { CTA_MARKER, headingId } from "@/lib/blogMeta";
+import { CTA_MARKER, FOTO_CORPO, fotoDoBloco, headingId } from "@/lib/blogMeta";
 
 const SITE_ORIGIN = "https://totalquality.med.br";
 
@@ -94,6 +94,26 @@ export function renderBlogContent(
     const key = `block-${i}`;
 
     if (trimmed.trim() === CTA_MARKER) return renderCta ? renderCta(key) : null;
+
+    // Foto no meio do texto ("![alt](/images/blog/x.webp)"): o mesmo <figure>
+    // do pre-render (seo-content.ts). width/height reservam o espaco; lazy
+    // porque fica abaixo da dobra — o LCP e a capa.
+    const foto = fotoDoBloco(trimmed);
+    if (foto) {
+      return (
+        <figure key={key} className="my-8">
+          <img
+            src={foto.src}
+            alt={foto.alt}
+            width={FOTO_CORPO.width}
+            height={FOTO_CORPO.height}
+            loading="lazy"
+            decoding="async"
+            className="w-full h-auto bg-surface-light"
+          />
+        </figure>
+      );
+    }
 
     if (trimmed.startsWith("### ")) {
       return (
