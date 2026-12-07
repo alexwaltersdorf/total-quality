@@ -17,6 +17,7 @@ isso vale mais para SEO local e para E-E-A-T do que qualquer banco de imagens.
 |---|---|---|
 | `como-escolher-laboratorio-analises-clinicas` | `laboratorio-1024.webp` | bancada de laboratório |
 | `diferenca-ultrassom-comum-doppler` | `cardiologia-1024.webp` | ultrassom com Doppler colorido |
+| `saude-metabolica-microbiota-intestinal` | `recepcao-1024.webp` | recepção da clínica, com a sala de espera (a mesma foto do topo da home) |
 
 > O nome `cardiologia-*.webp` engana: a foto é de **ultrassom com Doppler**, não
 > de cardiologia. Foi por causa desse nome que ela foi parar, em set/2026, nos

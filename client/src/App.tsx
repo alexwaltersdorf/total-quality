@@ -1,5 +1,5 @@
 import { lazy } from "react";
-import { AppShell, type PageMap } from "./AppShell";
+import { AppShell, type PageKey, type PageMap } from "./AppShell";
 
 /*
  * SEO nov/2026, Fase 6 — divisao do JS por rota. A Home (com todas as secoes)
@@ -9,6 +9,11 @@ import { AppShell, type PageMap } from "./AppShell";
  * "/" (sem tela vazia de Suspense na pagina mais visitada).
  */
 const carregarHome = () => import("./pages/Home");
+// Auditoria externa de 06/12/2026: o artigo do blog e o /cartao tambem chegam
+// com pre-render (com a foto de capa do artigo); o chunk vem antes do
+// createRoot para o React nao trocar esse HTML por uma tela vazia.
+const carregarBlogPost = () => import("./pages/BlogPost");
+const carregarCartao = () => import("./pages/CartaoPage");
 
 // Rotas secundarias em lazy loading: cada pagina vira um chunk proprio,
 // fora do bundle inicial que o paciente baixa na home. A arvore (rotas,
@@ -19,7 +24,7 @@ export const lazyPages: PageMap = {
   CheckUp: lazy(() => import("./pages/CheckUp")),
   Bioimpedancia: lazy(() => import("./pages/Bioimpedancia")),
   Blog: lazy(() => import("./pages/Blog")),
-  BlogPost: lazy(() => import("./pages/BlogPost")),
+  BlogPost: lazy(carregarBlogPost),
   ExamesHub: lazy(() => import("./pages/ExamesHub")),
   ExamePage: lazy(() => import("./pages/ExamePage")),
   EspecialidadesHub: lazy(() => import("./pages/EspecialidadesHub")),
@@ -29,17 +34,35 @@ export const lazyPages: PageMap = {
   CallRedirect: lazy(() => import("./pages/CallRedirect")),
   ThankYouCall: lazy(() => import("./pages/ThankYouCall")),
   FormSubmissionSuccess: lazy(() => import("./pages/FormSubmissionSuccess")),
-  CartaoPage: lazy(() => import("./pages/CartaoPage")),
+  CartaoPage: lazy(carregarCartao),
   Privacidade: lazy(() => import("./pages/Privacidade")),
   Convenios: lazy(() => import("./pages/Convenios")),
   AutoSeoArticle: lazy(() => import("./pages/AutoSeoArticle")),
   NotFound: lazy(() => import("./pages/NotFound")),
 };
 
-/** Chunk da rota que o createRoot vai desenhar primeiro (so a home hoje). */
-export function preloadRotaInicial(pathname: string): Promise<unknown> {
-  if (pathname === "/" || pathname === "") return carregarHome();
-  return Promise.resolve();
+/**
+ * Mapa de paginas para o createRoot (rotas com pre-render escrito a mao: home,
+ * artigo do blog, /cartao). O chunk da rota e baixado ANTES do primeiro render
+ * e entra no mapa ja resolvido, sem React.lazy: com o lazy, mesmo com o chunk
+ * pronto, o primeiro render suspendia, o <Suspense fallback={null}> era
+ * gravado e o #root ficava vazio por um instante — o pre-render (e a foto LCP
+ * dele) sumia antes de a pagina React aparecer (medido com MutationObserver
+ * na auditoria de 06/12/2026). Assim a primeira gravacao ja e a pagina.
+ */
+export async function preloadRotaInicial(pathname: string): Promise<PageMap> {
+  let chave: "Home" | "BlogPost" | "CartaoPage" | null = null;
+  let carregar: (() => Promise<{ default: PageMap[PageKey] }>) | null = null;
+  if (pathname === "/" || pathname === "") [chave, carregar] = ["Home", carregarHome];
+  else if (/^\/blog\/[^/]+\/?$/.test(pathname)) [chave, carregar] = ["BlogPost", carregarBlogPost];
+  else if (/^\/cartao\/?$/.test(pathname)) [chave, carregar] = ["CartaoPage", carregarCartao];
+  if (!chave || !carregar) return lazyPages;
+  try {
+    const modulo = await carregar();
+    return { ...lazyPages, [chave]: modulo.default };
+  } catch {
+    return lazyPages;
+  }
 }
 
 /**
@@ -49,6 +72,7 @@ export function preloadRotaInicial(pathname: string): Promise<unknown> {
  */
 export function preloadSsrRoute(pathname: string): Promise<unknown> {
   if (/^\/(exames|especialidades)\/[^/]+\/?$/.test(pathname)) return import("./pages/ExamePage");
+  if (/^\/exames\/?$/.test(pathname)) return import("./pages/ExamesHub");
   if (/^\/especialidades\/?$/.test(pathname)) return import("./pages/EspecialidadesHub");
   if (/^\/laboratorio-caraguatatuba\/?$/.test(pathname)) return import("./pages/LaboratorioCaraguatatuba");
   if (/^\/checkup\/?$/.test(pathname)) return import("./pages/CheckUp");
@@ -58,6 +82,6 @@ export function preloadSsrRoute(pathname: string): Promise<unknown> {
   return Promise.resolve();
 }
 
-export default function App() {
-  return <AppShell pages={lazyPages} />;
+export default function App({ pages = lazyPages }: { pages?: PageMap }) {
+  return <AppShell pages={pages} />;
 }

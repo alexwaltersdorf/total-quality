@@ -21,7 +21,7 @@ import { REVISAO_FASE_3, type ConteudoPagina } from "../modeloPagina";
 
 const CONVENIOS = `${CONVENIOS_TEXTO}; fora deles, atendimento particular`;
 const ORDEM_DE_CHEGADA = "Sem agendamento, por ordem de chegada, de segunda a sexta, das 7h30 às 18h";
-const HORA_MARCADA = "Com hora marcada pelo WhatsApp (12) 3887-3535, de segunda a sexta, das 7h30 às 18h";
+const HORA_MARCADA = "Com hora marcada pelo WhatsApp (12) 99774-3535, de segunda a sexta, das 7h30 às 18h";
 const PEDIDO = "Traga o pedido médico e um documento com foto";
 // Exames de imagem e cardiologicos: artigo publicado
 // resultado-de-exames-online-seguranca ("dependem da emissao do laudo pelo
@@ -658,7 +658,7 @@ export const PAGINAS_EXAMES: Record<string, ConteudoPagina> = {
       duracao: "De 20 a 40 minutos",
       resultado: LAUDO,
       pedidoMedico: "Traga o pedido médico, exames anteriores e a lista de remédios em uso",
-      atendimento: "Agendamento pelo WhatsApp (12) 3887-3535, de segunda a sexta, das 7h30 às 18h",
+      atendimento: "Agendamento pelo WhatsApp (12) 99774-3535, de segunda a sexta, das 7h30 às 18h",
       convenios: CONVENIOS,
     },
     // TODO(alex): o dado nao diz se o EEG exige jejum — a linha "Jejum" ficou
@@ -722,7 +722,7 @@ export const PAGINAS_EXAMES: Record<string, ConteudoPagina> = {
       duracao: "De 15 a 30 minutos",
       resultado: LAUDO,
       pedidoMedico: "Traga o pedido médico e pergunte ao seu médico sobre os broncodilatadores",
-      atendimento: "Agendamento pelo WhatsApp (12) 3887-3535, de segunda a sexta, das 7h30 às 18h",
+      atendimento: "Agendamento pelo WhatsApp (12) 99774-3535, de segunda a sexta, das 7h30 às 18h",
       convenios: CONVENIOS,
     },
     // TODO(alex): o dado nao diz se ha jejum (so "evitar refeicoes pesadas 2 h
@@ -787,7 +787,7 @@ export const PAGINAS_EXAMES: Record<string, ConteudoPagina> = {
       preparo: "Cabelo ou pelo com pelo menos 3 cm; não raspe antes da coleta e informe os remédios em uso",
       duracao: "Coleta rápida, sem agulhas",
       resultado: "Em 5 dias úteis",
-      atendimento: "De segunda a sexta, das 7h30 às 18h; confirme horário e documentos pelo WhatsApp (12) 3887-3535",
+      atendimento: "De segunda a sexta, das 7h30 às 18h; confirme horário e documentos pelo WhatsApp (12) 99774-3535",
       convenios: CONVENIOS,
     },
     // TODO(alex): o dado pede documento com foto, mas nao diz se o exame exige
@@ -911,7 +911,7 @@ export const PAGINAS_EXAMES: Record<string, ConteudoPagina> = {
       duracao: "Avaliação clínica de 20 a 30 minutos; exames complementares no mesmo local",
       resultado: "ASO emitido ao final da avaliação; o toxicológico, quando pedido, sai à parte em 5 dias úteis",
       pedidoMedico: "Encaminhamento da empresa, com a função e os riscos do cargo",
-      atendimento: "Com agendamento pelo WhatsApp (12) 3887-3535, de segunda a sexta, das 7h30 às 18h",
+      atendimento: "Com agendamento pelo WhatsApp (12) 99774-3535, de segunda a sexta, das 7h30 às 18h",
       // Sem linha "Convenios": exame ocupacional e pago pela empresa (secao "Quem paga").
     },
     // TODO(alex): sem foto real de atendimento ocupacional em /images. O PR #87

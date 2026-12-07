@@ -1,0 +1,2780 @@
+{
+  "checkedAt": "2026-12-07T11:52:49.892Z",
+  "laboratory": {
+    "checkedAt": "2026-12-07T11:51:49.620Z",
+    "origin": "https://totalquality.med.br",
+    "pages": [
+      {
+        "path": "/",
+        "status": 200,
+        "title": "Laboratório em Caraguatatuba | Total Quality",
+        "description": "Laboratório de análises clínicas em Caraguatatuba há 23 anos. Exames de sangue sem agendamento, por ordem de chegada, coleta domiciliar e exames de imagem."
+      },
+      {
+        "path": "/laboratorio-caraguatatuba",
+        "status": 200,
+        "title": "Análises Clínicas em Caraguatatuba | Total Quality",
+        "description": "Análises clínicas em Caraguatatuba: hemograma, glicemia, colesterol, hormônios, urina e fezes. Coleta sem agendamento, por ordem de chegada, e resultado online."
+      },
+      {
+        "path": "/exames/exames-de-sangue",
+        "status": 200,
+        "title": "Exames de Sangue em Caraguatatuba | Total Quality",
+        "description": "Exames de sangue em Caraguatatuba na Total Quality. Coleta por ordem de chegada, sem agendamento. Consulte preparo, prazos, convênios e orçamento pelo WhatsApp."
+      },
+      {
+        "path": "/exames/hemograma",
+        "status": 200,
+        "title": "Hemograma Completo em Caraguatatuba: Jejum e Resultado",
+        "description": "Hemograma completo em Caraguatatuba: o exame isolado não precisa de jejum, a coleta é sem agendamento e o resultado sai em curto prazo, com acesso online."
+      },
+      {
+        "path": "/blog/siglas-exames-laboratoriais",
+        "status": 200,
+        "title": "Siglas de Exames Laboratoriais: Guia | Total Quality",
+        "description": "Entenda as siglas de exames laboratoriais do pedido médico: HMG, TGO, TGP, TSH, HbA1c, EAS, PSA e outras. Saiba o que avaliam e quando pedem jejum."
+      },
+      {
+        "path": "/blog/hipoglicemia-sintomas-e-exames",
+        "status": 200,
+        "title": "Hipoglicemia: Sintomas, Causas e Quais Exames Fazer",
+        "description": "Hipoglicemia é a glicose abaixo de 70 mg/dL. Sinais de alerta, quando procurar emergência e quais exames investigam a causa."
+      },
+      {
+        "path": "/blog/como-escolher-laboratorio-analises-clinicas",
+        "status": 200,
+        "title": "Como Escolher um Laboratório: 8 Critérios Técnicos",
+        "description": "Licença sanitária, responsável técnico, controle externo de qualidade e prazo por exame: os 8 critérios que mostram se um laboratório é confiável."
+      },
+      {
+        "path": "/blog/exame-de-urina-eas-como-coletar",
+        "status": 200,
+        "title": "Exame de Urina EAS: Passo a Passo da Coleta e 5 Erros",
+        "description": "Passo a passo da coleta do EAS (urina tipo 1), os 5 erros que fazem repetir o exame, se precisa de jejum e a diferença para a urocultura em tabela."
+      },
+      {
+        "path": "/blog/hemograma-completo-o-que-avalia",
+        "status": 200,
+        "title": "Hemograma Completo: Quais Exames Inclui e o Que Avalia",
+        "description": "Hemograma completo inclui série vermelha, série branca e plaquetas. Veja o que cada parte mede, se precisa de jejum e se inclui exame de fezes e urina."
+      },
+      {
+        "path": "/blog/exames-de-sangue-guia-completo",
+        "status": 200,
+        "title": "Tipos de Exame de Sangue: Tabela, Preparo e Como Ler o Laudo",
+        "description": "Tabela com os tipos de exame de sangue mais pedidos e o que cada um avalia, o preparo e o jejum, e como ler o laudo: resultado, unidade e referência."
+      }
+    ],
+    "internalLinksChecked": 38,
+    "issues": []
+  },
+  "migration": {
+    "checkedAt": "2026-12-07T11:52:31.934Z",
+    "state": "partial",
+    "discoveryComplete": false,
+    "scope": "sitemaps e links consultados, mais inventario historico conhecido; nao garante todas as URLs historicas",
+    "errors": [
+      {
+        "url": "https://blog.totalquality.med.br/posts/ultrassom-de-tireoide-para-que-serve-e-como-e-feito",
+        "error": "redirect publico difere da regra preparada",
+        "expected": {
+          "status": 301,
+          "location": "https://totalquality.med.br/blog/ultrassom-de-tireoide"
+        },
+        "chain": [
+          {
+            "url": "https://blog.totalquality.med.br/posts/ultrassom-de-tireoide-para-que-serve-e-como-e-feito",
+            "status": 301,
+            "location": "https://totalquality.med.br/exames/ultrassonografia"
+          },
+          {
+            "url": "https://totalquality.med.br/exames/ultrassonografia",
+            "status": 200
+          }
+        ]
+      },
+      {
+        "url": "https://blog.totalquality.med.br/posts/tirzepatida-exames-de-acompanhamento-e-alerta-da-anvisa-sobre-falsificacao",
+        "error": "redirect publico difere da regra preparada",
+        "expected": {
+          "status": 301,
+          "location": "https://totalquality.med.br/blog/tirzepatida-exames-e-falsificacao"
+        },
+        "chain": [
+          {
+            "url": "https://blog.totalquality.med.br/posts/tirzepatida-exames-de-acompanhamento-e-alerta-da-anvisa-sobre-falsificacao",
+            "status": 301,
+            "location": "https://totalquality.med.br/exames/exames-de-sangue"
+          },
+          {
+            "url": "https://totalquality.med.br/exames/exames-de-sangue",
+            "status": 200
+          }
+        ]
+      },
+      {
+        "url": "https://blog.totalquality.med.br/posts/hormonios-do-amor-o-que-sao-e-como-agem",
+        "error": "redirect publico difere da regra preparada",
+        "expected": {
+          "status": 410
+        },
+        "chain": [
+          {
+            "url": "https://blog.totalquality.med.br/posts/hormonios-do-amor-o-que-sao-e-como-agem",
+            "status": 301,
+            "location": "https://totalquality.med.br/blog"
+          },
+          {
+            "url": "https://totalquality.med.br/blog",
+            "status": 200
+          }
+        ]
+      },
+      {
+        "url": "https://blog.totalquality.med.br/category/exames-de-imagem",
+        "error": "URL antiga difere da regra durante migracao parcial",
+        "expected": {
+          "status": 301,
+          "location": "https://totalquality.med.br/blog"
+        },
+        "chain": [
+          {
+            "url": "https://blog.totalquality.med.br/category/exames-de-imagem",
+            "status": 404
+          }
+        ]
+      }
+    ],
+    "unavailable": [
+      {
+        "url": "https://blog.totalquality.med.br/robots.txt",
+        "status": 404,
+        "error": "robots indisponivel; status HTTP observado, nao falha de rede"
+      },
+      {
+        "url": "https://blog.totalquality.med.br/sitemap.xml",
+        "status": 404,
+        "error": "sitemap indisponivel"
+      }
+    ],
+    "warnings": [
+      {
+        "url": "https://blog.totalquality.med.br/category/exames-de-imagem",
+        "error": "imagem sem alt ou dimensoes"
+      },
+      {
+        "error": "migracao nao comprovada para todas as URLs; nenhuma alteracao de DNS/hospedagem realizada",
+        "state": "partial"
+      }
+    ]
+  },
+  "migrationPages": [
+    {
+      "url": "https://blog.totalquality.med.br/",
+      "sources": [
+        "https://blog.totalquality.med.br/",
+        "https://blog.totalquality.med.br/category/dicas-de-saude",
+        "https://blog.totalquality.med.br/category/exames-de-imagem",
+        "https://blog.totalquality.med.br/posts/tirzepatida-exames-de-acompanhamento-e-alerta-da-anvisa-sobre-falsificacao",
+        "https://blog.totalquality.med.br/posts/ultrassom-de-tireoide-para-que-serve-e-como-e-feito",
+        "https://blog.totalquality.med.br/sitemaps/pages.xml"
+      ],
+      "chain": [
+        {
+          "url": "https://blog.totalquality.med.br/",
+          "status": 301,
+          "location": "https://totalquality.med.br/blog"
+        },
+        {
+          "url": "https://totalquality.med.br/blog",
+          "status": 200
+        }
+      ],
+      "finalStatus": 200,
+      "hosting": {
+        "platform": "hostinger",
+        "vercelId": null,
+        "matchedPath": null
+      },
+      "expected": {
+        "status": 301,
+        "location": "https://totalquality.med.br/blog"
+      },
+      "matchesPreparedRule": true,
+      "unavailable": null,
+      "title": [
+        "Blog Total Quality | Artigos sobre Saúde e Diagnóstico"
+      ],
+      "description": [
+        "Blog da Total Quality em Caraguatatuba: artigos sobre exames laboratoriais e de imagem, preparo, check-up e saúde preventiva, com revisão médica."
+      ],
+      "canonical": [
+        "https://totalquality.med.br/blog"
+      ],
+      "robots": [
+        "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      ],
+      "h1": [
+        "Blog Total Quality — Saúde e Diagnóstico"
+      ],
+      "images": [],
+      "initialBodyWords": 910,
+      "jsonLdBlocks": 4
+    },
+    {
+      "url": "https://blog.totalquality.med.br/category/dicas-de-saude",
+      "sources": [
+        "https://blog.totalquality.med.br/",
+        "https://blog.totalquality.med.br/category/dicas-de-saude",
+        "https://blog.totalquality.med.br/category/exames-de-imagem",
+        "https://blog.totalquality.med.br/posts/tirzepatida-exames-de-acompanhamento-e-alerta-da-anvisa-sobre-falsificacao",
+        "https://blog.totalquality.med.br/posts/ultrassom-de-tireoide-para-que-serve-e-como-e-feito",
+        "https://blog.totalquality.med.br/sitemaps/categories.xml"
+      ],
+      "chain": [
+        {
+          "url": "https://blog.totalquality.med.br/category/dicas-de-saude",
+          "status": 301,
+          "location": "https://totalquality.med.br/blog"
+        },
+        {
+          "url": "https://totalquality.med.br/blog",
+          "status": 200
+        }
+      ],
+      "finalStatus": 200,
+      "hosting": {
+        "platform": "hostinger",
+        "vercelId": null,
+        "matchedPath": null
+      },
+      "expected": {
+        "status": 301,
+        "location": "https://totalquality.med.br/blog"
+      },
+      "matchesPreparedRule": true,
+      "unavailable": null,
+      "title": [
+        "Blog Total Quality | Artigos sobre Saúde e Diagnóstico"
+      ],
+      "description": [
+        "Blog da Total Quality em Caraguatatuba: artigos sobre exames laboratoriais e de imagem, preparo, check-up e saúde preventiva, com revisão médica."
+      ],
+      "canonical": [
+        "https://totalquality.med.br/blog"
+      ],
+      "robots": [
+        "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      ],
+      "h1": [
+        "Blog Total Quality — Saúde e Diagnóstico"
+      ],
+      "images": [],
+      "initialBodyWords": 910,
+      "jsonLdBlocks": 4
+    },
+    {
+      "url": "https://blog.totalquality.med.br/category/exames-de-imagem",
+      "sources": [
+        "https://blog.totalquality.med.br/",
+        "https://blog.totalquality.med.br/category/dicas-de-saude",
+        "https://blog.totalquality.med.br/category/exames-de-imagem",
+        "https://blog.totalquality.med.br/posts/tirzepatida-exames-de-acompanhamento-e-alerta-da-anvisa-sobre-falsificacao",
+        "https://blog.totalquality.med.br/posts/ultrassom-de-tireoide-para-que-serve-e-como-e-feito",
+        "https://blog.totalquality.med.br/sitemaps/categories.xml"
+      ],
+      "chain": [
+        {
+          "url": "https://blog.totalquality.med.br/category/exames-de-imagem",
+          "status": 404
+        }
+      ],
+      "finalStatus": 404,
+      "hosting": {
+        "platform": "hostinger",
+        "vercelId": null,
+        "matchedPath": null
+      },
+      "expected": {
+        "status": 301,
+        "location": "https://totalquality.med.br/blog"
+      },
+      "matchesPreparedRule": false,
+      "unavailable": null,
+      "title": [
+        "This Page Does Not Exist"
+      ],
+      "description": [
+        "Oops, looks like the page is lost."
+      ],
+      "canonical": [],
+      "robots": [],
+      "h1": [
+        "This Page Does Not Exist"
+      ],
+      "images": [
+        {
+          "src": "/htdocs_error/page_not_found.svg",
+          "alt": "Page Not Found"
+        }
+      ],
+      "initialBodyWords": 24,
+      "jsonLdBlocks": 0
+    },
+    {
+      "url": "https://blog.totalquality.med.br/posts/ultrassom-de-tireoide-para-que-serve-e-como-e-feito",
+      "sources": [
+        "https://blog.totalquality.med.br/",
+        "https://blog.totalquality.med.br/category/exames-de-imagem",
+        "https://blog.totalquality.med.br/posts/tirzepatida-exames-de-acompanhamento-e-alerta-da-anvisa-sobre-falsificacao",
+        "https://blog.totalquality.med.br/posts/ultrassom-de-tireoide-para-que-serve-e-como-e-feito",
+        "https://blog.totalquality.med.br/sitemaps/posts-1.xml"
+      ],
+      "chain": [
+        {
+          "url": "https://blog.totalquality.med.br/posts/ultrassom-de-tireoide-para-que-serve-e-como-e-feito",
+          "status": 301,
+          "location": "https://totalquality.med.br/exames/ultrassonografia"
+        },
+        {
+          "url": "https://totalquality.med.br/exames/ultrassonografia",
+          "status": 200
+        }
+      ],
+      "finalStatus": 200,
+      "hosting": {
+        "platform": "hostinger",
+        "vercelId": null,
+        "matchedPath": null
+      },
+      "expected": {
+        "status": 301,
+        "location": "https://totalquality.med.br/blog/ultrassom-de-tireoide"
+      },
+      "matchesPreparedRule": false,
+      "unavailable": null,
+      "title": [
+        "Ultrassonografia (Ultrassom) Caraguatatuba | Total Quality"
+      ],
+      "description": [
+        "Ultrassom (ultrassonografia) em Caraguatatuba: abdome total, pélvico, obstétrico, tireoide, mamas e Doppler, com hora marcada. Preparo pelo WhatsApp."
+      ],
+      "canonical": [
+        "https://totalquality.med.br/exames/ultrassonografia"
+      ],
+      "robots": [
+        "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      ],
+      "h1": [
+        "Ultrassonografia em Caraguatatuba"
+      ],
+      "images": [
+        {
+          "src": "/images/logo-276.webp",
+          "alt": "Total Quality Medicina Diagnóstica",
+          "width": "276",
+          "height": "96"
+        },
+        {
+          "src": "/images/cardiologia-1440.webp",
+          "alt": "Exame de ultrassom com Doppler colorido na Total Quality em Caraguatatuba",
+          "width": "1440",
+          "height": "1075"
+        },
+        {
+          "src": "/images/fachada-1024.webp",
+          "alt": "Fachada da Total Quality Medicina Diagnóstica na Rua Padre Anchieta, 1010, no Centro de Caraguatatuba - SP",
+          "width": "1024",
+          "height": "843"
+        }
+      ],
+      "initialBodyWords": 1325,
+      "jsonLdBlocks": 5
+    },
+    {
+      "url": "https://blog.totalquality.med.br/posts/tirzepatida-exames-de-acompanhamento-e-alerta-da-anvisa-sobre-falsificacao",
+      "sources": [
+        "https://blog.totalquality.med.br/",
+        "https://blog.totalquality.med.br/category/dicas-de-saude",
+        "https://blog.totalquality.med.br/posts/tirzepatida-exames-de-acompanhamento-e-alerta-da-anvisa-sobre-falsificacao",
+        "https://blog.totalquality.med.br/posts/ultrassom-de-tireoide-para-que-serve-e-como-e-feito",
+        "https://blog.totalquality.med.br/sitemaps/posts-1.xml"
+      ],
+      "chain": [
+        {
+          "url": "https://blog.totalquality.med.br/posts/tirzepatida-exames-de-acompanhamento-e-alerta-da-anvisa-sobre-falsificacao",
+          "status": 301,
+          "location": "https://totalquality.med.br/exames/exames-de-sangue"
+        },
+        {
+          "url": "https://totalquality.med.br/exames/exames-de-sangue",
+          "status": 200
+        }
+      ],
+      "finalStatus": 200,
+      "hosting": {
+        "platform": "hostinger",
+        "vercelId": null,
+        "matchedPath": null
+      },
+      "expected": {
+        "status": 301,
+        "location": "https://totalquality.med.br/blog/tirzepatida-exames-e-falsificacao"
+      },
+      "matchesPreparedRule": false,
+      "unavailable": null,
+      "title": [
+        "Exames de Sangue em Caraguatatuba | Total Quality"
+      ],
+      "description": [
+        "Exames de sangue em Caraguatatuba na Total Quality. Coleta por ordem de chegada, sem agendamento. Consulte preparo, prazos, convênios e orçamento pelo WhatsApp."
+      ],
+      "canonical": [
+        "https://totalquality.med.br/exames/exames-de-sangue"
+      ],
+      "robots": [
+        "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      ],
+      "h1": [
+        "Exames de Sangue em Caraguatatuba"
+      ],
+      "images": [
+        {
+          "src": "/images/logo-276.webp",
+          "alt": "Total Quality Medicina Diagnóstica",
+          "width": "276",
+          "height": "96"
+        },
+        {
+          "src": "/images/laboratorio-1440.webp",
+          "alt": "Laboratório de análises clínicas da Total Quality em Caraguatatuba",
+          "width": "1440",
+          "height": "1075"
+        },
+        {
+          "src": "/images/fachada-1024.webp",
+          "alt": "Fachada da Total Quality Medicina Diagnóstica na Rua Padre Anchieta, 1010, no Centro de Caraguatatuba - SP",
+          "width": "1024",
+          "height": "843"
+        }
+      ],
+      "initialBodyWords": 1461,
+      "jsonLdBlocks": 5
+    },
+    {
+      "url": "https://blog.totalquality.med.br/posts/hipoglicemia-o-que-voce-precisa-saber-para-manter-sua-saude-em-dia",
+      "sources": [
+        "server/_core/blog-subdominio.ts; caminho historico confirmado por HTTP publico em 23/11/2026"
+      ],
+      "chain": [
+        {
+          "url": "https://blog.totalquality.med.br/posts/hipoglicemia-o-que-voce-precisa-saber-para-manter-sua-saude-em-dia",
+          "status": 301,
+          "location": "https://totalquality.med.br/blog/hipoglicemia-sintomas-e-exames"
+        },
+        {
+          "url": "https://totalquality.med.br/blog/hipoglicemia-sintomas-e-exames",
+          "status": 200
+        }
+      ],
+      "finalStatus": 200,
+      "hosting": {
+        "platform": "hostinger",
+        "vercelId": null,
+        "matchedPath": null
+      },
+      "expected": {
+        "status": 301,
+        "location": "https://totalquality.med.br/blog/hipoglicemia-sintomas-e-exames"
+      },
+      "matchesPreparedRule": true,
+      "unavailable": null,
+      "title": [
+        "Hipoglicemia: Sintomas, Causas e Quais Exames Fazer"
+      ],
+      "description": [
+        "Hipoglicemia é a glicose abaixo de 70 mg/dL. Sinais de alerta, quando procurar emergência e quais exames investigam a causa."
+      ],
+      "canonical": [
+        "https://totalquality.med.br/blog/hipoglicemia-sintomas-e-exames"
+      ],
+      "robots": [
+        "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      ],
+      "h1": [
+        "Hipoglicemia: Sintomas, Causas e Quais Exames Fazer"
+      ],
+      "images": [
+        {
+          "src": "https://totalquality.med.br/images/blog/hipoglicemia-sintomas-e-exames.webp",
+          "alt": "Hipoglicemia: Sintomas, Causas e Quais Exames Fazer",
+          "width": "1024",
+          "height": "576"
+        }
+      ],
+      "initialBodyWords": 1792,
+      "jsonLdBlocks": 5
+    },
+    {
+      "url": "https://blog.totalquality.med.br/posts/hormonios-do-amor-o-que-sao-e-como-agem",
+      "sources": [
+        "server/_core/blog-subdominio.ts; caminho historico confirmado por HTTP publico em 23/11/2026"
+      ],
+      "chain": [
+        {
+          "url": "https://blog.totalquality.med.br/posts/hormonios-do-amor-o-que-sao-e-como-agem",
+          "status": 301,
+          "location": "https://totalquality.med.br/blog"
+        },
+        {
+          "url": "https://totalquality.med.br/blog",
+          "status": 200
+        }
+      ],
+      "finalStatus": 200,
+      "hosting": {
+        "platform": "hostinger",
+        "vercelId": null,
+        "matchedPath": null
+      },
+      "expected": {
+        "status": 410
+      },
+      "matchesPreparedRule": false,
+      "unavailable": null,
+      "title": [
+        "Blog Total Quality | Artigos sobre Saúde e Diagnóstico"
+      ],
+      "description": [
+        "Blog da Total Quality em Caraguatatuba: artigos sobre exames laboratoriais e de imagem, preparo, check-up e saúde preventiva, com revisão médica."
+      ],
+      "canonical": [
+        "https://totalquality.med.br/blog"
+      ],
+      "robots": [
+        "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      ],
+      "h1": [
+        "Blog Total Quality — Saúde e Diagnóstico"
+      ],
+      "images": [],
+      "initialBodyWords": 910,
+      "jsonLdBlocks": 4
+    },
+    {
+      "url": "https://blog.totalquality.med.br/posts/hemograma-completo-o-que-ele-pode-revelar",
+      "sources": [
+        "server/_core/blog-subdominio.ts; caminho historico confirmado por HTTP publico em 23/11/2026"
+      ],
+      "chain": [
+        {
+          "url": "https://blog.totalquality.med.br/posts/hemograma-completo-o-que-ele-pode-revelar",
+          "status": 301,
+          "location": "https://totalquality.med.br/blog/hemograma-completo-o-que-avalia"
+        },
+        {
+          "url": "https://totalquality.med.br/blog/hemograma-completo-o-que-avalia",
+          "status": 200
+        }
+      ],
+      "finalStatus": 200,
+      "hosting": {
+        "platform": "hostinger",
+        "vercelId": null,
+        "matchedPath": null
+      },
+      "expected": {
+        "status": 301,
+        "location": "https://totalquality.med.br/blog/hemograma-completo-o-que-avalia"
+      },
+      "matchesPreparedRule": true,
+      "unavailable": null,
+      "title": [
+        "Hemograma Completo: Quais Exames Inclui e o Que Avalia"
+      ],
+      "description": [
+        "Hemograma completo inclui série vermelha, série branca e plaquetas. Veja o que cada parte mede, se precisa de jejum e se inclui exame de fezes e urina."
+      ],
+      "canonical": [
+        "https://totalquality.med.br/blog/hemograma-completo-o-que-avalia"
+      ],
+      "robots": [
+        "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      ],
+      "h1": [
+        "Hemograma Completo: O Que Avalia e Quais Exames Inclui"
+      ],
+      "images": [
+        {
+          "src": "https://totalquality.med.br/images/blog/hemograma-completo-o-que-avalia.webp",
+          "alt": "Hemograma Completo: O Que Avalia e Quais Exames Inclui",
+          "width": "1024",
+          "height": "576"
+        }
+      ],
+      "initialBodyWords": 2058,
+      "jsonLdBlocks": 5
+    }
+  ],
+  "mainPages": [
+    {
+      "url": "https://totalquality.med.br/",
+      "chain": [
+        {
+          "url": "https://totalquality.med.br/",
+          "status": 200
+        }
+      ],
+      "finalStatus": 200,
+      "errors": [],
+      "unavailable": null,
+      "imageIssues": [],
+      "title": [
+        "Laboratório em Caraguatatuba | Total Quality"
+      ],
+      "description": [
+        "Laboratório de análises clínicas em Caraguatatuba há 23 anos. Exames de sangue sem agendamento, por ordem de chegada, coleta domiciliar e exames de imagem."
+      ],
+      "canonical": [
+        "https://totalquality.med.br/"
+      ],
+      "robots": [
+        "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      ],
+      "h1": [
+        "Laboratório em Caraguatatuba: análises clínicas e medicina diagnóstica"
+      ],
+      "initialBodyWords": 522,
+      "images": [
+        {
+          "src": "/images/recepcao-1024.webp",
+          "alt": "Recepção da clínica Total Quality Medicina Diagnóstica em Caraguatatuba - SP",
+          "width": "1024",
+          "height": "576"
+        }
+      ],
+      "jsonLdBlocks": 3
+    },
+    {
+      "url": "https://totalquality.med.br/checkup",
+      "chain": [
+        {
+          "url": "https://totalquality.med.br/checkup",
+          "status": 200
+        }
+      ],
+      "finalStatus": 200,
+      "errors": [],
+      "unavailable": null,
+      "imageIssues": [],
+      "title": [
+        "Check-up Completo em Caraguatatuba | Total Quality"
+      ],
+      "description": [
+        "Check-up em Caraguatatuba com planos Básico, Select e Premium: exames de sangue, cardiológicos e de imagem por faixa etária. Dúvidas pelo WhatsApp."
+      ],
+      "canonical": [
+        "https://totalquality.med.br/checkup"
+      ],
+      "robots": [
+        "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      ],
+      "h1": [
+        "Check-up Preventivo em Caraguatatuba"
+      ],
+      "initialBodyWords": 1367,
+      "images": [
+        {
+          "src": "/images/logo-276.webp",
+          "alt": "Total Quality Medicina Diagnóstica",
+          "width": "276",
+          "height": "96"
+        },
+        {
+          "src": "/images/recepcao-1024.webp",
+          "alt": "Recepção da Total Quality em Caraguatatuba, onde começa o dia do check-up",
+          "width": "1024",
+          "height": "576"
+        },
+        {
+          "src": "/images/fachada-1024.webp",
+          "alt": "Fachada da Total Quality Medicina Diagnóstica na Rua Padre Anchieta, 1010, no Centro de Caraguatatuba - SP",
+          "width": "1024",
+          "height": "843"
+        }
+      ],
+      "jsonLdBlocks": 5
+    },
+    {
+      "url": "https://totalquality.med.br/exames",
+      "chain": [
+        {
+          "url": "https://totalquality.med.br/exames",
+          "status": 200
+        }
+      ],
+      "finalStatus": 200,
+      "errors": [],
+      "unavailable": null,
+      "imageIssues": [],
+      "title": [
+        "Exames Laboratoriais e de Imagem | Total Quality"
+      ],
+      "description": [
+        "Exames da Total Quality em Caraguatatuba: laboratoriais, hemograma, ultrassom, tomografia, raio-X, cardiológicos, ocupacionais e mais. Veja a lista completa."
+      ],
+      "canonical": [
+        "https://totalquality.med.br/exames"
+      ],
+      "robots": [
+        "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      ],
+      "h1": [
+        "Exames Laboratoriais e de Imagem em Caraguatatuba"
+      ],
+      "initialBodyWords": 1136,
+      "images": [
+        {
+          "src": "/images/logo-276.webp",
+          "alt": "Total Quality Medicina Diagnóstica",
+          "width": "276",
+          "height": "96"
+        }
+      ],
+      "jsonLdBlocks": 4
+    },
+    {
+      "url": "https://totalquality.med.br/exames/exames-de-sangue",
+      "chain": [
+        {
+          "url": "https://totalquality.med.br/exames/exames-de-sangue",
+          "status": 200
+        }
+      ],
+      "finalStatus": 200,
+      "errors": [],
+      "unavailable": null,
+      "imageIssues": [],
+      "title": [
+        "Exames de Sangue em Caraguatatuba | Total Quality"
+      ],
+      "description": [
+        "Exames de sangue em Caraguatatuba na Total Quality. Coleta por ordem de chegada, sem agendamento. Consulte preparo, prazos, convênios e orçamento pelo WhatsApp."
+      ],
+      "canonical": [
+        "https://totalquality.med.br/exames/exames-de-sangue"
+      ],
+      "robots": [
+        "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      ],
+      "h1": [
+        "Exames de Sangue em Caraguatatuba"
+      ],
+      "initialBodyWords": 1461,
+      "images": [
+        {
+          "src": "/images/logo-276.webp",
+          "alt": "Total Quality Medicina Diagnóstica",
+          "width": "276",
+          "height": "96"
+        },
+        {
+          "src": "/images/laboratorio-1440.webp",
+          "alt": "Laboratório de análises clínicas da Total Quality em Caraguatatuba",
+          "width": "1440",
+          "height": "1075"
+        },
+        {
+          "src": "/images/fachada-1024.webp",
+          "alt": "Fachada da Total Quality Medicina Diagnóstica na Rua Padre Anchieta, 1010, no Centro de Caraguatatuba - SP",
+          "width": "1024",
+          "height": "843"
+        }
+      ],
+      "jsonLdBlocks": 5
+    },
+    {
+      "url": "https://totalquality.med.br/exames/tomografia-computadorizada",
+      "chain": [
+        {
+          "url": "https://totalquality.med.br/exames/tomografia-computadorizada",
+          "status": 200
+        }
+      ],
+      "finalStatus": 200,
+      "errors": [],
+      "unavailable": null,
+      "imageIssues": [],
+      "title": [
+        "Tomografia Computadorizada em Caraguatatuba | Total Quality"
+      ],
+      "description": [
+        "Tomografia computadorizada em Caraguatatuba - SP na Total Quality. Tomógrafo multislice para crânio, tórax, abdômen e coluna, com e sem contraste. Agende."
+      ],
+      "canonical": [
+        "https://totalquality.med.br/exames/tomografia-computadorizada"
+      ],
+      "robots": [
+        "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      ],
+      "h1": [
+        "Tomografia Computadorizada em Caraguatatuba"
+      ],
+      "initialBodyWords": 1225,
+      "images": [
+        {
+          "src": "/images/logo-276.webp",
+          "alt": "Total Quality Medicina Diagnóstica",
+          "width": "276",
+          "height": "96"
+        },
+        {
+          "src": "/images/tomografia-1440.webp",
+          "alt": "Tomógrafo da Total Quality Medicina Diagnóstica em Caraguatatuba",
+          "width": "1440",
+          "height": "960"
+        },
+        {
+          "src": "/images/fachada-1024.webp",
+          "alt": "Fachada da Total Quality Medicina Diagnóstica na Rua Padre Anchieta, 1010, no Centro de Caraguatatuba - SP",
+          "width": "1024",
+          "height": "843"
+        }
+      ],
+      "jsonLdBlocks": 5
+    },
+    {
+      "url": "https://totalquality.med.br/exames/raio-x",
+      "chain": [
+        {
+          "url": "https://totalquality.med.br/exames/raio-x",
+          "status": 200
+        }
+      ],
+      "finalStatus": 200,
+      "errors": [],
+      "unavailable": null,
+      "imageIssues": [],
+      "title": [
+        "Raio-X em Caraguatatuba | Clínica Total Quality"
+      ],
+      "description": [
+        "Raio-X digital em Caraguatatuba na Total Quality. Faça exame de tórax, coluna, membros e seios da face com alta resolução. Agende o seu atendimento online."
+      ],
+      "canonical": [
+        "https://totalquality.med.br/exames/raio-x"
+      ],
+      "robots": [
+        "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      ],
+      "h1": [
+        "Raio-X em Caraguatatuba"
+      ],
+      "initialBodyWords": 1123,
+      "images": [
+        {
+          "src": "/images/logo-276.webp",
+          "alt": "Total Quality Medicina Diagnóstica",
+          "width": "276",
+          "height": "96"
+        },
+        {
+          "src": "/images/fachada-1024.webp",
+          "alt": "Fachada da Total Quality Medicina Diagnóstica na Rua Padre Anchieta, 1010, no Centro de Caraguatatuba - SP",
+          "width": "1024",
+          "height": "843"
+        }
+      ],
+      "jsonLdBlocks": 5
+    },
+    {
+      "url": "https://totalquality.med.br/exames/ultrassonografia",
+      "chain": [
+        {
+          "url": "https://totalquality.med.br/exames/ultrassonografia",
+          "status": 200
+        }
+      ],
+      "finalStatus": 200,
+      "errors": [],
+      "unavailable": null,
+      "imageIssues": [],
+      "title": [
+        "Ultrassonografia (Ultrassom) Caraguatatuba | Total Quality"
+      ],
+      "description": [
+        "Ultrassom (ultrassonografia) em Caraguatatuba: abdome total, pélvico, obstétrico, tireoide, mamas e Doppler, com hora marcada. Preparo pelo WhatsApp."
+      ],
+      "canonical": [
+        "https://totalquality.med.br/exames/ultrassonografia"
+      ],
+      "robots": [
+        "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      ],
+      "h1": [
+        "Ultrassonografia em Caraguatatuba"
+      ],
+      "initialBodyWords": 1325,
+      "images": [
+        {
+          "src": "/images/logo-276.webp",
+          "alt": "Total Quality Medicina Diagnóstica",
+          "width": "276",
+          "height": "96"
+        },
+        {
+          "src": "/images/cardiologia-1440.webp",
+          "alt": "Exame de ultrassom com Doppler colorido na Total Quality em Caraguatatuba",
+          "width": "1440",
+          "height": "1075"
+        },
+        {
+          "src": "/images/fachada-1024.webp",
+          "alt": "Fachada da Total Quality Medicina Diagnóstica na Rua Padre Anchieta, 1010, no Centro de Caraguatatuba - SP",
+          "width": "1024",
+          "height": "843"
+        }
+      ],
+      "jsonLdBlocks": 5
+    },
+    {
+      "url": "https://totalquality.med.br/exames/hemograma",
+      "chain": [
+        {
+          "url": "https://totalquality.med.br/exames/hemograma",
+          "status": 200
+        }
+      ],
+      "finalStatus": 200,
+      "errors": [],
+      "unavailable": null,
+      "imageIssues": [],
+      "title": [
+        "Hemograma Completo em Caraguatatuba: Jejum e Resultado"
+      ],
+      "description": [
+        "Hemograma completo em Caraguatatuba: o exame isolado não precisa de jejum, a coleta é sem agendamento e o resultado sai em curto prazo, com acesso online."
+      ],
+      "canonical": [
+        "https://totalquality.med.br/exames/hemograma"
+      ],
+      "robots": [
+        "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      ],
+      "h1": [
+        "Hemograma Completo em Caraguatatuba"
+      ],
+      "initialBodyWords": 1394,
+      "images": [
+        {
+          "src": "/images/logo-276.webp",
+          "alt": "Total Quality Medicina Diagnóstica",
+          "width": "276",
+          "height": "96"
+        },
+        {
+          "src": "/images/laboratorio-1440.webp",
+          "alt": "Bancada do laboratório da Total Quality em Caraguatatuba, onde as amostras de sangue são processadas",
+          "width": "1440",
+          "height": "1075"
+        },
+        {
+          "src": "/images/fachada-1024.webp",
+          "alt": "Fachada da Total Quality Medicina Diagnóstica na Rua Padre Anchieta, 1010, no Centro de Caraguatatuba - SP",
+          "width": "1024",
+          "height": "843"
+        }
+      ],
+      "jsonLdBlocks": 5
+    },
+    {
+      "url": "https://totalquality.med.br/exames/exame-admissional",
+      "chain": [
+        {
+          "url": "https://totalquality.med.br/exames/exame-admissional",
+          "status": 200
+        }
+      ],
+      "finalStatus": 200,
+      "errors": [],
+      "unavailable": null,
+      "imageIssues": [],
+      "title": [
+        "Exame Admissional e ASO em Caraguatatuba | Total Quality"
+      ],
+      "description": [
+        "Exame admissional, periódico, demissional e ASO em Caraguatatuba. Exames complementares no mesmo local, para empresas do Litoral Norte. Agende."
+      ],
+      "canonical": [
+        "https://totalquality.med.br/exames/exame-admissional"
+      ],
+      "robots": [
+        "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      ],
+      "h1": [
+        "Exame Admissional e ASO em Caraguatatuba"
+      ],
+      "initialBodyWords": 1246,
+      "images": [
+        {
+          "src": "/images/logo-276.webp",
+          "alt": "Total Quality Medicina Diagnóstica",
+          "width": "276",
+          "height": "96"
+        },
+        {
+          "src": "/images/fachada-1024.webp",
+          "alt": "Fachada da Total Quality Medicina Diagnóstica na Rua Padre Anchieta, 1010, no Centro de Caraguatatuba - SP",
+          "width": "1024",
+          "height": "843"
+        }
+      ],
+      "jsonLdBlocks": 5
+    },
+    {
+      "url": "https://totalquality.med.br/especialidades",
+      "chain": [
+        {
+          "url": "https://totalquality.med.br/especialidades",
+          "status": 200
+        }
+      ],
+      "finalStatus": 200,
+      "errors": [],
+      "unavailable": null,
+      "imageIssues": [],
+      "title": [
+        "Especialidades Médicas em Caraguatatuba | Total Quality"
+      ],
+      "description": [
+        "Especialidades da Total Quality em Caraguatatuba: cardiologista, endocrinologista, gastroenterologista, pediatra e medicina do trabalho. Agende pelo WhatsApp."
+      ],
+      "canonical": [
+        "https://totalquality.med.br/especialidades"
+      ],
+      "robots": [
+        "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      ],
+      "h1": [
+        "Especialidades em Caraguatatuba"
+      ],
+      "initialBodyWords": 488,
+      "images": [
+        {
+          "src": "/images/logo-276.webp",
+          "alt": "Total Quality Medicina Diagnóstica",
+          "width": "276",
+          "height": "96"
+        },
+        {
+          "src": "/images/fachada-1024.webp",
+          "alt": "Fachada da Total Quality Medicina Diagnóstica na Rua Padre Anchieta, 1010, no Centro de Caraguatatuba - SP",
+          "width": "1024",
+          "height": "843"
+        }
+      ],
+      "jsonLdBlocks": 4
+    },
+    {
+      "url": "https://totalquality.med.br/bioimpedancia",
+      "chain": [
+        {
+          "url": "https://totalquality.med.br/bioimpedancia",
+          "status": 200
+        }
+      ],
+      "finalStatus": 200,
+      "errors": [],
+      "unavailable": null,
+      "imageIssues": [],
+      "title": [
+        "Bioimpedância em Caraguatatuba | Total Quality"
+      ],
+      "description": [
+        "Bioimpedância em Caraguatatuba - SP: análise da composição corporal (gordura, músculo e água) na Total Quality. Tire dúvidas e agende pelo WhatsApp."
+      ],
+      "canonical": [
+        "https://totalquality.med.br/bioimpedancia"
+      ],
+      "robots": [
+        "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      ],
+      "h1": [
+        "Bioimpedância em Caraguatatuba"
+      ],
+      "initialBodyWords": 1146,
+      "images": [
+        {
+          "src": "/images/logo-276.webp",
+          "alt": "Total Quality Medicina Diagnóstica",
+          "width": "276",
+          "height": "96"
+        },
+        {
+          "src": "/images/laboratorio-1440.webp",
+          "alt": "Laboratório da Total Quality em Caraguatatuba, onde também é feita a bioimpedância",
+          "width": "1440",
+          "height": "1075"
+        },
+        {
+          "src": "/images/fachada-1024.webp",
+          "alt": "Fachada da Total Quality Medicina Diagnóstica na Rua Padre Anchieta, 1010, no Centro de Caraguatatuba - SP",
+          "width": "1024",
+          "height": "843"
+        }
+      ],
+      "jsonLdBlocks": 5
+    },
+    {
+      "url": "https://totalquality.med.br/blog",
+      "chain": [
+        {
+          "url": "https://totalquality.med.br/blog",
+          "status": 200
+        }
+      ],
+      "finalStatus": 200,
+      "errors": [],
+      "unavailable": null,
+      "imageIssues": [],
+      "title": [
+        "Blog Total Quality | Artigos sobre Saúde e Diagnóstico"
+      ],
+      "description": [
+        "Blog da Total Quality em Caraguatatuba: artigos sobre exames laboratoriais e de imagem, preparo, check-up e saúde preventiva, com revisão médica."
+      ],
+      "canonical": [
+        "https://totalquality.med.br/blog"
+      ],
+      "robots": [
+        "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      ],
+      "h1": [
+        "Blog Total Quality — Saúde e Diagnóstico"
+      ],
+      "initialBodyWords": 910,
+      "images": [],
+      "jsonLdBlocks": 4
+    },
+    {
+      "url": "https://totalquality.med.br/laboratorio-caraguatatuba",
+      "chain": [
+        {
+          "url": "https://totalquality.med.br/laboratorio-caraguatatuba",
+          "status": 200
+        }
+      ],
+      "finalStatus": 200,
+      "errors": [],
+      "unavailable": null,
+      "imageIssues": [],
+      "title": [
+        "Análises Clínicas em Caraguatatuba | Total Quality"
+      ],
+      "description": [
+        "Análises clínicas em Caraguatatuba: hemograma, glicemia, colesterol, hormônios, urina e fezes. Coleta sem agendamento, por ordem de chegada, e resultado online."
+      ],
+      "canonical": [
+        "https://totalquality.med.br/laboratorio-caraguatatuba"
+      ],
+      "robots": [
+        "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      ],
+      "h1": [
+        "Análises clínicas em Caraguatatuba"
+      ],
+      "initialBodyWords": 1716,
+      "images": [
+        {
+          "src": "/images/logo-276.webp",
+          "alt": "Total Quality Medicina Diagnóstica",
+          "width": "276",
+          "height": "96"
+        },
+        {
+          "src": "/images/laboratorio-1440.webp",
+          "alt": "Bancada do laboratório de análises clínicas da Total Quality em Caraguatatuba",
+          "width": "1440",
+          "height": "1075"
+        },
+        {
+          "src": "/images/fachada-1024.webp",
+          "alt": "Fachada da Total Quality Medicina Diagnóstica na Rua Padre Anchieta, 1010, no Centro de Caraguatatuba - SP",
+          "width": "1024",
+          "height": "843"
+        }
+      ],
+      "jsonLdBlocks": 5
+    },
+    {
+      "url": "https://totalquality.med.br/cartao",
+      "chain": [
+        {
+          "url": "https://totalquality.med.br/cartao",
+          "status": 200
+        }
+      ],
+      "finalStatus": 200,
+      "errors": [],
+      "unavailable": null,
+      "imageIssues": [],
+      "title": [
+        "Cartão Total Quality Care | Benefícios e Cashback"
+      ],
+      "description": [
+        "Cartão Total Quality Care em Caraguatatuba: planos com teleconsultas, descontos em exames e cashback em PIX pelo aplicativo Total Quality Health."
+      ],
+      "canonical": [
+        "https://totalquality.med.br/cartao"
+      ],
+      "robots": [
+        "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      ],
+      "h1": [
+        "TOTAL QUALITY CARE"
+      ],
+      "initialBodyWords": 371,
+      "images": [],
+      "jsonLdBlocks": 3
+    },
+    {
+      "url": "https://totalquality.med.br/exames/mapa",
+      "chain": [
+        {
+          "url": "https://totalquality.med.br/exames/mapa",
+          "status": 200
+        }
+      ],
+      "finalStatus": 200,
+      "errors": [],
+      "unavailable": null,
+      "imageIssues": [],
+      "title": [
+        "MAPA 24h em Caraguatatuba | Total Quality"
+      ],
+      "description": [
+        "MAPA em Caraguatatuba - SP. Monitoramento de pressão arterial por 24 horas. Diagnóstico de hipertensão. Agende seu exame."
+      ],
+      "canonical": [
+        "https://totalquality.med.br/exames/mapa"
+      ],
+      "robots": [
+        "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      ],
+      "h1": [
+        "MAPA 24h em Caraguatatuba"
+      ],
+      "initialBodyWords": 1161,
+      "images": [
+        {
+          "src": "/images/logo-276.webp",
+          "alt": "Total Quality Medicina Diagnóstica",
+          "width": "276",
+          "height": "96"
+        },
+        {
+          "src": "/images/fachada-1024.webp",
+          "alt": "Fachada da Total Quality Medicina Diagnóstica na Rua Padre Anchieta, 1010, no Centro de Caraguatatuba - SP",
+          "width": "1024",
+          "height": "843"
+        }
+      ],
+      "jsonLdBlocks": 5
+    },
+    {
+      "url": "https://totalquality.med.br/exames/holter",
+      "chain": [
+        {
+          "url": "https://totalquality.med.br/exames/holter",
+          "status": 200
+        }
+      ],
+      "finalStatus": 200,
+      "errors": [],
+      "unavailable": null,
+      "imageIssues": [],
+      "title": [
+        "Holter 24h em Caraguatatuba | Total Quality"
+      ],
+      "description": [
+        "Holter 24h em Caraguatatuba - SP: registro contínuo do ritmo do coração durante a rotina e o sono, para investigar arritmias. Tire dúvidas pelo WhatsApp."
+      ],
+      "canonical": [
+        "https://totalquality.med.br/exames/holter"
+      ],
+      "robots": [
+        "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      ],
+      "h1": [
+        "Holter 24h em Caraguatatuba"
+      ],
+      "initialBodyWords": 1103,
+      "images": [
+        {
+          "src": "/images/logo-276.webp",
+          "alt": "Total Quality Medicina Diagnóstica",
+          "width": "276",
+          "height": "96"
+        },
+        {
+          "src": "/images/fachada-1024.webp",
+          "alt": "Fachada da Total Quality Medicina Diagnóstica na Rua Padre Anchieta, 1010, no Centro de Caraguatatuba - SP",
+          "width": "1024",
+          "height": "843"
+        }
+      ],
+      "jsonLdBlocks": 5
+    },
+    {
+      "url": "https://totalquality.med.br/exames/espirometria",
+      "chain": [
+        {
+          "url": "https://totalquality.med.br/exames/espirometria",
+          "status": 200
+        }
+      ],
+      "finalStatus": 200,
+      "errors": [],
+      "unavailable": null,
+      "imageIssues": [],
+      "title": [
+        "Espirometria em Caraguatatuba | Teste de Função Pulmonar"
+      ],
+      "description": [
+        "Espirometria em Caraguatatuba - SP. Teste de função pulmonar para diagnóstico de doenças respiratórias. Agende seu exame."
+      ],
+      "canonical": [
+        "https://totalquality.med.br/exames/espirometria"
+      ],
+      "robots": [
+        "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      ],
+      "h1": [
+        "Espirometria em Caraguatatuba"
+      ],
+      "initialBodyWords": 987,
+      "images": [
+        {
+          "src": "/images/logo-276.webp",
+          "alt": "Total Quality Medicina Diagnóstica",
+          "width": "276",
+          "height": "96"
+        },
+        {
+          "src": "/images/fachada-1024.webp",
+          "alt": "Fachada da Total Quality Medicina Diagnóstica na Rua Padre Anchieta, 1010, no Centro de Caraguatatuba - SP",
+          "width": "1024",
+          "height": "843"
+        }
+      ],
+      "jsonLdBlocks": 5
+    },
+    {
+      "url": "https://totalquality.med.br/exames/eletrocardiograma",
+      "chain": [
+        {
+          "url": "https://totalquality.med.br/exames/eletrocardiograma",
+          "status": 200
+        }
+      ],
+      "finalStatus": 200,
+      "errors": [],
+      "unavailable": null,
+      "imageIssues": [],
+      "title": [
+        "Eletrocardiograma (ECG) em Caraguatatuba | Total Quality"
+      ],
+      "description": [
+        "Eletrocardiograma (ECG) em Caraguatatuba - SP: exame rápido e indolor que registra a atividade elétrica do coração, em 5 a 10 minutos. Agende pelo WhatsApp."
+      ],
+      "canonical": [
+        "https://totalquality.med.br/exames/eletrocardiograma"
+      ],
+      "robots": [
+        "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      ],
+      "h1": [
+        "Eletrocardiograma (ECG) em Caraguatatuba"
+      ],
+      "initialBodyWords": 1119,
+      "images": [
+        {
+          "src": "/images/logo-276.webp",
+          "alt": "Total Quality Medicina Diagnóstica",
+          "width": "276",
+          "height": "96"
+        },
+        {
+          "src": "/images/fachada-1024.webp",
+          "alt": "Fachada da Total Quality Medicina Diagnóstica na Rua Padre Anchieta, 1010, no Centro de Caraguatatuba - SP",
+          "width": "1024",
+          "height": "843"
+        }
+      ],
+      "jsonLdBlocks": 5
+    },
+    {
+      "url": "https://totalquality.med.br/exames/eletroencefalograma",
+      "chain": [
+        {
+          "url": "https://totalquality.med.br/exames/eletroencefalograma",
+          "status": 200
+        }
+      ],
+      "finalStatus": 200,
+      "errors": [],
+      "unavailable": null,
+      "imageIssues": [],
+      "title": [
+        "Eletroencefalograma (EEG) em Caraguatatuba | Total Quality"
+      ],
+      "description": [
+        "Eletroencefalograma (EEG) em Caraguatatuba - SP: exame não invasivo que registra a atividade elétrica do cérebro. Veja o preparo e tire dúvidas pelo WhatsApp."
+      ],
+      "canonical": [
+        "https://totalquality.med.br/exames/eletroencefalograma"
+      ],
+      "robots": [
+        "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      ],
+      "h1": [
+        "Eletroencefalograma (EEG) em Caraguatatuba"
+      ],
+      "initialBodyWords": 926,
+      "images": [
+        {
+          "src": "/images/logo-276.webp",
+          "alt": "Total Quality Medicina Diagnóstica",
+          "width": "276",
+          "height": "96"
+        },
+        {
+          "src": "/images/fachada-1024.webp",
+          "alt": "Fachada da Total Quality Medicina Diagnóstica na Rua Padre Anchieta, 1010, no Centro de Caraguatatuba - SP",
+          "width": "1024",
+          "height": "843"
+        }
+      ],
+      "jsonLdBlocks": 5
+    },
+    {
+      "url": "https://totalquality.med.br/exames/exame-toxicologico",
+      "chain": [
+        {
+          "url": "https://totalquality.med.br/exames/exame-toxicologico",
+          "status": 200
+        }
+      ],
+      "finalStatus": 200,
+      "errors": [],
+      "unavailable": null,
+      "imageIssues": [],
+      "title": [
+        "Exame Toxicológico em Caraguatatuba | Total Quality"
+      ],
+      "description": [
+        "Exame toxicológico em Caraguatatuba para CNH C, D e E e motorista profissional: coleta de cabelo ou pelo, laboratório credenciado. Dúvidas no WhatsApp."
+      ],
+      "canonical": [
+        "https://totalquality.med.br/exames/exame-toxicologico"
+      ],
+      "robots": [
+        "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      ],
+      "h1": [
+        "Exame Toxicológico em Caraguatatuba"
+      ],
+      "initialBodyWords": 1274,
+      "images": [
+        {
+          "src": "/images/logo-276.webp",
+          "alt": "Total Quality Medicina Diagnóstica",
+          "width": "276",
+          "height": "96"
+        },
+        {
+          "src": "/images/fachada-1024.webp",
+          "alt": "Fachada da Total Quality Medicina Diagnóstica na Rua Padre Anchieta, 1010, no Centro de Caraguatatuba - SP",
+          "width": "1024",
+          "height": "843"
+        }
+      ],
+      "jsonLdBlocks": 5
+    },
+    {
+      "url": "https://totalquality.med.br/exames/sexagem-fetal",
+      "chain": [
+        {
+          "url": "https://totalquality.med.br/exames/sexagem-fetal",
+          "status": 200
+        }
+      ],
+      "finalStatus": 200,
+      "errors": [],
+      "unavailable": null,
+      "imageIssues": [],
+      "title": [
+        "Sexagem Fetal em Caraguatatuba | Total Quality"
+      ],
+      "description": [
+        "Sexagem fetal em Caraguatatuba: exame de sangue da gestante que identifica o sexo do bebê a partir da 8ª semana. Sem jejum. Dúvidas e valores pelo WhatsApp."
+      ],
+      "canonical": [
+        "https://totalquality.med.br/exames/sexagem-fetal"
+      ],
+      "robots": [
+        "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      ],
+      "h1": [
+        "Sexagem Fetal em Caraguatatuba"
+      ],
+      "initialBodyWords": 1153,
+      "images": [
+        {
+          "src": "/images/logo-276.webp",
+          "alt": "Total Quality Medicina Diagnóstica",
+          "width": "276",
+          "height": "96"
+        },
+        {
+          "src": "/images/laboratorio-1440.webp",
+          "alt": "Laboratório da Total Quality em Caraguatatuba, onde é feita a coleta da sexagem fetal",
+          "width": "1440",
+          "height": "1075"
+        },
+        {
+          "src": "/images/fachada-1024.webp",
+          "alt": "Fachada da Total Quality Medicina Diagnóstica na Rua Padre Anchieta, 1010, no Centro de Caraguatatuba - SP",
+          "width": "1024",
+          "height": "843"
+        }
+      ],
+      "jsonLdBlocks": 5
+    },
+    {
+      "url": "https://totalquality.med.br/especialidades/endocrinologista",
+      "chain": [
+        {
+          "url": "https://totalquality.med.br/especialidades/endocrinologista",
+          "status": 200
+        }
+      ],
+      "finalStatus": 200,
+      "errors": [],
+      "unavailable": null,
+      "imageIssues": [],
+      "title": [
+        "Endocrinologista em Caraguatatuba | Total Quality"
+      ],
+      "description": [
+        "Consulta com endocrinologista em Caraguatatuba: diabetes, tireoide, obesidade e hormônios. Particular e convênios. Agende pelo WhatsApp (12) 99774-3535."
+      ],
+      "canonical": [
+        "https://totalquality.med.br/especialidades/endocrinologista"
+      ],
+      "robots": [
+        "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      ],
+      "h1": [
+        "Endocrinologista em Caraguatatuba"
+      ],
+      "initialBodyWords": 1101,
+      "images": [
+        {
+          "src": "/images/logo-276.webp",
+          "alt": "Total Quality Medicina Diagnóstica",
+          "width": "276",
+          "height": "96"
+        },
+        {
+          "src": "/images/recepcao-1024.webp",
+          "alt": "Recepção da Total Quality em Caraguatatuba, onde os pacientes das consultas são recebidos",
+          "width": "1024",
+          "height": "576"
+        },
+        {
+          "src": "/images/fachada-1024.webp",
+          "alt": "Fachada da Total Quality Medicina Diagnóstica na Rua Padre Anchieta, 1010, no Centro de Caraguatatuba - SP",
+          "width": "1024",
+          "height": "843"
+        }
+      ],
+      "jsonLdBlocks": 5
+    },
+    {
+      "url": "https://totalquality.med.br/especialidades/gastroenterologista",
+      "chain": [
+        {
+          "url": "https://totalquality.med.br/especialidades/gastroenterologista",
+          "status": 200
+        }
+      ],
+      "finalStatus": 200,
+      "errors": [],
+      "unavailable": null,
+      "imageIssues": [],
+      "title": [
+        "Gastroenterologista em Caraguatatuba | Total Quality"
+      ],
+      "description": [
+        "Consulta com gastroenterologista em Caraguatatuba: refluxo, gastrite, dor abdominal, intestino e fígado. Particular e convênios. WhatsApp (12) 99774-3535."
+      ],
+      "canonical": [
+        "https://totalquality.med.br/especialidades/gastroenterologista"
+      ],
+      "robots": [
+        "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      ],
+      "h1": [
+        "Gastroenterologista em Caraguatatuba"
+      ],
+      "initialBodyWords": 1147,
+      "images": [
+        {
+          "src": "/images/logo-276.webp",
+          "alt": "Total Quality Medicina Diagnóstica",
+          "width": "276",
+          "height": "96"
+        },
+        {
+          "src": "/images/recepcao-1024.webp",
+          "alt": "Recepção da Total Quality em Caraguatatuba, onde os pacientes das consultas são recebidos",
+          "width": "1024",
+          "height": "576"
+        },
+        {
+          "src": "/images/fachada-1024.webp",
+          "alt": "Fachada da Total Quality Medicina Diagnóstica na Rua Padre Anchieta, 1010, no Centro de Caraguatatuba - SP",
+          "width": "1024",
+          "height": "843"
+        }
+      ],
+      "jsonLdBlocks": 5
+    },
+    {
+      "url": "https://totalquality.med.br/especialidades/medicina-do-trabalho",
+      "chain": [
+        {
+          "url": "https://totalquality.med.br/especialidades/medicina-do-trabalho",
+          "status": 200
+        }
+      ],
+      "finalStatus": 200,
+      "errors": [],
+      "unavailable": null,
+      "imageIssues": [],
+      "title": [
+        "Medicina do Trabalho em Caraguatatuba | Total Quality"
+      ],
+      "description": [
+        "Medicina do trabalho em Caraguatatuba para empresas: PCMSO, ASO admissional, periódico e demissional e exames complementares no mesmo local."
+      ],
+      "canonical": [
+        "https://totalquality.med.br/especialidades/medicina-do-trabalho"
+      ],
+      "robots": [
+        "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      ],
+      "h1": [
+        "Medicina do Trabalho em Caraguatatuba"
+      ],
+      "initialBodyWords": 1255,
+      "images": [
+        {
+          "src": "/images/logo-276.webp",
+          "alt": "Total Quality Medicina Diagnóstica",
+          "width": "276",
+          "height": "96"
+        },
+        {
+          "src": "/images/fachada-1024.webp",
+          "alt": "Fachada da Total Quality Medicina Diagnóstica na Rua Padre Anchieta, 1010, no Centro de Caraguatatuba - SP",
+          "width": "1024",
+          "height": "843"
+        }
+      ],
+      "jsonLdBlocks": 5
+    },
+    {
+      "url": "https://totalquality.med.br/especialidades/cardiologista",
+      "chain": [
+        {
+          "url": "https://totalquality.med.br/especialidades/cardiologista",
+          "status": 200
+        }
+      ],
+      "finalStatus": 200,
+      "errors": [],
+      "unavailable": null,
+      "imageIssues": [],
+      "title": [
+        "Cardiologista em Caraguatatuba | Total Quality"
+      ],
+      "description": [
+        "Consulta com cardiologista em Caraguatatuba, com hora marcada. Eletrocardiograma, Holter e MAPA na própria clínica. Agende pelo WhatsApp (12) 99774-3535."
+      ],
+      "canonical": [
+        "https://totalquality.med.br/especialidades/cardiologista"
+      ],
+      "robots": [
+        "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      ],
+      "h1": [
+        "Cardiologista em Caraguatatuba"
+      ],
+      "initialBodyWords": 1039,
+      "images": [
+        {
+          "src": "/images/logo-276.webp",
+          "alt": "Total Quality Medicina Diagnóstica",
+          "width": "276",
+          "height": "96"
+        },
+        {
+          "src": "/images/recepcao-1024.webp",
+          "alt": "Recepção da Total Quality em Caraguatatuba, onde os pacientes das consultas são recebidos",
+          "width": "1024",
+          "height": "576"
+        },
+        {
+          "src": "/images/fachada-1024.webp",
+          "alt": "Fachada da Total Quality Medicina Diagnóstica na Rua Padre Anchieta, 1010, no Centro de Caraguatatuba - SP",
+          "width": "1024",
+          "height": "843"
+        }
+      ],
+      "jsonLdBlocks": 5
+    },
+    {
+      "url": "https://totalquality.med.br/especialidades/pediatra",
+      "chain": [
+        {
+          "url": "https://totalquality.med.br/especialidades/pediatra",
+          "status": 200
+        }
+      ],
+      "finalStatus": 200,
+      "errors": [],
+      "unavailable": null,
+      "imageIssues": [],
+      "title": [
+        "Pediatra em Caraguatatuba | Total Quality"
+      ],
+      "description": [
+        "Consulta com pediatra em Caraguatatuba, com hora marcada pelo WhatsApp (12) 99774-3535. Total Quality, Rua Padre Anchieta, 1010, Centro."
+      ],
+      "canonical": [
+        "https://totalquality.med.br/especialidades/pediatra"
+      ],
+      "robots": [
+        "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      ],
+      "h1": [
+        "Pediatra em Caraguatatuba"
+      ],
+      "initialBodyWords": 858,
+      "images": [
+        {
+          "src": "/images/logo-276.webp",
+          "alt": "Total Quality Medicina Diagnóstica",
+          "width": "276",
+          "height": "96"
+        },
+        {
+          "src": "/images/recepcao-1024.webp",
+          "alt": "Recepção da Total Quality em Caraguatatuba, onde os pacientes das consultas são recebidos",
+          "width": "1024",
+          "height": "576"
+        },
+        {
+          "src": "/images/fachada-1024.webp",
+          "alt": "Fachada da Total Quality Medicina Diagnóstica na Rua Padre Anchieta, 1010, no Centro de Caraguatatuba - SP",
+          "width": "1024",
+          "height": "843"
+        }
+      ],
+      "jsonLdBlocks": 5
+    },
+    {
+      "url": "https://totalquality.med.br/convenios",
+      "chain": [
+        {
+          "url": "https://totalquality.med.br/convenios",
+          "status": 200
+        }
+      ],
+      "finalStatus": 200,
+      "errors": [],
+      "unavailable": null,
+      "imageIssues": [],
+      "title": [
+        "Convênios Aceitos | Laboratório Total Quality Caraguatatuba"
+      ],
+      "description": [
+        "Convênios aceitos no laboratório Total Quality em Caraguatatuba: Cartão de Todos, Solumedi e Leader. Fora deles, atendimento particular. Confirme pelo WhatsApp."
+      ],
+      "canonical": [
+        "https://totalquality.med.br/convenios"
+      ],
+      "robots": [
+        "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      ],
+      "h1": [
+        "Convênios Aceitos no Laboratório em Caraguatatuba"
+      ],
+      "initialBodyWords": 370,
+      "images": [],
+      "jsonLdBlocks": 4
+    },
+    {
+      "url": "https://totalquality.med.br/contato",
+      "chain": [
+        {
+          "url": "https://totalquality.med.br/contato",
+          "status": 200
+        }
+      ],
+      "finalStatus": 200,
+      "errors": [],
+      "unavailable": null,
+      "imageIssues": [],
+      "title": [
+        "Contato | Total Quality em Caraguatatuba"
+      ],
+      "description": [
+        "Total Quality na Rua Padre Anchieta, 1010, Centro, Caraguatatuba - SP. Telefone (12) 3887-3535 e WhatsApp (12) 99774-3535, de segunda a sexta, das 7h30 às 18h."
+      ],
+      "canonical": [
+        "https://totalquality.med.br/contato"
+      ],
+      "robots": [
+        "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      ],
+      "h1": [
+        "Contato da Total Quality em Caraguatatuba"
+      ],
+      "initialBodyWords": 388,
+      "images": [
+        {
+          "src": "/images/logo-276.webp",
+          "alt": "Total Quality Medicina Diagnóstica",
+          "width": "276",
+          "height": "96"
+        }
+      ],
+      "jsonLdBlocks": 4
+    },
+    {
+      "url": "https://totalquality.med.br/blog/hipoglicemia-sintomas-e-exames",
+      "chain": [
+        {
+          "url": "https://totalquality.med.br/blog/hipoglicemia-sintomas-e-exames",
+          "status": 200
+        }
+      ],
+      "finalStatus": 200,
+      "errors": [],
+      "unavailable": null,
+      "imageIssues": [],
+      "title": [
+        "Hipoglicemia: Sintomas, Causas e Quais Exames Fazer"
+      ],
+      "description": [
+        "Hipoglicemia é a glicose abaixo de 70 mg/dL. Sinais de alerta, quando procurar emergência e quais exames investigam a causa."
+      ],
+      "canonical": [
+        "https://totalquality.med.br/blog/hipoglicemia-sintomas-e-exames"
+      ],
+      "robots": [
+        "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      ],
+      "h1": [
+        "Hipoglicemia: Sintomas, Causas e Quais Exames Fazer"
+      ],
+      "initialBodyWords": 1792,
+      "images": [
+        {
+          "src": "https://totalquality.med.br/images/blog/hipoglicemia-sintomas-e-exames.webp",
+          "alt": "Hipoglicemia: Sintomas, Causas e Quais Exames Fazer",
+          "width": "1024",
+          "height": "576"
+        }
+      ],
+      "jsonLdBlocks": 5
+    },
+    {
+      "url": "https://totalquality.med.br/blog/exames-de-sangue-guia-completo",
+      "chain": [
+        {
+          "url": "https://totalquality.med.br/blog/exames-de-sangue-guia-completo",
+          "status": 200
+        }
+      ],
+      "finalStatus": 200,
+      "errors": [],
+      "unavailable": null,
+      "imageIssues": [],
+      "title": [
+        "Tipos de Exame de Sangue: Tabela, Preparo e Como Ler o Laudo"
+      ],
+      "description": [
+        "Tabela com os tipos de exame de sangue mais pedidos e o que cada um avalia, o preparo e o jejum, e como ler o laudo: resultado, unidade e referência."
+      ],
+      "canonical": [
+        "https://totalquality.med.br/blog/exames-de-sangue-guia-completo"
+      ],
+      "robots": [
+        "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      ],
+      "h1": [
+        "Exames de Sangue: Tipos e Como Entender o Resultado"
+      ],
+      "initialBodyWords": 2190,
+      "images": [
+        {
+          "src": "https://totalquality.med.br/images/blog/exames-de-sangue-guia-completo.webp",
+          "alt": "Exames de Sangue: Tipos e Como Entender o Resultado",
+          "width": "1024",
+          "height": "576"
+        }
+      ],
+      "jsonLdBlocks": 5
+    },
+    {
+      "url": "https://totalquality.med.br/blog/saude-do-coracao-prevencao",
+      "chain": [
+        {
+          "url": "https://totalquality.med.br/blog/saude-do-coracao-prevencao",
+          "status": 200
+        }
+      ],
+      "finalStatus": 200,
+      "errors": [],
+      "unavailable": null,
+      "imageIssues": [],
+      "title": [
+        "Saúde do Coração: 7 Hábitos e Exames | Total Quality"
+      ],
+      "description": [
+        "Conheça 7 hábitos que ajudam a reduzir o risco de doenças do coração, os exames que o médico pode pedir e os sinais de alerta que pedem emergência."
+      ],
+      "canonical": [
+        "https://totalquality.med.br/blog/saude-do-coracao-prevencao"
+      ],
+      "robots": [
+        "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      ],
+      "h1": [
+        "Saúde do Coração: 7 Hábitos e os Exames de Acompanhamento"
+      ],
+      "initialBodyWords": 1834,
+      "images": [
+        {
+          "src": "https://totalquality.med.br/images/blog/saude-do-coracao-prevencao.webp",
+          "alt": "Saúde do Coração: 7 Hábitos e os Exames de Acompanhamento",
+          "width": "1024",
+          "height": "576"
+        }
+      ],
+      "jsonLdBlocks": 5
+    },
+    {
+      "url": "https://totalquality.med.br/blog/alimentacao-e-exames-laboratoriais",
+      "chain": [
+        {
+          "url": "https://totalquality.med.br/blog/alimentacao-e-exames-laboratoriais",
+          "status": 200
+        }
+      ],
+      "finalStatus": 200,
+      "errors": [],
+      "unavailable": null,
+      "imageIssues": [],
+      "title": [
+        "Alimentação e Exames: Jejum e o Que Evitar | Total Quality"
+      ],
+      "description": [
+        "Veja como jejum, refeições gordurosas, álcool, café e suplementos como a biotina podem alterar exames laboratoriais e como se preparar para a coleta."
+      ],
+      "canonical": [
+        "https://totalquality.med.br/blog/alimentacao-e-exames-laboratoriais"
+      ],
+      "robots": [
+        "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      ],
+      "h1": [
+        "Alimentação Antes do Exame: o Que Pode Alterar o Resultado"
+      ],
+      "initialBodyWords": 1793,
+      "images": [
+        {
+          "src": "https://totalquality.med.br/images/blog/alimentacao-e-exames-laboratoriais.webp",
+          "alt": "Alimentação Antes do Exame: o Que Pode Alterar o Resultado",
+          "width": "1024",
+          "height": "576"
+        }
+      ],
+      "jsonLdBlocks": 5
+    },
+    {
+      "url": "https://totalquality.med.br/blog/vitamina-d-importancia-saude",
+      "chain": [
+        {
+          "url": "https://totalquality.med.br/blog/vitamina-d-importancia-saude",
+          "status": 200
+        }
+      ],
+      "finalStatus": 200,
+      "errors": [],
+      "unavailable": null,
+      "imageIssues": [],
+      "title": [
+        "Vitamina D: Exame, Valores e Deficiência | Total Quality"
+      ],
+      "description": [
+        "Para que serve a vitamina D, quem tem mais risco de deficiência, como é o exame 25(OH)D e o que indicam as faixas de referência. Entenda o laudo."
+      ],
+      "canonical": [
+        "https://totalquality.med.br/blog/vitamina-d-importancia-saude"
+      ],
+      "robots": [
+        "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      ],
+      "h1": [
+        "Vitamina D: Para Que Serve, Exame e Valores de Referência"
+      ],
+      "initialBodyWords": 1999,
+      "images": [
+        {
+          "src": "https://totalquality.med.br/images/blog/vitamina-d-importancia-saude.webp",
+          "alt": "Vitamina D: Para Que Serve, Exame e Valores de Referência",
+          "width": "1024",
+          "height": "576"
+        }
+      ],
+      "jsonLdBlocks": 5
+    },
+    {
+      "url": "https://totalquality.med.br/blog/hemograma-completo-o-que-avalia",
+      "chain": [
+        {
+          "url": "https://totalquality.med.br/blog/hemograma-completo-o-que-avalia",
+          "status": 200
+        }
+      ],
+      "finalStatus": 200,
+      "errors": [],
+      "unavailable": null,
+      "imageIssues": [],
+      "title": [
+        "Hemograma Completo: Quais Exames Inclui e o Que Avalia"
+      ],
+      "description": [
+        "Hemograma completo inclui série vermelha, série branca e plaquetas. Veja o que cada parte mede, se precisa de jejum e se inclui exame de fezes e urina."
+      ],
+      "canonical": [
+        "https://totalquality.med.br/blog/hemograma-completo-o-que-avalia"
+      ],
+      "robots": [
+        "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      ],
+      "h1": [
+        "Hemograma Completo: O Que Avalia e Quais Exames Inclui"
+      ],
+      "initialBodyWords": 2058,
+      "images": [
+        {
+          "src": "https://totalquality.med.br/images/blog/hemograma-completo-o-que-avalia.webp",
+          "alt": "Hemograma Completo: O Que Avalia e Quais Exames Inclui",
+          "width": "1024",
+          "height": "576"
+        }
+      ],
+      "jsonLdBlocks": 5
+    },
+    {
+      "url": "https://totalquality.med.br/blog/tomografia-computadorizada-como-funciona",
+      "chain": [
+        {
+          "url": "https://totalquality.med.br/blog/tomografia-computadorizada-como-funciona",
+          "status": 200
+        }
+      ],
+      "finalStatus": 200,
+      "errors": [],
+      "unavailable": null,
+      "imageIssues": [],
+      "title": [
+        "Tomografia Computadorizada: Como Funciona? | Total Quality"
+      ],
+      "description": [
+        "Entenda como funciona a tomografia computadorizada, como é feito o exame, quando o contraste é necessário, quanto tempo dura e se dói."
+      ],
+      "canonical": [
+        "https://totalquality.med.br/blog/tomografia-computadorizada-como-funciona"
+      ],
+      "robots": [
+        "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      ],
+      "h1": [
+        "Tomografia Computadorizada: Como Funciona e Quando É Indicada?"
+      ],
+      "initialBodyWords": 1356,
+      "images": [
+        {
+          "src": "https://totalquality.med.br/images/blog/tomografia-computadorizada-como-funciona.webp",
+          "alt": "Tomografia Computadorizada: Como Funciona e Quando É Indicada?",
+          "width": "1024",
+          "height": "576"
+        }
+      ],
+      "jsonLdBlocks": 4
+    },
+    {
+      "url": "https://totalquality.med.br/blog/mapa-ou-holter-diferenca",
+      "chain": [
+        {
+          "url": "https://totalquality.med.br/blog/mapa-ou-holter-diferenca",
+          "status": 200
+        }
+      ],
+      "finalStatus": 200,
+      "errors": [],
+      "unavailable": null,
+      "imageIssues": [],
+      "title": [
+        "MAPA ou Holter: Qual a Diferença? | Total Quality"
+      ],
+      "description": [
+        "Entenda a diferença entre MAPA e Holter: o que cada exame monitora, para que serve, se podem ser feitos juntos e como se preparar."
+      ],
+      "canonical": [
+        "https://totalquality.med.br/blog/mapa-ou-holter-diferenca"
+      ],
+      "robots": [
+        "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      ],
+      "h1": [
+        "MAPA ou Holter: Qual a Diferença Entre os Exames?"
+      ],
+      "initialBodyWords": 1539,
+      "images": [
+        {
+          "src": "https://totalquality.med.br/images/blog/mapa-ou-holter-diferenca.webp",
+          "alt": "MAPA ou Holter: Qual a Diferença Entre os Exames?",
+          "width": "1024",
+          "height": "576"
+        }
+      ],
+      "jsonLdBlocks": 4
+    },
+    {
+      "url": "https://totalquality.med.br/blog/check-up-medico-quais-exames-fazer",
+      "chain": [
+        {
+          "url": "https://totalquality.med.br/blog/check-up-medico-quais-exames-fazer",
+          "status": 200
+        }
+      ],
+      "finalStatus": 200,
+      "errors": [],
+      "unavailable": null,
+      "imageIssues": [],
+      "title": [
+        "Check-up Médico: Quais Exames Fazer? | Total Quality"
+      ],
+      "description": [
+        "Entenda o que compõe um check-up médico: exames laboratoriais, cardiológicos e de imagem, com que frequência repetir e como se preparar."
+      ],
+      "canonical": [
+        "https://totalquality.med.br/blog/check-up-medico-quais-exames-fazer"
+      ],
+      "robots": [
+        "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      ],
+      "h1": [
+        "Check-up Médico: Quais Exames Fazer e Com Que Frequência?"
+      ],
+      "initialBodyWords": 1753,
+      "images": [
+        {
+          "src": "https://totalquality.med.br/images/blog/check-up-medico-quais-exames-fazer.webp",
+          "alt": "Check-up Médico: Quais Exames Fazer e Com Que Frequência?",
+          "width": "1024",
+          "height": "576"
+        }
+      ],
+      "jsonLdBlocks": 4
+    },
+    {
+      "url": "https://totalquality.med.br/blog/diferenca-ultrassom-comum-doppler",
+      "chain": [
+        {
+          "url": "https://totalquality.med.br/blog/diferenca-ultrassom-comum-doppler",
+          "status": 200
+        }
+      ],
+      "finalStatus": 200,
+      "errors": [],
+      "unavailable": null,
+      "imageIssues": [],
+      "title": [
+        "Ultrassom Comum e com Doppler: Diferença | Total Quality"
+      ],
+      "description": [
+        "Descubra a diferença entre ultrassom comum e ultrassom com Doppler, o que cada modalidade avalia e como pode ser o preparo."
+      ],
+      "canonical": [
+        "https://totalquality.med.br/blog/diferenca-ultrassom-comum-doppler"
+      ],
+      "robots": [
+        "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      ],
+      "h1": [
+        "Ultrassom Comum e Ultrassom com Doppler: Qual a Diferença?"
+      ],
+      "initialBodyWords": 1385,
+      "images": [
+        {
+          "src": "https://totalquality.med.br/images/cardiologia-1024.webp",
+          "alt": "Ultrassom Comum e Ultrassom com Doppler: Qual a Diferença?",
+          "width": "1024",
+          "height": "576"
+        }
+      ],
+      "jsonLdBlocks": 5
+    },
+    {
+      "url": "https://totalquality.med.br/blog/mamografia-ultrassom-mamas-diferencas",
+      "chain": [
+        {
+          "url": "https://totalquality.med.br/blog/mamografia-ultrassom-mamas-diferencas",
+          "status": 200
+        }
+      ],
+      "finalStatus": 200,
+      "errors": [],
+      "unavailable": null,
+      "imageIssues": [],
+      "title": [
+        "Mamografia e Ultrassom das Mamas: Diferenças | Total Quality"
+      ],
+      "description": [
+        "Mamografia e ultrassom das mamas não são iguais. Entenda como cada exame funciona, suas diferenças e por que um não substitui automaticamente o outro."
+      ],
+      "canonical": [
+        "https://totalquality.med.br/blog/mamografia-ultrassom-mamas-diferencas"
+      ],
+      "robots": [
+        "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      ],
+      "h1": [
+        "Mamografia e Ultrassom das Mamas: Entenda as Diferenças"
+      ],
+      "initialBodyWords": 1412,
+      "images": [
+        {
+          "src": "https://totalquality.med.br/images/blog/mamografia-ultrassom-mamas-diferencas.webp",
+          "alt": "Mamografia e Ultrassom das Mamas: Entenda as Diferenças",
+          "width": "1024",
+          "height": "576"
+        }
+      ],
+      "jsonLdBlocks": 5
+    },
+    {
+      "url": "https://totalquality.med.br/blog/diferenca-raio-x-tomografia",
+      "chain": [
+        {
+          "url": "https://totalquality.med.br/blog/diferenca-raio-x-tomografia",
+          "status": 200
+        }
+      ],
+      "finalStatus": 200,
+      "errors": [],
+      "unavailable": null,
+      "imageIssues": [],
+      "title": [
+        "Raio-X e Tomografia: Qual a Diferença? | Total Quality"
+      ],
+      "description": [
+        "Saiba como raio-X e tomografia funcionam, as diferenças nas imagens, quando o contraste pode ser usado e como é o preparo."
+      ],
+      "canonical": [
+        "https://totalquality.med.br/blog/diferenca-raio-x-tomografia"
+      ],
+      "robots": [
+        "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      ],
+      "h1": [
+        "Raio-X e Tomografia: Quais São as Principais Diferenças?"
+      ],
+      "initialBodyWords": 1423,
+      "images": [
+        {
+          "src": "https://totalquality.med.br/images/blog/diferenca-raio-x-tomografia.webp",
+          "alt": "Raio-X e Tomografia: Quais São as Principais Diferenças?",
+          "width": "1024",
+          "height": "576"
+        }
+      ],
+      "jsonLdBlocks": 5
+    },
+    {
+      "url": "https://totalquality.med.br/blog/eletrocardiograma-o-que-e-como-e-feito",
+      "chain": [
+        {
+          "url": "https://totalquality.med.br/blog/eletrocardiograma-o-que-e-como-e-feito",
+          "status": 200
+        }
+      ],
+      "finalStatus": 200,
+      "errors": [],
+      "unavailable": null,
+      "imageIssues": [],
+      "title": [
+        "Eletrocardiograma (ECG): Passo a Passo, Preparo e Duração"
+      ],
+      "description": [
+        "Como é feito o eletrocardiograma passo a passo, quanto tempo demora, se precisa de jejum e uma tabela que compara ECG, Holter e MAPA. Exame sem dor."
+      ],
+      "canonical": [
+        "https://totalquality.med.br/blog/eletrocardiograma-o-que-e-como-e-feito"
+      ],
+      "robots": [
+        "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      ],
+      "h1": [
+        "Eletrocardiograma (ECG): Para Que Serve e Como É Feito"
+      ],
+      "initialBodyWords": 1963,
+      "images": [
+        {
+          "src": "https://totalquality.med.br/images/blog/eletrocardiograma-o-que-e-como-e-feito.webp",
+          "alt": "Eletrocardiograma (ECG): Para Que Serve e Como É Feito",
+          "width": "1024",
+          "height": "576"
+        }
+      ],
+      "jsonLdBlocks": 5
+    },
+    {
+      "url": "https://totalquality.med.br/blog/como-escolher-laboratorio-analises-clinicas",
+      "chain": [
+        {
+          "url": "https://totalquality.med.br/blog/como-escolher-laboratorio-analises-clinicas",
+          "status": 200
+        }
+      ],
+      "finalStatus": 200,
+      "errors": [],
+      "unavailable": null,
+      "imageIssues": [],
+      "title": [
+        "Como Escolher um Laboratório: 8 Critérios Técnicos"
+      ],
+      "description": [
+        "Licença sanitária, responsável técnico, controle externo de qualidade e prazo por exame: os 8 critérios que mostram se um laboratório é confiável."
+      ],
+      "canonical": [
+        "https://totalquality.med.br/blog/como-escolher-laboratorio-analises-clinicas"
+      ],
+      "robots": [
+        "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      ],
+      "h1": [
+        "Como Escolher um Laboratório de Análises Clínicas: 8 Critérios Técnicos"
+      ],
+      "initialBodyWords": 1536,
+      "images": [
+        {
+          "src": "https://totalquality.med.br/images/laboratorio-1024.webp",
+          "alt": "Como Escolher um Laboratório de Análises Clínicas: 8 Critérios Técnicos",
+          "width": "1024",
+          "height": "576"
+        }
+      ],
+      "jsonLdBlocks": 5
+    },
+    {
+      "url": "https://totalquality.med.br/blog/resultado-de-exames-online-seguranca",
+      "chain": [
+        {
+          "url": "https://totalquality.med.br/blog/resultado-de-exames-online-seguranca",
+          "status": 200
+        }
+      ],
+      "finalStatus": 200,
+      "errors": [],
+      "unavailable": null,
+      "imageIssues": [],
+      "title": [
+        "Resultado de Exames Online: Acesso Seguro e LGPD"
+      ],
+      "description": [
+        "Como acessar seu resultado de exames online com segurança, quem pode recebê-lo e o que a LGPD garante sobre o seu dado sensível de saúde."
+      ],
+      "canonical": [
+        "https://totalquality.med.br/blog/resultado-de-exames-online-seguranca"
+      ],
+      "robots": [
+        "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      ],
+      "h1": [
+        "Resultado de Exames Online: Como Acessar com Segurança"
+      ],
+      "initialBodyWords": 1319,
+      "images": [
+        {
+          "src": "https://totalquality.med.br/images/blog/resultado-de-exames-online-seguranca.webp",
+          "alt": "Resultado de Exames Online: Como Acessar com Segurança",
+          "width": "1024",
+          "height": "576"
+        }
+      ],
+      "jsonLdBlocks": 5
+    },
+    {
+      "url": "https://totalquality.med.br/blog/exame-de-urina-eas-como-coletar",
+      "chain": [
+        {
+          "url": "https://totalquality.med.br/blog/exame-de-urina-eas-como-coletar",
+          "status": 200
+        }
+      ],
+      "finalStatus": 200,
+      "errors": [],
+      "unavailable": null,
+      "imageIssues": [],
+      "title": [
+        "Exame de Urina EAS: Passo a Passo da Coleta e 5 Erros"
+      ],
+      "description": [
+        "Passo a passo da coleta do EAS (urina tipo 1), os 5 erros que fazem repetir o exame, se precisa de jejum e a diferença para a urocultura em tabela."
+      ],
+      "canonical": [
+        "https://totalquality.med.br/blog/exame-de-urina-eas-como-coletar"
+      ],
+      "robots": [
+        "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      ],
+      "h1": [
+        "Exame de Urina (EAS): O Que É e Como Coletar Corretamente"
+      ],
+      "initialBodyWords": 1777,
+      "images": [
+        {
+          "src": "https://totalquality.med.br/images/blog/exame-de-urina-eas-como-coletar.webp",
+          "alt": "Exame de Urina (EAS): O Que É e Como Coletar Corretamente",
+          "width": "1024",
+          "height": "576"
+        }
+      ],
+      "jsonLdBlocks": 5
+    },
+    {
+      "url": "https://totalquality.med.br/blog/siglas-exames-laboratoriais",
+      "chain": [
+        {
+          "url": "https://totalquality.med.br/blog/siglas-exames-laboratoriais",
+          "status": 200
+        }
+      ],
+      "finalStatus": 200,
+      "errors": [],
+      "unavailable": null,
+      "imageIssues": [],
+      "title": [
+        "Siglas de Exames Laboratoriais: Guia | Total Quality"
+      ],
+      "description": [
+        "Entenda as siglas de exames laboratoriais do pedido médico: HMG, TGO, TGP, TSH, HbA1c, EAS, PSA e outras. Saiba o que avaliam e quando pedem jejum."
+      ],
+      "canonical": [
+        "https://totalquality.med.br/blog/siglas-exames-laboratoriais"
+      ],
+      "robots": [
+        "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      ],
+      "h1": [
+        "Siglas de exames laboratoriais: o que significa cada uma no pedido médico"
+      ],
+      "initialBodyWords": 2935,
+      "images": [
+        {
+          "src": "https://totalquality.med.br/images/blog/siglas-exames-laboratoriais.webp",
+          "alt": "Mão de luva colocando tubos de coleta de sangue identificados em uma estante de laboratório, ao lado de pedidos de exame",
+          "width": "1024",
+          "height": "576"
+        }
+      ],
+      "jsonLdBlocks": 5
+    },
+    {
+      "url": "https://totalquality.med.br/blog/ultrassom-de-tireoide",
+      "chain": [
+        {
+          "url": "https://totalquality.med.br/blog/ultrassom-de-tireoide",
+          "status": 200
+        }
+      ],
+      "finalStatus": 200,
+      "errors": [],
+      "unavailable": null,
+      "imageIssues": [],
+      "title": [
+        "Ultrassom de Tireoide: Para Que Serve e Preparo"
+      ],
+      "description": [
+        "Ultrassom de tireoide: para que serve, quando é pedido, preparo sem jejum, o que o Doppler mostra e como a classificação ACR TI-RADS orienta a conduta."
+      ],
+      "canonical": [
+        "https://totalquality.med.br/blog/ultrassom-de-tireoide"
+      ],
+      "robots": [
+        "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      ],
+      "h1": [
+        "Ultrassom de tireoide: para que serve, preparo e como é feito"
+      ],
+      "initialBodyWords": 1571,
+      "images": [
+        {
+          "src": "https://totalquality.med.br/images/blog/ultrassom-de-tireoide.webp",
+          "alt": "Exame de ultrassom de tireoide: o transdutor com gel é apoiado no pescoço da paciente deitada, com a imagem no monitor ao fundo",
+          "width": "1024",
+          "height": "576"
+        }
+      ],
+      "jsonLdBlocks": 5
+    },
+    {
+      "url": "https://totalquality.med.br/blog/tirzepatida-exames-e-falsificacao",
+      "chain": [
+        {
+          "url": "https://totalquality.med.br/blog/tirzepatida-exames-e-falsificacao",
+          "status": 200
+        }
+      ],
+      "finalStatus": 200,
+      "errors": [],
+      "unavailable": null,
+      "imageIssues": [],
+      "title": [
+        "Tirzepatida: Exames e Alerta da Anvisa | Total Quality"
+      ],
+      "description": [
+        "Tirzepatida (Mounjaro): quais exames o médico pode pedir no acompanhamento, os sinais de alerta e o que a Anvisa orienta sobre o lote falsificado."
+      ],
+      "canonical": [
+        "https://totalquality.med.br/blog/tirzepatida-exames-e-falsificacao"
+      ],
+      "robots": [
+        "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      ],
+      "h1": [
+        "Tirzepatida: exames de acompanhamento e o alerta da Anvisa sobre falsificação"
+      ],
+      "initialBodyWords": 1542,
+      "images": [
+        {
+          "src": "https://totalquality.med.br/images/blog/tirzepatida-exames-e-falsificacao.webp",
+          "alt": "Médico mostra resultados de exames laboratoriais a um paciente no consultório — acompanhamento do tratamento com tirzepatida",
+          "width": "1024",
+          "height": "576"
+        }
+      ],
+      "jsonLdBlocks": 5
+    },
+    {
+      "url": "https://totalquality.med.br/blog/saude-metabolica-microbiota-intestinal",
+      "chain": [
+        {
+          "url": "https://totalquality.med.br/blog/saude-metabolica-microbiota-intestinal",
+          "status": 200
+        }
+      ],
+      "finalStatus": 200,
+      "errors": [],
+      "unavailable": null,
+      "imageIssues": [],
+      "title": [
+        "Microbiota Intestinal e Saúde Metabólica | Total Quality"
+      ],
+      "description": [
+        "Como a microbiota intestinal se liga ao metabolismo, o papel de fibras e prebióticos, o que a ciência diz das novas terapias para o peso e quais exames ajudam."
+      ],
+      "canonical": [
+        "https://totalquality.med.br/blog/saude-metabolica-microbiota-intestinal"
+      ],
+      "robots": [
+        "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      ],
+      "h1": [
+        "Saúde Metabólica e Microbiota Intestinal: Fibras, Prebióticos e Novas Terapias para o Peso"
+      ],
+      "initialBodyWords": 2716,
+      "images": [
+        {
+          "src": "https://totalquality.med.br/images/recepcao-1024.webp",
+          "alt": "Recepção da Total Quality Medicina Diagnóstica, no Centro de Caraguatatuba, onde é feita a coleta dos exames de sangue",
+          "width": "1024",
+          "height": "576"
+        }
+      ],
+      "jsonLdBlocks": 5
+    },
+    {
+      "url": "https://totalquality.med.br/sobre",
+      "chain": [
+        {
+          "url": "https://totalquality.med.br/sobre",
+          "status": 200
+        }
+      ],
+      "finalStatus": 200,
+      "errors": [],
+      "unavailable": null,
+      "imageIssues": [],
+      "title": [
+        "Sobre a Total Quality | Caraguatatuba desde 2003"
+      ],
+      "description": [
+        "Total Quality Medicina Diagnóstica, desde 2003 no Centro de Caraguatatuba: análises clínicas e diagnóstico por imagem no mesmo endereço."
+      ],
+      "canonical": [
+        "https://totalquality.med.br/sobre"
+      ],
+      "robots": [
+        "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      ],
+      "h1": [
+        "Sobre a Total Quality em Caraguatatuba"
+      ],
+      "initialBodyWords": 574,
+      "images": [
+        {
+          "src": "/images/logo-276.webp",
+          "alt": "Total Quality Medicina Diagnóstica",
+          "width": "276",
+          "height": "96"
+        },
+        {
+          "src": "/images/fachada-1024.webp",
+          "alt": "Fachada da Total Quality Medicina Diagnóstica, na Rua Padre Anchieta, Centro de Caraguatatuba - SP",
+          "width": "1024",
+          "height": "843"
+        }
+      ],
+      "jsonLdBlocks": 4
+    },
+    {
+      "url": "https://totalquality.med.br/blog/aso-exames-ocupacionais",
+      "chain": [
+        {
+          "url": "https://totalquality.med.br/blog/aso-exames-ocupacionais",
+          "status": 200
+        }
+      ],
+      "finalStatus": 200,
+      "errors": [],
+      "unavailable": null,
+      "imageIssues": [],
+      "title": [
+        "ASO: O Que É e Quando Deve Ser Emitido | Total Quality"
+      ],
+      "description": [
+        "Entenda o que é ASO, quando o documento é emitido, sua relação com os exames ocupacionais e as responsabilidades de empresas e trabalhadores."
+      ],
+      "canonical": [
+        "https://totalquality.med.br/blog/aso-exames-ocupacionais"
+      ],
+      "robots": [
+        "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      ],
+      "h1": [
+        "ASO: O Que É e Qual Sua Relação com os Exames Ocupacionais?"
+      ],
+      "initialBodyWords": 1714,
+      "images": [
+        {
+          "src": "https://totalquality.med.br/images/blog/aso-exames-ocupacionais.webp",
+          "alt": "ASO: O Que É e Qual Sua Relação com os Exames Ocupacionais?",
+          "width": "1024",
+          "height": "576"
+        }
+      ],
+      "jsonLdBlocks": 5
+    },
+    {
+      "url": "https://totalquality.med.br/blog/exame-toxicologico-cnh",
+      "chain": [
+        {
+          "url": "https://totalquality.med.br/blog/exame-toxicologico-cnh",
+          "status": 200
+        }
+      ],
+      "finalStatus": 200,
+      "errors": [],
+      "unavailable": null,
+      "imageIssues": [],
+      "title": [
+        "Exame Toxicológico para CNH: Quem Precisa? | Total Quality"
+      ],
+      "description": [
+        "Entenda quem precisa fazer exame toxicológico para CNH, quando ele pode ser exigido, como consultar o prazo e quais documentos levar."
+      ],
+      "canonical": [
+        "https://totalquality.med.br/blog/exame-toxicologico-cnh"
+      ],
+      "robots": [
+        "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      ],
+      "h1": [
+        "Exame Toxicológico para CNH: Quem Precisa e Quando Fazer?"
+      ],
+      "initialBodyWords": 1751,
+      "images": [
+        {
+          "src": "https://totalquality.med.br/images/blog/exame-toxicologico-cnh.webp",
+          "alt": "Exame Toxicológico para CNH: Quem Precisa e Quando Fazer?",
+          "width": "1024",
+          "height": "576"
+        }
+      ],
+      "jsonLdBlocks": 5
+    },
+    {
+      "url": "https://totalquality.med.br/privacidade",
+      "chain": [
+        {
+          "url": "https://totalquality.med.br/privacidade",
+          "status": 200
+        }
+      ],
+      "finalStatus": 200,
+      "errors": [],
+      "unavailable": null,
+      "imageIssues": [],
+      "title": [
+        "Política de Privacidade | Total Quality Medicina Diagnóstica"
+      ],
+      "description": [
+        "Como a Total Quality coleta, usa e protege seus dados pessoais e de saúde, conforme a LGPD. Seus direitos e como exercê-los."
+      ],
+      "canonical": [
+        "https://totalquality.med.br/privacidade"
+      ],
+      "robots": [
+        "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      ],
+      "h1": [
+        "Política de Privacidade"
+      ],
+      "initialBodyWords": 239,
+      "images": [],
+      "jsonLdBlocks": 2
+    }
+  ],
+  "duplicates": []
+}

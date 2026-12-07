@@ -19,6 +19,7 @@ import ContatoSection from "@/components/ContatoSection";
 import HomeFaqSection from "@/components/HomeFaqSection";
 import Footer from "@/components/Footer";
 import WhatsAppFAB from "@/components/WhatsAppFAB";
+import AvisoWhatsAppNovo from "@/components/AvisoWhatsAppNovo";
 import {
   initScrollTracking,
   initTimeTracking,
@@ -99,6 +100,7 @@ export default function Home() {
       </main>
       <Footer />
       <WhatsAppFAB />
+      <AvisoWhatsAppNovo />
     </div>
   );
 }

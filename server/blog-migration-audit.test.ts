@@ -32,6 +32,15 @@ describe('Inventario publico da migracao do blog', () => {
     expect(page.schemas).toEqual([{ '@type': 'BlogPosting' }]);
     expect(page.images[0].width).toBeUndefined();
   });
+  it('ignora exemplos de tags em CSS/JS/comentarios e preserva imagens reais e JSON-LD', () => {
+    const polluted = html.replace('</head>', `<style>/* width/height no <img> reservam espaco */</style><script>const example = '<h1>Falso</h1><img src="/fantasma.png"><a href="/fantasma">';</script><!-- <img src="/comentario.png"> --></head>`)
+      .replace('</body>', '<img src="/real.webp" alt="Real" width="1024" height="576"></body>');
+    const page = inspectInitialHtml(polluted);
+    expect(page.h1).toEqual(['Artigo']);
+    expect(page.images).toEqual([{src:'/real.webp',alt:'Real',width:'1024',height:'576'}]);
+    expect(page.links).not.toContain('/fantasma');
+    expect(page.schemas).toEqual([{'@type':'BlogPosting'}]);
+  });
   it('preserva a cadeia real e detecta loop sem inventar status final', async () => {
     const result = await readPublic(old+'/', async () => response('', 301, { location: old+'/' }));
     expect(result.chain).toEqual([{url: old+'/', status:301, location: old+'/'}]);

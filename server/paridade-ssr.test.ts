@@ -183,7 +183,7 @@ describe("Fase 2: CTAs como links reais no HTML do servidor", () => {
     );
     expect(hrefs.length).toBeGreaterThanOrEqual(3);
     for (const h of hrefs) {
-      expect(h).toContain("phone=551238873535");
+      expect(h).toContain("phone=5512997743535");
       expect(h).toContain("Olá, vim pelo site e quero informações sobre hemograma completo");
     }
     expect(html).not.toContain("wa.me");

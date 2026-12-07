@@ -233,7 +233,7 @@ export default function ContatoSection() {
                       className="flex items-center justify-center px-6 py-3 bg-[#25D366] text-white rounded-full hover:bg-[#1da851] transition-colors font-semibold text-center"
                       onClick={() => { trackWhatsAppClick("contato_section"); openWhatsApp("contato_section", "Olá! Gostaria de informações."); }}
                     >
-                      WHATSAPP: (12) 3887-3535
+                      WHATSAPP: (12) 99774-3535
                     </CtaWhatsApp>
                   </div>
                 </div>

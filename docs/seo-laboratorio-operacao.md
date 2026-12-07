@@ -1,5 +1,12 @@
 # Operação de SEO e conteúdo laboratorial
 
+## Estado verificado em 07/12/2026
+
+Principal: 52 URLs passaram nos checks HTTP/HTML executados; /cartao corrigido
+pelo #117 e /exames com SSR/hidratação. Migração antiga mantém quatro
+divergências e robots/sitemap 404. Corrigido falso positivo de imagem no auditor,
+sem modificar o site. Ver [auditoria atual](seo-auditoria-2026-12-07.md).
+
 ## Estado verificado em 30/11/2026
 
 Migração agora parcial: host antigo responde pela Hostinger, mas quatro das oito

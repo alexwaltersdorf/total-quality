@@ -198,7 +198,7 @@ export default function BlogPost() {
         </div>
       </header>
 
-      {/* Hero Image */}
+      {/* Hero Image — tambem no HTML do servidor (auditoria de 06/12/2026) */}
       <div className="container max-w-5xl mx-auto mb-12">
         <img
           src={post.image}
@@ -206,7 +206,10 @@ export default function BlogPost() {
           width={1024}
           height={576}
           fetchPriority="high"
-          decoding="async"
+          // LCP do artigo: decodificacao sincrona. A mesma foto ja vem no HTML do
+          // servidor (seo-content.ts, capaArtigoHtml); com "sync" a troca do
+          // pre-render pelo React pinta a foto (ja em cache) no mesmo quadro.
+          decoding="sync"
           className="w-full aspect-[16/9] object-cover"
         />
       </div>
@@ -271,7 +274,7 @@ export default function BlogPost() {
           <div className="mt-12 p-8 bg-surface-light border border-black/5 text-center">
             <h2 className="heading-display text-3xl text-text mb-3">FALE COM A TOTAL QUALITY</h2>
             <p className="text-text-light text-sm mb-6 max-w-md mx-auto">
-              Coleta laboratorial sem agendamento, por ordem de chegada, de segunda a sexta, das 7h30 às 18h. Exames de imagem com hora marcada pelo WhatsApp (12) 3887-3535.
+              Coleta laboratorial sem agendamento, por ordem de chegada, de segunda a sexta, das 7h30 às 18h. Exames de imagem com hora marcada pelo WhatsApp (12) 99774-3535.
             </p>
             <CtaWhatsApp
               mensagem={`Olá! Li o artigo sobre ${post.title} e tenho uma dúvida.`}

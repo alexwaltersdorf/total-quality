@@ -124,9 +124,9 @@ describe("GUARD-RAIL: cobertura do sitemap (nao remover)", () => {
   // deve entregar conteudo pre-renderizado com H1. Se este teste falhar, uma
   // rota nova foi adicionada ao sitemap sem cobertura em seo-content.ts —
   // adicione o conteudo antes de publicar, nao delete o teste.
-  const PATHS_SEM_PRERENDER_PERMITIDOS = new Set([
-    "https://totalquality.med.br/cartao", // pagina de produto, baixa prioridade SEO
-  ]);
+  // /cartao saiu da excecao em 06/12/2026 (auditoria externa): era a unica URL
+  // do sitemap com o #root vazio. Nao ha mais rota sem pre-render permitida.
+  const PATHS_SEM_PRERENDER_PERMITIDOS = new Set<string>([]);
 
   it.each(
     getAllRoutes()
@@ -1411,6 +1411,9 @@ describe("GUARD-RAIL: cada artigo tem a sua propria imagem (out/2026)", () => {
   const FOTO_DA_CLINICA: Record<string, string> = {
     "como-escolher-laboratorio-analises-clinicas": "laboratorio-1024.webp",
     "diferenca-ultrassom-comum-doppler": "cardiologia-1024.webp",
+    // 06/12/2026: foto real da recepcao (a mesma do topo da home). Pedido do
+    // Alex: sem imagem nova gerada ou baixada; nenhum outro artigo usa esta.
+    "saude-metabolica-microbiota-intestinal": "recepcao-1024.webp",
   };
 
   async function imagemDoArtigo(slug: string): Promise<string> {
@@ -1742,6 +1745,33 @@ describe("GUARD-RAIL: rota de primeiro nivel responde 200 em PRODUCAO (out/2026)
   it("caminho de primeiro nivel inexistente continua 404", () => {
     // A trava acima nao pode ser satisfeita devolvendo 200 para tudo.
     expect(resolveHttpStatus("/pagina-que-nunca-existiu", getKnownBlogSlugs(), AUTOSEO_CARREGADO)).toBe(404);
+  });
+});
+
+describe("GUARD-RAIL: pre-render do /cartao (auditoria externa de 06/12/2026)", () => {
+  // O HTML do servidor traz o texto que a pagina mostra, mas so a parte que
+  // cabe na Resolucao CFM 2.336/2023: sem preco, percentual de desconto,
+  // depoimento, comparativo, selo ou promessa.
+  it("tem H1, os planos e o FAQ, sem preco, depoimento nem comparativo", () => {
+    const html = getSeoContentForPath("/cartao")!;
+    expect(html).toBeTruthy();
+    expect(html.match(/<h1[\s>]/g)).toHaveLength(1);
+    expect(html).toContain("<h1>TOTAL QUALITY CARE</h1>");
+    for (const plano of ["Quality Plus", "Quality Select", "Quality Premium"]) expect(html).toContain(plano);
+    expect(html).toContain("Posso cancelar a qualquer momento?");
+    const semJsonLd = html.replace(/<script[\s\S]*?<\/script>/g, "");
+    expect(semJsonLd).not.toMatch(/R\$|\d\s*%|24\/7|depoimento|Maria Silva|MAIS POPULAR|MELHOR ESCOLHA|garantia|dinheiro de volta|ANVISA|SEM CARTÃO/i);
+  });
+
+  it("a description de 120 a 160 caracteres e a mesma no servidor e no React", async () => {
+    const { CARTAO_DESCRIPTION } = await import("@shared/const");
+    expect(CARTAO_DESCRIPTION.length).toBeGreaterThanOrEqual(120);
+    expect(CARTAO_DESCRIPTION.length).toBeLessThanOrEqual(160);
+    expect(CARTAO_DESCRIPTION).not.toMatch(/R\$|preço/i);
+    const fs = await import("node:fs");
+    const nodePath = await import("node:path");
+    const pagina = fs.readFileSync(nodePath.resolve(import.meta.dirname, "..", "client", "src", "pages", "CartaoPage.tsx"), "utf-8");
+    expect(pagina).toContain("useMetaDescription(CARTAO_DESCRIPTION)");
   });
 });
 

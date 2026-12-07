@@ -89,16 +89,24 @@ export const BIOIMPEDANCIA_H1 = "Bioimpedância em Caraguatatuba";
  */
 export const BLOG_TITLE = "Blog Total Quality | Artigos sobre Saúde e Diagnóstico";
 export const BLOG_DESCRIPTION = "Blog da Total Quality em Caraguatatuba: artigos sobre exames laboratoriais e de imagem, preparo, check-up e saúde preventiva, com revisão médica.";
+/*
+ * /cartao — description de uma fonte so (auditoria externa de 06/12/2026): a
+ * anterior tinha 109 caracteres (fora de 120–160) e citava "preços". Servidor
+ * (routes-metadata.ts) e React (CartaoPage.tsx) leem esta constante.
+ */
+export const CARTAO_DESCRIPTION =
+  "Cartão Total Quality Care em Caraguatatuba: planos com teleconsultas, descontos em exames e cashback em PIX pelo aplicativo Total Quality Health.";
 export const BIOIMPEDANCIA_DESCRIPTION = "Bioimpedância em Caraguatatuba - SP: análise da composição corporal (gordura, músculo e água) na Total Quality. Tire dúvidas e agende pelo WhatsApp.";
 
 /**
  * Link de WhatsApp da clinica — formato unico do site (system prompt do blog,
- * 21/10/2026, regra 3): api.whatsapp.com com o telefone fixo (12) 3887-3535.
- * Nunca wa.me nem o celular antigo. O evento de conversao nao depende do
+ * 21/10/2026, regra 3): api.whatsapp.com com o celular (12) 99774-3535 desde 03/12/2026
+ * (o fixo (12) 3887-3535 foi bloqueado no WhatsApp; continua só para ligações).
+ * Nunca wa.me. O evento de conversao nao depende do
  * formato do link (vem do dataLayer, whatsapp_click), entao trocar aqui nao
  * mexe no rastreamento.
  */
-export const WHATSAPP_PHONE = "551238873535";
+export const WHATSAPP_PHONE = "5512997743535";
 export function whatsappUrl(text?: string): string {
   const base = `https://api.whatsapp.com/send?phone=${WHATSAPP_PHONE}`;
   return text ? `${base}&text=${encodeURIComponent(text)}` : base;
@@ -122,4 +130,5 @@ export const SOBRE_DESCRIPTION =
 export const CONTATO_TITLE = "Contato | Total Quality em Caraguatatuba";
 export const CONTATO_H1 = "Contato da Total Quality em Caraguatatuba";
 export const CONTATO_DESCRIPTION =
-  "Fale com a Total Quality: Rua Padre Anchieta, 1010, Centro, Caraguatatuba - SP. Telefone e WhatsApp (12) 3887-3535, de segunda a sexta, das 7h30 às 18h.";
+  // 159 caracteres (auditoria de 06/12/2026): com o WhatsApp novo passou de 160.
+  "Total Quality na Rua Padre Anchieta, 1010, Centro, Caraguatatuba - SP. Telefone (12) 3887-3535 e WhatsApp (12) 99774-3535, de segunda a sexta, das 7h30 às 18h.";

@@ -34,22 +34,25 @@ export function sitemapLocations(xml) {
 }
 
 export function inspectInitialHtml(html) {
-  const tags = name => [...html.matchAll(new RegExp(`<${name}\\b[^>]*>([\\s\\S]*?)<\\/${name}>`, 'gi'))].map(m => text(m[1]));
-  const metas = [...html.matchAll(/<meta\b[^>]*>/gi)].map(m => attributes(m[0]));
-  const schemas = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
+  const withoutComments = html.replace(/<!--[\s\S]*?-->/g, '');
+  // CSS/JS examples such as "width/height no <img>" are not document elements.
+  const markup = withoutComments.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, '');
+  const tags = name => [...markup.matchAll(new RegExp(`<${name}\\b[^>]*>([\\s\\S]*?)<\\/${name}>`, 'gi'))].map(m => text(m[1]));
+  const metas = [...markup.matchAll(/<meta\b[^>]*>/gi)].map(m => attributes(m[0]));
+  const schemas = [...withoutComments.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
     .filter(m => attributes(m[1]).type === 'application/ld+json').map(m => {
       try { return JSON.parse(m[2]); } catch { return { invalidJson: true }; }
     });
-  const body = html.match(/<body\b[^>]*>([\s\S]*?)<\/body>/i)?.[1] ?? '';
+  const body = markup.match(/<body\b[^>]*>([\s\S]*?)<\/body>/i)?.[1] ?? '';
   const visible = text(body.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, ''));
   return {
     title: tags('title'), h1: tags('h1'),
     description: metas.filter(a => a.name?.toLowerCase() === 'description').map(a => a.content ?? ''),
     robots: metas.filter(a => /^(robots|googlebot)$/i.test(a.name ?? '')).map(a => a.content ?? ''),
-    canonical: [...html.matchAll(/<link\b[^>]*>/gi)].map(m => attributes(m[0])).filter(a => a.rel === 'canonical').map(a => a.href),
+    canonical: [...markup.matchAll(/<link\b[^>]*>/gi)].map(m => attributes(m[0])).filter(a => a.rel === 'canonical').map(a => a.href),
     schemas, initialBodyWords: visible ? visible.split(' ').length : 0,
-    images: [...html.matchAll(/<img\b[^>]*>/gi)].map(m => attributes(m[0])).map(a => ({ src: a.src, alt: a.alt, width: a.width, height: a.height })),
-    links: [...html.matchAll(/<a\b[^>]*>/gi)].map(m => attributes(m[0]).href).filter(Boolean),
+    images: [...markup.matchAll(/<img\b[^>]*>/gi)].map(m => attributes(m[0])).map(a => ({ src: a.src, alt: a.alt, width: a.width, height: a.height })),
+    links: [...markup.matchAll(/<a\b[^>]*>/gi)].map(m => attributes(m[0]).href).filter(Boolean),
   };
 }
 
