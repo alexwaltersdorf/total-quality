@@ -1411,9 +1411,8 @@ describe("GUARD-RAIL: cada artigo tem a sua propria imagem (out/2026)", () => {
   const FOTO_DA_CLINICA: Record<string, string> = {
     "como-escolher-laboratorio-analises-clinicas": "laboratorio-1024.webp",
     "diferenca-ultrassom-comum-doppler": "cardiologia-1024.webp",
-    // 06/12/2026: foto real da recepcao (a mesma do topo da home). Pedido do
-    // Alex: sem imagem nova gerada ou baixada; nenhum outro artigo usa esta.
-    "saude-metabolica-microbiota-intestinal": "recepcao-1024.webp",
+    // saude-metabolica-microbiota-intestinal usou a foto da recepcao de 06 a
+    // 07/12/2026; o Alex pediu fotos do tema e ela ganhou capa propria.
   };
 
   async function imagemDoArtigo(slug: string): Promise<string> {
@@ -1501,6 +1500,82 @@ describe("GUARD-RAIL: cada artigo tem a sua propria imagem (out/2026)", () => {
       if (semComentario.includes("hero-clinica")) ofensores.push(arquivo);
     }
     expect(ofensores, ofensores.join("\n")).toEqual([]);
+  });
+
+  /** Largura x altura lidas do cabecalho do .webp (VP8, VP8L ou VP8X). */
+  function dimensoesWebp(buf: Buffer): [number, number] {
+    const tipo = buf.toString("ascii", 12, 16);
+    if (tipo === "VP8 ") return [buf.readUInt16LE(26) & 0x3fff, buf.readUInt16LE(28) & 0x3fff];
+    if (tipo === "VP8L") {
+      const b = buf.readUInt32LE(21);
+      return [(b & 0x3fff) + 1, ((b >> 14) & 0x3fff) + 1];
+    }
+    if (tipo === "VP8X") return [buf.readUIntLE(24, 3) + 1, buf.readUIntLE(27, 3) + 1];
+    throw new Error(`webp desconhecido: ${tipo}`);
+  }
+
+  it("fotos no meio do texto: existem, tem 1024x640, nao se repetem e estao creditadas", async () => {
+    // 07/12/2026, pedido do Alex ("inclua fotos relacionado ao tema"). Bloco
+    // "![alt](/images/blog/x.webp)" no content; width/height fixos no <img>
+    // (1024x640) so evitam CLS se o arquivo tiver mesmo essa proporcao.
+    const fs = await import("node:fs");
+    const nodePath = await import("node:path");
+    const { fotoDoBloco, FOTO_CORPO } = await import("@/lib/blogMeta");
+    const creditos = fs.readFileSync(
+      nodePath.resolve(import.meta.dirname, "..", "docs", "creditos-imagens-blog.md"),
+      "utf-8"
+    );
+    const capas = new Set<string>();
+    for (const slug of getKnownBlogSlugs()) capas.add((await imagemDoArtigo(slug)).split("/").pop()!);
+    const vistas = new Map<string, string>();
+    let total = 0;
+    for (const slug of getKnownBlogSlugs()) {
+      const artigo = JSON.parse(
+        fs.readFileSync(nodePath.resolve(import.meta.dirname, `../client/src/content/blog/${slug}.json`), "utf-8")
+      ) as { content: string[] };
+      for (const bloco of artigo.content) {
+        if (bloco.trimStart().startsWith("![")) {
+          expect(fotoDoBloco(bloco), `${slug}: bloco de foto fora do formato: ${bloco.slice(0, 80)}`).not.toBeNull();
+        }
+        const foto = fotoDoBloco(bloco);
+        if (!foto) continue;
+        total++;
+        const arquivo = foto.src.split("/").pop()!;
+        const caminho = nodePath.resolve(import.meta.dirname, "../client/public", foto.src.slice(1));
+        expect(fs.existsSync(caminho), `${foto.src} nao existe`).toBe(true);
+        expect(dimensoesWebp(fs.readFileSync(caminho)), `${arquivo} fora de 1024x640`).toEqual([
+          FOTO_CORPO.width,
+          FOTO_CORPO.height,
+        ]);
+        expect(capas.has(arquivo), `${arquivo} ja e capa de artigo`).toBe(false);
+        expect(vistas.get(arquivo), `${arquivo} repetida (${vistas.get(arquivo)} e ${slug})`).toBeUndefined();
+        vistas.set(arquivo, slug);
+        expect(creditos, `${arquivo} nao esta creditada`).toContain(arquivo);
+        expect(foto.alt.length, `${arquivo} sem alt descritivo`).toBeGreaterThan(20);
+      }
+    }
+    expect(total).toBeGreaterThanOrEqual(2);
+  });
+
+  it("foto no meio do texto sai no HTML do servidor com alt, dimensoes e lazy", () => {
+    const html = getSeoContentForPath("/blog/saude-metabolica-microbiota-intestinal")!;
+    const figuras = html.match(/<figure><img [^>]+><\/figure>/g) ?? [];
+    expect(figuras.length).toBe(2);
+    for (const f of figuras) {
+      expect(f).toMatch(/src="\/images\/blog\/saude-metabolica-microbiota-intestinal-[a-z]+\.webp"/);
+      expect(f).toMatch(/alt="[^"]{20,}"/);
+      expect(f).toContain('width="1024" height="640"');
+      expect(f).toContain('loading="lazy"');
+    }
+    expect(html).not.toContain("![");
+  });
+
+  it("bloco de foto so aceita arquivo do proprio /images/blog", async () => {
+    const { fotoDoBloco } = await import("@/lib/blogMeta");
+    expect(fotoDoBloco("![a](/images/blog/x-y.webp)")).toEqual({ alt: "a", src: "/images/blog/x-y.webp" });
+    expect(fotoDoBloco("![a](https://images.unsplash.com/photo-1.webp)")).toBeNull();
+    expect(fotoDoBloco('![a](/images/blog/x.webp" onerror="x)')).toBeNull();
+    expect(fotoDoBloco("texto ![a](/images/blog/x.webp)")).toBeNull();
   });
 
   it("toda imagem de banco esta creditada em docs/creditos-imagens-blog.md", async () => {
