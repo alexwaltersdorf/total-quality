@@ -1,0 +1,58 @@
+name: Search Console semanal
+
+# Coleta os dados do Search Console toda segunda-feira e grava no branch
+# `seo-dados` (nunca na main: push na main é deploy). A rotina semanal de
+# conteúdo lê `docs/seo-dados/ultimo.md` desse branch.
+#
+# Segredos necessários (Settings → Secrets and variables → Actions):
+#   GSC_SERVICE_ACCOUNT_JSON  JSON da conta de serviço com acesso de leitura
+#                             à propriedade no Search Console
+# Variável opcional:
+#   GSC_SITE_URL              padrão "sc-domain:totalquality.med.br"
+
+on:
+  schedule:
+    - cron: "7 8 * * 1" # segunda, 05:07 em Brasília
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gsc-semanal
+  cancel-in-progress: false
+
+jobs:
+  coleta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Consultar Search Console
+        env:
+          GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+          GSC_SITE_URL: ${{ vars.GSC_SITE_URL }}
+        run: node scripts/gsc-semanal.mjs --saida "$RUNNER_TEMP/seo-dados"
+
+      - name: Gravar no branch seo-dados
+        run: |
+          git config user.name "gsc-semanal[bot]"
+          git config user.email "gsc-semanal@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin seo-dados >/dev/null; then
+            git fetch --depth=1 origin seo-dados
+            git worktree add "$RUNNER_TEMP/wt" origin/seo-dados
+            git -C "$RUNNER_TEMP/wt" switch -c seo-dados
+          else
+            git worktree add --detach "$RUNNER_TEMP/wt"
+            git -C "$RUNNER_TEMP/wt" switch --orphan seo-dados
+          fi
+          mkdir -p "$RUNNER_TEMP/wt/docs/seo-dados"
+          cp "$RUNNER_TEMP"/seo-dados/* "$RUNNER_TEMP/wt/docs/seo-dados/"
+          cd "$RUNNER_TEMP/wt"
+          git add docs/seo-dados
+          git commit -m "Search Console: coleta de $(date -u +%F)" || echo "sem mudança"
+          git push origin seo-dados
