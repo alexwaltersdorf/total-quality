@@ -155,6 +155,9 @@ select.estado option{background:var(--papel);color:var(--tinta);font-weight:500}
 #tbLeads td.nome{font-weight:600;max-width:160px}
 #tbLeads td.fone{font-family:var(--dados);font-size:12.5px;white-space:nowrap;
   color:var(--tinta-fraca)}
+#tbLeads td.fone button.copiar-fone{margin-left:6px;padding:1px 7px;font-size:10.5px;
+  font-family:inherit;border-radius:6px;vertical-align:1px;line-height:1.5}
+#tbLeads td.fone button.copiar-fone.ok{border-color:var(--acento);color:var(--acento)}
 #tbLeads td.ex{max-width:190px}
 #tbLeads td.conv{max-width:175px}
 #tbLeads td.quando{font-family:var(--dados);font-size:12.5px;white-space:nowrap;
@@ -790,7 +793,9 @@ function pintaLeads() {
     return `<tr class="linha" data-f="${esc(r.tr)}" aria-expanded="${ab}" tabindex="0">
       <td class="abrir"><span class="caret" aria-hidden="true">▶</span></td>
       <td class="nome">${esc(r.n)}</td>
-      <td class="fone">${esc(r.t)}</td>
+      <td class="fone">${esc(r.t)}<button type="button" class="copiar-fone"
+        data-copia="${esc(r.t)}" aria-label="Copiar telefone ${esc(r.t)}"
+        title="Copiar telefone">Copiar</button></td>
       <td class="ex">${resumoExame(r.e)}<span class="fam">${esc(r.f)}</span></td>
       <td class="est">${seletor(r)}</td>
       <td class="conv"><span class="sel ${CLSC[r.c] || 'c-par'}">${esc(r.c)}</span>${
@@ -836,7 +841,26 @@ function fio(ms) {
   return html + '</div>';
 }
 
+async function copiaTexto(txt) {
+  // navigator.clipboard so existe em pagina segura (https); o textarea cobre o resto.
+  try { await navigator.clipboard.writeText(txt); return true; } catch {}
+  const ta = document.createElement('textarea');
+  ta.value = txt; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  let ok = false; try { ok = document.execCommand('copy'); } catch {}
+  ta.remove(); return ok;
+}
+
 async function aoClicarLinha(e) {
+  // Copiar telefone: nao abre/fecha a linha.
+  const cf = e.target.closest('.copiar-fone');
+  if (cf) {
+    const ok = await copiaTexto(cf.dataset.copia);
+    cf.textContent = ok ? 'Copiado' : 'Falhou';
+    cf.classList.toggle('ok', ok);
+    setTimeout(() => { cf.textContent = 'Copiar'; cf.classList.remove('ok'); }, 1500);
+    return;
+  }
   const copiar = e.target.closest('.copiar');
   if (copiar) {
     const ms = CONVERSAS.get(copiar.dataset.f) || [];
