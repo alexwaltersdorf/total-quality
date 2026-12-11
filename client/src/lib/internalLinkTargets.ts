@@ -21,9 +21,11 @@ export const LINK_TARGETS: LinkTarget[] = [
   { terms: ["laboratório de análises clínicas em Caraguatatuba", "laboratório em Caraguatatuba", "exames laboratoriais", "exame laboratorial"], href: "/laboratorio-caraguatatuba" },
   { terms: ["exames de sangue", "exame de sangue"], href: "/exames/exames-de-sangue" },
   { terms: ["hemograma completo", "hemograma"], href: "/exames/hemograma" },
+  { terms: ["sexagem fetal"], href: "/exames/sexagem-fetal" },
   { terms: ["tomografia computadorizada", "tomografia"], href: "/exames/tomografia-computadorizada" },
   { terms: ["ultrassonografia"], href: "/exames/ultrassonografia" },
-  { terms: ["mamografia digital", "mamografia"], href: "/exames/mamografia" },
+  // Sem alvo para "mamografia" desde 31/10/2026: a clinica nao realiza no
+  // momento, e a palavra no artigo nao pode virar link de servico.
   { terms: ["raio-x"], href: "/exames/raio-x" },
   { terms: ["eletrocardiograma"], href: "/exames/eletrocardiograma" },
   // So expressoes compostas: "mapa" sozinho casaria com "mapa do site".

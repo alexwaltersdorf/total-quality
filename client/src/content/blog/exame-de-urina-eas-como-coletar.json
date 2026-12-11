@@ -2,9 +2,9 @@
   "id": "24",
   "slug": "exame-de-urina-eas-como-coletar",
   "title": "Exame de Urina (EAS): O Que É e Como Coletar Corretamente",
-  "metaTitle": "Exame de Urina EAS: O Que É e Como Coletar | Total Quality",
+  "metaTitle": "Exame de Urina EAS: Passo a Passo da Coleta e 5 Erros",
   "subtitle": "O que o EAS avalia, se precisa de jejum e o passo a passo da coleta para reduzir a chance de repetir o exame",
-  "excerpt": "O EAS (urina tipo 1) é o exame de urina de rotina: não precisa de jejum, mas exige coleta certa. Veja o que avalia e como coletar para evitar repetições.",
+  "excerpt": "Passo a passo da coleta do EAS (urina tipo 1), os 5 erros que fazem repetir o exame, se precisa de jejum e a diferença para a urocultura em tabela.",
   "category": "Exames Laboratoriais",
   "author": "Equipe Total Quality",
   "authorRole": "Total Quality Medicina Diagnóstica",
@@ -18,9 +18,9 @@
     "preparo de exame",
     "urocultura"
   ],
-  "dateModified": "2026-10-22",
+  "dateModified": "2026-11-16",
   "examName": "exame de urina (EAS)",
-  "examType": "exames-de-sangue",
+  "examType": "laboratorio",
   "content": [
     "O **EAS** (Elementos Anormais e Sedimentos), também chamado de urina tipo 1, é o exame de urina de rotina; serve para triar sinais de infecção urinária, alterações nos rins e pistas metabólicas, como glicose na urina. Não precisa de jejum, mas depende de uma coleta bem feita.",
     "Ele aparece em boa parte dos pedidos de rotina, inclusive no [check-up médico](/blog/check-up-medico-quais-exames-fazer). É também um exame em que a coleta pesa no resultado: alguns cuidados simples em casa evitam os motivos mais comuns de repetição.",
@@ -35,12 +35,13 @@
     "Não. O EAS não exige jejum, e você pode beber água normalmente, sem exagerar na quantidade logo antes da coleta para a amostra não ficar diluída. O que faz diferença é a amostra: de preferência a primeira urina da manhã, com o jato médio e frasco estéril.",
     "Se o pedido tiver exames de sangue junto, siga o jejum indicado para eles. Para entender por que o preparo muda de um exame para outro, veja [como a alimentação influencia os exames laboratoriais](/blog/alimentacao-e-exames-laboratoriais).",
     "## Exame de urina EAS: como coletar",
+    "Antes de coletar, peça as instruções do laboratório que receberá a amostra. As orientações abaixo são gerais; recipiente, prazo de entrega e conservação devem seguir o protocolo informado pela equipe.",
     "### A amostra certa é a primeira urina da manhã",
-    "A urina que ficou na bexiga durante a noite está mais concentrada, e isso torna visível o que uma amostra diluída esconde. Se não for possível, vale uma amostra com pelo menos 2 horas de retenção.",
+    "A urina que ficou na bexiga durante a noite está mais concentrada, e isso torna visível o que uma amostra diluída esconde. Se não for possível, confirme com o laboratório o intervalo de retenção adequado ao exame e ao protocolo de coleta.",
     "### O passo a passo",
     "- Lave bem as mãos\n- Faça a higiene da região genital com água e sabonete, e seque\n- Despreze o **primeiro jato** no vaso sanitário\n- Colete o **jato do meio** direto no frasco, sem tocar a borda interna\n- Despreze o jato final\n- Feche o frasco, identifique com nome e horário e leve ao laboratório",
     "### O prazo entre coletar e entregar",
-    "A amostra deve chegar ao laboratório em até 2 horas em temperatura ambiente. Se o intervalo for maior, mantenha refrigerada — nunca no congelador.",
+    "A amostra deve chegar ao laboratório em até 2 horas em temperatura ambiente. Se não conseguir entregar nesse intervalo, confirme com o laboratório o prazo de aceitação e as condições de refrigeração antes de coletar; não congele a amostra.",
     "Urina parada em temperatura ambiente multiplica bactérias e muda o resultado. Um erro frequente de quem mora longe do Centro é coletar às 6h e entregar às 11h.",
     "## Cinco erros que fazem repetir o exame",
     "- Coletar o primeiro jato, que carrega células e bactérias da própria uretra\n- Usar frasco de casa, não estéril, ou reaproveitado\n- Coletar durante a menstruação sem avisar o laboratório\n- Deixar a amostra horas no carro ou na bolsa\n- Encher o frasco até a borda — o volume indicado é suficiente",
@@ -54,7 +55,7 @@
     "Nesse caso a regra muda: descarta-se a primeira urina da manhã, anota-se o horário e colhe-se tudo até a primeira urina do dia seguinte, inclusive. O frasco fica refrigerado durante o período.",
     "## Onde fazer exame de urina em Caraguatatuba",
     "O EAS é feito no laboratório de análises clínicas da Total Quality, na Rua Padre Anchieta, 1010, no Centro. Para exames laboratoriais a coleta é sem agendamento, por ordem de chegada, de segunda a sexta, das 7h30 às 18h: basta chegar com o pedido médico e um documento com foto. Se o pedido trouxer também [exames de sangue](/exames/exames-de-sangue), a coleta é feita no mesmo atendimento.",
-    "O frasco estéril é fornecido pelo laboratório. Se você mora em um bairro distante do Centro — Perequê-Mirim, Travessão, Porto Novo, Morro do Algodão — vale pedir o frasco antes, para coletar a primeira urina da manhã em casa e não perder a amostra no caminho. Dúvidas pelo WhatsApp (12) 3887-3535.",
+    "O frasco estéril é fornecido pelo laboratório. Se você mora em um bairro distante do Centro — Perequê-Mirim, Travessão, Porto Novo, Morro do Algodão — vale pedir o frasco antes, para coletar a primeira urina da manhã em casa e não perder a amostra no caminho. Dúvidas pelo WhatsApp (12) 99774-3535.",
     "## Perguntas frequentes",
     "### O que é o exame EAS?",
     "EAS é o exame de urina de rotina, sigla de Elementos Anormais e Sedimentos; também aparece como urina tipo 1, urina rotina ou parcial de urina. Ele avalia o aspecto, a química e o sedimento da urina.",
@@ -67,9 +68,14 @@
     "### Quanto tempo a urina pode ficar guardada?",
     "Até 2 horas em temperatura ambiente. Acima disso, mantenha refrigerada e leve o quanto antes. Congelar invalida a amostra.",
     "### Leucócitos na urina significa infecção?",
-    "Não necessariamente. Leucócitos aumentados são um sinal que pede interpretação junto com o restante do exame, os sintomas e, quando indicado, a urocultura. Quem conclui é o médico."
+    "Não necessariamente. Leucócitos aumentados são um sinal que pede interpretação junto com o restante do exame, os sintomas e, quando indicado, a urocultura. Quem conclui é o médico.",
+    "### Onde fazer exame de urina em Caraguatatuba?",
+    "Na Total Quality Medicina Diagnóstica, na Rua Padre Anchieta, 1010 – Centro, Caraguatatuba-SP. A coleta é sem agendamento, por ordem de chegada, ou com hora marcada pelo WhatsApp, de segunda a sexta, das 7h30 às 18h. Leve o pedido médico e um documento com foto. Dúvidas de preparo pelo WhatsApp (12) 99774-3535.",
+    "## Referências",
+    "- [Urinalysis](https://medlineplus.gov/ency/article/003579.htm) — MedlinePlus (NIH)\n- [Clean catch urine sample](https://medlineplus.gov/ency/article/007487.htm) — MedlinePlus (NIH)\n- [Urine culture](https://medlineplus.gov/ency/article/003751.htm) — MedlinePlus (NIH)\n- [24-hour urine protein](https://medlineplus.gov/ency/article/003425.htm) — MedlinePlus (NIH)"
   ],
   "examPages": [
-    "/exames/exames-de-sangue"
-  ]
+    "/laboratorio-caraguatatuba"
+  ],
+  "lastReviewed": "2026-10-22"
 }

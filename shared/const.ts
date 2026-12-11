@@ -72,25 +72,63 @@ export const CONVENIOS_TEXTO = "Cartão de Todos, Solumedi e Leader";
  */
 export const CHECKUP_TITLE = "Check-up Completo em Caraguatatuba | Total Quality";
 export const CHECKUP_DESCRIPTION = "Check-up em Caraguatatuba com planos Básico, Select e Premium: exames de sangue, cardiológicos e de imagem por faixa etária. Dúvidas pelo WhatsApp.";
+/** H1 de /checkup, igual no servidor e no React (era o do pre-render). */
+export const CHECKUP_H1 = "Check-up Preventivo em Caraguatatuba";
+
+/*
+ * /bioimpedancia — fonte unica (SEO nov/2026, Fase 1). O servidor dizia uma
+ * description e o React reescrevia outra depois de montar. Ficou a que o
+ * Google indexava.
+ */
+export const BIOIMPEDANCIA_TITLE = "Bioimpedância em Caraguatatuba | Total Quality";
+export const BIOIMPEDANCIA_H1 = "Bioimpedância em Caraguatatuba";
+/*
+ * /blog — fonte unica (SEO nov/2026, Fase 7): o servidor dizia um title e uma
+ * description (115 caracteres) e o React trocava por outros (title de 75,
+ * description de 196) depois de montar.
+ */
+export const BLOG_TITLE = "Blog Total Quality | Artigos sobre Saúde e Diagnóstico";
+export const BLOG_DESCRIPTION = "Blog da Total Quality em Caraguatatuba: artigos sobre exames laboratoriais e de imagem, preparo, check-up e saúde preventiva, com revisão médica.";
+/*
+ * /cartao — description de uma fonte so (auditoria externa de 06/12/2026): a
+ * anterior tinha 109 caracteres (fora de 120–160) e citava "preços". Servidor
+ * (routes-metadata.ts) e React (CartaoPage.tsx) leem esta constante.
+ */
+export const CARTAO_DESCRIPTION =
+  "Cartão Total Quality Care em Caraguatatuba: planos com teleconsultas, descontos em exames e cashback em PIX pelo aplicativo Total Quality Health.";
+export const BIOIMPEDANCIA_DESCRIPTION = "Bioimpedância em Caraguatatuba - SP: análise da composição corporal (gordura, músculo e água) na Total Quality. Tire dúvidas e agende pelo WhatsApp.";
 
 /**
  * Link de WhatsApp da clinica — formato unico do site (system prompt do blog,
- * 21/10/2026, regra 3): api.whatsapp.com com o telefone fixo (12) 3887-3535.
- * Nunca wa.me nem o celular antigo. O evento de conversao nao depende do
+ * 21/10/2026, regra 3): api.whatsapp.com com o celular (12) 99774-3535 desde 03/12/2026
+ * (o fixo (12) 3887-3535 foi bloqueado no WhatsApp; continua só para ligações).
+ * Nunca wa.me. O evento de conversao nao depende do
  * formato do link (vem do dataLayer, whatsapp_click), entao trocar aqui nao
  * mexe no rastreamento.
  */
-export const WHATSAPP_PHONE = "551238873535";
+export const WHATSAPP_PHONE = "5512997743535";
 export function whatsappUrl(text?: string): string {
   const base = `https://api.whatsapp.com/send?phone=${WHATSAPP_PHONE}`;
   return text ? `${base}&text=${encodeURIComponent(text)}` : base;
 }
 
-/**
- * Blog externo da clinica (gerado pela Airticles, CNAME no subdominio). Antes
- * de 22/10/2026 nenhuma pagina do site linkava para ele, e ele ficava orfao.
- * Temas dos dois blogs nao se repetem — lista em CLAUDE.md do repositorio de
- * SEO e no relatorio docs/seo-blog-2026-10-22.md.
+/** /especialidades — indice das consultas (SEO nov/2026, Fase 3). */
+export const ESPECIALIDADES_TITLE = "Especialidades Médicas em Caraguatatuba | Total Quality";
+export const ESPECIALIDADES_H1 = "Especialidades em Caraguatatuba";
+export const ESPECIALIDADES_DESCRIPTION =
+  "Especialidades da Total Quality em Caraguatatuba: cardiologista, endocrinologista, gastroenterologista, pediatra e medicina do trabalho. Agende pelo WhatsApp.";
+
+/*
+ * /sobre e /contato — paginas reais desde a Fase 2 de SEO (nov/2026). Antes
+ * eram 301 para as ancoras /#sobre e /#contato da home. Fonte unica do title,
+ * da description e do H1 (servidor e React).
  */
-export const BLOG_EXTERNO_URL = "https://blog.totalquality.med.br/";
-export const BLOG_EXTERNO_TEXTO = "Mais artigos de saúde no blog da Total Quality";
+export const SOBRE_TITLE = "Sobre a Total Quality | Caraguatatuba desde 2003";
+export const SOBRE_H1 = "Sobre a Total Quality em Caraguatatuba";
+export const SOBRE_DESCRIPTION =
+  "Total Quality Medicina Diagnóstica, desde 2003 no Centro de Caraguatatuba: análises clínicas e diagnóstico por imagem no mesmo endereço.";
+export const CONTATO_TITLE = "Contato | Total Quality em Caraguatatuba";
+export const CONTATO_H1 = "Contato da Total Quality em Caraguatatuba";
+export const CONTATO_DESCRIPTION =
+  // 159 caracteres (auditoria de 06/12/2026): com o WhatsApp novo passou de 160.
+  "Total Quality na Rua Padre Anchieta, 1010, Centro, Caraguatatuba - SP. Telefone (12) 3887-3535 e WhatsApp (12) 99774-3535, de segunda a sexta, das 7h30 às 18h.";

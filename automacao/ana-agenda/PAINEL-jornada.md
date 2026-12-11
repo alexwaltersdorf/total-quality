@@ -120,26 +120,26 @@ Para **voltar a pedir senha na leitura**: apagar a linha `jornada_token` de
 `ana_config` faz a leitura cair na senha (401); ou restaurar a versao 10 da
 funcao e o `painel/<token>.html` anterior (commit `ddb5e02`).
 
-> **Migracao (06/12/2026):** em 29/11 o Supabase foi para a VPS da Hostinger. A pagina
-> deixou de chamar as Edge Functions do projeto antigo (`ajwhrmjzvfdjwsqynbzt`, parado
-> em 29/11) e passou a chamar o **n8n da clinica**, que le o banco novo:
+> **Onde cada coisa mora hoje** (o Supabase saiu da nuvem e roda self-hosted na VPS
+> desde 29/11/2026):
 >
-> ```
-> GET https://n8n-edqm.srv1554023.hstgr.cloud/webhook/painel-jornada
->     ?modo=jornada&k=<token>[&refresh=1]     numeros agregados (ana_jornada_cache)
->     ?modo=lista&k=<token>                   pacientes, sem as mensagens
->     ?modo=conversa&fone=55...&k=<token>     conversa de um contato
-> ```
+> | Parte da pagina | Endereco | Acesso |
+> |---|---|---|
+> | Numeros agregados (funil, tempos, follow-up) | Edge Function `jornada` no Supabase da VPS: `supabase.srv1554023.hstgr.cloud/functions/v1/jornada?k=<token>` | token do link |
+> | Pacientes e conversas (leitura) | webhook do n8n: `n8n-edqm.srv1554023.hstgr.cloud/webhook/painel-jornada?modo=lista\|conversa&k=<token>` | token do link, **sem senha** |
+> | Gravar status | Edge Function `historico` no Supabase da VPS, `POST ?modo=status` | **senha** da recepcao |
 >
-> Workflow **PAINEL — API da jornada (banco novo)** (`88wAoFlfaEkB0rm3`). O token e o
-> de `ana_config.jornada_token`; sem ele, 404. O CORS aceita so `totalquality.med.br`.
-> O cache `ana_jornada_cache` continua sendo recalculado todo dia as 00:03 pelo
-> pg_cron do banco novo.
+> A leitura sem senha saiu do workflow **PAINEL — API da jornada (banco novo)** do n8n
+> (`88wAoFlfaEkB0rm3`), que le o mesmo banco novo. Sem o token certo ele devolve 404.
+> O CORS aceita so `totalquality.med.br`. O workflow tambem sabe responder
+> `modo=jornada` (mesmo JSON da funcao), que a pagina nao usa hoje.
 >
-> **Gravar status ficou desligado**: o endereco novo so le. As Edge Functions
-> `jornada` e `historico` do projeto antigo nao sao mais usadas por esta pagina e
-> podem ser removidas junto com o projeto antigo. Para religar a gravacao de status
-> falta um endpoint de escrita no n8n com a senha da recepcao.
+> A Edge Function `historico` da **VPS** continua exigindo senha tambem para leitura
+> (so a pagina deixou de chamar a leitura por la). A versao com leitura por token
+> esta em `edge-historico.ts` e foi publicada so no projeto **antigo** do Supabase
+> (v11), que nao e mais usado: para a VPS ter o mesmo comportamento e preciso
+> publicar essa versao la tambem. Quando isso acontecer, a pagina pode voltar a
+> chamar um unico endereco e o workflow do n8n pode ser desligado.
 
 ### Trocar a senha da escrita
 

@@ -23,6 +23,12 @@ export const EXAM_BLOG_LINKS: Record<string, string[]> = {
     "exames-diagnostico-diabetes",
     "alimentacao-e-exames-laboratoriais",
     "coleta-domiciliar-exames-caraguatatuba",
+    // Auditoria de indexacao (23/10/2026): artigos publicados sem nenhuma
+    // impressao no Search Console e com 1 ou 2 links internos.
+    "exame-de-urina-eas-como-coletar",
+    "resultado-de-exames-online-seguranca",
+    "como-escolher-laboratorio-analises-clinicas",
+    "tirzepatida-exames-e-falsificacao",
   ],
   hemograma: [
     "hemograma-completo-o-que-avalia",
@@ -51,8 +57,8 @@ export const EXAM_BLOG_LINKS: Record<string, string[]> = {
     "ultrassom-transvaginal-preparo",
     "diferenca-ultrassom-comum-doppler",
     "mamografia-ultrassom-mamas-diferencas",
+    "ultrassom-de-tireoide",
   ],
-  mamografia: ["mamografia-ultrassom-mamas-diferencas"],
   mapa: [
     "exames-diagnostico-hipertensao",
     "mapa-ou-holter-diferenca",
@@ -63,6 +69,10 @@ export const EXAM_BLOG_LINKS: Record<string, string[]> = {
     "exames-diagnostico-infarto",
     "check-up-cardiologico-prevencao-infarto",
   ],
+  // Especialidades (/especialidades/:slug, 24/10/2026)
+  endocrinologista: ["siglas-exames-laboratoriais", "exame-tsh-t4-livre-tireoide", "hemoglobina-glicada-exame"],
+  gastroenterologista: ["ultrassom-abdome-total-preparo", "siglas-exames-laboratoriais"],
+  "medicina-do-trabalho": ["aso-exames-ocupacionais", "exame-toxicologico-clt-motorista", "exame-toxicologico-cnh"],
   eletrocardiograma: [
     "eletrocardiograma-o-que-e-como-e-feito",
     "check-up-cardiologico-prevencao-infarto",

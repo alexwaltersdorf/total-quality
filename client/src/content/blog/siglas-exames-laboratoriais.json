@@ -22,7 +22,7 @@
  ],
  "draft": false,
  "reviewStatus": "aprovado",
- "dateModified": "2026-10-22",
+ "dateModified": "2026-11-16",
  "examName": "exames laboratoriais",
  "examType": "exames-de-sangue",
  "examPages": [
@@ -38,6 +38,9 @@
  "content": [
   "As **siglas de exames laboratoriais** são abreviações que o médico usa para pedir, em poucas letras, cada análise de sangue ou de urina. HMG é o hemograma, TGO e TGP avaliam o fígado, TSH e T4L avaliam a tireoide, HbA1c é a hemoglobina glicada e EAS é o exame de urina tipo 1. Cada sigla corresponde a um exame diferente, com finalidade e preparo próprios.",
   "Abaixo, as siglas mais comuns do pedido de exame de sangue e de urina, organizadas por grupo, com o nome completo e a finalidade de cada exame. Não há valores de referência aqui: eles dependem do método e vêm no laudo. Como o preparo varia, confirme o preparo do seu pedido antes da coleta.",
+  "## Consulta rápida: sigla e nome do exame",
+  "| Sigla ou abreviação | Nome do exame |\n| --- | --- |\n| GJ, Glic | Glicemia de jejum |\n| HMG | Hemograma completo |\n| HbA1c | Hemoglobina glicada |\n| TGO / AST | Aspartato aminotransferase |\n| TGP / ALT | Alanina aminotransferase |\n| EAS | [Urina tipo 1](/blog/exame-de-urina-eas-como-coletar) |",
+  "As abreviações podem variar entre serviços. Se o pedido estiver ilegível ou usar outra sigla, confirme com a equipe; não substitua um exame por suposição.",
   "## Por que o pedido de exame de sangue vem cheio de siglas",
   "As siglas economizam espaço num pedido com vários exames. Algumas vêm do português, como VHS e TGO; outras, do inglês, como TSH, PSA e HbA1c.",
   "Por isso, o mesmo exame pode aparecer com nomes diferentes: TGO e AST são a mesma enzima, assim como TGP e ALT. Se a letra do pedido estiver difícil de ler, não tente adivinhar: envie uma foto pelo WhatsApp e a equipe confere cada item e o preparo.",
@@ -87,14 +90,16 @@
   "| Sigla | O que avalia | Jejum |\n| --- | --- | --- |\n| HMG | Células do sangue | Em geral, não |\n| VHS, PCR | Inflamação | Em geral, não |\n| GJ, TOTG | Glicose | Sim |\n| HbA1c | Média da glicose | Em geral, não |\n| CT, HDL, LDL, TG | Gorduras do sangue | Depende do pedido |\n| TGO, TGP, GGT, FA | Fígado | Depende do pedido |\n| Ur, Cr, Na, K | Rins e minerais | Depende do pedido |\n| TSH, T4L | Tireoide | Confirme |\n| B12, ferritina, 25-OH vit. D | Vitaminas e ferro | Confirme |\n| PSA | Próstata | Confirme |\n| EAS, URC | Urina | Não; siga a orientação de coleta |",
   "## Como se preparar quando o pedido tem várias siglas",
   "Vários exames costumam sair de uma só punção, e o preparo do mais exigente vale para a coleta inteira: se um deles pede jejum, faça o jejum.",
-  "- **Água:** durante o jejum, água pura é permitida; sucos, café e refrigerante não, de acordo com o [MedlinePlus](https://medlineplus.gov/lab-tests/fasting-for-a-blood-test/)\n- **Durante o jejum:** evite também mascar chiclete, fumar e fazer exercício\n- **Remédios:** siga a orientação do seu médico e não suspenda nenhum por conta própria; informe na coleta o que você usa\n- **Documentos:** leve o pedido médico e um documento com foto\n- **Dúvidas:** se uma sigla estiver ilegível ou o preparo não estiver claro, confirme pelo WhatsApp (12) 3887-3535 antes de ir",
+  "- **Água:** durante o jejum, água pura é permitida; sucos, café e refrigerante não, de acordo com o [MedlinePlus](https://medlineplus.gov/lab-tests/fasting-for-a-blood-test/)\n- **Durante o jejum:** evite também mascar chiclete, fumar e fazer exercício\n- **Remédios:** siga a orientação do seu médico e não suspenda nenhum por conta própria; informe na coleta o que você usa\n- **Documentos:** leve o pedido médico e um documento com foto\n- **Dúvidas:** se uma sigla estiver ilegível ou o preparo não estiver claro, confirme pelo WhatsApp (12) 99774-3535 antes de ir",
   "Na Total Quality, a coleta de [exames de sangue](/exames/exames-de-sangue) e de urina é sem agendamento, por ordem de chegada. Para um panorama dos tipos de exame, veja também o [guia de exames de sangue](/blog/exames-de-sangue-guia-completo).",
   "### As siglas também aparecem no laudo",
   "O laudo repete as siglas do pedido e traz o intervalo de referência de cada resultado. Os valores de referência variam conforme o método e o laboratório. Consulte os valores impressos no seu laudo e leve o resultado ao seu médico. Um número fora do intervalo não significa, sozinho, que existe uma doença.",
   "[[cta]]",
   "## Conclusão",
   "As siglas do pedido médico identificam exames laboratoriais diferentes: o hemograma avalia as células do sangue, a glicemia e a HbA1c acompanham a glicose, o lipidograma avalia as gorduras, e TGO, TGP, ureia, creatinina, TSH e EAS olham para fígado, rins, tireoide e urina. Muitas vezes, esses exames são pedidos juntos, num check-up ou numa investigação, e o resultado deve ser sempre interpretado pelo médico, junto com a história clínica.",
-  "Se você tem pedido médico para exames laboratoriais, como hemograma, glicemia, colesterol ou exame de urina, a coleta é sem agendamento, por ordem de chegada, na Total Quality, de segunda a sexta, das 7h30 às 18h, na Rua Padre Anchieta, 1010 – Centro, Caraguatatuba-SP. Conheça a página de [exames de sangue e análises clínicas](/exames/exames-de-sangue). Dúvidas de preparo pelo WhatsApp (12) 3887-3535.",
+  "Se você tem pedido médico para exames laboratoriais, como hemograma, glicemia, colesterol ou exame de urina, a coleta é sem agendamento, por ordem de chegada, na Total Quality, de segunda a sexta, das 7h30 às 18h, na Rua Padre Anchieta, 1010 – Centro, Caraguatatuba-SP. Conheça a página de [exames de sangue e análises clínicas](/exames/exames-de-sangue). Dúvidas de preparo pelo WhatsApp (12) 99774-3535.",
+  "## Qual é a abreviação de glicemia?",
+  "GJ pode indicar glicemia de jejum, e Glic pode aparecer como abreviação de glicemia. Confirme o nome completo no pedido: glicemia de jejum, hemoglobina glicada e curva glicêmica são exames diferentes.",
   "## Perguntas frequentes",
   "### O que significa HMG no pedido médico?",
   "HMG é a abreviação de hemograma completo, o exame que avalia glóbulos vermelhos, glóbulos brancos e plaquetas. Ele costuma não exigir jejum quando feito sozinho. Saiba mais na página do [hemograma](/exames/hemograma).",
@@ -107,7 +112,9 @@
   "### Posso fazer todos os exames do pedido na mesma coleta?",
   "Na maioria das vezes, sim: vários exames de sangue saem da mesma punção. A exceção são testes com várias coletas, como a curva glicêmica. Se o pedido misturar exames com e sem jejum, faça o jejum.",
   "### Onde fazer exames laboratoriais em Caraguatatuba?",
-  "Na Total Quality, na Rua Padre Anchieta, 1010 – Centro, Caraguatatuba-SP. A coleta de exames de sangue e de urina é sem agendamento, por ordem de chegada, de segunda a sexta, das 7h30 às 18h. Leve o pedido médico e um documento com foto. Dúvidas sobre siglas e preparo pelo WhatsApp (12) 3887-3535."
+  "Na Total Quality, na Rua Padre Anchieta, 1010 – Centro, Caraguatatuba-SP. A coleta de exames de sangue e de urina é sem agendamento, por ordem de chegada, de segunda a sexta, das 7h30 às 18h. Leve o pedido médico e um documento com foto. Dúvidas sobre siglas e preparo pelo WhatsApp (12) 99774-3535.",
+  "## Referências",
+  "- [Complete Blood Count (CBC)](https://medlineplus.gov/lab-tests/complete-blood-count-cbc/) — MedlinePlus (NIH)\n- [Fasting for a Blood Test](https://medlineplus.gov/lab-tests/fasting-for-a-blood-test/) — MedlinePlus (NIH)\n- [Hemoglobin A1C (HbA1c) Test](https://medlineplus.gov/lab-tests/hemoglobin-a1c-hba1c-test/) — MedlinePlus (NIH)\n- [Cholesterol Levels](https://medlineplus.gov/lab-tests/cholesterol-levels/) — MedlinePlus (NIH)\n- [Liver Function Tests](https://medlineplus.gov/lab-tests/liver-function-tests/) — MedlinePlus (NIH)\n- [Câncer de próstata — versão para a população](https://www.gov.br/inca/pt-br/assuntos/cancer/tipos/prostata/versao-para-populacao) — Instituto Nacional de Câncer (INCA)\n- [Prostate-Specific Antigen (PSA) Test](https://medlineplus.gov/lab-tests/prostate-specific-antigen-psa-test/) — MedlinePlus (NIH)"
  ],
  "lastReviewed": "2026-10-22"
 }

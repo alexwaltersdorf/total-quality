@@ -1,6 +1,6 @@
 /**
  * Handler para gerar sitemap.xml dinâmico
- * Retorna todas as rotas com prioridades e frequência de atualização
+ * Retorna todas as rotas com <loc> e <lastmod>
  */
 
 import { getAllRoutes } from "./routes-metadata";
@@ -11,6 +11,10 @@ export function generateSitemap(): string {
   // Ordenar por prioridade decrescente
   routes.sort((a, b) => (b.priority || 0.5) - (a.priority || 0.5));
 
+  // Sem <changefreq> e <priority> desde 06/12/2026 (auditoria externa): o
+  // Google ignora os dois; o que ele usa e o <lastmod>, quando confiavel. A
+  // prioridade do dado continua so para ordenar as URLs.
+  //
   // lastmod so quando ha data real de alteracao (artigos do blog). Antes toda
   // URL saia com a data do dia em que o sitemap era gerado — o Google aprende
   // a ignorar um lastmod que muda sem a pagina mudar.
@@ -18,9 +22,7 @@ export function generateSitemap(): string {
     .map((route) => {
       return `  <url>
     <loc>${escapeXml(route.canonical)}</loc>
-${route.lastmod ? `    <lastmod>${route.lastmod}</lastmod>\n` : ""}    <changefreq>${route.changefreq || "monthly"}</changefreq>
-    <priority>${(route.priority || 0.5).toFixed(1)}</priority>
-  </url>`;
+${route.lastmod ? `    <lastmod>${route.lastmod}</lastmod>\n` : ""}  </url>`;
     })
     .join("\n");
 

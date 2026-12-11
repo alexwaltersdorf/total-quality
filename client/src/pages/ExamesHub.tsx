@@ -11,34 +11,80 @@ import Footer from "@/components/Footer";
 import WhatsAppFAB from "@/components/WhatsAppFAB";
 import { useCanonical, useMetaDescription } from "@/components/SEOHead";
 import { examesData, type ExamData } from "@/lib/examesData";
+import { especialidadesData, ESPECIALIDADES_BASE } from "@/lib/especialidadesData";
+import { HORARIO_ATENDIMENTO, linhasPreparo } from "@/lib/preparoExames";
 
+/*
+ * Introducao curta por categoria (auditoria externa de 06/12/2026): so fato
+ * que ja esta no "Resumo rapido" das paginas dos exames (lib/paginas/exames.ts).
+ * Sai o "coleta rapida" e o "24 horas" (era duracao do Holter/MAPA, mas lia
+ * como prazo).
+ */
 const CATEGORIES: Array<{ key: ExamData["category"]; label: string; blurb: string }> = [
   {
     key: "laboratorio",
     label: "Exames Laboratoriais",
-    blurb: "Análises clínicas com coleta rápida e resultados online em curto prazo para a maioria dos exames.",
+    blurb: `Coleta sem agendamento, por ordem de chegada, ${HORARIO_ATENDIMENTO}, e resultados online em curto prazo para a maioria dos exames.`,
   },
   {
     key: "imagem",
     label: "Diagnóstico por Imagem",
-    blurb: "Equipamentos modernos e laudos rápidos, sem precisar sair do Litoral Norte.",
+    blurb: "Tomografia, ultrassonografia e raio-X com hora marcada pelo WhatsApp; o preparo depende do exame e da região estudada.",
   },
   {
     key: "cardiologia",
     label: "Cardiologia",
-    blurb: "Avaliação completa do coração, do ECG ao monitoramento de 24 horas.",
+    blurb: "Eletrocardiograma, Holter e MAPA com hora marcada; nenhum dos três pede jejum.",
   },
   {
     key: "neurologia",
     label: "Neurologia",
-    blurb: "Exames neurológicos não invasivos com equipe especializada.",
+    blurb: "Eletroencefalograma com agendamento pelo WhatsApp; o preparo começa na véspera, com a lavagem dos cabelos.",
   },
   {
     key: "outros",
     label: "Medicina Ocupacional e Outros",
-    blurb: "Exames admissionais, periódicos, demissionais e ASO para empresas da região.",
+    blurb: "Exame admissional e ASO para empresas, exame toxicológico e espirometria, com agendamento ou horário confirmado pelo WhatsApp.",
   },
 ];
+
+/** "Preparo e jejum" — o mesmo resumo das paginas dos exames (lib/preparoExames.ts). */
+function TabelaPreparo() {
+  const linhas = linhasPreparo();
+  return (
+    <section id="preparo-e-jejum" className="mb-16">
+      <h2 className="heading-display text-3xl text-text mb-2">Preparo e jejum dos exames</h2>
+      <p className="text-text-light mb-8">
+        O mesmo resumo que aparece na página de cada exame. Atendimento {HORARIO_ATENDIMENTO}. Onde aparece “—”, a
+        orientação completa está na página do exame.
+      </p>
+      <div className="overflow-x-auto border border-border rounded-2xl">
+        <table className="w-full min-w-[48rem] text-left text-sm">
+          <thead className="bg-surface-light/50">
+            <tr>
+              <th scope="col" className="p-4 font-semibold text-text">Exame</th>
+              <th scope="col" className="p-4 font-semibold text-text">Jejum</th>
+              <th scope="col" className="p-4 font-semibold text-text">Preparo</th>
+              <th scope="col" className="p-4 font-semibold text-text">Agendamento</th>
+            </tr>
+          </thead>
+          <tbody>
+            {linhas.map((l) => (
+              <tr key={l.slug} className="border-t border-border align-top">
+                <th scope="row" className="p-4 font-semibold">
+                  <Link href={l.href} className="text-brand underline underline-offset-2">{l.exame}</Link>
+                </th>
+                <td className="p-4 text-text-light">{l.jejum ?? "—"}</td>
+                <td className="p-4 text-text-light">{l.preparo ?? "—"}</td>
+                <td className="p-4 text-text-light">{l.agendamento ?? "—"}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}
 
 function ExamCard({ exam }: { exam: ExamData }) {
   return (
@@ -58,7 +104,7 @@ function ExamCard({ exam }: { exam: ExamData }) {
 export default function ExamesHub() {
   useCanonical("https://totalquality.med.br/exames");
   useMetaDescription(
-    "Todos os exames da Total Quality em Caraguatatuba: exames laboratoriais, hemograma, ultrassom, tomografia, cardiológicos, ocupacionais e mais. Veja a lista completa."
+    "Exames da Total Quality em Caraguatatuba: laboratoriais, hemograma, ultrassom, tomografia, raio-X, cardiológicos, ocupacionais e mais. Veja a lista completa."
   );
 
   return (
@@ -94,6 +140,8 @@ export default function ExamesHub() {
             );
           })}
 
+          <TabelaPreparo />
+
           <section className="mb-8">
             <h2 className="heading-display text-3xl text-text mb-8">Também na Total Quality</h2>
             <div className="grid sm:grid-cols-2 gap-6 max-w-2xl">
@@ -103,8 +151,26 @@ export default function ExamesHub() {
               </Link>
               <Link href="/checkup" className="group block border border-border rounded-2xl p-6 hover:border-brand transition-colors duration-300">
                 <h3 className="heading-display text-2xl text-text group-hover:text-brand transition-colors duration-300 mb-3">Check-up Preventivo</h3>
-                <p className="text-text-light text-sm">Pacotes completos de exames por faixa etária.</p>
+                <p className="text-text-light text-sm">Planos Básico, Select e Premium, com os exames feitos em um único dia.</p>
               </Link>
+            </div>
+          </section>
+
+          {/* Especialidades (SEO nov/2026, Fase 3): consultas e medicina do trabalho. */}
+          <section className="mt-16 mb-8">
+            <h2 className="heading-display text-3xl text-text mb-2">Consultas e medicina do trabalho</h2>
+            <p className="text-text-light mb-8">
+              Consultas com especialistas, com hora marcada, no mesmo endereço dos exames.{" "}
+              <Link href={ESPECIALIDADES_BASE} className="text-brand underline underline-offset-2">Ver todas as especialidades</Link>
+            </p>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {especialidadesData.map((e) => (
+                <Link key={e.slug} href={`${ESPECIALIDADES_BASE}/${e.slug}`} className="group block border border-border rounded-2xl p-6 hover:border-brand transition-colors duration-300">
+                  <span className="text-xs font-semibold uppercase tracking-[0.15em] text-brand">{e.subtitle}</span>
+                  <h3 className="heading-display text-2xl text-text group-hover:text-brand transition-colors duration-300 mt-2 mb-3">{e.shortTitle}</h3>
+                  <p className="text-text-light leading-relaxed text-sm">{e.description}</p>
+                </Link>
+              ))}
             </div>
           </section>
         </div>

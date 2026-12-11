@@ -20,7 +20,7 @@ export const CONVENIOS = [
 export const CONVENIOS_FAQS: { q: string; a: string }[] = [
   {
     q: "Quais convênios a Total Quality atende?",
-    a: "Atendemos Cartão de Todos, Solumedi e Leader. Fora desses, o atendimento é particular, com tabela própria. Confirme condições e valores pelo WhatsApp (12) 3887-3535 antes de vir.",
+    a: "Atendemos Cartão de Todos, Solumedi e Leader. Fora desses, o atendimento é particular, com tabela própria. Confirme condições e valores pelo WhatsApp (12) 99774-3535 antes de vir.",
   },
   {
     q: "O que preciso levar para usar o convênio?",
@@ -28,11 +28,11 @@ export const CONVENIOS_FAQS: { q: string; a: string }[] = [
   },
   {
     q: "Preciso de liberação prévia?",
-    a: "Alguns exames de maior complexidade, como tomografia e mamografia, podem exigir procedimento próprio de liberação do convênio. A equipe orienta sobre o seu caso ao marcar o exame pelo WhatsApp.",
+    a: "Alguns exames de maior complexidade, como a tomografia, podem exigir procedimento próprio de liberação do convênio. A equipe orienta sobre o seu caso ao marcar o exame pelo WhatsApp.",
   },
   {
     q: "Meu convênio não está na lista. Posso fazer os exames?",
-    a: "Pode. O atendimento particular cobre a mesma lista de mais de 3.000 exames laboratoriais e de imagem, com tabela própria. Os valores são informados pelo WhatsApp (12) 3887-3535.",
+    a: "Pode. O atendimento particular cobre a mesma lista de mais de 3.000 exames laboratoriais e de imagem, com tabela própria. Os valores são informados pelo WhatsApp (12) 99774-3535.",
   },
   {
     q: "Quais formas de pagamento são aceitas no particular?",

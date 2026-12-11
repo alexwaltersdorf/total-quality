@@ -18,8 +18,15 @@ import { describe, expect, it } from "vitest";
 import blogIndex from "../client/src/content/blog/index.json";
 import {
   blogDateIso,
+  blogModifiedIso,
+  blogPostingLd,
   CTA_MARKER,
+  CTA_FRACAO_MAX,
+  conteudoComCta,
+  rotuloPaginaExame,
+  stripInlineMarkdown,
   extractFaqs,
+  extractReferences,
   isPublished,
   type BlogPost,
   type BlogPostMeta,
@@ -33,6 +40,7 @@ import {
 } from "./_core/routes-metadata";
 import { generateSitemap } from "./_core/sitemap-handler";
 import { getLegacyRedirect } from "./_core/legacy-redirects";
+import { ehHostDoBlogAntigo, POSTS_MIGRADOS, resolverBlogSubdominio } from "./_core/blog-subdominio";
 
 const DIR = nodePath.resolve(import.meta.dirname, "../client/src/content/blog");
 const index = blogIndex as BlogPostMeta[];
@@ -175,7 +183,7 @@ describe("GUARD-RAIL: artigos de exame laboratorial (out/2026)", () => {
     [/R\$|\bpre[çc]o\b|promo[çc][ãa]o|desconto/i, "preco ou promocao"],
     [/s[áa]bado|domingo/i, "horario fora de seg-sex"],
     [/\bCRM\b/, "sigla do conselho"],
-    [/wa\.me|99774|\(12\) (?!3887-3535)\d/i, "telefone fora do oficial"],
+    [/wa\.me|\(12\) (?!3887-3535|99774-3535)\d/i, "telefone fora do oficial"],
     [/resson[âa]ncia|ecocardiograma|ergom[ée]trico/i, "servico nao prestado"],
     // \b obrigatorio: sem ele "Amil" casa dentro de "familiar".
     [/\b(Unimed|Bradesco|SulAm[ée]rica|Amil|Porto Seguro|NotreDame|Hapvida|Cassi|Geap|Postal Sa[úu]de|Economus|Funasa)\b/i, "convenio nao atendido"],
@@ -308,8 +316,15 @@ describe("GUARD-RAIL: sitemap e meta tags dos artigos (out/2026)", () => {
   it("lastmod so com data real; nunca a data do dia para todas as URLs", () => {
     const xml = generateSitemap();
     const lastmods = Array.from(xml.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)).map((m) => m[1]);
-    expect(lastmods.length).toBe(publicados.length);
+    // 15/11/2026 (SEO nov/2026, Fase 6, plano aprovado em 14/11): TODA URL do
+    // sitemap tem lastmod — artigos pelo dateModified, paginas do modelo pelo
+    // atualizadoEm, indices pela pagina mais recente que listam e as demais
+    // por um mapa datado (routes-metadata.ts). Antes so os artigos tinham.
+    expect(lastmods.length).toBe((xml.match(/<loc>/g) ?? []).length);
     for (const l of lastmods) expect(l).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    // Data real, nao "hoje" em todas: os artigos guardam a data de cada um.
+    expect(new Set(lastmods).size).toBeGreaterThan(3);
+    for (const p of publicados) expect(xml).toContain(`/blog/${p.slug}</loc>\n    <lastmod>${blogModifiedIso(p)}</lastmod>`);
   });
 
   it("artigo sai com og:type article", () => {
@@ -394,7 +409,7 @@ describe("GUARD-RAIL: menu e botão de resultados (out/2026)", () => {
     "utf-8"
   );
   it("Resultados abre o portal de laudos, não o próprio site", () => {
-    expect(navbar).toContain('RESULTADOS_URL = "https://app.totalquality.med.br/"');
+    expect(navbar).toContain('RESULTADOS_URL = "https://unipacslaudos.avantix.com.br/"');
     expect(navbar).not.toMatch(/window\.open\("https:\/\/totalquality\.med\.br"/);
   });
   it("menu na ordem decidida pelo Alex: Início, Sobre, Contato, Nossos Exames, Blog, Resultados, Agendar", () => {
@@ -422,7 +437,12 @@ describe("GUARD-RAIL: autoria e revisao visiveis (system prompt do blog, out/202
 
   it.each(publicados.map((p) => p.slug))("%s mostra revisao, data e identificacao", (slug) => {
     const html = getSeoContentForPath(`/blog/${slug}`)!;
-    expect(html).toContain("Revisado por Alex Waltersdorf, Responsável Técnico · Atualizado em");
+    // 15/11/2026 (SEO nov/2026, Fase 4 — briefing aprovado pelo Alex em
+    // 14/11): a linha passa a "Revisado por Dr. Alex Waltersdorf - 267.339",
+    // o mesmo formato das paginas de servico, e as datas vao em <time>.
+    // Antes: "Revisado por Alex Waltersdorf, Responsável Técnico · Atualizado em".
+    expect(html).toContain("<p>Revisado por Dr. Alex Waltersdorf - 267.339</p>");
+    expect(html).toMatch(/Publicado em <time datetime="\d{4}-\d{2}-\d{2}">\d{2}\/\d{2}\/\d{4}<\/time>/);
     // Modelo de fechamento do Alex (22/10/2026): identificacao em tres linhas.
     expect(html).toContain(
       "Total Quality Medicina Diagnóstica — Registro 970616<br>Responsável Técnico: Alex Waltersdorf - 267.339<br>Rua Padre Anchieta, 1010 – Centro – Caraguatatuba-SP · (12) 3887-3535"
@@ -460,14 +480,16 @@ describe("GUARD-RAIL: do artigo para o exame (system prompt do blog, fase 3)", (
     const html = getSeoContentForPath(`/blog/${slug}`)!;
     expect(html.match(/<aside>/g)?.length ?? 0, "quadro no meio e no fim").toBeGreaterThanOrEqual(2);
     for (const href of post.examPages!) expect(html).toContain(`<a href="${href}">`);
-    expect(html).toContain("https://api.whatsapp.com/send?phone=551238873535&amp;text=Ol%C3%A1!%20Vim%20pelo%20blog");
+    expect(html).toContain("https://api.whatsapp.com/send?phone=5512997743535&amp;text=Ol%C3%A1!%20Vim%20pelo%20blog");
   });
 });
 
 describe("GUARD-RAIL: um formato de link de WhatsApp (system prompt do blog, regra 3)", () => {
-  // Contato unico: api.whatsapp.com com o fixo (12) 3887-3535, montado por
-  // whatsappUrl() em shared/const.ts. Nunca wa.me nem o celular antigo.
-  it("nenhum codigo do site monta link wa.me ou usa o celular antigo", () => {
+  // Contato unico: api.whatsapp.com com o celular (12) 99774-3535 montado por
+  // whatsappUrl() em shared/const.ts. Desde 03/12/2026 o fixo (12) 3887-3535 foi
+  // bloqueado no WhatsApp (decisão do Alex): ele segue só para ligações (tel:) e
+  // não pode voltar a aparecer em link de WhatsApp. Nunca wa.me.
+  it("nenhum codigo do site monta link wa.me ou WhatsApp no fixo bloqueado", () => {
     const raiz = nodePath.resolve(import.meta.dirname, "..");
     const dirs = ["client/src", "server/_core", "shared", "client/index.html"];
     const arquivos: string[] = [];
@@ -483,7 +505,7 @@ describe("GUARD-RAIL: um formato de link de WhatsApp (system prompt do blog, reg
       const achados: string[] = [];
       // utmTracker le "wa.me" no REFERRER de quem chega, nao monta link.
       if (/wa\.me\//.test(texto) && !f.endsWith("utmTracker.ts")) achados.push(`${f}: wa.me`);
-      if (/99774/.test(texto)) achados.push(`${f}: celular antigo`);
+      if (/phone=551238873535|WHATSAPP_PHONE = "551238873535"/.test(texto)) achados.push(`${f}: WhatsApp no fixo bloqueado`);
       return achados;
     });
     expect(ofensores).toEqual([]);
@@ -504,10 +526,82 @@ describe("GUARD-RAIL: uma URL por intencao — titulo do artigo (system prompt d
   });
 });
 
-describe("GUARD-RAIL: blog externo nao fica orfao (system prompt do blog, fase 6)", () => {
-  it("o indice /blog linka o blog externo da clinica", () => {
-    const html = getSeoContentForPath("/blog")!;
-    expect(html).toContain('href="https://blog.totalquality.med.br/"');
+describe("GUARD-RAIL: um blog so, o /blog (decisao do Alex, 27/10/2026)", () => {
+  // Ate 27/10/2026 o /blog linkava o blog hospedado da Airticles para ele nao
+  // ficar orfao. O Alex decidiu unificar no /blog: o subdominio vira 301 e o
+  // site deixa de mandar visita e autoridade para ele.
+  const BLOG_ANTIGO = /blog\.totalquality\.med\.br/;
+
+  it("nenhuma pagina do site linka o blog antigo", () => {
+    const paginas = ["/", "/blog", ...index.filter((p) => !p.draft).map((p) => `/blog/${p.slug}`)];
+    const ofensores = paginas.filter((pagina) => BLOG_ANTIGO.test(getSeoContentForPath(pagina) ?? ""));
+    expect(ofensores).toEqual([]);
+  });
+
+  it("nem o codigo do client linka o blog antigo", () => {
+    const raiz = nodePath.resolve(process.cwd(), "client/src");
+    const ofensores: string[] = [];
+    const varrer = (dir: string) => {
+      for (const nome of fs.readdirSync(dir)) {
+        const arquivo = nodePath.join(dir, nome);
+        if (fs.statSync(arquivo).isDirectory()) varrer(arquivo);
+        else if (/\.(tsx?|json)$/.test(nome) && BLOG_ANTIGO.test(fs.readFileSync(arquivo, "utf-8"))) {
+          ofensores.push(nodePath.relative(raiz, arquivo));
+        }
+      }
+    };
+    varrer(raiz);
+    expect(ofensores).toEqual([]);
+  });
+
+  it("o host antigo e reconhecido, com ou sem porta, e so ele", () => {
+    expect(ehHostDoBlogAntigo("blog.totalquality.med.br")).toBe(true);
+    expect(ehHostDoBlogAntigo("BLOG.totalquality.med.br:443")).toBe(true);
+    expect(ehHostDoBlogAntigo("totalquality.med.br")).toBe(false);
+    expect(ehHostDoBlogAntigo(undefined)).toBe(false);
+  });
+
+  it("todo artigo migrado aponta para um slug que existe no /blog", () => {
+    const slugs = new Set(index.map((p) => p.slug));
+    for (const [antigo, novo] of Object.entries(POSTS_MIGRADOS)) {
+      expect(slugs.has(novo), `${antigo} -> ${novo} nao existe no index.json`).toBe(true);
+    }
+  });
+
+  it("artigo publicado recebe o 301 para ele mesmo", () => {
+    expect(resolverBlogSubdominio("/posts/hemograma-completo-o-que-ele-pode-revelar")).toEqual({
+      status: 301,
+      location: "https://totalquality.med.br/blog/hemograma-completo-o-que-avalia",
+    });
+  });
+
+  it("artigo em rascunho manda para a pagina do exame, nunca para a URL noindex", () => {
+    const rascunho = [{ slug: "ultrassom-de-tireoide", draft: true, examPages: ["/exames/ultrassonografia"] }];
+    expect(resolverBlogSubdominio("/posts/ultrassom-de-tireoide-para-que-serve-e-como-e-feito", rascunho)).toEqual({
+      status: 301,
+      location: "https://totalquality.med.br/exames/ultrassonografia",
+    });
+    const publicado = [{ ...rascunho[0], draft: false }];
+    expect(resolverBlogSubdominio("/posts/ultrassom-de-tireoide-para-que-serve-e-como-e-feito/", publicado)).toEqual({
+      status: 301,
+      location: "https://totalquality.med.br/blog/ultrassom-de-tireoide",
+    });
+  });
+
+  it("os dois migrados respeitam o estado real do index.json", () => {
+    for (const [antigo, novo] of Object.entries(POSTS_MIGRADOS)) {
+      const post = index.find((p) => p.slug === novo)!;
+      const { location } = resolverBlogSubdominio(`/posts/${antigo}`) as { location: string };
+      if (post.draft) expect(location).not.toContain(`/blog/${novo}`);
+      else expect(location).toBe(`https://totalquality.med.br/blog/${novo}`);
+    }
+  });
+
+  it("tema retirado responde 410 e o resto vai para o /blog", () => {
+    expect(resolverBlogSubdominio("/posts/hormonios-do-amor-o-que-sao-e-como-agem")).toEqual({ status: 410 });
+    for (const caminho of ["/", "/category/exames-de-imagem", "/posts/artigo-que-nunca-existiu", "/sitemap.xml"]) {
+      expect(resolverBlogSubdominio(caminho)).toEqual({ status: 301, location: "https://totalquality.med.br/blog" });
+    }
   });
 });
 
@@ -526,4 +620,193 @@ describe("GUARD-RAIL: prazo de resultado (decisao do Alex, 22/10/2026)", () => {
     const fonte = fs.readFileSync(nodePath.resolve(import.meta.dirname, "../client/src/components/ExamesSection.tsx"), "utf-8");
     expect(fonte).not.toMatch(/em até 24 horas|"24H"/);
   });
+});
+
+describe("GUARD-RAIL: padrao editorial do orquestrador de SEO (27/10/2026)", () => {
+  // SYSTEM-PROMPT-ORQUESTRADOR-BLOG.md (repo de SEO), enviado pelo Alex em
+  // 27/10/2026: toda afirmacao clinica relevante tem de ser verificavel, com
+  // referencias medicas no artigo, e a pagina precisa de autoria, datas,
+  // breadcrumb e dados estruturados coerentes. As fontes de cada artigo foram
+  // abertas e conferidas uma a uma; nunca inventar titulo, autor ou URL.
+  const publicados = index.filter((p) => isPublished(p));
+  const BLOQUEADAS = /wikipedia\.org|totalquality\.med\.br|gpnotebook|airticles/i;
+
+  it.each(publicados.map((p) => p.slug))("%s tem secao de referencias com pelo menos 2 fontes", (slug) => {
+    const refs = extractReferences(load(slug).content);
+    expect(refs.length, "faltam referencias").toBeGreaterThanOrEqual(2);
+    for (const r of refs) {
+      expect(r.url).toMatch(/^https:\/\//);
+      expect(r.url, "fonte proibida").not.toMatch(BLOQUEADAS);
+      expect(r.publisher, `${r.url} sem instituicao`).toBeTruthy();
+    }
+  });
+
+  it("as referencias viram citation no BlogPosting", () => {
+    for (const p of publicados) {
+      const post = load(p.slug);
+      const ld = blogPostingLd(p, post.content) as { citation?: { url: string }[] };
+      expect(ld.citation?.map((c) => c.url), p.slug).toEqual(extractReferences(post.content).map((r) => r.url));
+    }
+  });
+
+  it.each(publicados.map((p) => p.slug))("%s com FAQ termina a duvida local em 'Onde fazer ... em Caraguatatuba?'", (slug) => {
+    const faqs = extractFaqs(load(slug).content);
+    if (faqs.length === 0) return;
+    expect(faqs.some((f) => /^Onde fazer .+ em Caraguatatuba\?$/.test(f.q)), "falta a pergunta local do modelo de fechamento").toBe(true);
+  });
+
+  it("artigo publicado tem breadcrumb visivel e data de publicacao no HTML pre-renderizado", () => {
+    for (const p of publicados) {
+      const html = getSeoContentForPath(`/blog/${p.slug}`)!;
+      expect(html, p.slug).toContain('<nav aria-label="Trilha de navegação"><a href="/">Início</a> › <a href="/blog">Blog</a>');
+      expect(html, p.slug).toMatch(/Publicado em (<time datetime="[\d-]+">)?\d{2}\/\d{2}\/\d{4}/);
+    }
+  });
+
+  it("twitter e datas do artigo seguem a pagina, nao a home (o index.html real)", () => {
+    const base = fs.readFileSync(nodePath.resolve(import.meta.dirname, "../client/index.html"), "utf8");
+    const p = publicados[0];
+    const meta = getRouteMetadata(`/blog/${p.slug}`)!;
+    const html = injectMetaTags(base, meta);
+    const og = html.match(/<meta property="og:title" content="([^"]*)"/)![1];
+    expect(html).toContain(`<meta name="twitter:title" content="${og}"`);
+    expect(html).toContain(`<meta property="article:published_time" content="${blogDateIso(p.date)}"`);
+    expect(html).toMatch(/<meta property="article:modified_time" content="\d{4}-\d{2}-\d{2}"/);
+    expect(html).not.toContain('twitter:title" content="Total Quality | Exames de Sangue e Laboratório');
+  });
+});
+
+
+/*
+ * SEO nov/2026, Fase 4 (plano aprovado pelo Alex em 14/11/2026): o blog
+ * trabalha para as paginas de servico. Quadro de contato no primeiro terco e
+ * no fim, ligado a pagina certa; ancora descritiva no corpo; revisao e datas
+ * visiveis no topo; title/description dos artigos de muita impressao e CTR
+ * perto de zero reescritos sem mexer no H1 nem na URL.
+ */
+describe("GUARD-RAIL: blog → pagina de servico (SEO nov/2026, Fase 4)", () => {
+  const palavras = (b: string) =>
+    b.trim() === CTA_MARKER ? 0 : stripInlineMarkdown(b).replace(/[#|*-]/g, " ").split(/\s+/).filter(Boolean).length;
+
+  it.each(publicados.map((p) => p.slug))("%s: primeiro quadro de contato no primeiro terco do texto", (slug) => {
+    const corpo = conteudoComCta(load(slug).content);
+    expect(corpo.filter((b) => b.trim() === CTA_MARKER)).toHaveLength(1);
+    const i = corpo.findIndex((b) => b.trim() === CTA_MARKER);
+    const total = corpo.map(palavras).reduce((a, b) => a + b, 0);
+    const antes = corpo.slice(0, i).map(palavras).reduce((a, b) => a + b, 0);
+    expect(antes / total).toBeGreaterThanOrEqual(0.1);
+    expect(antes / total).toBeLessThanOrEqual(CTA_FRACAO_MAX);
+    // No HTML: o quadro do meio vem antes do primeiro terco do texto, e ha um no fim.
+    const html = getSeoContentForPath(`/blog/${slug}`)!;
+    expect(html.match(/<aside>/g)).toHaveLength(2);
+  });
+
+  it.each(publicados.map((p) => p.slug))("%s: quadro diz 'Faça … em Caraguatatuba' e linka a pagina com texto descritivo", (slug) => {
+    const post = load(slug);
+    const html = getSeoContentForPath(`/blog/${slug}`)!;
+    expect(html).toContain(`<strong>Faça ${post.examName}`);
+    for (const href of post.examPages!) {
+      expect(html).toContain(`<a href="${href}">${rotuloPaginaExame(href)}</a>`);
+      if (href !== "/cartao") expect(rotuloPaginaExame(href)).toMatch(/ em Caraguatatuba$/);
+    }
+  });
+
+  it.each(publicados.map((p) => p.slug))("%s: corpo tem ancora para a pagina de servico, sem repetir demais", (slug) => {
+    const post = load(slug);
+    const html = getSeoContentForPath(`/blog/${slug}`)!;
+    const artigo = html.slice(html.indexOf("<article>"), html.indexOf("</article>")).replace(/<aside>[\s\S]*?<\/aside>/g, "");
+    const alvos = post.examPages!.map((h) => (artigo.match(new RegExp(`<a href="${h}">`, "g")) ?? []).length);
+    expect(alvos.some((n) => n > 0), "nenhuma ancora no corpo para a pagina do exame").toBe(true);
+    // Sem keyword stuffing: o auto-linker poe no maximo UMA ancora por destino
+    // e a Fase 4 acrescentou no maximo duas por artigo. Dois artigos ja tinham
+    // tres (auto + duas explicitas: raio-X e siglas) — teto 3, nao mais.
+    for (const n of alvos) expect(n).toBeLessThanOrEqual(3);
+  });
+
+  it("artigo do hemograma linka /exames/hemograma no primeiro terco (caminho de volta da Fase 3)", () => {
+    const html = getSeoContentForPath("/blog/hemograma-completo-o-que-avalia")!;
+    const artigo = html.slice(html.indexOf("<article>"), html.indexOf("</article>"));
+    const texto = artigo.replace(/<[^>]+>/g, " ");
+    const link = artigo.indexOf('<a href="/exames/hemograma">');
+    expect(link).toBeGreaterThan(0);
+    const antes = artigo.slice(0, link).replace(/<[^>]+>/g, " ");
+    expect(antes.split(/\s+/).length / texto.split(/\s+/).length).toBeLessThanOrEqual(1 / 3);
+  });
+
+  it("EAS (exame de urina) aponta para analises clinicas, nao para exames de sangue", () => {
+    const eas = index.find((p) => p.slug === "exame-de-urina-eas-como-coletar")!;
+    expect(eas.examPages).toEqual(["/laboratorio-caraguatatuba"]);
+  });
+
+  it("todo artigo publicado mostra revisor e datas em <time> no topo", () => {
+    for (const p of publicados) {
+      const html = getSeoContentForPath(`/blog/${p.slug}`)!;
+      const topo = html.slice(html.indexOf("<h1>"), html.indexOf("</h1>") + 600);
+      expect(topo, p.slug).toContain("Revisado por Dr. Alex Waltersdorf - 267.339");
+      expect(topo, p.slug).toContain(`<time datetime="${blogDateIso(p.date)}">`);
+    }
+  });
+
+  const REESCRITOS = [
+    "exame-de-urina-eas-como-coletar",
+    "eletrocardiograma-o-que-e-como-e-feito",
+    "hemograma-completo-o-que-avalia",
+    "exames-de-sangue-guia-completo",
+  ];
+  it.each(REESCRITOS)("%s: title ≤ 60 e description 120–160, H1 e URL mantidos", (slug) => {
+    const post = index.find((p) => p.slug === slug)!;
+    expect(post.metaTitle!.length).toBeLessThanOrEqual(60);
+    expect(post.excerpt.length).toBeGreaterThanOrEqual(120);
+    expect(post.excerpt.length).toBeLessThanOrEqual(160);
+    expect(post.metaTitle).not.toBe(post.title);
+    expect(getRouteMetadata(`/blog/${slug}`)!.description).toBe(post.excerpt);
+    // Sem isca: nada de "voce nao vai acreditar", "segredo", "!" no title.
+    expect(post.metaTitle).not.toMatch(/!|segredo|acreditar|chocante|melhor|garant/i);
+  });
+
+  it("imagens dos artigos relacionados tem width/height (sem CLS)", () => {
+    const src = fs.readFileSync(nodePath.resolve(import.meta.dirname, "../client/src/pages/BlogPost.tsx"), "utf8");
+    const bloco = src.slice(src.indexOf("relatedPosts.map"));
+    const img = bloco.slice(bloco.indexOf("<img"), bloco.indexOf("/>", bloco.indexOf("<img")));
+    expect(img).toMatch(/width=\{1024\}/);
+    expect(img).toMatch(/height=\{640\}/);
+  });
+});
+
+/*
+ * Fase 7 de SEO (15/11/2026): a auditoria de todas as URLs do sitemap
+ * (scripts/auditoria-sitemap.mjs) achou o React trocando, depois de montar, a
+ * description do servidor pelo excerpt em 6 artigos (ate 211 caracteres) e os
+ * cards do blog sem width/height. Servidor e React leem agora o mesmo campo.
+ */
+describe("meta description do artigo: a mesma no servidor e no navegador", () => {
+  const publicados = (blogIndex as BlogPostMeta[]).filter(isPublished);
+
+  it.each(publicados.map((p) => p.slug))("%s", (slug) => {
+    const post = publicados.find((p) => p.slug === slug)!;
+    // BlogPost.tsx: useMetaDescription(post.metaDescription || post.excerpt)
+    const doNavegador = post.metaDescription || post.excerpt;
+    const doServidor = getRouteMetadata(`/blog/${slug}`)!.description;
+    expect(doServidor).toBe(doNavegador);
+    expect(doServidor.length).toBeGreaterThanOrEqual(120);
+    expect(doServidor.length).toBeLessThanOrEqual(160);
+  });
+
+  it("BlogPost.tsx usa metaDescription antes do excerpt", () => {
+    const src = fs.readFileSync(nodePath.resolve(import.meta.dirname, "../client/src/pages/BlogPost.tsx"), "utf8");
+    expect(src).toMatch(/useMetaDescription\(\s*post\?\.metaDescription \|\| post\?\.excerpt/);
+  });
+
+  it.each(["../client/src/pages/Blog.tsx", "../client/src/components/BlogPreviewSection.tsx"])(
+    "%s: imagens dos cards com width/height",
+    (arquivo) => {
+      const src = fs.readFileSync(nodePath.resolve(import.meta.dirname, arquivo), "utf8");
+      const imgs = src.split("<img").slice(1).map((s) => s.slice(0, s.indexOf("/>")));
+      expect(imgs.length).toBeGreaterThan(0);
+      for (const img of imgs) {
+        expect(img).toMatch(/width=\{1024\}/);
+        expect(img).toMatch(/height=\{640\}/);
+      }
+    },
+  );
 });

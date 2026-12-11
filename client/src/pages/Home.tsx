@@ -16,8 +16,10 @@ import BlogPreviewSection from "@/components/BlogPreviewSection";
 import SobreSection from "@/components/SobreSection";
 import PorQueEscolherSection from "@/components/PorQueEscolherSection";
 import ContatoSection from "@/components/ContatoSection";
+import HomeFaqSection from "@/components/HomeFaqSection";
 import Footer from "@/components/Footer";
 import WhatsAppFAB from "@/components/WhatsAppFAB";
+import AvisoWhatsAppNovo from "@/components/AvisoWhatsAppNovo";
 import {
   initScrollTracking,
   initTimeTracking,
@@ -93,10 +95,12 @@ export default function Home() {
         <BlogPreviewSection />
         <SobreSection />
         <PorQueEscolherSection />
+        <HomeFaqSection />
         <ContatoSection />
       </main>
       <Footer />
       <WhatsAppFAB />
+      <AvisoWhatsAppNovo />
     </div>
   );
 }

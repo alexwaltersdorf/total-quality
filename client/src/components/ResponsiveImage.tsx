@@ -11,13 +11,14 @@
  *
  * Para gerar novas variantes: scripts/optimize-images.mjs
  */
+import { srcSetFoto } from "@/lib/fotoHeroHome";
 
 export interface ResponsiveImageProps {
   /** Slug do arquivo em /public/images, sem largura nem extensao (ex.: "recepcao") */
   slug: string;
   alt: string;
   /** Larguras geradas para este slug, em ordem crescente */
-  widths: number[];
+  widths: readonly number[];
   /** Valor do atributo sizes; descreve o espaco ocupado no layout */
   sizes: string;
   /** Dimensoes intrinsecas usadas para reservar espaco (evita layout shift) */
@@ -28,9 +29,8 @@ export interface ResponsiveImageProps {
   priority?: boolean;
 }
 
-function srcSet(slug: string, widths: number[], ext: "avif" | "webp"): string {
-  return widths.map((w) => `/images/${slug}-${w}.${ext} ${w}w`).join(", ");
-}
+// Mesmo formato do HTML do servidor (seo-content.ts) e do preload da home.
+const srcSet = srcSetFoto;
 
 export default function ResponsiveImage({
   slug,
