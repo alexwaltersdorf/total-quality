@@ -155,6 +155,9 @@ select.estado option{background:var(--papel);color:var(--tinta);font-weight:500}
 #tbLeads td.nome{font-weight:600;max-width:160px}
 #tbLeads td.fone{font-family:var(--dados);font-size:12.5px;white-space:nowrap;
   color:var(--tinta-fraca)}
+#tbLeads td.fone a.zap{color:inherit;text-decoration:underline;text-decoration-color:var(--borda-forte);
+  text-underline-offset:3px}
+#tbLeads td.fone a.zap:hover{color:var(--acento);text-decoration-color:var(--acento)}
 #tbLeads td.fone button.copiar-fone{margin-left:6px;padding:1px 7px;font-size:10.5px;
   font-family:inherit;border-radius:6px;vertical-align:1px;line-height:1.5}
 #tbLeads td.fone button.copiar-fone.ok{border-color:var(--acento);color:var(--acento)}
@@ -793,7 +796,8 @@ function pintaLeads() {
     return `<tr class="linha" data-f="${esc(r.tr)}" aria-expanded="${ab}" tabindex="0">
       <td class="abrir"><span class="caret" aria-hidden="true">▶</span></td>
       <td class="nome">${esc(r.n)}</td>
-      <td class="fone">${esc(r.t)}<button type="button" class="copiar-fone"
+      <td class="fone"><a class="zap" href="whatsapp://send?phone=${esc(String(r.tr).replace(/\D/g, ''))}"
+        title="Abrir no aplicativo do WhatsApp">${esc(r.t)}</a><button type="button" class="copiar-fone"
         data-copia="${esc(r.t)}" aria-label="Copiar telefone ${esc(r.t)}"
         title="Copiar telefone">Copiar</button></td>
       <td class="ex">${resumoExame(r.e)}<span class="fam">${esc(r.f)}</span></td>
@@ -852,6 +856,8 @@ async function copiaTexto(txt) {
 }
 
 async function aoClicarLinha(e) {
+  // Telefone: abre o app do WhatsApp (whatsapp://, sem aba nova) e nao abre/fecha a linha.
+  if (e.target.closest('a.zap')) return;
   // Copiar telefone: nao abre/fecha a linha.
   const cf = e.target.closest('.copiar-fone');
   if (cf) {
@@ -925,7 +931,7 @@ async function aoTrocarStatus(e) {
 document.addEventListener('keydown', e => {
   if (e.key !== 'Enter' && e.key !== ' ') return;
   const tr = e.target.closest?.('#tbLeads tr.linha');
-  if (!tr || e.target.closest('select, button, input')) return;
+  if (!tr || e.target.closest('select, button, input, a')) return;
   e.preventDefault();
   aoClicarLinha({ target: tr, preventDefault() {} });
 });
