@@ -1,13 +1,20 @@
-// API de pacientes e conversas, atras de senha.
+// API de pacientes e conversas.
 //
-// A senha e conferida aqui, contra o hash PBKDF2 guardado em
-// ana_config.chave = 'historico_senha'. Sem senha certa nada sai: o link do
-// painel sozinho nao da acesso a nome, telefone nem conversa de paciente.
+// LEITURA (modo=lista e modo=conversa): abre com o token do link do painel
+// (?k=, o mesmo da funcao 'jornada', ana_config.jornada_token), ou, como
+// antes, com a senha. Quem tem o link do painel le nome, telefone, exame e
+// conversa de paciente. Decisao do Alex em 04/12/2026: tirar a senha da leitura.
+// Sem token e sem senha certos: 404, como a 'jornada'.
 //
-//   GET  ?modo=lista                 -> os leads, sem as mensagens
-//   GET  ?modo=conversa&fone=55...   -> o historico de um contato so
-//   GET  ?modo=tudo                  -> leads + todas as mensagens (gera o HTML)
-//   POST ?modo=status                -> grava o status manual de um contato
+// ESCRITA (modo=status) e modo=tudo continuam atras de senha, conferida contra o
+// hash PBKDF2 guardado em ana_config.chave = 'historico_senha'. Gravar status
+// mexe na regua de mensagens da Ana ('Follow-Up' recoloca o lead na fila), e
+// modo=tudo despeja todas as conversas de uma vez.
+//
+//   GET  ?modo=lista&k=<token>                -> os leads, sem as mensagens
+//   GET  ?modo=conversa&fone=55...&k=<token>  -> o historico de um contato so
+//   GET  ?modo=tudo                           -> leads + todas as mensagens (senha)
+//   POST ?modo=status                         -> grava o status manual de um contato (senha)
 //        corpo {fone, status}, status vazio volta para o automatico
 //
 // A senha vai no cabecalho x-senha, nunca na URL: query string entra em log de
@@ -36,9 +43,12 @@ const rest = async (caminho: string, init: RequestInit = {}) => {
   return await r.json();
 };
 
-// o unico status que a conversa nao produz sozinha: quem fecha o assunto e a
-// pessoa que atende, entao 'Encerrado' so existe como escolha manual
-const STATUS_OK = ['Agendou', 'Não Agendou', 'Não Aplica', 'Encerrado'];
+// Dois valores que a conversa nao produz sozinha. 'Encerrado' porque quem
+// fecha o assunto e a pessoa que atende. 'Follow-Up' porque e uma ordem, nao
+// uma leitura: escolher esse valor recoloca o lead na regua da Ana.
+const STATUS_OK = ['Agendou', 'Não Agendou', 'Não Aplica', 'Encerrado', 'Follow-Up'];
+// status que tiram o lead da regua: nao se persegue quem ja veio ou ja foi fechado
+const FORA_DA_REGUA = ['Agendou', 'Encerrado', 'Não Aplica'];
 
 // pagina ate o fim: avanca pelo que veio, nunca pelo que foi pedido
 const todos = async (caminho: string, ordem: string, teto = 200000) => {
@@ -71,6 +81,14 @@ const confere = async (senha: string, registro: string) => {
   return d === 0;
 };
 
+// comparacao de tempo constante, para o token nao vazar por tempo de resposta
+const iguais = (a: string, b: string) => {
+  const x = new TextEncoder().encode(a), y = new TextEncoder().encode(b);
+  let d = x.length ^ y.length;
+  for (let i = 0; i < Math.max(x.length, y.length); i++) d |= (x[i] ?? 0) ^ (y[i] ?? 0);
+  return d === 0;
+};
+
 const BR = 'America/Sao_Paulo';
 const fmt = new Intl.DateTimeFormat('pt-BR', {
   timeZone: BR, day: '2-digit', month: '2-digit', year: 'numeric',
@@ -95,17 +113,34 @@ Deno.serve(async (req) => {
   const json = (corpo: unknown, status = 200) => new Response(JSON.stringify(corpo),
     { status, headers: { ...cab, 'content-type': 'application/json', 'cache-control': 'no-store' } });
 
-  let registro = '';
-  try {
-    const cfg = await rest('ana_config?chave=eq.historico_senha&select=valor');
-    registro = cfg?.[0]?.valor ?? '';
-  } catch { /* sem senha configurada */ }
-  const senha = req.headers.get('x-senha') ?? '';
-  if (!registro || !senha || !(await confere(senha, registro))) {
-    return json({ erro: 'senha' }, 401);
+  const modo = u.searchParams.get('modo') ?? 'lista';
+
+  // leitura: token do link do painel
+  const leitura = req.method === 'GET' && (modo === 'lista' || modo === 'conversa');
+  let liberado = false;
+  if (leitura) {
+    let token = '';
+    try {
+      const cfg = await rest('ana_config?chave=eq.jornada_token&select=valor');
+      token = cfg?.[0]?.valor ?? '';
+    } catch { /* sem token configurado */ }
+    liberado = !!token && iguais(u.searchParams.get('k') ?? '', token);
   }
 
-  const modo = u.searchParams.get('modo') ?? 'lista';
+  // sem token certo (ou escrita, ou modo=tudo): a senha de sempre
+  if (!liberado) {
+    let registro = '';
+    try {
+      const cfg = await rest('ana_config?chave=eq.historico_senha&select=valor');
+      registro = cfg?.[0]?.valor ?? '';
+    } catch { /* sem senha configurada */ }
+    const senha = req.headers.get('x-senha') ?? '';
+    if (!registro || !senha || !(await confere(senha, registro))) {
+      return leitura && !senha
+        ? json({ erro: 'nao encontrado' }, 404)
+        : json({ erro: 'senha' }, 401);
+    }
+  }
 
   // gravar o status escolhido a mao, ou limpar para voltar ao automatico
   if (modo === 'status') {
@@ -116,16 +151,46 @@ Deno.serve(async (req) => {
     const novo = String(corpo?.status ?? '').trim();
     if (!fone) return json({ erro: 'fone' }, 400);
     if (novo && !STATUS_OK.includes(novo)) return json({ erro: 'status' }, 400);
+
+    const atual = await rest(`ana_leads?phone=eq.${fone}` +
+      '&select=phone,opt_out,escalado,followup_step,proxima_acao,followup_due_at');
+    if (!atual.length) return json({ erro: 'nao encontrado' }, 404);
+    const l = atual[0];
+
+    const patch: Record<string, unknown> = {
+      status_manual: novo || null,
+      status_manual_em: novo ? new Date().toISOString() : null,
+    };
+    let recado = '';
+
+    if (novo === 'Follow-Up') {
+      // opt-out e vontade do paciente: nenhuma marcacao no painel reabre isso
+      if (l.opt_out) {
+        return json({ erro: 'opt_out',
+          recado: 'Este paciente pediu para não receber mais mensagens. A régua não volta.' }, 409);
+      }
+      if ((l.followup_step ?? 0) >= 5) {
+        recado = 'A cadência deste lead já chegou ao fim (5 toques). O status foi gravado, mas nenhuma mensagem nova sai.';
+      } else {
+        // a regua so pega quem tem data marcada, nao esta escalado e tem
+        // proxima_acao de follow-up. Sem os tres, marcar nao faria nada.
+        patch.followup_due_at = new Date().toISOString();
+        patch.escalado = false;
+        if (!/^follow_up/.test(l.proxima_acao ?? '')) patch.proxima_acao = 'follow_up_d1';
+        recado = 'Lead recolocado na régua da Ana.';
+      }
+    } else if (novo && FORA_DA_REGUA.includes(novo)) {
+      patch.followup_due_at = null;
+      if (l.followup_due_at) recado = 'Lead retirado da régua da Ana.';
+    }
+
     const gravado = await rest(`ana_leads?phone=eq.${fone}&select=phone,status_manual`, {
       method: 'PATCH',
       headers: { 'content-type': 'application/json', Prefer: 'return=representation' },
-      body: JSON.stringify({
-        status_manual: novo || null,
-        status_manual_em: novo ? new Date().toISOString() : null,
-      }),
+      body: JSON.stringify(patch),
     });
     if (!gravado.length) return json({ erro: 'nao encontrado' }, 404);
-    return json({ fone, status_manual: gravado[0].status_manual });
+    return json({ fone, status_manual: gravado[0].status_manual, recado });
   }
 
   // uma conversa so, buscada quando a linha e aberta
@@ -148,10 +213,12 @@ Deno.serve(async (req) => {
     'resumo_interno,status_manual,status_manual_em', 'phone.asc');
   const porFone = new Map<string, any>(estados.map((e: any) => [e.phone, e]));
 
-  // 3. quantas mensagens cada um trocou (a view agrupa no banco)
-  const contagem = new Map<string, number>(
-    (await todos('ana_msgs_contagem?select=phone,n', 'phone.asc'))
-      .map((c: any) => [c.phone, c.n]));
+  // 3. quantas mensagens cada um trocou e quando foi a ultima (a view agrupa
+  //    no banco). 'ultima' e o que ordena a lista: ate aqui ela vinha por
+  //    ord.desc, que e o inicio da conversa, nao a ultima mensagem.
+  const msgs = new Map<string, { n: number, ut: number }>(
+    (await todos('ana_msgs_contagem?select=phone,n,ultima', 'phone.asc'))
+      .map((c: any) => [c.phone, { n: c.n, ut: Date.parse(c.ultima) || 0 }]));
 
   const agora = Date.now();
   const dias = (iso: string | null) =>
@@ -163,7 +230,8 @@ Deno.serve(async (req) => {
     const ult = Math.min(dias(e.last_patient_msg_at), dias(e.last_bot_msg_at),
                          dias(e.human_msg_at));
     let c: string, det = '';
-    if (ag === 'confirmado')       { c = 'Agendada'; det = e.agendamento?.quando ?? ''; }
+    if (e.agendamento?.realizado === true) { c = 'Agendada'; det = 'exame ja realizado'; }
+    else if (ag === 'confirmado')  { c = 'Agendada'; det = e.agendamento?.quando ?? ''; }
     else if (e.opt_out)            { c = 'Opt-out'; det = 'pediu para nao receber mais mensagens'; }
     else if (e.escalado)           { c = 'Escalada'; det = e.motivo_escalada ?? ''; }
     else if (e.bot_ativo === false){ c = 'Bot pausado'; det = 'a recepcao assumiu e nao devolveu'; }
@@ -176,21 +244,27 @@ Deno.serve(async (req) => {
       else { c = 'Aguardando o paciente'; det = 'a clinica falou por ultimo'; }
     }
     // sa = o que a conversa diz, sm = o que a pessoa que atende decidiu.
-    // O manual ganha, mas o automatico continua visivel para dar o contraste.
-    const sa = p.Status, sm = e.status_manual ?? null;
+    // A view ja devolve o efetivo em Status e o calculado em Status automatico,
+    // para a planilha do Google tambem respeitar a escolha manual.
+    const sm = e.status_manual ?? null;
+    const sa = p['Status automatico'] ?? p.Status;
     return {
       n: p.Nome, t: p.WhatsApp, e: p['Exame procurado'], f: p.Familia,
-      s: sm ?? sa, sa, sm, et: p['Etapa do follow-up'],
+      s: p.Status, sa, sm, et: p['Etapa do follow-up'],
       d: p['Data do contato'], u: p['Ultima mensagem'],
       r: p.Recontato === 'sim',
       fila: !!e.followup_due_at,
       c, det,
       tmp: e.temperatura ?? '', fun: e.funil ?? '', conv: e.convenio ?? '',
       res: e.resumo_interno ?? '',
-      nm: contagem.get(p.WhatsApp) ?? 0,
+      nm: msgs.get(p.WhatsApp)?.n ?? 0,
+      ut: msgs.get(p.WhatsApp)?.ut ?? 0,
       dias: Number.isFinite(ult) ? Math.floor(ult) : null,
     };
   });
+
+  // do mais recente para o mais antigo, pela ultima mensagem trocada
+  leads.sort((a: any, b: any) => b.ut - a.ut);
 
   const saida: Record<string, unknown> = {
     gerado_em: quando(new Date().toISOString()),
