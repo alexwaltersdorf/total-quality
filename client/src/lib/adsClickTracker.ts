@@ -16,6 +16,8 @@
  */
 
 import { getAdClickIds } from "./utmTracker";
+import { consentState } from "./conversionContext";
+import { adsClickWebhook } from "@shared/adsClickConfig";
 
 /**
  * Alfabeto do codigo: A-H, J-N, P-Z e 2-9.
@@ -43,16 +45,16 @@ export function gerarCodigoTQ(): string {
 }
 
 /**
- * URL do webhook ADS-01. Sem ela o registro simplesmente nao acontece.
- *
- * NAO tem valor padrao de proposito. O endereco do N8N nao entra no
- * repositorio: ele acabaria no historico publico do git, e o webhook aceita
- * POST de qualquer origem. Configure VITE_ADS_CLICK_WEBHOOK_URL no ambiente de
- * build da Hostinger.
+ * Estado e destino definidos no ambiente que COMPILA o site (GitHub runner
+ * ou Hostinger). VITE_* fica publico no bundle; nao e local para segredos.
+ * O build exige ativacao configurada ou pausa justificada. Em runtime, uma
+ * configuracao invalida continua preservando a abertura do WhatsApp.
  */
 function urlDoWebhook(): string | null {
-  const url = import.meta.env.VITE_ADS_CLICK_WEBHOOK_URL;
-  return typeof url === "string" && url.startsWith("https://") ? url : null;
+  return adsClickWebhook({
+    VITE_ADS_CLICK_TRACKING_MODE: import.meta.env.VITE_ADS_CLICK_TRACKING_MODE,
+    VITE_ADS_CLICK_WEBHOOK_URL: import.meta.env.VITE_ADS_CLICK_WEBHOOK_URL,
+  });
 }
 
 /**
@@ -67,6 +69,7 @@ function urlDoWebhook(): string | null {
  */
 export function registrarCliqueWhatsApp(codigo: string, source: string): boolean {
   try {
+    if (!consentState().marketing) return false;
     const url = urlDoWebhook();
     if (!url) return false;
     if (!PADRAO_CODIGO.test(codigo)) return false;
@@ -80,8 +83,10 @@ export function registrarCliqueWhatsApp(codigo: string, source: string): boolean
       referrer: document.referrer || null,
     });
 
+    // true significa enfileirado pelo navegador, nao persistido pelo ADS-01.
     return navigator.sendBeacon(url, new Blob([corpo], { type: "text/plain" }));
   } catch {
     return false;
   }
 }
+

@@ -1,7 +1,8 @@
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import path from "node:path";
-import { defineConfig, type Plugin } from "vite";
+import { defineConfig, loadEnv, type Plugin } from "vite";
+import { validateAdsClickBuild } from "./shared/adsClickConfig";
 
 /**
  * P1.2 — tira a folha de estilo principal do caminho de renderizacao.
@@ -36,7 +37,14 @@ function nonBlockingCss(): Plugin {
   };
 }
 
-export default defineConfig({
+export default defineConfig(({ command, mode }) => {
+  const envDir = path.resolve(import.meta.dirname);
+  if (command === "build") {
+    const env = loadEnv(mode, envDir, ["VITE_", "ADS_CLICK_TRACKING_"]);
+    const state = validateAdsClickBuild(env);
+    console.info(`[attribution] build mode: ${state}`);
+  }
+  return {
   plugins: [react(), tailwindcss(), nonBlockingCss()],
   resolve: {
     alias: {
@@ -45,7 +53,7 @@ export default defineConfig({
       "@assets": path.resolve(import.meta.dirname, "attached_assets"),
     },
   },
-  envDir: path.resolve(import.meta.dirname),
+  envDir,
   root: path.resolve(import.meta.dirname, "client"),
   publicDir: path.resolve(import.meta.dirname, "client", "public"),
   build: {
@@ -77,4 +85,6 @@ export default defineConfig({
       deny: ["**/..*"],
     },
   },
+  };
 });
+

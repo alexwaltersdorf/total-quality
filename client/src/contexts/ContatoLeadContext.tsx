@@ -189,11 +189,10 @@ function buildMessageWithName(name: string, message: string): string {
 /**
  * Acrescenta o codigo TQ-XXXXX que liga esta conversa ao clique no anuncio.
  *
- * Só acrescenta se o beacon do ADS-01 tiver mesmo sido enviado — ou seja, se
- * VITE_ADS_CLICK_WEBHOOK_URL estiver configurada. Sem o webhook no ar o codigo
- * nao liga coisa nenhuma, e seria apenas uma sigla estranha na frente de quem
- * quer marcar um exame. Uma variavel de ambiente liga e desliga tudo, e
- * enquanto ela nao existe a mensagem sai exatamente como sai hoje.
+ * So acrescenta com captura habilitada, destino valido, consentimento de
+ * marketing e beacon aceito na fila do navegador. Aceite nao comprova entrega
+ * ao ADS-01 nem persistencia no banco. Sem essas condicoes, preserva a mensagem
+ * original e o atendimento continua normalmente.
  *
  * Ver docs/gclid-e-conversoes-offline.md.
  */
@@ -550,3 +549,4 @@ export function useWhatsAppRedirect(): AbrirWhatsApp {
 export function useTelefoneRedirect(): AbrirTelefone {
   return useContatoLead("useTelefoneRedirect").abrirTelefone;
 }
+
