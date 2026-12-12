@@ -42,6 +42,10 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Build (runner, sem limite de 1 GB)
+        env:
+          VITE_ADS_CLICK_TRACKING_MODE: ${{ vars.VITE_ADS_CLICK_TRACKING_MODE }}
+          VITE_ADS_CLICK_WEBHOOK_URL: ${{ vars.VITE_ADS_CLICK_WEBHOOK_URL }}
+          ADS_CLICK_TRACKING_PAUSE_REASON: ${{ vars.ADS_CLICK_TRACKING_PAUSE_REASON }}
         run: pnpm build
 
       - name: Compactar artefato
@@ -282,3 +286,4 @@ jobs:
             fi
           done
           [ "$FALHOU" -eq 0 ] || exit 1
+

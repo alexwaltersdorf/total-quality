@@ -1,6 +1,9 @@
 # gclid, conversões offline e o `utm_term` que grudava
 
-## O problema medido
+> Revisao de engenharia: 10/12/2026. Mudanca preparada localmente, ainda nao publicada.
+> Metricas de setembro abaixo sao historicas. Nao usar como leitura atual da conta.
+
+## O problema medido em setembro (historico)
 
 Em 22/09/2026 a conta `920-715-3288` reportou **509 conversões em 30 dias sobre
 R$ 4.457,59** — CPA de R$ 8,76. A clínica não teve 509 agendamentos. A campanha
@@ -46,23 +49,37 @@ O formato tem de continuar casando com a validação do ADS-01,
 `/^TQ-[A-HJ-NP-Z2-9]{5}$/`. Há um teste que gera 2.000 códigos e confere contra
 esse mesmo regex.
 
-### Uma variável liga e desliga tudo
+### Configuracao explicita de build
 
-`VITE_ADS_CLICK_WEBHOOK_URL`. **Sem valor padrão, de propósito.**
+O build exige `VITE_ADS_CLICK_TRACKING_MODE=enabled|paused`:
 
-O endereço do N8N não entra no repositório: acabaria no histórico público do git,
-e o webhook aceita POST de qualquer origem. Há uma trava que quebra o build se
-alguém embutir um host de n8n ou um caminho `/webhook/` no código do site.
+- `enabled`: exige `VITE_ADS_CLICK_WEBHOOK_URL` HTTPS valido, caminho
+  `/webhook/ads-whatsapp-click`, sem credenciais, query ou fragmento.
+- `paused`: exige `ADS_CLICK_TRACKING_PAUSE_REASON` nao vazio; nao envia beacon.
+- Ausencia ou erro de configuracao interrompe o build, em vez de publicar uma
+  captura silenciosamente desativada. A CI usa pausa explicita somente para testes.
 
-Enquanto a variável não existir, `registrarCliqueWhatsApp` devolve `false` e **o
-código não é acrescentado à mensagem** — o paciente vê exatamente o que vê hoje.
-Nada de sigla misteriosa na frente de quem quer marcar exame por um pipeline que
-não está no ar.
+O workflow de deploy compila no **runner do GitHub**. As tres variaveis devem ser
+configuradas em Repository variables e mapeadas no passo Build. Se a Hostinger
+tambem recompilar o fonte, repetir a configuracao naquele ambiente. Mudar apenas
+o ambiente do processo servidor depois do build nao altera o JavaScript servido.
 
-> ⚠️ **Confirmar antes de ligar:** o formato `[TQ-XXXXX]` no fim da mensagem
-> precisa ser conferido contra o trigger de `ana_mensagens` que extrai o código.
-> Não consegui ler esse trigger. Se ele fizer busca por regex, o colchete não
-> atrapalha; se esperar o código isolado, o formato aqui muda.
+`VITE_*` fica publico no bundle: URL de webhook nao e credencial. Nunca inserir
+tokens ou segredos nesse endereco. Autenticacao/validacao/limites no receptor
+continuam uma responsabilidade propria; esta mudanca nao os implementa.
+
+Em runtime, a captura exige tambem consentimento de marketing, lido pela mesma
+funcao usada pelo banner existente. Sem consentimento, sem configuracao valida
+ou com falha no beacon, a mensagem e a abertura do WhatsApp sao preservadas.
+`sendBeacon=true` significa **aceite na fila do navegador**, nao entrega ou
+persistencia. Reconciliar pelo banco, sem chamar um clique de agendamento.
+
+Em 10/12/2026, leitura estatica do Supabase confirmou o trigger ativo
+`trg_ana_ads_vincula_codigo` em `ana_mensagens`, que usa
+`substring(upper(new.conteudo) from 'TQ-([A-HJ-NP-Z2-9]{5})')` em mensagens `user`.
+Portanto `[TQ-XXXXX]` e compativel. A funcao liga somente registros cujo `phone`
+ainda e nulo. Isto valida o formato, mas nao prova entrega ponta a ponta nem
+resolve a eventual chegada da mensagem antes do registro do clique.
 
 ## O `utm_term` que grudava
 
@@ -82,8 +99,9 @@ Efeito: o `utm_term` da primeira página da sessão grudava em tudo o que viesse
 depois. E pior que a contaminação do termo — quem chegava pelo orgânico e depois
 clicava num anúncio tinha o **clique pago atribuído ao orgânico**.
 
-A correção: vale a **última chegada com parâmetro de campanha**, que é como o
-Google Ads e o GA4 atribuem. Navegação dentro do site não traz esses parâmetros e
+A correção: vale a **última chegada com parâmetro de campanha** neste coletor.
+Esta regra interna não substitui os modelos de atribuição do Google Ads ou GA4.
+Navegação dentro do site não traz esses parâmetros e
 portanto não sobrescreve nada — o dado da campanha sobrevive até o fim da sessão,
 que era a única coisa que o comportamento antigo acertava.
 
@@ -91,33 +109,48 @@ Contam como chegada nova: `utm_source`, `utm_medium`, `utm_campaign`, `utm_term`
 `utm_content`, `gclid`, `gbraid`, `wbraid`. Os identificadores de clique estão na
 lista porque um anúncio pode mandar `gclid` sem mandar UTM nenhum.
 
-## O gclid não entra no lead
+## Separacao dos identificadores
 
-`getAdClickIds()` é separado de `getUTMForAPI()` de propósito.
+`getAdClickIds()` continua separado de `getUTMForAPI()`. Desde 29/10/2026,
+`lead.create` aceita os identificadores pelo caminho proprio
+`getLeadClickIdsForAPI`. Nao generalizar a antiga restricao HTTP 400 a todos os
+payloads atuais. Esta mudanca nao altera o contrato do lead nem a planilha.
 
-O schema de `lead.create` no servidor não aceita `gclid`. Mandar o campo faria o
-tRPC devolver **HTTP 400 e o lead se perderia** — medição quebrada derrubando
-atendimento. Há uma trava que falha se alguém acrescentar um identificador de
-clique ao payload do lead.
+## Procedimento de ativacao e aceite
 
-Pôr o `gclid` na planilha também não é o caminho: acrescentar coluna reabre
-exatamente o problema de alinhamento de 21/09 enquanto a gravação por nome de
-cabeçalho (PR #51) não estiver instalada.
+1. Revisar o patch e confirmar o ambiente/receptor de destino. Nenhuma variavel
+   de producao foi alterada por esta preparacao. O push na main dispara deploy:
+   configurar as variaveis antes do merge autorizado. Para manter a pausa, usar
+   `paused` com justificativa; para ativar, `enabled` e URL validada.
+2. Executar testes e build com a mesma configuracao no runner e em qualquer
+   build independente da Hostinger. Segredos nao pertencem a `VITE_*`.
+3. Em ambiente de homologacao, usar somente dados sinteticos: aceite de
+   consentimento, clique, uma linha gravada e uma mensagem com codigo vinculado;
+   repeticao do mesmo codigo nao deve duplicar. Testar tambem consentimento
+   negado, recusa da fila e indisponibilidade do receptor. Sem disparar conversao
+   real nem mensagem a paciente. Este teste integrado ainda esta pendente.
+4. Apos publicacao autorizada, inspecionar o artefato servido e reconciliar
+   registros agregados por 7 dias. So uma verificacao HTTP 200 nao comprova a
+   captura. Manter fallback do WhatsApp e possibilidade de pausa justificada.
+5. Tratar ADS-02 e conversoes offline como outra etapa: revalidar acao, credencial,
+   consentimento, deduplicacao, evidencia de agendamento e limites aplicaveis.
+   Nao criar/ativar automaticamente nem transformar clique em conversao primaria.
+6. Modelos de Machine Learning pagos permanecem inelegiveis enquanto o historico
+   tiver lacuna e atribuicao sem reconciliacao. Nao preencher dias perdidos com
+   previsoes nem atribuir automaticamente a origem paga ou organica.
 
-## O que falta, e não é código
+## Evidencias e limites da revisao de 10/12/2026
 
-1. **Configurar `VITE_ADS_CLICK_WEBHOOK_URL`** no build da Hostinger.
-2. **Conferir o formato da mensagem** contra o trigger de `ana_mensagens`.
-3. **Criar a ação de conversão "Exame agendado (WhatsApp)"** no Google Ads e
-   gravar o `ads_conversion_action_id` em `ana_config`. *Não existe ação do
-   Windsor para isto — é painel.*
-4. **Credencial Google OAuth2 com escopo `datamanager`.**
-5. **Ligar o ADS-02.**
-6. **Tornar "Exame agendado" a única conversão Primária**, rebaixando clique de
-   WhatsApp para Secundária. *Só depois que 1–5 estiverem produzindo dado:* uma
-   ação primária sem histórico deixa o Smart Bidding sem o que otimizar.
-7. **Modelo de acompanhamento** com `{gclid}`, `{keyword}`, `{adgroupid}` e
-   `{campaignid}`. *Também é painel — o Windsor não expõe essa ação.*
+Os totais agregados e datas da leitura ficam no relatorio local da auditoria,
+fora deste manual de codigo. Registros nao sao pessoas unicas; um marcador
+interno de envio nao substitui o recibo de conversao da plataforma.
 
-Sem o item 7, `getAdClickIds()` devolve `gclid` mas não devolve palavra-chave nem
-grupo de anúncios: o Google só manda ValueTrack se o modelo pedir.
+O fonte atual e o workflow explicam a dependencia da variavel de build. Nao foi
+inspecionado o conjunto de variaveis privadas do runner/Hostinger nem provada a
+identidade fisica entre a conexao Postgres account 2 do n8n e o banco do Studio.
+A compatibilidade do regex foi verificada; o teste integrado e a publicacao
+permanecem pendentes. Dados historicos nao permitem quantificar vendas perdidas.
+
+Referencias: [Vite: env e modo](https://vite.dev/guide/env-and-mode),
+[MDN: sendBeacon](https://developer.mozilla.org/en-US/docs/Web/API/Navigator/sendBeacon).
+

@@ -52,4 +52,8 @@ jobs:
           fi
 
       - name: Build
+        env:
+          VITE_ADS_CLICK_TRACKING_MODE: paused
+          ADS_CLICK_TRACKING_PAUSE_REASON: CI validates code without production tracking
         run: pnpm build
+
