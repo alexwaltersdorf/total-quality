@@ -52,4 +52,4 @@ diagnóstica no Litoral Norte de SP**, com decisões medidas e um time de dados 
 | 2026-12-12 | Claude | Repo de SEO `seo-otimizacao/`; perfil do Google | Análise das 50 palavras do Local Falcon; descrição e 9 serviços do perfil reescritos (S001–S006) | Nova rodada da campanha `e4b50c09cfd0715` por volta de 09/01/2027 |
 | 2026-12-12 | Claude | PR #124 | FAQ e palavras-chave: ultrassom transvaginal e de abdome total, espirometria com prova broncodilatadora, "raio x" | S005 em `seo-otimizacao/historico.csv` |
 | 2026-12-12 | Codex | PR #123 | Captura de atribuição explícita no build | `server/ads-click-config.test.ts` |
-| 2026-12-13 | Claude | Este PR | `AGENTS.md`, hub de SEO e time de dados e IA | — |
+| 2026-12-13 | Claude | Este PR | `AGENTS.md`, hub de SEO, time de dados e IA e o system prompt do Codex (`PROMPT-CODEX.md`) | — |
