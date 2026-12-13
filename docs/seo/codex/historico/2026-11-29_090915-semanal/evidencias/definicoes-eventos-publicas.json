@@ -1,0 +1,26 @@
+{
+  "url": "https://totalquality.med.br/assets/index-ByXYvkRK.js",
+  "metodo": "Leitura estática de JavaScript público; não valida disparo em execução, deduplicação ou recepção do contato.",
+  "snippets": {
+    "whatsapp_click": [
+      "tion xO(a){Ft(\"section_view\",{section_name:a,event_category:\"engagement\",event_label:`viewed_${a}`})}function Mi(a,i,u){const s=u??Uc();Ft(\"whatsapp_click\",{event_category:\"conversion\",event_label:a,lead_source:i,exam_type:s,currency:\"BRL\",value:mu(i,s)})}async function KE(a,i,u,s){const c=await jc(s);Ft(\"whatsapp_click\",{event_category:\"conversion\",event_label:a,lead_sou",
+      "gory:\"conversion\",event_label:a,lead_source:i,exam_type:s,currency:\"BRL\",value:mu(i,s)})}async function KE(a,i,u,s){const c=await jc(s);Ft(\"whatsapp_click\",{event_category:\"conversion\",event_label:a,lead_source:i,exam_type:u,currency:\"BRL\",value:mu(i,u),...c?{user_data:c}:{}})}async function AO(a,i,u,s=\"whatsapp\"){const c=Nc(),f=await jc(u);return Ft(\"whatsapp_click\",{eve",
+      "xam_type:u,currency:\"BRL\",value:mu(i,u),...c?{user_data:c}:{}})}async function AO(a,i,u,s=\"whatsapp\"){const c=Nc(),f=await jc(u);return Ft(\"whatsapp_click\",{event_id:c,event_category:\"conversion\",event_label:\"formulario_qualificacao\",lead_source:a,lead_channel:s,exam_type:i,currency:\"BRL\",value:mu(a,i),...f?{user_data:f}:{}}),c}function ZE(a,i){Mi(a,a.replace(/_(cta|secti",
+      "ing(36).substring(2,9)}`,sessionStorage.setItem(a,i)),i}function XO(a){return a.startsWith(\"telefone\")?\"phone_call\":a.includes(\"whatsapp\")?\"whatsapp_click\":a.includes(\"form\")?\"form_submit\":\"cta_click\"}async function o2(a,i,u){try{const s=sv();await fetch(\"/api/trpc/analytics.track\",{method:\"POST\",headers:{\"Content-Type\":\"application/json\"},credentials:\"include\",body:JSON."
+    ],
+    "whatsapp_redirect_requested": [
+      "ypeof window<\"u\"&&Ft(\"whatsapp_modal_open\",{event_category:\"engagement\",lead_source:a,flow_id:i}),i}function Dp(a,i){typeof window>\"u\"||Ft(\"whatsapp_redirect_requested\",{event_category:\"engagement\",lead_source:a,flow_id:i})}function e2(){Mi(\"cartao_cta\",\"cartao\",\"cartao\")}function n2(a){Ft(\"select_content\",{content_type:\"cta\",content_id:a,event_category:\"engagement\",event_label:`cta_$"
+    ],
+    "whatsapp_modal_open": [
+      "hod:\"phone\",click_source:a})}function t2(a){Mi(a,a.replace(/_(cta|section)$/,\"\"))}function RO(a){const i=Nc();return typeof window<\"u\"&&Ft(\"whatsapp_modal_open\",{event_category:\"engagement\",lead_source:a,flow_id:i}),i}function Dp(a,i){typeof window>\"u\"||Ft(\"whatsapp_redirect_requested\",{event_category:\"engagement\",lead_source:a,flow_id:i})}function e2(){Mi(\"cartao_cta\",\"cartao"
+    ],
+    "phone_click": [
+      ",{event_category:\"engagement\",event_label:\"como_chegar\"})}function WE(){Ft(\"consent_granted\",{event_category:\"consent\"})}function wO(a){Ft(\"phone_click\",{event_category:\"contact\",event_label:\"phone_click\",contact_method:\"phone\",click_source:a})}function t2(a){Mi(a,a.replace(/_(cta|section)$/,\"\"))}function RO(a){const i=Nc();return typeof window<\"u\"&&Ft(\"whatsapp_modal_",
+      "ar\"})}function WE(){Ft(\"consent_granted\",{event_category:\"consent\"})}function wO(a){Ft(\"phone_click\",{event_category:\"contact\",event_label:\"phone_click\",contact_method:\"phone\",click_source:a})}function t2(a){Mi(a,a.replace(/_(cta|section)$/,\"\"))}function RO(a){const i=Nc();return typeof window<\"u\"&&Ft(\"whatsapp_modal_open\",{event_category:\"engagement\",lead_source:a,flo"
+    ],
+    "form_submit": [
+      "ment\",event_label:\"contact_form_start\",form_name:\"contato\"})}async function FE(a){const i=await jc({email:a.email,telefone:a.telefone});Ft(\"form_submit\",{event_category:\"conversion\",form_name:\"contato\",contact_subject:a.subject||\"geral\",...i?{user_data:i}:{}})}function TO(a){Ft(\"faq_open\",{event_category:\"engagement\",faq_index:a}),typeof window<\"u\"&&window.dataLayer.pu",
+      "age.setItem(a,i)),i}function XO(a){return a.startsWith(\"telefone\")?\"phone_call\":a.includes(\"whatsapp\")?\"whatsapp_click\":a.includes(\"form\")?\"form_submit\":\"cta_click\"}async function o2(a,i,u){try{const s=sv();await fetch(\"/api/trpc/analytics.track\",{method:\"POST\",headers:{\"Content-Type\":\"application/json\"},credentials:\"include\",body:JSON.stringify({json:{eventName:a,even"
+    ]
+  }
+}

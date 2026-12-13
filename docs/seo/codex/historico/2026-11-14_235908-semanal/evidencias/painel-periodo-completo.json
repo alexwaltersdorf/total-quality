@@ -1,0 +1,14 @@
+{
+  "ate": "2026-11-13",
+  "counts": [
+    "Chamaram no WhatsApp: 2.370 pessoas, 100%",
+    "Trocaram mais de uma mensagem: 2.051 pessoas, 87%",
+    "Disseram qual exame queriam: 978 pessoas, 41%",
+    "Chegaram a falar de data: 484 pessoas, 20%",
+    "Agendaram: 306 pessoas, 13%"
+  ],
+  "de": "2026-08-16",
+  "footer": "Fontes: ana_leads, ana_mensagens e ana_envios_log, lidos em 14/11/2026 00:03. Dados disponíveis de 16/08/2026 a 14/11/2026. O funil conta conversas iniciadas no período e classifica cada uma pelo estágio que alcançou até hoje. \"Agendou\" é agendamento confirmado na Agenda do Google. A taxa de conversão não usa todas as conversas como base: usa quem pediu um exame que a clínica realiza, mais quem agendou sem ter nomeado o exame na conversa — quem só perguntou outra coisa, ou pediu exame que não fazemos, não é venda perdida. Tempo de resposta mede o intervalo entre a mensagem do paciente e a resposta seguinte da Ana, limitado a 2h no topo, o que não afeta mediana nem percentil 90. A demanda por exame indisponível sai dos exames registrados na conversa. A tabela do que está travado mostra a situação de hoje e não acompanha o filtro.",
+  "heading": "2.370 conversas iniciadas · 16/08/2026 a 13/11/2026 (90 dias)",
+  "hero": "28,9%\n306 agendamentos em 1.057 pessoas com pedido que a clínica atende. Para cada agendamento, 2,5 saíram sem marcar.\nFora da conta: 1.313 de 2.370 conversas — 80 pediram só exame que não fazemos e 1.233 nunca disseram o que queriam. Sobre todas as 2.370, a taxa seria 12,9%."
+}

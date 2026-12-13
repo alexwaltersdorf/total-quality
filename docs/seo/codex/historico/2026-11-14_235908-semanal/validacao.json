@@ -1,0 +1,59 @@
+{
+  "utf8": true,
+  "placeholders_resolved": true,
+  "original_queries": 15,
+  "extension_queries": 10,
+  "core_routes": 12,
+  "competitors": 10,
+  "local_ranking_observations": 75,
+  "panel_days": 90,
+  "panel_totals_reconciled": true,
+  "future_predictions_published": false,
+  "local_links_missing": [],
+  "checked_at": "2026-11-15T00:16:23.398606-03:00",
+  "visual_check": "Verificação estrutural; visualização não realizada neste script.",
+  "tables": 19,
+  "unique_ids": true,
+  "remote_resources": [],
+  "observacoes_csv": 75,
+  "dashboard_runtime_checks": {
+    "metodo": "Execução do JavaScript local em Node com interface simulada; não é inspeção visual",
+    "testes": [
+      {
+        "from": "2026-10-16",
+        "to": "2026-11-12",
+        "days": 28,
+        "conversations": 653,
+        "scheduled": 99,
+        "passed": true
+      },
+      {
+        "from": "2026-11-06",
+        "to": "2026-11-12",
+        "days": 7,
+        "conversations": 137,
+        "scheduled": 17,
+        "passed": true
+      },
+      {
+        "from": "2026-08-16",
+        "to": "2026-11-13",
+        "days": 90,
+        "conversations": 2370,
+        "scheduled": 306,
+        "passed": true
+      },
+      {
+        "from": "2026-11-12",
+        "to": "2026-11-12",
+        "days": 1,
+        "conversations": 0,
+        "scheduled": 0,
+        "passed": true
+      }
+    ],
+    "intervalo_invertido": true,
+    "recursos_remotos": false
+  },
+  "model_input_hashes_match": true
+}

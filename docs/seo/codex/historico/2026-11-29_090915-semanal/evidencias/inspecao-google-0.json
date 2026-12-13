@@ -1,0 +1,396 @@
+{
+  "ok": true,
+  "siteUrl": "sc-domain:totalquality.med.br",
+  "results": [
+    {
+      "url": "https://totalquality.med.br/",
+      "result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:totalquality.med.br&id=1XHuBQ74We5sppYGSHKgPA&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "Enviada e indexada",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-11-27T07:52:37Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://totalquality.med.br/",
+          "userCanonical": "https://totalquality.med.br/",
+          "sitemap": [
+            "https://totalquality.med.br/sitemap.xml"
+          ],
+          "referringUrls": [
+            "https://totalquality.med.br/index",
+            "https://totalquality.med.br/blog?q={search_term_string}",
+            "https://totalquality.med.br/checkup",
+            "http://www.enigmasolutions.com.br/"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        }
+      }
+    },
+    {
+      "url": "https://totalquality.med.br/laboratorio-caraguatatuba",
+      "result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:totalquality.med.br&id=BVVvBplQkEXNK_CS9UdOvA&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "Enviada e indexada",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-11-21T06:09:14Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://totalquality.med.br/laboratorio-caraguatatuba",
+          "userCanonical": "https://totalquality.med.br/laboratorio-caraguatatuba",
+          "sitemap": [
+            "https://totalquality.med.br/sitemap.xml"
+          ],
+          "referringUrls": [
+            "https://totalquality.med.br/",
+            "https://www.totalquality.med.br/laboratorio-caraguatatuba"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "Indicadores de localização atual",
+              "items": [
+                {
+                  "name": "Item sem nome"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "url": "https://totalquality.med.br/exames/exames-de-sangue",
+      "result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:totalquality.med.br&id=lFy0Ryo53Wshbrw2-Cl7CQ&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "Enviada e indexada",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-11-27T11:22:42Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://totalquality.med.br/exames/exames-de-sangue",
+          "userCanonical": "https://totalquality.med.br/exames/exames-de-sangue",
+          "sitemap": [
+            "https://totalquality.med.br/sitemap.xml"
+          ],
+          "referringUrls": [
+            "https://www.totalquality.med.br/exames/exames-de-sangue",
+            "https://totalquality.med.br/blog?q={search_term_string}",
+            "https://www.totalquality.med.br/blog/ultrassonografia-caraguatatuba",
+            "https://totalquality.med.br/"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "Indicadores de localização atual",
+              "items": [
+                {
+                  "name": "Item sem nome"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "url": "https://totalquality.med.br/exames/tomografia-computadorizada",
+      "result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:totalquality.med.br&id=W2YzpGYPQSNBPNblfAba3g&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "Enviada e indexada",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-11-21T00:57:17Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://totalquality.med.br/exames/tomografia-computadorizada",
+          "userCanonical": "https://totalquality.med.br/exames/tomografia-computadorizada",
+          "sitemap": [
+            "https://totalquality.med.br/sitemap.xml"
+          ],
+          "referringUrls": [
+            "https://totalquality.med.br/blog?q={search_term_string}",
+            "https://totalquality.med.br/"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "Indicadores de localização atual",
+              "items": [
+                {
+                  "name": "Item sem nome"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "url": "https://totalquality.med.br/exames/raio-x",
+      "result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:totalquality.med.br&id=geGTWG52zcmROPmHg9kOfg&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "Enviada e indexada",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-11-18T10:29:25Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://totalquality.med.br/exames/raio-x",
+          "userCanonical": "https://totalquality.med.br/exames/raio-x",
+          "sitemap": [
+            "https://totalquality.med.br/sitemap.xml"
+          ],
+          "referringUrls": [
+            "https://totalquality.med.br/blog?q={search_term_string}",
+            "https://www.totalquality.med.br/blog/ultrassonografia-caraguatatuba",
+            "https://totalquality.med.br/"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "Indicadores de localização atual",
+              "items": [
+                {
+                  "name": "Item sem nome"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "url": "https://totalquality.med.br/exames/ultrassonografia",
+      "result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:totalquality.med.br&id=y1-zOT3RxaATWlUrUzYmpA&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "Enviada e indexada",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-11-27T07:10:01Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://totalquality.med.br/exames/ultrassonografia",
+          "userCanonical": "https://totalquality.med.br/exames/ultrassonografia",
+          "referringUrls": [
+            "https://totalquality.med.br/exames/exames-de-sangue",
+            "https://www.totalquality.med.br/blog/convenios-laboratorio-caraguatatuba",
+            "https://totalquality.med.br/",
+            "https://totalquality.med.br/blog/alimentacao-e-exames-laboratoriais"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "Indicadores de localização atual",
+              "items": [
+                {
+                  "name": "Item sem nome"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "url": "https://totalquality.med.br/exames/exame-toxicologico",
+      "result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:totalquality.med.br&id=1qulGAmnHJ9Y4NgHn2-lMA&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "Enviada e indexada",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-11-19T23:09:51Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://totalquality.med.br/exames/exame-toxicologico",
+          "userCanonical": "https://totalquality.med.br/exames/exame-toxicologico",
+          "sitemap": [
+            "https://totalquality.med.br/sitemap.xml"
+          ],
+          "referringUrls": [
+            "https://totalquality.med.br/blog?q={search_term_string}",
+            "https://www.totalquality.med.br/blog/ultrassonografia-caraguatatuba",
+            "https://www.totalquality.med.br/exames/exame-toxicologico",
+            "https://totalquality.med.br/"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "Indicadores de localização atual",
+              "items": [
+                {
+                  "name": "Item sem nome"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "url": "https://totalquality.med.br/exames/mapa",
+      "result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:totalquality.med.br&id=AJOjA7eFdp0PI7ElPMatCg&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "Enviada e indexada",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-11-20T02:54:48Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://totalquality.med.br/exames/mapa",
+          "userCanonical": "https://totalquality.med.br/exames/mapa",
+          "referringUrls": [
+            "https://www.totalquality.med.br/",
+            "https://www.totalquality.med.br/exames/mapa",
+            "https://totalquality.med.br/"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "Indicadores de localização atual",
+              "items": [
+                {
+                  "name": "Item sem nome"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "url": "https://totalquality.med.br/exames/holter",
+      "result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:totalquality.med.br&id=ATYKyvUA33wJOaKkTHHymA&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "Enviada e indexada",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-11-21T17:24:14Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://totalquality.med.br/exames/holter",
+          "userCanonical": "https://totalquality.med.br/exames/holter",
+          "referringUrls": [
+            "https://totalquality.med.br/blog?q={search_term_string}",
+            "https://www.totalquality.med.br/blog/ultrassonografia-caraguatatuba",
+            "https://totalquality.med.br/"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "Indicadores de localização atual",
+              "items": [
+                {
+                  "name": "Item sem nome"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "url": "https://totalquality.med.br/exames/espirometria",
+      "result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:totalquality.med.br&id=cOuLBeVgMN8nyYwjNqoEjQ&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "Enviada e indexada",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-11-22T15:59:19Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://totalquality.med.br/exames/espirometria",
+          "userCanonical": "https://totalquality.med.br/exames/espirometria",
+          "referringUrls": [
+            "https://totalquality.med.br/blog?q={search_term_string}",
+            "https://totalquality.med.br/"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "Indicadores de localização atual",
+              "items": [
+                {
+                  "name": "Item sem nome"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "meta": {
+    "projectId": "07b72cdb-4246-44ea-9f24-e825d49170e5",
+    "url": "https://app.openseo.so/p/07b72cdb-4246-44ea-9f24-e825d49170e5/settings/integrations"
+  }
+}

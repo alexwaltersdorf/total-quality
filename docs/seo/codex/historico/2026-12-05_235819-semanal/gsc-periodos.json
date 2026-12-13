@@ -1,0 +1,38 @@
+{
+  "current28": {
+    "start": "2026-11-06",
+    "end": "2026-12-03",
+    "days": 28,
+    "clicks": 912,
+    "impressions": 384666,
+    "ctr": 0.002370887991140366,
+    "position_approx": 6.983797632231599
+  },
+  "previous28": {
+    "start": "2026-10-09",
+    "end": "2026-11-05",
+    "days": 28,
+    "clicks": 427,
+    "impressions": 126473,
+    "ctr": 0.0033762146861385433,
+    "position_approx": 7.464874716342618
+  },
+  "current7": {
+    "start": "2026-11-27",
+    "end": "2026-12-03",
+    "days": 7,
+    "clicks": 249,
+    "impressions": 125240,
+    "ctr": 0.001988182689236666,
+    "position_approx": 7.180602044075375
+  },
+  "previous7": {
+    "start": "2026-11-20",
+    "end": "2026-11-26",
+    "days": 7,
+    "clicks": 245,
+    "impressions": 118278,
+    "ctr": 0.0020713911293731716,
+    "position_approx": 7.08794112176398
+  }
+}

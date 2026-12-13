@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="pt-BR">
+
+  <head>
+    <!-- Consent Mode v2 (LGPD): TEM de vir ANTES do GTM. Padrao NEGADO para
+         armazenamento de anuncios/analytics; o banner de cookies
+         (client/src/components/CookieConsent.tsx) atualiza para "granted"
+         quando o visitante aceita, e a escolha fica em localStorage. Com
+         consentimento negado o GA4 opera em modo cookieless (pings
+         modelados) — mede sem identificar. -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      (function () {
+        var stored = null;
+        try { stored = localStorage.getItem('tq-consent'); } catch (e) {}
+        // O padrao e SEMPRE negado; quem ja aceitou recebe um 'update' logo
+        // em seguida. Ate 29/10/2026 o padrao ja nascia "granted" para quem
+        // voltava ao site, e nesse caminho o GA4 e o Google Ads nao enviavam
+        // nada (pericia de rastreamento, 28/10/2026). Com padrao negado +
+        // update, quem volta faz o mesmo caminho da primeira visita, que mede.
+        gtag('consent', 'default', {
+          ad_storage: 'denied',
+          analytics_storage: 'denied',
+          ad_user_data: 'denied',
+          ad_personalization: 'denied',
+          functionality_storage: 'granted',
+          security_storage: 'granted',
+          wait_for_update: 500
+        });
+        if (stored === 'granted') {
+          gtag('consent', 'update', {
+            ad_storage: 'granted',
+            analytics_storage: 'granted',
+            ad_user_data: 'granted',
+            ad_personalization: 'granted'
+          });
+        }
+      })();
+    </script>
+
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;
+    /* Gateway da tag (first-party): serve o GTM por /metrics no nosso dominio
+       (proxy em server/_core/tag-gateway.ts). Se o loader falhar, tenta o
+       dominio do Google. O transporte dos hits continua sendo monitorado
+       separadamente, pois o fallback do loader nao o recupera. */
+    j.src='/metrics/?id='+i+dl;
+    j.onerror=function(){var k=d.createElement(s);k.async=true;
+    k.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
+    f.parentNode.insertBefore(k,f);};
+    f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-WLR7JD57');</script>
+    <!-- End Google Tag Manager -->
+
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0" />
+
+    <!-- SEO: Title -->
+    <title>Tipos de Exame de Sangue: Tabela, Preparo e Como Ler o Laudo</title>
+
+    <!-- SEO: Meta Description com palavras-chave -->
+    <meta name="description" content="Tabela com os tipos de exame de sangue mais pedidos e o que cada um avalia, o preparo e o jejum, e como ler o laudo: resultado, unidade e referência." />
+
+    <!-- SEO: Canonical URL -->
+    <link rel="canonical" href="https://totalquality.med.br/blog/exames-de-sangue-guia-completo" />
+
+    <!-- SEO: Robots -->
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+
+    <!-- SEO: Sitemap -->
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+
+    <!-- SEO: Author -->
+    <meta name="author" content="Total Quality Medicina Diagnóstica" />
+
+    <!-- SEO: Open Graph (Facebook, WhatsApp, LinkedIn) -->
+    <meta property="og:type" content="article" />
+    <meta property="article:published_time" content="2026-04-05" />
+    <meta property="article:modified_time" content="2026-11-16" />
+    <meta property="og:title" content="Exames de Sangue: Tipos e Como Entender o Resultado" />
+    <meta property="og:description" content="Tabela com os tipos de exame de sangue mais pedidos e o que cada um avalia, o preparo e o jejum, e como ler o laudo: resultado, unidade e referência." />
+    <meta property="og:url" content="https://totalquality.med.br/blog/exames-de-sangue-guia-completo" />
+    <meta property="og:site_name" content="Total Quality Medicina Diagnóstica" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:image" content="https://totalquality.med.br/images/blog/exames-de-sangue-guia-completo.webp" />
+    <meta property="og:image:width" content="1024" />
+    <meta property="og:image:height" content="843" />
+    <meta property="og:image:alt" content="Exames de Sangue: Tipos e Como Entender o Resultado" />
+
+    <!-- SEO: Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Exames de Sangue: Tipos e Como Entender o Resultado" />
+    <meta name="twitter:description" content="Tabela com os tipos de exame de sangue mais pedidos e o que cada um avalia, o preparo e o jejum, e como ler o laudo: resultado, unidade e referência." />
+    <meta name="twitter:image" content="https://totalquality.med.br/images/blog/exames-de-sangue-guia-completo.webp" />
+
+    <!-- SEO: Geo Tags -->
+    <meta name="geo.region" content="BR-SP" />
+    <meta name="geo.placename" content="Caraguatatuba" />
+    <meta name="geo.position" content="-23.6225;-45.4132" />
+    <meta name="ICBM" content="-23.6225, -45.4132" />
+
+    <!-- SEO: Schema.org JSON-LD — LocalBusiness (Google Maps / Local Pack) -->
+
+    <!-- SEO: Schema.org JSON-LD — MedicalBusiness (Serviços Médicos)
+
+         medicalSpecialty espera valores da ENUMERACAO MedicalSpecialty do
+         schema.org, nao texto livre. Ate 06/09/2026 havia aqui "Diagnostic
+         Imaging", "Cardiology" e "Clinical Laboratory" — nenhum dos tres e
+         membro da enumeracao, e era o que fazia o Semrush marcar o bloco como
+         invalido em 12 paginas.
+
+         Cada especialidade abaixo corresponde a exame que a clinica REALMENTE
+         faz. Nao acrescentar especialidade sem servico correspondente: vale a
+         mesma regra do guard-rail de servico nao prestado. A "Mamografia
+         Digital" saiu do availableService em 31/10/2026: a clinica nao
+         realiza o exame no momento.
+
+         A explicacao fica AQUI, em comentario HTML, e nao dentro do JSON: JSON
+         nao tem comentario, e um campo inventado poluiria o dado estruturado
+         com propriedade que nao existe no schema. -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": ["MedicalBusiness", "DiagnosticLab", "MedicalClinic"],
+      "@id": "https://totalquality.med.br/#medicalbusiness",
+      "name": "Total Quality Laboratório e Medicina Diagnóstica Caraguatatuba",
+      "alternateName": ["Total Quality Medicina Diagnóstica", "Total Quality"],
+      "description": "Laboratório de análises clínicas e clínica de medicina diagnóstica em Caraguatatuba - SP. Exames de sangue (hemograma, glicemia, colesterol, triglicerídeos, TSH, T4 livre, PSA, vitamina D, ácido úrico, ureia, creatinina, TGO, TGP, hemoglobina glicada), tomografia, ultrassonografia, raio-X, eletrocardiograma, holter, MAPA, bioimpedância e check-up preventivo.",
+      "url": "https://totalquality.med.br/",
+      "logo": "https://totalquality.med.br/images/logo-414.webp",
+      "telephone": "+55-12-3887-3535",
+      "email": "[email removido]",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Rua Padre Anchieta, 1010",
+        "addressLocality": "Caraguatatuba",
+        "addressRegion": "SP",
+        "postalCode": "11660-010",
+        "addressCountry": "BR",
+        "addressNeighborhood": "Centro"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": -23.6225,
+        "longitude": -45.4132
+      },
+      "hasMap": "https://www.google.com/maps/search/?api=1&query=Total%20Quality%20Laborat%C3%B3rio%20Caraguatatuba&query_place_id=ChIJl9cmhfhjzZQRANUzZnnRLF8",
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "07:30",
+        "closes": "18:00"
+      },
+      "foundingDate": "2003-07-08",
+      "areaServed": [
+        {
+          "@type": "GeoCircle",
+          "geoMidpoint": {
+            "@type": "GeoCoordinates",
+            "latitude": -23.6225,
+            "longitude": -45.4132
+          },
+          "geoRadius": "50000"
+        },
+        { "@type": "City", "name": "Caraguatatuba" },
+        { "@type": "City", "name": "Ubatuba" },
+        { "@type": "City", "name": "São Sebastião" },
+        { "@type": "City", "name": "Ilhabela" }
+      ],
+      "isAcceptingNewPatients": true,
+      "priceRange": "$$",
+      "currenciesAccepted": "BRL",
+      "paymentAccepted": "Cash, Credit Card, Debit Card, PIX",
+      "medicalSpecialty": ["https://schema.org/Radiography", "https://schema.org/LaboratoryScience", "https://schema.org/Cardiovascular", "https://schema.org/Pulmonary", "https://schema.org/Neurologic", "https://schema.org/Toxicologic", "https://schema.org/Endocrine", "https://schema.org/Gastroenterologic", "https://schema.org/Pediatric"],
+      "availableService": [
+        {
+          "@type": "MedicalTest",
+          "name": "Tomografia Computadorizada Multislice"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Ultrassonografia Geral e Doppler"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Raio-X Digital"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Holter 24h"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "MAPA 24h"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Eletrocardiograma"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Espirometria"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Eletroencefalograma"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Bioimpedância"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Check-up Preventivo"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Exames Laboratoriais e Análises Clínicas"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Hemograma Completo"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Glicemia em Jejum"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Colesterol Total e Frações"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Triglicerídeos"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "TSH e T4 Livre"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "PSA Total e Livre"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Vitamina D"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Hemoglobina Glicada"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Ureia e Creatinina"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "TGO e TGP"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Ácido Úrico"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Exame de Urina"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Hormônios (Estradiol, Progesterona, Testosterona, LH, FSH)"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Marcadores Tumorais"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Coagulograma"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Exame de Fezes (Parasitológico)"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Exame Toxicológico"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "name": "Exames Ocupacionais (admissional, periódico e demissional)"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "name": "Coleta Domiciliar de Exames Laboratoriais"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "name": "PCMSO (Programa de Controle Médico de Saúde Ocupacional)"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "name": "Consulta com Endocrinologista"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "name": "Consulta com Gastroenterologista"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "name": "Consulta com Cardiologista"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "name": "Consulta com Pediatra"
+        }
+      ],
+      "image": ["https://totalquality.med.br/images/fachada-1024.webp", "https://totalquality.med.br/images/recepcao-1024.webp", "https://totalquality.med.br/images/laboratorio-1440.webp"],
+      "sameAs": ["https://www.instagram.com/totalqualitymedicina/"]
+    }
+    </script>
+
+
+    <!-- SEO: Schema.org JSON-LD — WebSite (Sitelinks Search Box) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Total Quality Medicina Diagnóstica",
+      "url": "https://totalquality.med.br/",
+      "inLanguage": "pt-BR",
+      "publisher": { "@id": "https://totalquality.med.br/#medicalbusiness" }
+    }
+    </script>
+
+    <!-- CSS critico. O bloco pre-renderizado (server/_core/seo-content.ts) e o
+         primeiro paint da pagina, e desde a P1.2 a folha principal nao bloqueia
+         mais a renderizacao (ver nonBlockingCss em vite.config.ts) — entao tudo
+         que esse bloco precisa para aparecer certo tem que estar aqui.
+         Nao ocultar o bloco: o conteudo precisa ser rastreavel. -->
+    <style>
+      /* Reset minimo: a preflight do Tailwind chega junto com a folha principal,
+         que agora e assincrona. Sem isto o body teria a margem de 8px do
+         navegador no primeiro paint e o texto saltaria quando o CSS chegasse. */
+      *, *::before, *::after { box-sizing: border-box; }
+      body { margin: 0; background: #fff; }
+      /* CLS: o fallback metrico tem que estar AQUI. Este bloco e o primeiro
+         paint; a folha principal e assincrona (nonBlockingCss), entao citar
+         "DM Sans Fallback" sem definir a @font-face aqui nao teria efeito —
+         o navegador pularia direto para system-ui e o texto saltaria quando
+         a DM Sans chegasse. Metricas iguais as de client/src/index.css. */
+      @font-face {
+        font-family: 'DM Sans Fallback';
+        src: local('Arial'), local('Helvetica');
+        size-adjust: 95%;
+        ascent-override: 95%;
+        descent-override: 25%;
+        line-gap-override: 0%;
+      }
+      @font-face {
+        font-family: 'Bebas Neue Fallback';
+        src: local('Arial Black'), local('Impact');
+        size-adjust: 86%;
+        ascent-override: 90%;
+        descent-override: 20%;
+        line-gap-override: 0%;
+      }
+      .seo-prerender h1, .seo-prerender h2, .seo-prerender h3 { font-weight: 600; }
+      .seo-prerender ul { list-style: disc; }
+      .seo-prerender a { text-decoration: none; }
+      .seo-prerender {
+        max-width: 68ch;
+        margin: 0 auto;
+        padding: 6rem 1.5rem 4rem;
+        font-family: "DM Sans", "DM Sans Fallback", system-ui, -apple-system, sans-serif;
+        color: #5a5a5a;
+        line-height: 1.7;
+      }
+      .seo-prerender h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; color: #1a1a1a; margin-bottom: 1rem; }
+      .seo-prerender h2 { font-size: 1.5rem; color: #1a1a1a; margin: 2.5rem 0 0.75rem; }
+      .seo-prerender h3 { font-size: 1.125rem; color: #1a1a1a; margin: 1.5rem 0 0.5rem; }
+      .seo-prerender p, .seo-prerender ul, .seo-prerender address { margin-bottom: 1rem; }
+      .seo-prerender ul { padding-left: 1.25rem; }
+      .seo-prerender a { color: #9b212b; }
+    </style>
+
+    <!-- LCP: o preload da foto da recepcao (LCP da home) entra SO na home,
+         no marcador abaixo (routes-metadata.ts, LCP_PRELOAD_HOME). Ate
+         15/11/2026 ele estava aqui para todas as rotas, e as paginas de exame
+         e o blog baixavam uma imagem que nao exibiam. -->
+    <!-- lcp-preload -->
+
+    <!-- Fontes self-hosted: @font-face em client/src/index.css, arquivos em
+         client/public/fonts. Sem preconnect e sem folha de estilo de terceiro.
+         Preload apenas do subset latin, o unico usado em toda pagina; o latin-ext
+         o navegador busca so quando algum caractere daquele intervalo aparece. -->
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/dm-sans-latin.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/bebas-neue-latin.woff2" crossorigin />
+
+    <!-- Favicon (SEO nov/2026, Fase 6): simbolo do logo (o "Q" com o coracao)
+         recortado do logo-414.webp, em formato quadrado. Antes o icone era o
+         logo inteiro 276x96 e /favicon.ico dava 404. -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#9B212B" />
+
+    <!-- Rastreamento: SOMENTE o container GTM-WLR7JD57 (decisao do Alex,
+         01/08/2026). O Meta Pixel direto, o gtag direto do Google Ads e o
+         widget Trysoro foram removidos daqui — pixels e conversoes devem ser
+         configurados DENTRO do container GTM. Os eventos do site chegam la
+         via dataLayer (client/src/lib/tracking.ts e useGoogleAdsConversion). -->
+
+    <!-- SEO nov/2026, Fase 2: os CTAs de WhatsApp sao links de verdade
+         (<a data-cta href="https://api.whatsapp.com/...">) e, nas paginas
+         renderizadas no servidor, aparecem antes de o JavaScript chegar. Um
+         clique nesse intervalo abriria a conversa sem o formulario de
+         qualificacao e sem o whatsapp_click. Este ouvinte segura o clique e
+         guarda o link; quando o componente hidrata, ele executa o clique com
+         o mesmo onClick de sempre (client/src/components/CtaWhatsApp.tsx).
+         Depois da hidratacao (data-hidratado) nao faz nada. Nao e pixel nem
+         tag: nao empurra nada no dataLayer. -->
+    <script>
+      (function () {
+        function segura(e) {
+          if (e.type === "auxclick" && e.button !== 1) return;
+          var a = e.target && e.target.closest ? e.target.closest("a[data-cta]") : null;
+          if (!a || a.hasAttribute("data-hidratado")) return;
+          e.preventDefault();
+          window.__tqCtaPendente = a;
+        }
+        document.addEventListener("click", segura, true);
+        document.addEventListener("auxclick", segura, true);
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-ByXYvkRK.js"></script>
+    <link rel="preload" as="style" crossorigin href="/assets/index-BkRs-1B-.css" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" crossorigin href="/assets/index-BkRs-1B-.css"></noscript>
+  <script type="application/ld+json" data-route-ld="">{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://totalquality.med.br/blog/exames-de-sangue-guia-completo#article","headline":"Exames de Sangue: Tipos e Como Entender o Resultado","description":"Tabela com os tipos de exame de sangue mais pedidos e o que cada um avalia, o preparo e o jejum, e como ler o laudo: resultado, unidade e referência.","url":"https://totalquality.med.br/blog/exames-de-sangue-guia-completo","inLanguage":"pt-BR","datePublished":"2026-04-05","dateModified":"2026-11-16","author":{"@id":"https://totalquality.med.br/#medicalbusiness"},"publisher":{"@id":"https://totalquality.med.br/#medicalbusiness"},"image":{"@type":"ImageObject","url":"https://totalquality.med.br/images/blog/exames-de-sangue-guia-completo.webp"},"citation":[{"@type":"CreativeWork","name":"Diagnóstico de diabetes mellitus","url":"https://diretriz.diabetes.org.br/diagnostico-de-diabetes-mellitus/","publisher":{"@type":"Organization","name":"Diretriz da Sociedade Brasileira de Diabetes"}},{"@type":"CreativeWork","name":"Diretriz Brasileira de Dislipidemias e Prevenção da Aterosclerose – 2025 (Arq Bras Cardiol 2025;122(9):e20250640)","url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC12674852/","publisher":{"@type":"Organization","name":"Sociedade Brasileira de Cardiologia"}},{"@type":"CreativeWork","name":"Fasting for a Blood Test","url":"https://medlineplus.gov/lab-tests/fasting-for-a-blood-test/","publisher":{"@type":"Organization","name":"MedlinePlus (NIH)"}},{"@type":"CreativeWork","name":"Complete Blood Count (CBC)","url":"https://medlineplus.gov/lab-tests/complete-blood-count-cbc/","publisher":{"@type":"Organization","name":"MedlinePlus (NIH)"}}],"mainEntityOfPage":{"@type":"MedicalWebPage","@id":"https://totalquality.med.br/blog/exames-de-sangue-guia-completo#webpage","url":"https://totalquality.med.br/blog/exames-de-sangue-guia-completo","reviewedBy":{"@type":"Person","@id":"https://totalquality.med.br/#responsavel-tecnico","name":"Alex Waltersdorf","jobTitle":"Responsável Técnico","worksFor":{"@id":"https://totalquality.med.br/#medicalbusiness"}},"lastReviewed":"2026-10-22","about":{"@type":"MedicalTest","name":"exames de sangue"}}}</script>
+<script type="application/ld+json" data-route-ld="">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://totalquality.med.br/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://totalquality.med.br/blog"},{"@type":"ListItem","position":3,"name":"Exames de Sangue: Tipos e Como Entender o Resultado","item":"https://totalquality.med.br/blog/exames-de-sangue-guia-completo"}]}</script>
+<script type="application/ld+json" data-route-ld="">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Quais são os tipos de exame de sangue mais comuns?","acceptedAnswer":{"@type":"Answer","text":"Os mais pedidos são hemograma completo, glicemia, hemoglobina glicada, lipidograma, creatinina, TGO e TGP, TSH e vitamina D. Quais entram no seu pedido depende da avaliação do médico."}},{"@type":"Question","name":"Como entender o resultado do exame de sangue?","acceptedAnswer":{"@type":"Answer","text":"Compare o seu resultado com o valor de referência impresso ao lado, na mesma unidade. Um valor fora da faixa merece atenção, mas não é diagnóstico: leve o laudo ao médico, que interpreta o conjunto com o seu histórico."}},{"@type":"Question","name":"Precisa de jejum para fazer exame de sangue?","acceptedAnswer":{"@type":"Answer","text":"Depende do exame. A glicemia de jejum costuma pedir 8 horas sem comer, enquanto o hemograma e, na maioria dos casos, o colesterol não exigem jejum. Siga o pedido médico e confirme pelo WhatsApp em caso de dúvida."}},{"@type":"Question","name":"Precisa marcar horário para a coleta de sangue?","acceptedAnswer":{"@type":"Answer","text":"Não. Na Total Quality, a coleta de exames laboratoriais é feita sem agendamento, por ordem de chegada, de segunda a sexta, das 7h30 às 18h."}},{"@type":"Question","name":"Quanto tempo demora para sair o resultado?","acceptedAnswer":{"@type":"Answer","text":"Depende do exame. O prazo de cada um é informado no atendimento, e exames mais específicos costumam levar mais tempo que os de rotina."}},{"@type":"Question","name":"Resultado alterado significa que estou doente?","acceptedAnswer":{"@type":"Answer","text":"Não necessariamente. Alimentação, medicamentos, infecções recentes e variações naturais do organismo mudam os valores. Somente o médico interpreta o resultado no contexto clínico."}},{"@type":"Question","name":"Onde fazer exames de sangue em Caraguatatuba?","acceptedAnswer":{"@type":"Answer","text":"Na Total Quality Medicina Diagnóstica, na Rua Padre Anchieta, 1010 – Centro, Caraguatatuba-SP. A coleta é sem agendamento, por ordem de chegada, ou com hora marcada pelo WhatsApp, de segunda a sexta, das 7h30 às 18h. Leve o pedido médico e um documento com foto. Dúvidas de preparo pelo WhatsApp (12) 3887-3535."}}]}</script>
+</head>
+
+  <body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WLR7JD57"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
+    <div id="root"><main class="seo-prerender">
+    <nav aria-label="Trilha de navegação"><a href="/">Início</a> › <a href="/blog">Blog</a> › Exames de Sangue: Tipos e Como Entender o Resultado</nav>
+    <article>
+      <h1>Exames de Sangue: Tipos e Como Entender o Resultado</h1>
+      <p><em>Hemograma, glicemia, colesterol, tireoide e mais: o que cada exame avalia, como se preparar e como ler o laudo</em></p>
+      <p>Equipe Total Quality · Total Quality Medicina Diagnóstica · 8 min de leitura</p>
+      <p>Revisado por Dr. Alex Waltersdorf - 267.339</p>
+      <p>Publicado em <time datetime="2026-04-05">05/04/2026</time> · Atualizado em <time datetime="2026-11-16">16/11/2026</time></p>
+      <nav aria-label="Sumário"><p>Neste artigo</p><ol><li><a href="#existe-uma-lista-de-exames-de-sangue-completa-para-todos">Existe uma lista de exames de sangue completa para todos?</a></li><li><a href="#tipos-de-exame-de-sangue-mais-pedidos">Tipos de exame de sangue mais pedidos</a></li><li><a href="#como-se-preparar-para-o-exame-de-sangue">Como se preparar para o exame de sangue</a></li><li><a href="#como-entender-o-resultado-do-exame-de-sangue">Como entender o resultado do exame de sangue</a></li><li><a href="#onde-fazer-exame-de-sangue-em-caraguatatuba">Onde fazer exame de sangue em Caraguatatuba</a></li><li><a href="#perguntas-frequentes">Perguntas frequentes</a></li><li><a href="#referencias">Referências</a></li></ol></nav>
+      <p>Pedido médico na mão, uma lista de siglas e, dias depois, um laudo cheio de números. É assim que muita gente encontra os <strong><a href="/exames/exames-de-sangue">exames de sangue</a></strong>. Eles estão entre os exames mais pedidos na medicina porque, com uma única coleta, mostram como estão as células do sangue, o metabolismo, alguns órgãos e os hormônios.</p><p>Neste guia você vê os principais tipos de exame de sangue, o que cada um avalia, como se preparar e como ler o resultado sem tirar conclusões apressadas. A interpretação final é sempre do médico que pediu o exame, porque só ele conhece o seu histórico.</p><h2 id="existe-uma-lista-de-exames-de-sangue-completa-para-todos">Existe uma lista de exames de sangue completa para todos?</h2><p>Não existe uma lista universal de exames adequada a todas as pessoas. O pedido depende da avaliação clínica, dos sintomas e do acompanhamento necessário. O <a href="/exames/hemograma">hemograma</a> é um exame específico: não inclui automaticamente glicemia, colesterol, vitaminas ou hormônios. A tabela abaixo organiza exemplos por finalidade, sem recomendar que todos sejam feitos.</p><p>Para localizar abreviações do seu pedido, consulte o <a href="/blog/siglas-exames-laboratoriais">guia de siglas de exames laboratoriais</a>. Para coleta, preparo e orçamento na unidade, veja a página de <a href="/exames/exames-de-sangue">exames de sangue</a>.</p><h2 id="tipos-de-exame-de-sangue-mais-pedidos">Tipos de exame de sangue mais pedidos</h2><p>Os exames de sangue costumam ser agrupados pelo que avaliam. A tabela resume os grupos que mais aparecem nos pedidos de rotina:</p><table><thead><tr><th>Grupo</th><th>Exemplos no pedido</th><th>O que avalia</th></tr></thead><tbody><tr><td>Células do sangue</td><td>Hemograma completo</td><td>Hemácias, leucócitos e plaquetas</td></tr><tr><td>Glicose</td><td>Glicemia de jejum, hemoglobina glicada (HbA1c)</td><td>Como o corpo lida com o açúcar</td></tr><tr><td>Gorduras</td><td>Lipidograma: colesterol total, HDL, LDL e triglicerídeos</td><td>Parte do risco cardiovascular</td></tr><tr><td>Rins</td><td>Ureia e creatinina</td><td>Como os rins filtram o sangue</td></tr><tr><td>Fígado</td><td>TGO (AST), TGP (ALT), gama-GT, bilirrubinas</td><td>Sinais de agressão ou sobrecarga do fígado</td></tr><tr><td>Tireoide</td><td>TSH e T4 livre</td><td>Funcionamento da glândula tireoide</td></tr><tr><td>Vitaminas e minerais</td><td>Vitamina D, vitamina B12, ferro e ferritina</td><td>Reservas e possíveis carências</td></tr><tr><td>Inflamação e infecção</td><td>Proteína C reativa (PCR) e sorologias</td><td>Processos inflamatórios e contato com vírus e bactérias</td></tr><tr><td>Hormônios</td><td>Estradiol, progesterona, testosterona, prolactina, beta-HCG</td><td>Funções reprodutivas e gravidez</td></tr><tr><td>Coagulação</td><td>Coagulograma (TP/INR e TTPA)</td><td>Como o sangue coagula</td></tr></tbody></table><h3>Hemograma completo</h3><p>O hemograma conta e descreve as células do sangue: as hemácias, que levam oxigênio aos tecidos; os leucócitos, que participam da defesa do organismo; e as plaquetas, que ajudam na coagulação. Ele pode mostrar sinais de anemia, de infecção ou de alteração das plaquetas, e por isso aparece em quase todo pedido de rotina. Os detalhes de cada parâmetro estão no artigo sobre <a href="/blog/hemograma-completo-o-que-avalia">o que o hemograma completo avalia</a>.</p><h3>Glicemia e hemoglobina glicada</h3><p>A glicemia de jejum mede a glicose no sangue no momento da coleta. A hemoglobina glicada mostra a média aproximada da glicose nos últimos dois a três meses e, em geral, não exige jejum. Juntas, ajudam o médico a identificar pré-diabetes e diabetes e a acompanhar quem já faz tratamento.</p><h3>Colesterol e triglicerídeos</h3><p>O lipidograma mede o colesterol total, as frações HDL e LDL e os triglicerídeos. Nenhum desses valores é lido isoladamente: o médico combina o resultado com pressão arterial, glicose, tabagismo, idade e histórico de doença do coração na família para estimar o risco cardiovascular.</p>
+    <aside>
+      <p><strong>Faça exames de sangue em Caraguatatuba</strong></p>
+      <p>Na unidade da Rua Padre Anchieta, 1010 – Centro, a coleta de exames laboratoriais é sem agendamento, por ordem de chegada, de segunda a sexta, das 7h30 às 18h. Traga o pedido médico e um documento com foto.</p>
+      <p>Também fazemos coleta domiciliar: área atendida, horário e valor são confirmados pelo WhatsApp (12) 3887-3535, que também tira dúvidas de preparo e convênio.</p>
+      <p>Convênios: Cartão de Todos, Solumedi e Leader. Fora deles, o atendimento é particular.</p>
+      <p><a href="https://api.whatsapp.com/send?phone=551238873535&amp;text=Ol%C3%A1!%20Vim%20pelo%20blog%20e%20tenho%20uma%20d%C3%BAvida%20sobre%20exames%20de%20sangue." target="_blank" rel="noopener noreferrer">Tirar dúvidas pelo WhatsApp</a> · <a href="/exames/exames-de-sangue">Exames de sangue em Caraguatatuba</a></p>
+    </aside><h3>Rins, fígado e tireoide</h3><p>Creatinina e ureia ajudam a avaliar o funcionamento dos rins. TGO, TGP e gama-GT dão pistas sobre o fígado e podem subir por motivos diversos, do uso de alguns medicamentos ao consumo de álcool. TSH e T4 livre avaliam a tireoide, glândula que regula o metabolismo e interfere na energia, no peso e no humor.</p><h3>Vitaminas, inflamação e hormônios</h3><p>A dosagem de vitamina D, de vitamina B12 e de ferritina investiga carências que podem causar cansaço e outros sintomas. A PCR indica que há inflamação, mas não diz onde ela está. As sorologias pesquisam anticorpos contra vírus e bactérias, e as dosagens hormonais variam conforme a fase da vida e o motivo da consulta.</p><h2 id="como-se-preparar-para-o-exame-de-sangue">Como se preparar para o exame de sangue</h2><p>O preparo depende dos exames que estão no pedido. Algumas orientações valem para a maioria dos casos:</p><ul><li><strong>Jejum:</strong> a glicemia de jejum costuma pedir 8 horas sem comer; o colesterol, na maioria dos casos, não exige mais jejum, a menos que o médico peça. Quando vários exames vêm juntos, vale o preparo mais exigente</li><li><strong>Água:</strong> pode ser tomada normalmente durante o jejum e até facilita a coleta</li><li><strong>Jejum longo demais também atrapalha:</strong> passar muito do tempo indicado pode alterar alguns resultados e causar mal-estar</li><li><strong>Álcool e exercício intenso:</strong> evite nos dias anteriores, porque alteram triglicerídeos, enzimas do fígado e outros valores</li><li><strong>Remédios e suplementos:</strong> não suspenda nada por conta própria e informe tudo o que usa, inclusive suplementos com biotina, que podem interferir em alguns exames hormonais</li><li><strong>Documentos:</strong> traga o pedido médico e um documento com foto</li></ul><p>Quer entender como as refeições dos dias anteriores podem mudar o laudo? Leia o artigo sobre <a href="/blog/alimentacao-e-exames-laboratoriais">como a alimentação interfere nos exames laboratoriais</a>. Se ainda restar dúvida sobre o preparo do seu pedido, confirme antes pelo WhatsApp (12) 3887-3535.</p><h2 id="como-entender-o-resultado-do-exame-de-sangue">Como entender o resultado do exame de sangue</h2><p>O laudo pode parecer confuso, mas quase sempre segue a mesma estrutura. Para cada exame, ele mostra:</p><ul><li><strong>Nome do exame e material:</strong> por exemplo, glicose no soro ou hemograma em sangue total</li><li><strong>Resultado:</strong> o valor medido na sua amostra</li><li><strong>Unidade:</strong> como mg/dL, g/dL, mUI/L ou ng/mL; comparar números em unidades diferentes leva a erro</li><li><strong>Valor de referência:</strong> a faixa esperada, que pode mudar conforme idade, sexo, gestação e método</li><li><strong>Método:</strong> a técnica de análise, que explica por que o mesmo exame pode ter faixas diferentes de um laboratório para outro</li></ul><p>Alguns pontos ajudam a ler o laudo com mais calma:</p><ul><li><strong>Fora da faixa não é sinônimo de doença.</strong> O valor de referência é construído a partir de pessoas saudáveis e cobre a maior parte delas, não todas. Um resultado levemente acima ou abaixo pode aparecer em quem está bem</li><li><strong>Dentro da faixa não encerra a avaliação.</strong> Para alguns exames, como o LDL, a meta depende do risco de cada pessoa e é definida pelo médico</li><li><strong>O histórico conta.</strong> Comparar com exames anteriores mostra se um valor está estável ou mudando</li><li><strong>Um exame raramente fecha diagnóstico sozinho.</strong> O médico junta sintomas, exame físico e outros resultados, e pode pedir repetição ou exames complementares</li></ul><h3>Faixas usuais de glicose e colesterol</h3><p>Para os exames de glicose e de gorduras, as sociedades médicas brasileiras publicam faixas usuais para adultos. Os critérios abaixo seguem a <a href="https://diretriz.diabetes.org.br/" target="_blank" rel="noopener noreferrer">Diretriz da Sociedade Brasileira de Diabetes</a> e a Diretriz Brasileira de Dislipidemias da <a href="https://www.portal.cardiol.br/" target="_blank" rel="noopener noreferrer">Sociedade Brasileira de Cardiologia</a>:</p><table><thead><tr><th>Exame</th><th>Faixa usual para adultos</th></tr></thead><tbody><tr><td>Glicemia de jejum</td><td>Abaixo de 100 mg/dL; de 100 a 125 mg/dL indica pré-diabetes; 126 mg/dL ou mais é compatível com diabetes, com confirmação conforme critério médico</td></tr><tr><td>Hemoglobina glicada</td><td>Abaixo de 5,7%; de 5,7% a 6,4% indica pré-diabetes; 6,5% ou mais é compatível com diabetes, com confirmação conforme critério médico</td></tr><tr><td>Colesterol total</td><td>Desejável abaixo de 190 mg/dL</td></tr><tr><td>HDL</td><td>Desejável acima de 40 mg/dL</td></tr><tr><td>Triglicerídeos</td><td>Desejável abaixo de 150 mg/dL com jejum e abaixo de 175 mg/dL sem jejum</td></tr><tr><td>LDL</td><td>Meta definida pelo médico conforme o risco cardiovascular</td></tr></tbody></table><p>Os valores de referência variam conforme o método e o laboratório. Consulte os valores impressos no seu laudo e leve o resultado ao seu médico.</p><p>Hemograma, tireoide e hormônios ficaram fora da tabela de propósito: as faixas mudam bastante com idade, sexo, gestação e método, e o próprio laudo traz a referência adequada. Somente o médico interpreta o resultado no contexto clínico.</p><h2 id="onde-fazer-exame-de-sangue-em-caraguatatuba">Onde fazer exame de sangue em Caraguatatuba</h2><p>A Total Quality Medicina Diagnóstica realiza mais de 3.000 tipos de exames na Rua Padre Anchieta, 1010, no Centro de Caraguatatuba. O atendimento é de segunda a sexta, das 7h30 às 18h.</p><ul><li><strong>Sem agendamento:</strong> a coleta de <a href="/laboratorio-caraguatatuba">exames laboratoriais</a> é feita por ordem de chegada; traga o pedido médico e um documento com foto</li><li><strong>Coleta domiciliar:</strong> disponível, com área, horário e valor confirmados pelo WhatsApp (12) 3887-3535</li><li><strong><a href="/convenios">Convênios</a>:</strong> Cartão de Todos, Solumedi e Leader; fora deles, o atendimento é particular</li><li><strong>Resultado:</strong> o prazo de cada exame é informado no atendimento</li></ul><p>Veja a lista de <a href="/exames/exames-de-sangue">exames de sangue realizados na Total Quality</a> e a página do <a href="/exames/hemograma">exame de hemograma</a>, com o preparo de cada um.</p><h2 id="perguntas-frequentes">Perguntas frequentes</h2><h3>Quais são os tipos de exame de sangue mais comuns?</h3><p>Os mais pedidos são hemograma completo, glicemia, hemoglobina glicada, lipidograma, creatinina, TGO e TGP, TSH e vitamina D. Quais entram no seu pedido depende da avaliação do médico.</p><h3>Como entender o resultado do exame de sangue?</h3><p>Compare o seu resultado com o valor de referência impresso ao lado, na mesma unidade. Um valor fora da faixa merece atenção, mas não é diagnóstico: leve o laudo ao médico, que interpreta o conjunto com o seu histórico.</p><h3>Precisa de jejum para fazer exame de sangue?</h3><p>Depende do exame. A glicemia de jejum costuma pedir 8 horas sem comer, enquanto o hemograma e, na maioria dos casos, o colesterol não exigem jejum. Siga o pedido médico e confirme pelo WhatsApp em caso de dúvida.</p><h3>Precisa marcar horário para a coleta de sangue?</h3><p>Não. Na Total Quality, a coleta de exames laboratoriais é feita sem agendamento, por ordem de chegada, de segunda a sexta, das 7h30 às 18h.</p><h3>Quanto tempo demora para sair o resultado?</h3><p>Depende do exame. O prazo de cada um é informado no atendimento, e exames mais específicos costumam levar mais tempo que os de rotina.</p><h3>Resultado alterado significa que estou doente?</h3><p>Não necessariamente. Alimentação, medicamentos, infecções recentes e variações naturais do organismo mudam os valores. Somente o médico interpreta o resultado no contexto clínico.</p><h3>Onde fazer exames de sangue em Caraguatatuba?</h3><p>Na Total Quality Medicina Diagnóstica, na Rua Padre Anchieta, 1010 – Centro, Caraguatatuba-SP. A coleta é sem agendamento, por ordem de chegada, ou com hora marcada pelo WhatsApp, de segunda a sexta, das 7h30 às 18h. Leve o pedido médico e um documento com foto. Dúvidas de preparo pelo WhatsApp (12) 3887-3535.</p><h2 id="referencias">Referências</h2><ul><li><a href="https://diretriz.diabetes.org.br/diagnostico-de-diabetes-mellitus/" target="_blank" rel="noopener noreferrer">Diagnóstico de diabetes mellitus</a> — Diretriz da Sociedade Brasileira de Diabetes</li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12674852/" target="_blank" rel="noopener noreferrer">Diretriz Brasileira de Dislipidemias e Prevenção da Aterosclerose – 2025 (Arq Bras Cardiol 2025;122(9):e20250640)</a> — Sociedade Brasileira de Cardiologia</li><li><a href="https://medlineplus.gov/lab-tests/fasting-for-a-blood-test/" target="_blank" rel="noopener noreferrer">Fasting for a Blood Test</a> — MedlinePlus (NIH)</li><li><a href="https://medlineplus.gov/lab-tests/complete-blood-count-cbc/" target="_blank" rel="noopener noreferrer">Complete Blood Count (CBC)</a> — MedlinePlus (NIH)</li></ul>
+      
+    <aside>
+      <p><strong>Faça exames de sangue em Caraguatatuba</strong></p>
+      <p>Na unidade da Rua Padre Anchieta, 1010 – Centro, a coleta de exames laboratoriais é sem agendamento, por ordem de chegada, de segunda a sexta, das 7h30 às 18h. Traga o pedido médico e um documento com foto.</p>
+      <p>Também fazemos coleta domiciliar: área atendida, horário e valor são confirmados pelo WhatsApp (12) 3887-3535, que também tira dúvidas de preparo e convênio.</p>
+      <p>Convênios: Cartão de Todos, Solumedi e Leader. Fora deles, o atendimento é particular.</p>
+      <p><a href="https://api.whatsapp.com/send?phone=551238873535&amp;text=Ol%C3%A1!%20Vim%20pelo%20blog%20e%20tenho%20uma%20d%C3%BAvida%20sobre%20exames%20de%20sangue." target="_blank" rel="noopener noreferrer">Tirar dúvidas pelo WhatsApp</a> · <a href="/exames/exames-de-sangue">Exames de sangue em Caraguatatuba</a></p>
+    </aside>
+      
+    <footer>
+      <p><strong>Este conteúdo é informativo e não substitui a consulta médica. A interpretação dos resultados deve ser feita pelo seu médico.</strong></p>
+      <p>Total Quality Medicina Diagnóstica — Registro 970616<br>Responsável Técnico: Alex Waltersdorf - 267.339<br>Rua Padre Anchieta, 1010 – Centro – Caraguatatuba-SP · (12) 3887-3535</p>
+      <p>Publicado em 05/04/2026 · Última atualização: 16/11/2026</p>
+      <p>Última revisão médica: 22/10/2026</p>
+    </footer>
+    </article>
+    <h2>Artigos relacionados</h2><ul><li><a href="/blog/hipoglicemia-sintomas-e-exames">Hipoglicemia: Sintomas, Causas e Quais Exames Fazer</a></li><li><a href="/blog/vitamina-d-importancia-saude">Vitamina D: Para Que Serve, Exame e Valores de Referência</a></li><li><a href="/blog/hemograma-completo-o-que-avalia">Hemograma Completo: O Que Avalia e Quais Exames Inclui</a></li></ul>
+    
+    <h2>Onde fazer em Caraguatatuba</h2>
+    <address>
+      <strong>Total Quality Laboratório e Medicina Diagnóstica</strong><br />
+      Rua Padre Anchieta, 1010 – Centro<br />
+      Caraguatatuba – SP, 11660-010<br />
+      Telefone: <a href="tel:+551238873535">(12) 3887-3535</a> ·
+      <a href="https://api.whatsapp.com/send?phone=551238873535">Agende pelo WhatsApp</a><br />
+      Horário de atendimento: Segunda a sexta, das 7h30 às 18h · Sábado e domingo fechado
+    </address>
+    <p>Coleta laboratorial sem agendamento, por ordem de chegada, e resultados online. Dúvidas de preparo e convênio pelo WhatsApp.</p>
+    
+    <p>
+      <strong>Total Quality Medicina Diagnóstica</strong> — Registro 970616 ·
+      Responsável Técnico: Alex Waltersdorf - 267.339
+    </p>
+    <h2>Outros exames na Total Quality</h2><ul><li><a href="/laboratorio-caraguatatuba">Análises clínicas</a></li><li><a href="/exames/exames-de-sangue">Exames de sangue</a></li><li><a href="/exames/tomografia-computadorizada">Tomografia computadorizada</a></li><li><a href="/exames/ultrassonografia">Ultrassonografia</a></li><li><a href="/exames/mapa">MAPA 24h</a></li><li><a href="/exames/holter">Holter 24h</a></li><li><a href="/exames/exame-toxicologico">Exame toxicológico</a></li><li><a href="/exames/espirometria">Espirometria</a></li><li><a href="/bioimpedancia">Bioimpedância</a></li><li><a href="/checkup">Check-up preventivo</a></li><li><a href="/exames/eletrocardiograma">Eletrocardiograma (ECG)</a></li><li><a href="/especialidades/endocrinologista">Consulta com endocrinologista</a></li><li><a href="/especialidades/gastroenterologista">Consulta com gastroenterologista</a></li><li><a href="/especialidades/medicina-do-trabalho">Medicina do trabalho (PCMSO e ASO)</a></li><li><a href="/especialidades/cardiologista">Consulta com cardiologista</a></li><li><a href="/especialidades/pediatra">Consulta com pediatra</a></li><li><a href="/especialidades">Todas as especialidades</a></li><li><a href="/exames/exame-admissional">Exame admissional e ASO</a></li><li><a href="/blog">Blog: saúde e diagnóstico</a></li></ul>
+    </main></div>
+  </body>
+
+</html>

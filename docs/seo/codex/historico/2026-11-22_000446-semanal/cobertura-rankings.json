@@ -1,0 +1,10 @@
+{
+  "consultas": 25,
+  "por_dispositivo": {
+    "desktop": 7,
+    "mobile": 7
+  },
+  "criterio": "Mesma grafia, preservando acentos e hífens. Referência real por palavra; Brasil e Caraguatatuba separados.",
+  "maps": "nao_medido",
+  "pacote_local": "nao_medido"
+}

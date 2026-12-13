@@ -1,0 +1,11 @@
+{
+  "as_of": "2026-12-06",
+  "property": "sc-domain:totalquality.med.br",
+  "search_type": "web",
+  "data_state": "final",
+  "timezone": "America/Los_Angeles",
+  "daily_complete_verified": true,
+  "collected_at": "2026-12-06",
+  "context_report": "../relatorio-semanal.html",
+  "note": "Final solicitado ao conector; 184 datas únicas e contínuas até 03/12. Sem filtro municipal."
+}

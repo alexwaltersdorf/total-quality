@@ -1,0 +1,38 @@
+{
+  "status": "aprovada",
+  "tests": 39,
+  "test_suite": "test_*.py; executados em 29/11/2026",
+  "skill_validator": "Skill is valid",
+  "html_checks": [
+    {
+      "file": "[caminho local]",
+      "ok": true,
+      "missing_links": []
+    },
+    {
+      "file": "[caminho local]",
+      "ok": true,
+      "missing_links": []
+    },
+    {
+      "file": "[caminho local]",
+      "ok": true,
+      "missing_links": []
+    },
+    {
+      "file": "[caminho local]",
+      "ok": true,
+      "missing_links": []
+    },
+    {
+      "file": "[caminho local]",
+      "ok": true,
+      "missing_links": []
+    }
+  ],
+  "automation_verified": true,
+  "installed_fallback_identical": true,
+  "regression_run": "ml_analysis 1.1.0 executado nos dados agregados de 29/11, com reconciliação dos canais",
+  "visual": "Não realizada; validação estrutural local. Nenhuma alegação de inspeção visual.",
+  "privacy": "Sem nomes, telefones ou mensagens de pacientes; transcrição integral do vídeo não redistribuída."
+}

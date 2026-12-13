@@ -1,0 +1,15 @@
+{
+  "projeto": "Total Quality Medicina",
+  "dominio": "totalquality.med.br",
+  "plano_observado": "gratuito",
+  "consultas_cadastradas": 7,
+  "capacidade_ui": 25,
+  "consultas_do_cadastro_25_com_correspondencia": 2,
+  "mensagem_periodo": "Sem dados para este período",
+  "resumo_raw": "não se posicionam: 7 → 7",
+  "tratamento": "Resumo não convertido em ausência de ranking, pois todas as linhas exibem Sem dados.",
+  "localizacao_medida": "Brasil; Caraguatatuba não comprovada",
+  "concorrentes": "Tela de concorrentes inicialmente exibiu Nenhum dado de concorrentes ainda; conexão do navegador indisponível antes de confirmação estável. Dupla configurada não verificada.",
+  "alteracoes_realizadas": [],
+  "nota": "Nenhuma palavra-chave, concorrente, plano ou configuração foi alterado; nenhuma atualização manual de ranking foi acionada."
+}

@@ -1,0 +1,126 @@
+{
+  "version": "1.0.0",
+  "periods": {
+    "current28": {
+      "cpc": 1.7391874554526014,
+      "ctr_percent": 4.898315440342149,
+      "cost_per_platform_conversion": 16.151447956313092,
+      "linked_record_percent": 57.861635220125784,
+      "attribution_note": "Uma conversão da plataforma não equivale a uma consulta confirmada; valores não são receita."
+    },
+    "previous28": {
+      "cpc": 1.5090397111913356,
+      "ctr_percent": 4.408581614463968,
+      "cost_per_platform_conversion": 15.52821427244697,
+      "linked_record_percent": 100.0,
+      "attribution_note": "Uma conversão da plataforma não equivale a uma consulta confirmada; valores não são receita."
+    },
+    "current7": {
+      "cpc": 1.5397245762711864,
+      "ctr_percent": 4.945256430404945,
+      "cost_per_platform_conversion": 18.39873417721519,
+      "linked_record_percent": 0.0,
+      "attribution_note": "Uma conversão da plataforma não equivale a uma consulta confirmada; valores não são receita."
+    },
+    "previous7": {
+      "cpc": 1.7612255772646537,
+      "ctr_percent": 5.31081973398736,
+      "cost_per_platform_conversion": 15.993064516129033,
+      "linked_record_percent": 28.07017543859649,
+      "attribution_note": "Uma conversão da plataforma não equivale a uma consulta confirmada; valores não são receita."
+    }
+  },
+  "changes": {
+    "28": {
+      "spend": 16.749122017971118,
+      "clicks": 1.2996389891696714,
+      "impressions": -8.828304048892289,
+      "reported_conversions": 12.244139826888055
+    },
+    "7": {
+      "spend": 46.58571759936263,
+      "clicks": 67.67317939609237,
+      "impressions": 80.06791812093199,
+      "reported_conversions": 27.419354838709676
+    }
+  },
+  "alerts": [
+    {
+      "code": "ATTRIBUTION_GAP",
+      "days": 6,
+      "certainty": "lacuna observada; causa não estabelecida"
+    },
+    {
+      "code": "NO_LINKED_RECORDS_WEEK",
+      "certainty": "observado no banco; não prova ausência de contatos"
+    }
+  ],
+  "forecast": null,
+  "attributed_cac": null,
+  "attributed_roas": null,
+  "method": "Estatística descritiva e verificações de qualidade; não é um modelo treinado.",
+  "last_database_date": "2026-11-22",
+  "trailing_days_without_records": 6,
+  "campaign_reconciliation": {
+    "sum": 4880.15,
+    "difference": -0.01,
+    "tolerance": 0.02,
+    "passed": true
+  },
+  "daily_reconciliation": {
+    "current28": {
+      "sums": {
+        "records": 159,
+        "linked": 92,
+        "scheduled_flag": 15
+      },
+      "passed": true,
+      "distinct_contacts": "Não somar distintos diários; usar COUNT(DISTINCT) no período."
+    },
+    "previous28": {
+      "sums": {
+        "records": 13,
+        "linked": 13,
+        "scheduled_flag": 2
+      },
+      "passed": true,
+      "distinct_contacts": "Não somar distintos diários; usar COUNT(DISTINCT) no período."
+    },
+    "current7": {
+      "sums": {
+        "records": 3,
+        "linked": 0,
+        "scheduled_flag": 0
+      },
+      "passed": true,
+      "distinct_contacts": "Não somar distintos diários; usar COUNT(DISTINCT) no período."
+    },
+    "previous7": {
+      "sums": {
+        "records": 57,
+        "linked": 16,
+        "scheduled_flag": 6
+      },
+      "passed": true,
+      "distinct_contacts": "Não somar distintos diários; usar COUNT(DISTINCT) no período."
+    }
+  },
+  "paid_ml": {
+    "status": "rejeitado_antes_do_treino",
+    "reasons": [
+      "Apenas 23 dias com registros; mínimo 84 dias íntegros e não sobrepostos.",
+      "Ingestão e ausência válida de registros não verificadas.",
+      "Custos diários comparáveis não coletados.",
+      "Série não contínua; dias sem linha não podem virar zeros automaticamente.",
+      "Resultado de agendamento confirmado e atribuição ainda não reconciliados."
+    ],
+    "trained": false,
+    "silhouette": null,
+    "stability": null,
+    "temporal_mae": null,
+    "projection": null,
+    "policy": "Não reutilizar as métricas do modelo GSC como desempenho do modelo de mídia paga."
+  },
+  "input_sha256": "14b858d75248ee711b44d2c5d6a3d7d27136a05bf1b424c03d25dcc349898272",
+  "script_sha256": "00b3460e42f7b262150bd432c899977c81ff28f6987aabee6c4b9c5937cf9283"
+}

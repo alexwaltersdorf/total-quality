@@ -1,0 +1,18 @@
+{
+  "audits": [
+    {
+      "id": "b906b4f8-953d-4ab4-9855-4cc54443412a",
+      "startUrl": "https://totalquality.med.br/",
+      "status": "completed",
+      "pagesCrawled": 49,
+      "pagesTotal": 49,
+      "ranLighthouse": false,
+      "startedAt": "2026-11-20T20:40:47.144Z",
+      "completedAt": "2026-11-20T20:43:27.701Z"
+    }
+  ],
+  "meta": {
+    "projectId": "07b72cdb-4246-44ea-9f24-e825d49170e5",
+    "url": "https://app.openseo.so/p/07b72cdb-4246-44ea-9f24-e825d49170e5/audit"
+  }
+}

@@ -1,0 +1,13 @@
+test_broken_reconciliation_is_visible_and_blocks_eligibility (__main__.AcquisitionAuditTests.test_broken_reconciliation_is_visible_and_blocks_eligibility) ... ok
+test_duplicate_dates_are_rejected_not_counted_twice (__main__.AcquisitionAuditTests.test_duplicate_dates_are_rejected_not_counted_twice) ... ok
+test_incomplete_data_cannot_become_forecast_cac_or_roas (__main__.AcquisitionAuditTests.test_incomplete_data_cannot_become_forecast_cac_or_roas) ... ok
+test_individual_record_is_rejected_in_daily_input (__main__.AcquisitionAuditTests.test_individual_record_is_rejected_in_daily_input) ... ok
+test_nonadjacent_periods_rejected (__main__.AcquisitionAuditTests.test_nonadjacent_periods_rejected) ... ok
+test_nonfinite_and_negative_metrics_rejected (__main__.AcquisitionAuditTests.test_nonfinite_and_negative_metrics_rejected) ... ok
+test_observed_totals_reconcile_and_gap_is_not_zero_outcome (__main__.AcquisitionAuditTests.test_observed_totals_reconcile_and_gap_is_not_zero_outcome) ... ok
+test_zero_denominator_has_no_invented_growth (__main__.AcquisitionAuditTests.test_zero_denominator_has_no_invented_growth) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.003s
+
+OK

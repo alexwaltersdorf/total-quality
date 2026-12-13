@@ -1,0 +1,37 @@
+[
+  {
+    "prioridade": "P1 · Correção da captura no site",
+    "estado": "Confirmado no código cliente; correção proposta",
+    "responsavel": "Site + responsável por mensuração",
+    "criterio_conclusao": "Localizar a função de origem de KO, confirmar se a pausa é deliberada e a política de consentimento. Para modo ativo, configurar o destino validado e impedir build com destino vazio. Em homologação, comprovar código na mensagem, recebimento, persistência e idempotência.",
+    "evidencia_limite": "Falha reproduzida sem rede; não publicar o bundle minificado diretamente."
+  },
+  {
+    "prioridade": "P2 · Reconciliar a fonte atual do banco",
+    "estado": "Pendente de leitura agregada",
+    "responsavel": "Dados + n8n",
+    "criterio_conclusao": "Identificar a base atendida pela conexão atual; revalidar esquema e consultar contagens/datas da atribuição. Conciliar a migração com a série anterior e com a planilha autorizada.",
+    "evidencia_limite": "Cache atual e view com 2.708 linhas não atualizam automaticamente a série histórica."
+  },
+  {
+    "prioridade": "P3 · Tornar falhas de captura observáveis",
+    "estado": "Proposta",
+    "responsavel": "n8n + site",
+    "criterio_conclusao": "Registrar contagens de payload rejeitado, falha de persistência e ingestão por dia, sem dados individuais. Definir tratamento de erro e retenção adequada; validar sem enviar mensagens.",
+    "evidencia_limite": "Normalizador descarta códigos inválidos; não há Error Workflow selecionado."
+  },
+  {
+    "prioridade": "P4 · Revalidar resultado comercial antes de otimizar mídia",
+    "estado": "Pendente",
+    "responsavel": "Mídia + dados + recepção",
+    "criterio_conclusao": "Separar intenção de contato, mensagem recebida e agendamento confirmado. Reconciliar ao menos sete dias completos após a restauração; manter CAC/ROAS sem cálculo enquanto faltarem vínculos e receita válida.",
+    "evidencia_limite": "Não extrapolar os custos ou as conversões da coleta de 06/12 para 09/12."
+  },
+  {
+    "prioridade": "P5 · Checagem recorrente da captura",
+    "estado": "Implementado localmente",
+    "responsavel": "Rotina semanal de SEO",
+    "criterio_conclusao": "Executar audit_site_attribution.py em cada revisão; incorporar HTML, hashes e achado às cinco prioridades totais. Resultado desconhecido exige inspeção.",
+    "evidencia_limite": "Skill instalada e cópia atualizadas; automação existente continua responsável pela execução."
+  }
+]

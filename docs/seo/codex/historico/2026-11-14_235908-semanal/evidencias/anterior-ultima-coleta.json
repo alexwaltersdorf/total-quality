@@ -1,0 +1,12 @@
+{
+  "run_id": "2026-11-01_000244-semanal",
+  "consolidado_em": "2026-11-01T00:21:50.419112-03:00",
+  "diretorio": "[caminho local]",
+  "relatorio": "[caminho local]",
+  "status": "concluida_com_limitacoes",
+  "proxima_execucao_prevista": "2026-11-08T00:00:00-03:00",
+  "formato_relatorio": "html",
+  "tipo": "semanal_seo_ml",
+  "plano_90_dias": "[caminho local]",
+  "zip_evidencias": "[caminho local]"
+}

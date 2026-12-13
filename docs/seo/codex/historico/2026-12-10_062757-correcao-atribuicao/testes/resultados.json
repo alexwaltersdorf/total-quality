@@ -1,0 +1,89 @@
+[
+  {
+    "teste": "regressao",
+    "comando": [
+      "corepack.cmd",
+      "pnpm",
+      "exec",
+      "vitest",
+      "run",
+      "server/ads-click-config.test.ts",
+      "server/gclid-utm.test.ts",
+      "server/whatsapp-funnel.test.ts",
+      "server/measurement-guardrails.test.ts",
+      "--reporter=json",
+      "--outputFile=[caminho local]"
+    ],
+    "codigo_saida": 0,
+    "esperado": 0,
+    "ok": true
+  },
+  {
+    "teste": "tipos",
+    "comando": [
+      "corepack.cmd",
+      "pnpm",
+      "exec",
+      "tsc",
+      "--noEmit"
+    ],
+    "codigo_saida": 2,
+    "esperado": 0,
+    "ok": false,
+    "erros": [
+      "client/src/components/SkeletonLoaders.test.tsx(2,32): error TS2307: Cannot find module '@testing-library/react' or its corresponding type declarations.",
+      "client/src/pages/AutoSeoArticle.tsx(76,5): error TS2322: Type 'string | null | undefined' is not assignable to type 'string | undefined'.",
+      "client/src/pages/AutoSeoArticle.tsx(107,9): error TS2322: Type 'string | null | undefined' is not assignable to type 'string | undefined'.",
+      "drizzle/schema.ts(290,74): error TS2345: Argument of type 'number' is not assignable to parameter of type 'string | SQL<unknown>'.",
+      "drizzle/schema.ts(294,84): error TS2345: Argument of type 'number' is not assignable to parameter of type 'string | SQL<unknown>'.",
+      "drizzle/schema.ts(295,60): error TS2345: Argument of type 'number' is not assignable to parameter of type 'string | SQL<unknown>'.",
+      "drizzle/schema.ts(296,59): error TS2345: Argument of type 'number' is not assignable to parameter of type 'string | SQL<unknown>'.",
+      "drizzle/schema.ts(297,62): error TS2345: Argument of type 'number' is not assignable to parameter of type 'string | SQL<unknown>'.",
+      "server/_core/autoseoWebhook.ts(151,27): error TS2339: Property 'insertId' does not exist on type 'MySqlRawQueryResult'.",
+      "server/_core/ga4-client.ts(193,20): error TS2339: Property 'rows' does not exist on type '[IRunReportResponse, IRunReportRequest | undefined, {} | undefined]'.",
+      "server/_core/ga4-client.ts(194,18): error TS2339: Property 'rows' does not exist on type '[IRunReportResponse, IRunReportRequest | undefined, {} | undefined]'.",
+      "server/_core/google-ads.ts(1,24): error TS2305: Module '\"google-ads-api\"' has no exported member 'GoogleAdsClient'.",
+      "server/_core/google-ads.ts(21,7): error TS2353: Object literal may only specify known properties, and 'refresh_token' does not exist in type 'ClientOptions'."
+    ]
+  },
+  {
+    "teste": "build-sem-config",
+    "comando": [
+      "corepack.cmd",
+      "pnpm",
+      "build"
+    ],
+    "codigo_saida": 1,
+    "esperado": 1,
+    "ok": true,
+    "motivo_esperado": true
+  },
+  {
+    "teste": "build-pausado",
+    "comando": [
+      "corepack.cmd",
+      "pnpm",
+      "build"
+    ],
+    "codigo_saida": 0,
+    "esperado": 0,
+    "ok": true
+  },
+  {
+    "teste": "build-habilitado-sintetico",
+    "comando": [
+      "corepack.cmd",
+      "pnpm",
+      "build"
+    ],
+    "codigo_saida": 0,
+    "esperado": 0,
+    "ok": true
+  },
+  {
+    "teste": "bundle-configurado",
+    "ok": true,
+    "sha256": "aa06363b75a1844c5a8f962e5231e036fc6c2b1853f8dfb268eadaf530811c40",
+    "nota": "Bundle de teste; nao publicado, URL sintetica, sem eventos enviados."
+  }
+]

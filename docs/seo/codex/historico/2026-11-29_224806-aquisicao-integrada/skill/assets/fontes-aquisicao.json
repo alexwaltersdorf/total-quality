@@ -1,0 +1,57 @@
+{
+  "version": "1.0.0",
+  "verified_on": "2026-11-29",
+  "timezone": "America/Sao_Paulo",
+  "google_ads": {
+    "account": "Total Quality [ Caraguatatuba ]",
+    "ocid": "763247418",
+    "url": "https://ads.google.com/",
+    "currency": "BRL"
+  },
+  "meta_ads": {
+    "account": "Total Quality",
+    "account_id": "427203942321758",
+    "business_id": "886296055385342",
+    "url": "https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=427203942321758"
+  },
+  "gtm": {
+    "container": "GTM-WLR7JD57",
+    "account": "6349888156",
+    "internal_container": "249425182",
+    "url": "https://tagmanager.google.com/"
+  },
+  "ga4": {
+    "property": "294418772",
+    "name": "totalqualitymedicina",
+    "url": "https://analytics.google.com/"
+  },
+  "gsc": {
+    "property": "sc-domain:totalquality.med.br",
+    "url": "https://search.google.com/search-console"
+  },
+  "hostinger": {
+    "vps": "1554023",
+    "hostname": "srv1554023.hstgr.cloud",
+    "url": "https://hpanel.hostinger.com/"
+  },
+  "supabase": {
+    "url": "https://supabase.srv1554023.hstgr.cloud/",
+    "schema": "public",
+    "tables": [
+      "ana_ads_clicks",
+      "ana_meta_cliques",
+      "ana_leads",
+      "ana_mensagens",
+      "ana_jornada_cache"
+    ],
+    "access": "sessão autorizada; SELECT agregado"
+  },
+  "n8n": {
+    "url": "https://n8n-edqm.srv1554023.hstgr.cloud/",
+    "meta_capi_workflow": "sQfR8plUbsFkp4qB"
+  },
+  "whatsapp": {
+    "access": "agregados do Supabase e configuração de integração; não exportar mensagens"
+  },
+  "warning": "Revalidar identidades e disponibilidade a cada execução. Não contém senhas nem garante credenciais vigentes."
+}

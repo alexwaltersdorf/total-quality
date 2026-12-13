@@ -1,0 +1,58 @@
+[
+  {
+    "fonte": "Site público",
+    "estado": "coletado",
+    "cobertura": "34 URLs da coleta principal + 2 verificações de achados; home + 11 rotas de serviço",
+    "limite": "HTML recebido e HTTP; não substitui renderização, inspeção Google ou validação clínica.",
+    "arquivo": "auditoria-http.json"
+  },
+  {
+    "fonte": "Ubersuggest",
+    "estado": "acesso_recuperado",
+    "cobertura": "47 combinações palavra/local; Caraguatatuba desktop e mobile, Brasil desktop; dados por palavra em 26/10–16/11",
+    "limite": "Lacunas e instabilidades; limites de conta verificados, nome comercial do plano não informado pelo conector. Zero concorrentes configurados.",
+    "arquivo": "evidencias/ubersuggest-projeto.json"
+  },
+  {
+    "fonte": "Search Console",
+    "estado": "bloqueado",
+    "cobertura": "Propriedade autorizada identificada, mas sem dados novos",
+    "limite": "Navegador exige verificação de identidade; OpenSEO sem propriedade vinculada. Última coleta válida preservada como histórica.",
+    "arquivo": "evidencias/gsc-conector.json"
+  },
+  {
+    "fonte": "GA4",
+    "estado": "bloqueado",
+    "cobertura": "Propriedade 294418772 identificada, mas sem dados novos",
+    "limite": "Mesma barreira de reautenticação; configuração de eventos não revalidada nesta semana.",
+    "arquivo": "evidencias/ga4-conector.json"
+  },
+  {
+    "fonte": "Planilha · Leads",
+    "estado": "leitura_recuperada_base_historica",
+    "cobertura": "551 registros, 48 datas, 12/09–29/10; A2:A994 e E2:G994; 25 cabeçalhos",
+    "limite": "Leitura API inclui linhas ocultas; filtro preservado. Não há registros de novembro nessa aba. Fuso declarado Los Angeles; fuso dos textos de data não confirmado.",
+    "arquivo": "dados-agregados/planilha-cobertura.json"
+  },
+  {
+    "fonte": "Painel Jornada",
+    "estado": "coletado_com_ressalvas",
+    "cobertura": "97 dias, 16/08–20/11; fonte lida em 22/11 às 00:03; totais reconciliados",
+    "limite": "Oito dias vazios reportados; 17 dias não monotônicos; sem vínculo SEO nem ingestão validada.",
+    "arquivo": "dados-agregados/panel-daily.csv"
+  },
+  {
+    "fonte": "OpenSEO · auditoria existente",
+    "estado": "leitura_de_resultado_armazenado",
+    "cobertura": "49 páginas, execução em 20/11; dois alertas; sem Lighthouse",
+    "limite": "Não foi iniciado novo rastreamento nem gasto crédito. Achados não equivalem automaticamente a problemas atuais do Google.",
+    "arquivo": "evidencias/openseo-auditoria-problemas.json"
+  },
+  {
+    "fonte": "Maps / pacote local",
+    "estado": "nao_medido",
+    "cobertura": "25 consultas por canal com estado próprio",
+    "limite": "Rankings orgânicos do fornecedor não são posições no Maps ou no pacote local.",
+    "arquivo": "observacoes.csv"
+  }
+]

@@ -1,0 +1,67 @@
+[
+  {
+    "id": "A1",
+    "prioridade": "P1",
+    "acao": "Validar o caminho entre visita, evento e contato recebido",
+    "evidencia": "GA4: 136 sessões orgânicas versus 98; whatsapp_click 52 versus 106. Código público também usa whatsapp_click no formulário de qualificação. Leads original termina em 29/10; painel tem seis dias vazios em novembro.",
+    "pagina_exame": "Todas as páginas; CTAs, formulário, planilha e Ana",
+    "responsavel": "Mensuração + responsável pela integração",
+    "prazo": "06/12/2026",
+    "criterio": "Documentar gatilhos atuais e mudanças, deduplicação, fuso, recebimento e vínculo da eventual planilha v2; reconciliar contagens agregadas em janela comum sem exportar pacientes.",
+    "impacto": "Tornar decisões de aquisição e atendimento confiáveis.",
+    "esforco": "Médio",
+    "dependencia": "Acesso de leitura à configuração e logs agregados; implementação externa requer autorização própria."
+  },
+  {
+    "id": "A2",
+    "prioridade": "P1",
+    "acao": "Revisar pendências e definição das etapas da Ana",
+    "evidencia": "180 escaladas abertas, 23 perguntas sem resposta; pior espera 105 e 97 dias. Em 28 dias, 35 exames identificados e 56 agendamentos indicam que as etapas não são um funil encadeado.",
+    "pagina_exame": "Jornada do Paciente · todos os serviços",
+    "responsavel": "Gestão de atendimento + automação",
+    "prazo": "06/12/2026",
+    "criterio": "Validar encerramentos, filas e denominadores, definir maturação comparável e demonstrar evolução das pendências com o mesmo critério. Aplicar “O cliente quer clareza para dar o próximo passo.”",
+    "impacto": "Clareza operacional e priorização de atendimento, sem estimar vendas perdidas.",
+    "esforco": "Médio",
+    "dependencia": "Verificação operacional agregada; nenhuma mensagem foi enviada."
+  },
+  {
+    "id": "A3",
+    "prioridade": "P1",
+    "acao": "Alinhar mamografia à oferta real e ao destino da página",
+    "evidencia": "HTTP 301 leva /exames/mamografia para ultrassonografia; Google confirma esse canonical. Resumo do Ubersuggest ainda declara mamografia digital.",
+    "pagina_exame": "Mamografia, ultrassonografia e descrição do negócio",
+    "responsavel": "Gestão clínica + conteúdo + desenvolvimento",
+    "prazo": "06/12/2026",
+    "criterio": "Confirmar oferta, aprovar destino coerente com a intenção e alinhar descrição do fornecedor; não apresentar exames distintos como substitutos.",
+    "impacto": "Evitar expectativa incompatível com o próximo passo.",
+    "esforco": "Baixo a médio",
+    "dependencia": "Confirmação clínica e autorização específica para publicar."
+  },
+  {
+    "id": "A4",
+    "prioridade": "P1",
+    "acao": "Revisar clareza e mensuração nos artigos e serviços com procura observada",
+    "evidencia": "GSC: siglas laboratoriais 225 cliques, EAS 76, hemograma 72, ultrassonografia 34. ML separa grupo de siglas gerais com CTR 0,070% de outro com exemplos locais e CTR 0,502%; não é classificação automática de intenção.",
+    "pagina_exame": "Laboratorial, artigos de EAS/hemograma/siglas, ultrassonografia e ECG",
+    "responsavel": "SEO + conteúdo + revisão clínica + mensuração",
+    "prazo": "13/12/2026",
+    "criterio": "Revisar exemplos e CTAs já existentes, deixar localização e forma de atendimento claras, medir passagem ao serviço/contato com eventos validados. Preservar conteúdo informacional e agrupar sangue em Laboratorial.",
+    "impacto": "Aproveitar visibilidade com passos claros, sem prometer conversão.",
+    "esforco": "Médio",
+    "dependencia": "A1 e revisão profissional de qualquer orientação médica nova."
+  },
+  {
+    "id": "A5",
+    "prioridade": "P2",
+    "acao": "Conferir consolidação do blog e cobertura de ranking",
+    "evidencia": "blog.totalquality.med.br agora redireciona 301 para /blog; sitemap antigo retorna 404. Sitemap principal tem 51 URLs contra 49. Ubersuggest tem 7/25 grafias por dispositivo, com uma leitura desktop de 09/11 marcada instável.",
+    "pagina_exame": "Blog, sitemaps e 25 consultas originais/extensões",
+    "responsavel": "SEO técnico + desenvolvimento",
+    "prazo": "13/12/2026",
+    "criterio": "Validar rotas antigas relevantes e referências/submissões de sitemap; diferenciar leitura nova, ausência válida e instabilidade; manter Maps/pacote local separados e lacunas explícitas.",
+    "impacto": "Preservar rastreabilidade da migração e comparações corretas.",
+    "esforco": "Médio",
+    "dependencia": "Leitura Google recuperada; não iniciar rastreio pago nem alterar projetos."
+  }
+]

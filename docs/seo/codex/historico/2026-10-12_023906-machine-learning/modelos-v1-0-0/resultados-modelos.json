@@ -1,0 +1,337 @@
+{
+  "version": "1.0.0",
+  "generated_utc": "2026-10-12T05:43:39.452103+00:00",
+  "libraries": {
+    "python": "3.12.10",
+    "numpy": "2.4.4",
+    "scipy": "1.18.0",
+    "pandas": "2.3.3"
+  },
+  "models": {
+    "volume_ridge": {
+      "status": "piloto_sem_previsao_publicada",
+      "algorithm": "Regressão Ridge, solução fechada NumPy",
+      "alpha": 1.0,
+      "horizon_days": 7,
+      "target": "conversas iniciadas de todos os canais; não leads SEO",
+      "n": 56,
+      "features": [
+        "semana_desde_inicio",
+        "dia_semana_0_a_5",
+        "lag_7",
+        "media_passados_7"
+      ],
+      "mae": {
+        "ridge": 8.546155698265972,
+        "last_week": 11.678571428571429,
+        "weekday_mean": 7.160034013605443
+      },
+      "best_baseline": "weekday_mean",
+      "relative_improvement": -0.19359149440165102,
+      "fold_wins": 1,
+      "folds": [
+        {
+          "train_end": "2026-09-12",
+          "test_start": "2026-09-13",
+          "test_end": "2026-09-19",
+          "mae_ridge": 10.997462835041217,
+          "mae_last_week": 21.428571428571427,
+          "mae_weekday_mean": 6.142857142857143,
+          "train_n": 28,
+          "test_n": 7
+        },
+        {
+          "train_end": "2026-09-19",
+          "test_start": "2026-09-20",
+          "test_end": "2026-09-26",
+          "mae_ridge": 6.438276863637077,
+          "mae_last_week": 9.285714285714286,
+          "mae_weekday_mean": 5.799999999999999,
+          "train_n": 35,
+          "test_n": 7
+        },
+        {
+          "train_end": "2026-09-26",
+          "test_start": "2026-09-27",
+          "test_end": "2026-10-03",
+          "mae_ridge": 8.854483678772636,
+          "mae_last_week": 9.571428571428571,
+          "mae_weekday_mean": 10.166666666666668,
+          "train_n": 42,
+          "test_n": 7
+        },
+        {
+          "train_end": "2026-10-03",
+          "test_start": "2026-10-04",
+          "test_end": "2026-10-10",
+          "mae_ridge": 7.894399415612953,
+          "mae_last_week": 6.428571428571429,
+          "mae_weekday_mean": 6.530612244897958,
+          "train_n": 49,
+          "test_n": 7
+        }
+      ],
+      "publication_blockers": [
+        "Menos de 84 dias completos: regra conservadora desta rotina.",
+        "Completude da ingestão do painel não verificada.",
+        "Não melhora o MAE em pelo menos 10% contra a melhor referência.",
+        "Não supera ambas as referências em pelo menos 3 dos 4 blocos."
+      ],
+      "future_predictions_published": false,
+      "future": [],
+      "limitation": "Agendamentos e etapas posteriores não são features. Dias vazios reportados pelo painel permanecem zero e exigem verificação de ingestão."
+    },
+    "joint_daily_kmeans": {
+      "status": "exploratorio",
+      "algorithm": "K-means++ / scipy.cluster.vq.kmeans2",
+      "n": 28,
+      "k": 3,
+      "features": [
+        "log1p_google_organic",
+        "log1p_google_ads",
+        "log1p_conversations"
+      ],
+      "mean": [
+        1.1641482667000058,
+        1.3139295563675852,
+        3.1107695036460945
+      ],
+      "scale": [
+        0.6296541327091623,
+        1.230707802203434,
+        0.8281058886061666
+      ],
+      "centers_standardized": [
+        [
+          0.7633786730413452,
+          -1.0676210502729833,
+          0.3113943797989651
+        ],
+        [
+          0.3567145015183896,
+          0.9382023228260699,
+          0.6527606862969707
+        ],
+        [
+          -1.298450425318929,
+          -0.3396824339661209,
+          -1.2905354092444234
+        ]
+      ],
+      "seed": 42,
+      "iterations": 100,
+      "silhouette": 0.48635712521838964,
+      "ari_seeds_mean": 1.0,
+      "candidates": [
+        {
+          "k": 2,
+          "silhouette": 0.44531082729176336,
+          "ari_seeds_mean": 0.614588537882908,
+          "valid_seeds": 10
+        },
+        {
+          "k": 3,
+          "silhouette": 0.48635712521838964,
+          "ari_seeds_mean": 1.0,
+          "valid_seeds": 8
+        }
+      ],
+      "limitation": "Validação interna descritiva; não mede acurácia, causalidade nem desempenho futuro."
+    },
+    "gsc_kmeans": {
+      "status": "exploratorio",
+      "algorithm": "K-means++ / scipy.cluster.vq.kmeans2",
+      "n": 245,
+      "k": 3,
+      "features": [
+        "log1p_impressions",
+        "log1p_position",
+        "sqrt_smoothed_ctr",
+        "delta_log_impressions"
+      ],
+      "mean": [
+        3.9809336592385574,
+        2.1967198366694527,
+        0.11738023966473793,
+        2.4681968662711067
+      ],
+      "scale": [
+        0.8860481144436749,
+        0.35411317629309597,
+        0.05040557780652237,
+        2.0037152422755113
+      ],
+      "centers_standardized": [
+        [
+          -0.4474058086257767,
+          0.17197542385842937,
+          0.19296498193338582,
+          -0.19825790976154428
+        ],
+        [
+          -0.35022649821538926,
+          -2.40075795966324,
+          1.7459308461249006,
+          -1.247041823757806
+        ],
+        [
+          1.4106634364693487,
+          0.2883194831962891,
+          -1.1308759145031284,
+          0.9827779912299562
+        ]
+      ],
+      "seed": 46,
+      "iterations": 100,
+      "silhouette": 0.39940326673256565,
+      "ari_seeds_mean": 0.7787360004623132,
+      "candidates": [
+        {
+          "k": 2,
+          "silhouette": 0.3587016040184342,
+          "ari_seeds_mean": 0.5682088854346132,
+          "valid_seeds": 10
+        },
+        {
+          "k": 3,
+          "silhouette": 0.39940326673256565,
+          "ari_seeds_mean": 0.7787360004623132,
+          "valid_seeds": 10
+        },
+        {
+          "k": 4,
+          "silhouette": 0.36423713514715395,
+          "ari_seeds_mean": 0.9277835430365917,
+          "valid_seeds": 10
+        },
+        {
+          "k": 5,
+          "silhouette": 0.31760300679351694,
+          "ari_seeds_mean": 0.6589949602832674,
+          "valid_seeds": 9
+        }
+      ],
+      "limitation": "Validação interna descritiva; não mede acurácia, causalidade nem desempenho futuro."
+    }
+  },
+  "coverage": {
+    "sheet": {
+      "days_with_records": 29,
+      "rows": 264,
+      "filter_active": true,
+      "visible_of": {
+        "visible": 264,
+        "total_in_filter": 334
+      }
+    },
+    "panel": {
+      "days": 56,
+      "totals": {
+        "conversations": 1520,
+        "replied": 1401,
+        "exam": 809,
+        "date_discussed": 332,
+        "scheduled": 165
+      },
+      "reported_empty_days": [
+        "2026-08-22",
+        "2026-08-25",
+        "2026-09-09",
+        "2026-09-10"
+      ]
+    },
+    "gsc_queries": {
+      "export_rows": 1619,
+      "eligible_rows": 245,
+      "clicks_visible_queries": 78,
+      "impressions_visible_queries": 30426
+    }
+  },
+  "quality": [
+    {
+      "date": "2026-09-20",
+      "issue": "Etapas não monotônicas no painel; não presumir funil individual encadeado."
+    }
+  ],
+  "joint_profiles": [
+    {
+      "cluster": 1,
+      "days": 8,
+      "organic_mean": 4.625,
+      "ads_mean": 0.0,
+      "conversations_mean": 31.875,
+      "weekend_fraction": 0.125
+    },
+    {
+      "cluster": 2,
+      "days": 12,
+      "organic_mean": 3.1666666666666665,
+      "ads_mean": 12.583333333333334,
+      "conversations_mean": 37.916666666666664,
+      "weekend_fraction": 0.0
+    },
+    {
+      "cluster": 3,
+      "days": 8,
+      "organic_mean": 0.5,
+      "ads_mean": 2.75,
+      "conversations_mean": 8.5,
+      "weekend_fraction": 0.875
+    }
+  ],
+  "gsc_profiles": [
+    {
+      "cluster": 1,
+      "queries": 168,
+      "clicks": 21,
+      "impressions": 6458,
+      "ctr": 0.0032517807370703003,
+      "median_position": 8.774999999999999,
+      "median_delta_log_impressions": 3.044522437723423,
+      "examples": [
+        "ultrassom caraguatatuba",
+        "lista de exames de sangue completo",
+        "laboratorio caraguatatuba",
+        "quanto tempo exame de sangue fica pronto"
+      ]
+    },
+    {
+      "cluster": 2,
+      "queries": 19,
+      "clicks": 34,
+      "impressions": 945,
+      "ctr": 0.03597883597883598,
+      "median_position": 3.05,
+      "median_delta_log_impressions": -0.16034265007517945,
+      "examples": [
+        "laboratório caraguatatuba",
+        "total quality caraguatatuba",
+        "total quality",
+        "laboratórios em caraguatatuba"
+      ]
+    },
+    {
+      "cluster": 3,
+      "queries": 58,
+      "clicks": 11,
+      "impressions": 16997,
+      "ctr": 0.0006471730305348003,
+      "median_position": 9.190000000000001,
+      "median_delta_log_impressions": 4.716541921634526,
+      "examples": [
+        "ecg o que é",
+        "totall select",
+        "como é feito o eletrocardiograma",
+        "eletrocardiograma para que serve"
+      ]
+    }
+  ],
+  "input_sha256": {
+    "gsc-pages.csv": "c2a56bb418116672c3a35ada3b9185908e2627b4128d136b096afa80b463af5f",
+    "gsc-queries.csv": "f213f731dccabc5763c55c9d9d7551f9d8386c3c6e893c56e5b4bda8a9398461",
+    "metadata.json": "3cbd41888e2cee618a4f9bdab2b3ba79ba137428ed6ced19847b454451deeed6",
+    "panel-daily.csv": "1e9557691711090d92330b0bf617c5a6edfdf7c316c470544588c6e61c87ae95",
+    "sheet-daily.csv": "b86f0886769b552ac67a6bfce562485bdc0e6b4df213c1a04eace0aa1dd2648b",
+    "sheet-pages.csv": "30a60fbff8227addc93798dea1e705972fef8b88b6d031123544ad45418fed7e"
+  }
+}

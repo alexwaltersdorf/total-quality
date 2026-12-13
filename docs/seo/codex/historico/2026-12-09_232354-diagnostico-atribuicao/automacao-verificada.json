@@ -1,0 +1,9 @@
+{
+  "verificado_em": "2026-12-10T06:15:43.685890-03:00",
+  "id": "an-lise-semanal-de-seo-total-quality",
+  "status": "ACTIVE",
+  "rrule": "FREQ=WEEKLY;BYDAY=SU;BYHOUR=0;BYMINUTE=0",
+  "referencia_skill_confirmada": true,
+  "alterada": false,
+  "execucao_futura_com_guard": "ainda_nao_observada"
+}

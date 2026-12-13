@@ -1,0 +1,51 @@
+{
+  "installed_path": "[caminho local]",
+  "fallback_path": "[caminho local]",
+  "files": [
+    {
+      "path": "SKILL.md",
+      "sha256": "ec4e5a74364eb6491b219256eab744bce04dcb049d644c13c8d3048520ef5013",
+      "fallback_identical": true
+    },
+    {
+      "path": "agents/openai.yaml",
+      "sha256": "4998e98018bd9ab2d1c830a68a6df85f9b9394551cd5937de54642e75cd600cf",
+      "fallback_identical": true
+    },
+    {
+      "path": "references/machine-learning.md",
+      "sha256": "9203aa4cb7555780ac7a6552fb2fc944f140d82b0f5f2babd123819d2a62c4f7",
+      "fallback_identical": true
+    },
+    {
+      "path": "references/operacao.md",
+      "sha256": "1a2f19d6bea297022099ae8b358e6a25b6ac9f6c4267afb13a5cc5df5895d04f",
+      "fallback_identical": true
+    },
+    {
+      "path": "references/crescimento-semantico-preditivo.md",
+      "sha256": "ff2c318e1cd3c22cfb2a73c29d469d5b413a38193c43eb347c2723215d668b36",
+      "fallback_identical": true
+    },
+    {
+      "path": "scripts/ml_analysis.py",
+      "sha256": "e1f7af7adf3cab7a8794586dd6d74314c3e401e40f72cd90c9a9bf55336f388a",
+      "fallback_identical": true
+    },
+    {
+      "path": "scripts/seo_growth.py",
+      "sha256": "b63aef2b8f0a02a3435395238d1c6819e941317eb40137787bc0fb3e8fb9b7c5",
+      "fallback_identical": true
+    },
+    {
+      "path": "tests/test_seo_growth.py",
+      "sha256": "fe23e581fa3d107acb0fd2947778bb1b2c525f05e2f0de5149c1949300481a48",
+      "fallback_identical": true
+    },
+    {
+      "path": "assets/mapa-servicos-seo.json",
+      "sha256": "4266e28645519c44488c2fd3b18f16093c9838a00031c3384741ea4f540c8508",
+      "fallback_identical": true
+    }
+  ]
+}

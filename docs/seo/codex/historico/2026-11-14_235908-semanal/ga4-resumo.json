@@ -1,0 +1,72 @@
+{
+  "property_id": "294418772",
+  "property": "totalqualitymedicina",
+  "sampling": "Interface informa 100% dos dados disponíveis",
+  "definition_status": "Nome e contagem de whatsapp_click verificados; acionamento, unicidade e atribuição comercial ponta a ponta não auditados",
+  "timezone": "Fuso administrativo não revalidado; datas civis da interface",
+  "28": {
+    "dates": [
+      "2026-10-16",
+      "2026-11-12"
+    ],
+    "previous": [
+      "2026-09-18",
+      "2026-10-15"
+    ],
+    "sessions": [
+      333,
+      598
+    ],
+    "organic_sessions": [
+      98,
+      123
+    ],
+    "organic_engaged": [
+      82,
+      98
+    ],
+    "whatsapp_click": [
+      299,
+      508
+    ],
+    "organic_whatsapp_click": [
+      92,
+      105
+    ],
+    "source": "evidencias/ga4-whatsapp28.json"
+  },
+  "7": {
+    "dates": [
+      "2026-11-06",
+      "2026-11-12"
+    ],
+    "previous": [
+      "2026-10-30",
+      "2026-11-05"
+    ],
+    "sessions": [
+      75,
+      102
+    ],
+    "organic_sessions": [
+      17,
+      25
+    ],
+    "organic_engaged": [
+      12,
+      22
+    ],
+    "whatsapp_click": [
+      58,
+      94
+    ],
+    "organic_whatsapp_click": [
+      9,
+      16
+    ],
+    "source": "evidencias/ga4-whatsapp7.json"
+  },
+  "received_contacts_attributed_to_seo": null,
+  "scheduled_attributed_to_seo": null,
+  "verified_revenue": null
+}

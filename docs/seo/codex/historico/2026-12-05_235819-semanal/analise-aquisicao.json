@@ -1,0 +1,122 @@
+{
+  "version": "1.0.0",
+  "periods": {
+    "current28": {
+      "cpc": 1.5482650231124806,
+      "ctr_percent": 5.182381499936119,
+      "cost_per_platform_conversion": 15.42229180096387,
+      "linked_record_percent": 50.4,
+      "attribution_note": "Uma conversão da plataforma não equivale a uma consulta confirmada; valores não são receita."
+    },
+    "previous28": {
+      "cpc": 1.6759922630560926,
+      "ctr_percent": 4.838196485054932,
+      "cost_per_platform_conversion": 17.744992832275237,
+      "linked_record_percent": 89.36170212765957,
+      "attribution_note": "Uma conversão da plataforma não equivale a uma consulta confirmada; valores não são receita."
+    },
+    "current7": {
+      "cpc": 1.2476978417266187,
+      "ctr_percent": 5.600322320709106,
+      "cost_per_platform_conversion": 15.991701244813278,
+      "linked_record_percent": null,
+      "attribution_note": "Uma conversão da plataforma não equivale a uma consulta confirmada; valores não são receita."
+    },
+    "previous7": {
+      "cpc": 1.5413573700954402,
+      "ctr_percent": 4.94001781130494,
+      "cost_per_platform_conversion": 16.331460674157302,
+      "linked_record_percent": 0.0,
+      "attribution_note": "Uma conversão da plataforma não equivale a uma consulta confirmada; valores não são receita."
+    }
+  },
+  "changes": {
+    "28": {
+      "spend": 15.965137428331388,
+      "clicks": 25.531914893617014,
+      "impressions": 17.194781860038553,
+      "reported_conversions": 33.430268277698126
+    },
+    "7": {
+      "spend": -4.544891640866866,
+      "clicks": 17.921527041357365,
+      "impressions": 4.018020849704018,
+      "reported_conversions": -2.516853932584262
+    }
+  },
+  "alerts": [
+    {
+      "code": "ATTRIBUTION_GAP",
+      "days": 13,
+      "certainty": "lacuna observada; causa não estabelecida"
+    }
+  ],
+  "forecast": null,
+  "attributed_cac": null,
+  "attributed_roas": null,
+  "method": "Estatística descritiva e verificações de qualidade; não é um modelo treinado.",
+  "last_database_date": "2026-11-22",
+  "trailing_days_without_records": 13,
+  "campaign_reconciliation": {
+    "sum": 5024.12,
+    "difference": 0.0,
+    "tolerance": 0.02,
+    "passed": true
+  },
+  "daily_reconciliation": {
+    "current28": {
+      "sums": {
+        "records": 125,
+        "linked": 63,
+        "scheduled_flag": 12
+      },
+      "passed": true,
+      "distinct_contacts": "Não somar distintos diários; usar COUNT(DISTINCT) no período."
+    },
+    "previous28": {
+      "sums": {
+        "records": 47,
+        "linked": 42,
+        "scheduled_flag": 5
+      },
+      "passed": true,
+      "distinct_contacts": "Não somar distintos diários; usar COUNT(DISTINCT) no período."
+    },
+    "current7": {
+      "sums": {
+        "records": 0,
+        "linked": 0,
+        "scheduled_flag": 0
+      },
+      "passed": true,
+      "distinct_contacts": "Não somar distintos diários; usar COUNT(DISTINCT) no período."
+    },
+    "previous7": {
+      "sums": {
+        "records": 3,
+        "linked": 0,
+        "scheduled_flag": 0
+      },
+      "passed": true,
+      "distinct_contacts": "Não somar distintos diários; usar COUNT(DISTINCT) no período."
+    }
+  },
+  "paid_ml": {
+    "status": "rejeitado_antes_do_treino",
+    "reasons": [
+      "Apenas 23 dias com registros; mínimo 84 dias íntegros e não sobrepostos.",
+      "Ingestão e ausência válida de registros não verificadas.",
+      "Custos diários comparáveis não coletados.",
+      "Série não contínua; dias sem linha não podem virar zeros automaticamente.",
+      "Resultado de agendamento confirmado e atribuição ainda não reconciliados."
+    ],
+    "trained": false,
+    "silhouette": null,
+    "stability": null,
+    "temporal_mae": null,
+    "projection": null,
+    "policy": "Não reutilizar as métricas do modelo GSC como desempenho do modelo de mídia paga."
+  },
+  "input_sha256": "9e0142beb9f42e4493db655d81c0cad2c2d55382fe7cfd98362aa2f75464128b",
+  "script_sha256": "00b3460e42f7b262150bd432c899977c81ff28f6987aabee6c4b9c5937cf9283"
+}

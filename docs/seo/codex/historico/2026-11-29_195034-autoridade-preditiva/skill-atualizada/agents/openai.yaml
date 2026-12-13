@@ -1,0 +1,6 @@
+interface:
+  display_name: "Total Quality SEO Local"
+  short_description: "SEO local, autoridade temática e previsão validada"
+  default_prompt: "Use $total-quality-seo-local para revisar o SEO da Total Quality, testar previsões e priorizar experimentos por serviço com evidências datadas."
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,769 @@
+{
+  "summary": {
+    "up": 3,
+    "down": 5,
+    "unchanged": 16
+  },
+  "binned": {
+    "top_3": {
+      "old": 4,
+      "new": 1
+    },
+    "top_10": {
+      "old": 0,
+      "new": 0
+    },
+    "top_100": {
+      "old": 2,
+      "new": 2
+    },
+    "not_ranking": {
+      "old": 18,
+      "new": 21
+    }
+  },
+  "keywords": [
+    {
+      "keyword": "eletrocardiograma",
+      "language": "pt",
+      "loc_id": 1031546,
+      "sd": 14,
+      "competition": 0.09,
+      "volume": 90,
+      "si": [
+        1
+      ],
+      "updated_at": 1795386060,
+      "old_position": {
+        "position": 61,
+        "date": "2026-11-02",
+        "url": "https://totalquality.med.br/blog/eletrocardiograma-o-que-e-como-e-feito",
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "new_position": {
+        "position": 18,
+        "date": "2026-11-23",
+        "url": "https://totalquality.med.br/blog/eletrocardiograma-o-que-e-como-e-feito",
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "status": "ok",
+      "marked_unstable": false,
+      "pixel_status": null
+    },
+    {
+      "keyword": "eletroencefalograma",
+      "language": "pt",
+      "loc_id": 1031546,
+      "sd": 14,
+      "competition": 0.04,
+      "volume": 40,
+      "si": [
+        1
+      ],
+      "updated_at": 1795386054,
+      "old_position": {
+        "position": null,
+        "date": "2026-11-02",
+        "url": null,
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "new_position": {
+        "position": null,
+        "date": "2026-11-23",
+        "url": null,
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "status": "ok",
+      "marked_unstable": false,
+      "pixel_status": null
+    },
+    {
+      "keyword": "espirometria",
+      "language": "pt",
+      "loc_id": 1031546,
+      "sd": 8,
+      "competition": 0,
+      "volume": 0,
+      "si": [
+        1
+      ],
+      "updated_at": 1795386042,
+      "old_position": {
+        "position": null,
+        "date": "2026-11-02",
+        "url": null,
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "new_position": {
+        "position": null,
+        "date": "2026-11-23",
+        "url": null,
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "status": "ok",
+      "marked_unstable": false,
+      "pixel_status": null
+    },
+    {
+      "keyword": "espirometria exame",
+      "language": "pt",
+      "loc_id": 1031546,
+      "sd": 8,
+      "competition": 0,
+      "volume": 10,
+      "si": [
+        1
+      ],
+      "updated_at": 1795386063,
+      "old_position": {
+        "position": null,
+        "date": "2026-11-02",
+        "url": null,
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "new_position": {
+        "position": null,
+        "date": "2026-11-23",
+        "url": null,
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "status": "ok",
+      "marked_unstable": false,
+      "pixel_status": null
+    },
+    {
+      "keyword": "exame de dna",
+      "language": "pt",
+      "loc_id": 1031546,
+      "sd": 10,
+      "competition": 0.52,
+      "volume": 10,
+      "si": [
+        1
+      ],
+      "updated_at": 1795386082,
+      "old_position": {
+        "position": null,
+        "date": "2026-11-02",
+        "url": null,
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "new_position": {
+        "position": null,
+        "date": "2026-11-23",
+        "url": null,
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "status": "ok",
+      "marked_unstable": false,
+      "pixel_status": null
+    },
+    {
+      "keyword": "exame de sangue",
+      "language": "pt",
+      "loc_id": 1031546,
+      "sd": 27,
+      "competition": 0.25,
+      "volume": 30,
+      "si": [
+        1
+      ],
+      "updated_at": 1795386186,
+      "old_position": {
+        "position": null,
+        "date": "2026-11-02",
+        "url": null,
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "new_position": {
+        "position": null,
+        "date": "2026-11-23",
+        "url": null,
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "status": "ok",
+      "marked_unstable": false,
+      "pixel_status": null
+    },
+    {
+      "keyword": "exame de tomografia",
+      "language": "pt",
+      "loc_id": 1031546,
+      "sd": 11,
+      "competition": 0,
+      "volume": 10,
+      "si": [
+        1
+      ],
+      "updated_at": 1795386216,
+      "old_position": {
+        "position": null,
+        "date": "2026-11-02",
+        "url": null,
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "new_position": {
+        "position": 52,
+        "date": "2026-11-23",
+        "url": "https://totalquality.med.br/blog/tomografia-computadorizada-como-funciona",
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "status": "ok",
+      "marked_unstable": false,
+      "pixel_status": null
+    },
+    {
+      "keyword": "exame mapa",
+      "language": "pt",
+      "loc_id": 1031546,
+      "sd": 23,
+      "competition": 0.04,
+      "volume": 10,
+      "si": [
+        1
+      ],
+      "updated_at": 1795386025,
+      "old_position": {
+        "position": null,
+        "date": "2026-11-02",
+        "url": null,
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "new_position": {
+        "position": null,
+        "date": "2026-11-23",
+        "url": null,
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "status": "ok",
+      "marked_unstable": false,
+      "pixel_status": null
+    },
+    {
+      "keyword": "exame toxicológico",
+      "language": "pt",
+      "loc_id": 1031546,
+      "sd": 8,
+      "competition": 0.33,
+      "volume": 70,
+      "si": [
+        1
+      ],
+      "updated_at": 1795385996,
+      "old_position": {
+        "position": null,
+        "date": "2026-11-02",
+        "url": null,
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "new_position": {
+        "position": null,
+        "date": "2026-11-23",
+        "url": null,
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "status": "ok",
+      "marked_unstable": false,
+      "pixel_status": null
+    },
+    {
+      "keyword": "exame toxicológico cnh",
+      "language": "pt",
+      "loc_id": 1031546,
+      "sd": 14,
+      "competition": 0.28,
+      "volume": 30,
+      "si": [
+        1
+      ],
+      "updated_at": 1795386048,
+      "old_position": {
+        "position": null,
+        "date": "2026-11-02",
+        "url": null,
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "new_position": {
+        "position": null,
+        "date": "2026-11-23",
+        "url": null,
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "status": "ok",
+      "marked_unstable": false,
+      "pixel_status": null
+    },
+    {
+      "keyword": "exames laboratoriais",
+      "language": "pt",
+      "loc_id": 1031546,
+      "sd": 6,
+      "competition": 0.3,
+      "volume": 20,
+      "si": [
+        1
+      ],
+      "updated_at": 1795386197,
+      "old_position": {
+        "position": 2,
+        "date": "2026-11-02",
+        "url": "https://totalquality.med.br/",
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "new_position": {
+        "position": null,
+        "date": "2026-11-23",
+        "url": null,
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "status": "ok",
+      "marked_unstable": false,
+      "pixel_status": null
+    },
+    {
+      "keyword": "hemograma completo",
+      "language": "pt",
+      "loc_id": 1031546,
+      "sd": 11,
+      "competition": 0.1,
+      "volume": 40,
+      "si": [
+        1
+      ],
+      "updated_at": 1795386092,
+      "old_position": {
+        "position": 25,
+        "date": "2026-11-02",
+        "url": "https://totalquality.med.br/blog/hemograma-completo-o-que-avalia",
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "new_position": {
+        "position": null,
+        "date": "2026-11-23",
+        "url": null,
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "status": "ok",
+      "marked_unstable": false,
+      "pixel_status": null
+    },
+    {
+      "keyword": "holter 24 horas",
+      "language": "pt",
+      "loc_id": 1031546,
+      "sd": 7,
+      "competition": 0.16,
+      "volume": 30,
+      "si": [
+        1,
+        2
+      ],
+      "updated_at": 1795386054,
+      "old_position": {
+        "position": null,
+        "date": "2026-11-02",
+        "url": null,
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "new_position": {
+        "position": null,
+        "date": "2026-11-23",
+        "url": null,
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "status": "ok",
+      "marked_unstable": false,
+      "pixel_status": null
+    },
+    {
+      "keyword": "laboratório",
+      "language": "pt",
+      "loc_id": 1031546,
+      "sd": 7,
+      "competition": 0.24,
+      "volume": 90,
+      "si": [
+        1
+      ],
+      "updated_at": 1795386148,
+      "old_position": {
+        "position": null,
+        "date": "2026-11-02",
+        "url": null,
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "new_position": {
+        "position": 2,
+        "date": "2026-11-23",
+        "url": "https://totalquality.med.br/",
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "status": "ok",
+      "marked_unstable": false,
+      "pixel_status": null
+    },
+    {
+      "keyword": "laboratório de análises clínicas",
+      "language": "pt",
+      "loc_id": 1031546,
+      "sd": 20,
+      "competition": 0.26,
+      "volume": 10,
+      "si": [
+        3,
+        1,
+        4
+      ],
+      "updated_at": 1795386090,
+      "old_position": {
+        "position": 1,
+        "date": "2026-11-02",
+        "url": "https://totalquality.med.br/laboratorio-caraguatatuba",
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "new_position": {
+        "position": null,
+        "date": "2026-11-23",
+        "url": null,
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "status": "ok",
+      "marked_unstable": false,
+      "pixel_status": null
+    },
+    {
+      "keyword": "mamografia",
+      "language": "pt",
+      "loc_id": 1031546,
+      "sd": 10,
+      "competition": 0.06,
+      "volume": 20,
+      "si": [
+        1
+      ],
+      "updated_at": 1795386096,
+      "old_position": {
+        "position": null,
+        "date": "2026-11-02",
+        "url": null,
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "new_position": {
+        "position": null,
+        "date": "2026-11-23",
+        "url": null,
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "status": "ok",
+      "marked_unstable": false,
+      "pixel_status": null
+    },
+    {
+      "keyword": "mapa 24 horas",
+      "language": "pt",
+      "loc_id": 1031546,
+      "sd": 19,
+      "competition": 0.36,
+      "volume": 10,
+      "si": [
+        1
+      ],
+      "updated_at": 1795386048,
+      "old_position": {
+        "position": null,
+        "date": "2026-11-02",
+        "url": null,
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "new_position": {
+        "position": null,
+        "date": "2026-11-23",
+        "url": null,
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "status": "ok",
+      "marked_unstable": false,
+      "pixel_status": null
+    },
+    {
+      "keyword": "raio x",
+      "language": "pt",
+      "loc_id": 1031546,
+      "sd": 28,
+      "competition": 0.11,
+      "volume": 30,
+      "si": [
+        1
+      ],
+      "updated_at": 1795386106,
+      "old_position": {
+        "position": null,
+        "date": "2026-11-02",
+        "url": null,
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "new_position": {
+        "position": null,
+        "date": "2026-11-23",
+        "url": null,
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "status": "ok",
+      "marked_unstable": false,
+      "pixel_status": null
+    },
+    {
+      "keyword": "raio x tórax",
+      "language": "pt",
+      "loc_id": 1031546,
+      "sd": 17,
+      "competition": 0.11,
+      "volume": 10,
+      "si": [
+        1
+      ],
+      "updated_at": 1779883766,
+      "old_position": {
+        "position": null,
+        "date": "2026-11-02",
+        "url": null,
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "new_position": {
+        "position": null,
+        "date": "2026-11-23",
+        "url": null,
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "status": "ok",
+      "marked_unstable": false,
+      "pixel_status": null
+    },
+    {
+      "keyword": "sexagem fetal",
+      "language": "pt",
+      "loc_id": 1031546,
+      "sd": 9,
+      "competition": 0.29,
+      "volume": 30,
+      "si": [
+        1
+      ],
+      "updated_at": 1795386102,
+      "old_position": {
+        "position": null,
+        "date": "2026-11-02",
+        "url": null,
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "new_position": {
+        "position": null,
+        "date": "2026-11-23",
+        "url": null,
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "status": "ok",
+      "marked_unstable": false,
+      "pixel_status": null
+    },
+    {
+      "keyword": "teste de paternidade",
+      "language": "pt",
+      "loc_id": 1031546,
+      "sd": 13,
+      "competition": 1,
+      "volume": 10,
+      "si": [
+        1
+      ],
+      "updated_at": 1795386103,
+      "old_position": {
+        "position": null,
+        "date": "2026-11-02",
+        "url": null,
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "new_position": {
+        "position": null,
+        "date": "2026-11-23",
+        "url": null,
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "status": "ok",
+      "marked_unstable": false,
+      "pixel_status": null
+    },
+    {
+      "keyword": "tomografia",
+      "language": "pt",
+      "loc_id": 1031546,
+      "sd": 17,
+      "competition": 0.1,
+      "volume": 90,
+      "si": [
+        1
+      ],
+      "updated_at": 1795386187,
+      "old_position": {
+        "position": null,
+        "date": "2026-11-02",
+        "url": null,
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "new_position": {
+        "position": null,
+        "date": "2026-11-23",
+        "url": null,
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "status": "ok",
+      "marked_unstable": false,
+      "pixel_status": null
+    },
+    {
+      "keyword": "ultrassom",
+      "language": "pt",
+      "loc_id": 1031546,
+      "sd": 8,
+      "competition": 0.44,
+      "volume": 90,
+      "si": [
+        4,
+        1
+      ],
+      "updated_at": 1795386217,
+      "old_position": {
+        "position": 2,
+        "date": "2026-11-02",
+        "url": "https://totalquality.med.br/exames/ultrassonografia",
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "new_position": {
+        "position": null,
+        "date": "2026-11-23",
+        "url": null,
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "status": "ok",
+      "marked_unstable": false,
+      "pixel_status": null
+    },
+    {
+      "keyword": "ultrassonografia",
+      "language": "pt",
+      "loc_id": 1031546,
+      "sd": 24,
+      "competition": 0.47,
+      "volume": 20,
+      "si": [
+        1
+      ],
+      "updated_at": 1795386097,
+      "old_position": {
+        "position": 2,
+        "date": "2026-11-02",
+        "url": "https://totalquality.med.br/exames/ultrassonografia",
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "new_position": {
+        "position": null,
+        "date": "2026-11-23",
+        "url": null,
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "status": "ok",
+      "marked_unstable": false,
+      "pixel_status": null
+    }
+  ],
+  "average_positions": {
+    "positions": [
+      {
+        "position": 15.5,
+        "date": "2026-11-02"
+      },
+      {
+        "position": 11.57,
+        "date": "2026-11-09"
+      },
+      {
+        "position": 41,
+        "date": "2026-11-16"
+      },
+      {
+        "position": 24,
+        "date": "2026-11-23"
+      }
+    ],
+    "has_gap": true,
+    "has_unstable": false
+  },
+  "above_fold": {
+    "binned": {
+      "above_fold": {
+        "old": 0,
+        "new": 0
+      },
+      "below_fold": {
+        "old": 0,
+        "new": 0
+      },
+      "not_ranking": {
+        "old": 18,
+        "new": 21
+      }
+    },
+    "visibility_trend": [],
+    "has_pixel_data": false
+  },
+  "done": true,
+  "next_update": "2026-11-30"
+}

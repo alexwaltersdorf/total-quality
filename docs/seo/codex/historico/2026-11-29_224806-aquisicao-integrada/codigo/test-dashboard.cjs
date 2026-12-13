@@ -1,0 +1,18 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+const fixture=JSON.parse(fs.readFileSync(process.argv[2],'utf8'));
+const makeRow=cells=>({cells:cells.map(textContent=>({textContent})),hidden:false});
+const campaignRows=fixture.campaigns.map(makeRow),dailyRows=fixture.daily.map(makeRow);
+const nodes={from:{value:'2026-11-01'},to:{value:'2026-11-28'},'daily-summary':{},'daily-chart':{children:[],replaceChildren(){this.children=[]},append(x){this.children.push(x)}},apply:{addEventListener(){}},family:{addEventListener(type,handler){this.handler=handler}}};
+const doc={getElementById:id=>nodes[id],querySelectorAll:q=>q.includes('campaign-table')?campaignRows:dailyRows,createElement:()=>({style:{},append(){}})};
+const sandbox={document:doc,Date,Math};vm.createContext(sandbox);
+vm.runInContext(fs.readFileSync(process.argv[3],'utf8'),sandbox);
+assert(nodes['daily-summary'].textContent.startsWith('159 registros; 92 vínculos'));
+assert.equal(dailyRows.filter(r=>!r.hidden).length,21);
+nodes.from.value='2026-11-22';nodes.to.value='2026-11-28';vm.runInContext('applyDates()',sandbox);
+assert(nodes['daily-summary'].textContent.startsWith('3 registros; 0 vínculos'));
+assert.equal(dailyRows.filter(r=>!r.hidden).length,1);
+nodes.from.value='2026-11-28';nodes.to.value='2026-11-22';vm.runInContext('applyDates()',sandbox);
+assert.equal(nodes['daily-summary'].textContent,'Informe um intervalo válido.');
+nodes.family.handler({target:{value:'Laboratorial'}});assert.equal(campaignRows.filter(r=>!r.hidden).length,4);
+nodes.family.handler({target:{value:''}});assert.equal(campaignRows.filter(r=>!r.hidden).length,15);
+console.log('PASS: totals 28d/7d, invalid dates, family filter and reset. DOM stub, not browser rendering.');

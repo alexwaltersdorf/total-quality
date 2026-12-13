@@ -1,0 +1,39 @@
+{
+  "metodo": "Execução do JavaScript local em Node com interface simulada; não é inspeção visual",
+  "testes": [
+    {
+      "from": "2026-10-16",
+      "to": "2026-11-12",
+      "days": 28,
+      "conversations": 653,
+      "scheduled": 99,
+      "passed": true
+    },
+    {
+      "from": "2026-11-06",
+      "to": "2026-11-12",
+      "days": 7,
+      "conversations": 137,
+      "scheduled": 17,
+      "passed": true
+    },
+    {
+      "from": "2026-08-16",
+      "to": "2026-11-13",
+      "days": 90,
+      "conversations": 2370,
+      "scheduled": 306,
+      "passed": true
+    },
+    {
+      "from": "2026-11-12",
+      "to": "2026-11-12",
+      "days": 1,
+      "conversations": 0,
+      "scheduled": 0,
+      "passed": true
+    }
+  ],
+  "intervalo_invertido": true,
+  "recursos_remotos": false
+}

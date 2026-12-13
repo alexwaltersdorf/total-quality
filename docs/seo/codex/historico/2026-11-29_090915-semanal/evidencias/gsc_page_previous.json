@@ -1,0 +1,675 @@
+{
+  "ok": true,
+  "siteUrl": "sc-domain:totalquality.med.br",
+  "startDate": "2026-10-02",
+  "endDate": "2026-10-29",
+  "dimensions": [
+    "page"
+  ],
+  "rowCount": 73,
+  "rows": [
+    {
+      "keys": [
+        "https://totalquality.med.br/"
+      ],
+      "clicks": 144,
+      "impressions": 8003,
+      "ctr": 0.018,
+      "position": 4.5
+    },
+    {
+      "keys": [
+        "https://totalquality.med.br/blog/siglas-exames-laboratoriais"
+      ],
+      "clicks": 41,
+      "impressions": 6353,
+      "ctr": 0.0065,
+      "position": 4.3
+    },
+    {
+      "keys": [
+        "https://totalquality.med.br/blog/exames-de-sangue-guia-completo"
+      ],
+      "clicks": 17,
+      "impressions": 8154,
+      "ctr": 0.0021,
+      "position": 7.4
+    },
+    {
+      "keys": [
+        "https://totalquality.med.br/blog/hemograma-completo-o-que-avalia"
+      ],
+      "clicks": 16,
+      "impressions": 16293,
+      "ctr": 0.001,
+      "position": 8.7
+    },
+    {
+      "keys": [
+        "https://totalquality.med.br/blog/eletrocardiograma-o-que-e-como-e-feito"
+      ],
+      "clicks": 15,
+      "impressions": 21525,
+      "ctr": 0.0007,
+      "position": 9
+    },
+    {
+      "keys": [
+        "https://totalquality.med.br/exames/ultrassonografia"
+      ],
+      "clicks": 12,
+      "impressions": 922,
+      "ctr": 0.013,
+      "position": 6.6
+    },
+    {
+      "keys": [
+        "https://totalquality.med.br/exames/exame-toxicologico"
+      ],
+      "clicks": 9,
+      "impressions": 342,
+      "ctr": 0.0263,
+      "position": 5.1
+    },
+    {
+      "keys": [
+        "https://totalquality.med.br/laboratorio-caraguatatuba"
+      ],
+      "clicks": 9,
+      "impressions": 1109,
+      "ctr": 0.0081,
+      "position": 7.9
+    },
+    {
+      "keys": [
+        "https://totalquality.med.br/exames/holter"
+      ],
+      "clicks": 7,
+      "impressions": 81,
+      "ctr": 0.0864,
+      "position": 4.2
+    },
+    {
+      "keys": [
+        "https://totalquality.med.br/blog/exame-de-urina-eas-como-coletar"
+      ],
+      "clicks": 6,
+      "impressions": 23483,
+      "ctr": 0.0003,
+      "position": 8.1
+    },
+    {
+      "keys": [
+        "https://totalquality.med.br/exames/eletroencefalograma"
+      ],
+      "clicks": 6,
+      "impressions": 94,
+      "ctr": 0.0638,
+      "position": 6.5
+    },
+    {
+      "keys": [
+        "https://totalquality.med.br/exames/raio-x"
+      ],
+      "clicks": 5,
+      "impressions": 252,
+      "ctr": 0.0198,
+      "position": 8.7
+    },
+    {
+      "keys": [
+        "https://totalquality.med.br/exames/tomografia-computadorizada"
+      ],
+      "clicks": 5,
+      "impressions": 358,
+      "ctr": 0.014,
+      "position": 6.8
+    },
+    {
+      "keys": [
+        "https://totalquality.med.br/blog/como-escolher-laboratorio-analises-clinicas"
+      ],
+      "clicks": 4,
+      "impressions": 180,
+      "ctr": 0.0222,
+      "position": 6.3
+    },
+    {
+      "keys": [
+        "https://totalquality.med.br/blog/hipoglicemia-sintomas-e-exames"
+      ],
+      "clicks": 4,
+      "impressions": 3268,
+      "ctr": 0.0012,
+      "position": 8
+    },
+    {
+      "keys": [
+        "https://totalquality.med.br/checkup"
+      ],
+      "clicks": 4,
+      "impressions": 359,
+      "ctr": 0.0111,
+      "position": 9.6
+    },
+    {
+      "keys": [
+        "https://totalquality.med.br/blog/convenios-laboratorio-caraguatatuba"
+      ],
+      "clicks": 3,
+      "impressions": 232,
+      "ctr": 0.0129,
+      "position": 8.6
+    },
+    {
+      "keys": [
+        "https://totalquality.med.br/blog/diferenca-raio-x-tomografia"
+      ],
+      "clicks": 3,
+      "impressions": 1290,
+      "ctr": 0.0023,
+      "position": 8.1
+    },
+    {
+      "keys": [
+        "https://totalquality.med.br/convenios"
+      ],
+      "clicks": 3,
+      "impressions": 56,
+      "ctr": 0.0536,
+      "position": 7.5
+    },
+    {
+      "keys": [
+        "https://totalquality.med.br/especialidades/endocrinologista"
+      ],
+      "clicks": 3,
+      "impressions": 121,
+      "ctr": 0.0248,
+      "position": 5.9
+    },
+    {
+      "keys": [
+        "https://totalquality.med.br/exames/espirometria"
+      ],
+      "clicks": 3,
+      "impressions": 71,
+      "ctr": 0.0423,
+      "position": 4.2
+    },
+    {
+      "keys": [
+        "https://totalquality.med.br/exames/exame-admissional"
+      ],
+      "clicks": 3,
+      "impressions": 37,
+      "ctr": 0.0811,
+      "position": 4.9
+    },
+    {
+      "keys": [
+        "https://totalquality.med.br/exames/mamografia"
+      ],
+      "clicks": 3,
+      "impressions": 97,
+      "ctr": 0.0309,
+      "position": 9.3
+    },
+    {
+      "keys": [
+        "https://totalquality.med.br/bioimpedancia"
+      ],
+      "clicks": 2,
+      "impressions": 112,
+      "ctr": 0.0179,
+      "position": 5.7
+    },
+    {
+      "keys": [
+        "https://totalquality.med.br/blog/alimentacao-e-exames-laboratoriais"
+      ],
+      "clicks": 2,
+      "impressions": 173,
+      "ctr": 0.0116,
+      "position": 7.6
+    },
+    {
+      "keys": [
+        "https://totalquality.med.br/blog/exame-toxicologico-cnh"
+      ],
+      "clicks": 2,
+      "impressions": 725,
+      "ctr": 0.0028,
+      "position": 8.5
+    },
+    {
+      "keys": [
+        "https://totalquality.med.br/blog/ultrassonografia-caraguatatuba"
+      ],
+      "clicks": 2,
+      "impressions": 396,
+      "ctr": 0.0051,
+      "position": 8.3
+    },
+    {
+      "keys": [
+        "https://totalquality.med.br/blog/vitamina-d-importancia-saude"
+      ],
+      "clicks": 2,
+      "impressions": 1200,
+      "ctr": 0.0017,
+      "position": 9.1
+    },
+    {
+      "keys": [
+        "https://totalquality.med.br/exames/eletrocardiograma"
+      ],
+      "clicks": 2,
+      "impressions": 123,
+      "ctr": 0.0163,
+      "position": 5.3
+    },
+    {
+      "keys": [
+        "https://totalquality.med.br/exames/exames-de-sangue"
+      ],
+      "clicks": 2,
+      "impressions": 542,
+      "ctr": 0.0037,
+      "position": 5.5
+    },
+    {
+      "keys": [
+        "https://totalquality.med.br/exames/mapa"
+      ],
+      "clicks": 2,
+      "impressions": 108,
+      "ctr": 0.0185,
+      "position": 3.6
+    },
+    {
+      "keys": [
+        "https://blog.totalquality.med.br/posts/hormonios-do-amor-o-que-sao-e-como-agem"
+      ],
+      "clicks": 1,
+      "impressions": 147,
+      "ctr": 0.0068,
+      "position": 7.8
+    },
+    {
+      "keys": [
+        "https://totalquality.med.br/blog/check-up-medico-quais-exames-fazer"
+      ],
+      "clicks": 1,
+      "impressions": 133,
+      "ctr": 0.0075,
+      "position": 10.9
+    },
+    {
+      "keys": [
+        "https://totalquality.med.br/blog/diferenca-ultrassom-comum-doppler"
+      ],
+      "clicks": 1,
+      "impressions": 1797,
+      "ctr": 0.0006,
+      "position": 7.9
+    },
+    {
+      "keys": [
+        "https://totalquality.med.br/blog/laboratorio-regiao-sul-caraguatatuba"
+      ],
+      "clicks": 1,
+      "impressions": 93,
+      "ctr": 0.0108,
+      "position": 13.9
+    },
+    {
+      "keys": [
+        "https://totalquality.med.br/blog/mamografia-ultrassom-mamas-diferencas"
+      ],
+      "clicks": 1,
+      "impressions": 951,
+      "ctr": 0.0011,
+      "position": 9.8
+    },
+    {
+      "keys": [
+        "https://totalquality.med.br/blog/mapa-ou-holter-diferenca"
+      ],
+      "clicks": 1,
+      "impressions": 1041,
+      "ctr": 0.001,
+      "position": 9.6
+    },
+    {
+      "keys": [
+        "https://totalquality.med.br/blog/resultado-de-exames-online-seguranca"
+      ],
+      "clicks": 1,
+      "impressions": 187,
+      "ctr": 0.0053,
+      "position": 6.9
+    },
+    {
+      "keys": [
+        "https://totalquality.med.br/blog/saude-do-coracao-prevencao"
+      ],
+      "clicks": 1,
+      "impressions": 43,
+      "ctr": 0.0233,
+      "position": 8.3
+    },
+    {
+      "keys": [
+        "https://totalquality.med.br/blog/tomografia-computadorizada-como-funciona"
+      ],
+      "clicks": 1,
+      "impressions": 95,
+      "ctr": 0.0105,
+      "position": 13.2
+    },
+    {
+      "keys": [
+        "https://totalquality.med.br/outubro-rosa"
+      ],
+      "clicks": 1,
+      "impressions": 15,
+      "ctr": 0.0667,
+      "position": 6.6
+    },
+    {
+      "keys": [
+        "https://totalquality.med.br/privacidade"
+      ],
+      "clicks": 1,
+      "impressions": 57,
+      "ctr": 0.0175,
+      "position": 8.6
+    },
+    {
+      "keys": [
+        "https://www.totalquality.med.br/blog/convenios-laboratorio-caraguatatuba"
+      ],
+      "clicks": 1,
+      "impressions": 33,
+      "ctr": 0.0303,
+      "position": 6.7
+    },
+    {
+      "keys": [
+        "http://totalquality.med.br/"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 1.5
+    },
+    {
+      "keys": [
+        "https://blog.totalquality.med.br/"
+      ],
+      "clicks": 0,
+      "impressions": 10,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "keys": [
+        "https://blog.totalquality.med.br/category/dicas-de-saude"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "keys": [
+        "https://blog.totalquality.med.br/posts/hemograma-completo-o-que-ele-pode-revelar"
+      ],
+      "clicks": 0,
+      "impressions": 156,
+      "ctr": 0,
+      "position": 44.4
+    },
+    {
+      "keys": [
+        "https://blog.totalquality.med.br/posts/hipoglicemia-o-que-voce-precisa-saber-para-manter-sua-saude-em-dia"
+      ],
+      "clicks": 0,
+      "impressions": 144,
+      "ctr": 0,
+      "position": 9.8
+    },
+    {
+      "keys": [
+        "https://blog.totalquality.med.br/posts/tirzepatida-exames-de-acompanhamento-e-alerta-da-anvisa-sobre-falsificacao"
+      ],
+      "clicks": 0,
+      "impressions": 20,
+      "ctr": 0,
+      "position": 8.5
+    },
+    {
+      "keys": [
+        "https://blog.totalquality.med.br/posts/ultrassom-de-tireoide-para-que-serve-e-como-e-feito"
+      ],
+      "clicks": 0,
+      "impressions": 30,
+      "ctr": 0,
+      "position": 13.7
+    },
+    {
+      "keys": [
+        "https://totalquality.med.br/blog"
+      ],
+      "clicks": 0,
+      "impressions": 10,
+      "ctr": 0,
+      "position": 5.1
+    },
+    {
+      "keys": [
+        "https://totalquality.med.br/blog/"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "keys": [
+        "https://totalquality.med.br/blog/check-up-preventivo-quando-fazer"
+      ],
+      "clicks": 0,
+      "impressions": 164,
+      "ctr": 0,
+      "position": 7.7
+    },
+    {
+      "keys": [
+        "https://totalquality.med.br/blog/eletrocardiograma-o-que-e-como-e-feito#como-e-feito-o-eletrocardiograma"
+      ],
+      "clicks": 0,
+      "impressions": 1051,
+      "ctr": 0,
+      "position": 8.2
+    },
+    {
+      "keys": [
+        "https://totalquality.med.br/blog/eletrocardiograma-o-que-e-como-e-feito#eletrocardiograma-precisa-de-jejum-ou-preparo"
+      ],
+      "clicks": 0,
+      "impressions": 1064,
+      "ctr": 0,
+      "position": 8.2
+    },
+    {
+      "keys": [
+        "https://totalquality.med.br/blog/eletrocardiograma-o-que-e-como-e-feito#o-que-e-o-eletrocardiograma-e-o-que-significa-ecg"
+      ],
+      "clicks": 0,
+      "impressions": 965,
+      "ctr": 0,
+      "position": 8.2
+    },
+    {
+      "keys": [
+        "https://totalquality.med.br/blog/eletrocardiograma-o-que-e-como-e-feito#para-que-serve-o-eletrocardiograma"
+      ],
+      "clicks": 0,
+      "impressions": 1054,
+      "ctr": 0,
+      "position": 8.2
+    },
+    {
+      "keys": [
+        "https://totalquality.med.br/blog/exames-de-sangue-guia-completo#como-entender-o-resultado-do-exame-de-sangue"
+      ],
+      "clicks": 0,
+      "impressions": 228,
+      "ctr": 0,
+      "position": 7.8
+    },
+    {
+      "keys": [
+        "https://totalquality.med.br/blog/exames-de-sangue-guia-completo#como-se-preparar-para-o-exame-de-sangue"
+      ],
+      "clicks": 0,
+      "impressions": 189,
+      "ctr": 0,
+      "position": 7.8
+    },
+    {
+      "keys": [
+        "https://totalquality.med.br/blog/exames-de-sangue-guia-completo#tipos-de-exame-de-sangue-mais-pedidos"
+      ],
+      "clicks": 0,
+      "impressions": 223,
+      "ctr": 0,
+      "position": 7.7
+    },
+    {
+      "keys": [
+        "https://totalquality.med.br/blog/hemograma-caraguatatuba"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 22
+    },
+    {
+      "keys": [
+        "https://totalquality.med.br/blog/hemograma-completo-o-que-avalia#como-e-feita-a-coleta-do-hemograma"
+      ],
+      "clicks": 0,
+      "impressions": 21,
+      "ctr": 0,
+      "position": 9.5
+    },
+    {
+      "keys": [
+        "https://totalquality.med.br/blog/hemograma-completo-o-que-avalia#hemograma-completo-quais-exames-inclui"
+      ],
+      "clicks": 0,
+      "impressions": 22,
+      "ctr": 0,
+      "position": 9.4
+    },
+    {
+      "keys": [
+        "https://totalquality.med.br/blog/hemograma-completo-o-que-avalia#hemograma-precisa-de-jejum"
+      ],
+      "clicks": 0,
+      "impressions": 21,
+      "ctr": 0,
+      "position": 9.5
+    },
+    {
+      "keys": [
+        "https://totalquality.med.br/blog/hemograma-completo-o-que-avalia#quanto-tempo-o-hemograma-fica-pronto"
+      ],
+      "clicks": 0,
+      "impressions": 22,
+      "ctr": 0,
+      "position": 9.4
+    },
+    {
+      "keys": [
+        "https://totalquality.med.br/blog/hemograma-completo-o-que-avalia#serie-vermelha-serie-branca-e-plaquetas-o-que-cada-uma-mostra"
+      ],
+      "clicks": 0,
+      "impressions": 21,
+      "ctr": 0,
+      "position": 9.5
+    },
+    {
+      "keys": [
+        "https://totalquality.med.br/blog/tomografia-caraguatatuba"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 25
+    },
+    {
+      "keys": [
+        "https://totalquality.med.br/cartao"
+      ],
+      "clicks": 0,
+      "impressions": 1185,
+      "ctr": 0,
+      "position": 6.2
+    },
+    {
+      "keys": [
+        "https://totalquality.med.br/especialidades/gastroenterologista"
+      ],
+      "clicks": 0,
+      "impressions": 149,
+      "ctr": 0,
+      "position": 5.8
+    },
+    {
+      "keys": [
+        "https://totalquality.med.br/especialidades/medicina-do-trabalho"
+      ],
+      "clicks": 0,
+      "impressions": 78,
+      "ctr": 0,
+      "position": 6.6
+    },
+    {
+      "keys": [
+        "https://totalquality.med.br/exames/hemograma"
+      ],
+      "clicks": 0,
+      "impressions": 3376,
+      "ctr": 0,
+      "position": 7.9
+    },
+    {
+      "keys": [
+        "https://totalquality.med.br/exames/sexagem-fetal"
+      ],
+      "clicks": 0,
+      "impressions": 28,
+      "ctr": 0,
+      "position": 4.7
+    },
+    {
+      "keys": [
+        "https://www.totalquality.med.br/exames/exames-de-sangue"
+      ],
+      "clicks": 0,
+      "impressions": 15,
+      "ctr": 0,
+      "position": 7.8
+    }
+  ],
+  "hasMore": false,
+  "meta": {
+    "projectId": "07b72cdb-4246-44ea-9f24-e825d49170e5",
+    "url": "https://app.openseo.so/p/07b72cdb-4246-44ea-9f24-e825d49170e5/search-performance"
+  },
+  "resultId": "ffb782ba-2943-49b8-b451-0aaf308cd2fa"
+}

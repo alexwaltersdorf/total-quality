@@ -1,0 +1,33 @@
+{
+  "range": "Leads!A1:Y1",
+  "majorDimension": "ROWS",
+  "values": [
+    [
+      "Data/Hora",
+      "Nome",
+      "Telefone",
+      "Email",
+      "Canal",
+      "Origem (source)",
+      "Página",
+      "Campanha (UTM)",
+      "UTM Source",
+      "UTM Medium",
+      "UTM Term",
+      "UTM Content",
+      "Cidade",
+      "Estado",
+      "CEP",
+      "Endereço",
+      "Referrer",
+      "Session ID",
+      "Status do Lead",
+      "GCLID",
+      "GBRAID",
+      "WBRAID",
+      "Exame (site)",
+      "Event ID",
+      "Valor estimado (site)"
+    ]
+  ]
+}

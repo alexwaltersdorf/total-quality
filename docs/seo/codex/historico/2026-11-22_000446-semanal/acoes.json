@@ -1,0 +1,57 @@
+[
+  {
+    "id": "A1",
+    "prioridade": "P1",
+    "acao": "Restabelecer dados atuais e validar ingestão",
+    "evidencia": "GSC/GA4 exigem reautenticação; conector sem vínculo. Leads contém 551 registros, todos até 29/10. Painel termina em 20/11 e reporta três dias vazios na semana.",
+    "pagina_exame": "Medição de todas as páginas; aba Leads e painel",
+    "responsavel": "Responsável pelos acessos + mensuração + integração",
+    "prazo": "Até 29/11/2026",
+    "criterio": "Retomar leitura autorizada ou receber exportações agregadas; explicar ausência de datas recentes na planilha e dias vazios do painel; documentar fuso e capturas; reconciliar 28×28 e 7×7 sem preencher lacunas como zero.",
+    "estado": "Novo bloqueio Google; leitura da planilha recuperada, mas base antiga"
+  },
+  {
+    "id": "A2",
+    "prioridade": "P1",
+    "acao": "Revisar fila e definição das etapas de atendimento",
+    "evidencia": "181 escaladas e 20 perguntas sem resposta; 17 dias com etapas não monotônicas; 50 exames identificados versus 78 agendamentos em 28 dias.",
+    "pagina_exame": "Jornada do Paciente e operação da Ana",
+    "responsavel": "Gestão de atendimento + responsável pela integração",
+    "prazo": "Até 29/11/2026",
+    "criterio": "Validar estados e denominadores, separar fila atual de coortes, conferir encerramentos e janela de maturação; demonstrar redução de pendências com contagens reconciliadas, sem presumir vendas perdidas.",
+    "estado": "Pendência permanece; +10 escaladas e +1 pergunta nas fotografias das fontes"
+  },
+  {
+    "id": "A3",
+    "prioridade": "P1",
+    "acao": "Alinhar informação sobre mamografia e destino da URL",
+    "evidencia": "/exames/mamografia ainda termina em ultrassonografia. Resumo armazenado no Ubersuggest ainda declara mamografia digital.",
+    "pagina_exame": "/exames/mamografia, /exames/ultrassonografia e descrição do negócio no fornecedor",
+    "responsavel": "Gestão clínica + conteúdo + desenvolvimento",
+    "prazo": "Até 29/11/2026",
+    "criterio": "Confirmar oferta real; escolher destino ou resposta compatível com a intenção original; alinhar descrições somente após autorização específica. Não anunciar substituição entre exames.",
+    "estado": "Destino questionado na revisão anterior continua; descrição do fornecedor acrescenta evidência"
+  },
+  {
+    "id": "A4",
+    "prioridade": "P2",
+    "acao": "Conferir conteúdo renderizado e cadastro de sitemaps",
+    "evidencia": "Auditoria OpenSEO de 20/11 apontou /cartao dependente de JavaScript e 429 em artigo. Hoje o artigo retorna 200; /cartao tem só 49 caracteres no HTML recebido.",
+    "pagina_exame": "/cartao, /blog/saude-do-coracao-prevencao, sitemaps principal e do blog",
+    "responsavel": "SEO técnico + desenvolvimento",
+    "prazo": "Até 29/11/2026",
+    "criterio": "Verificar renderização/indexabilidade real de /cartao e logs do 429 antes de mudar proteção; revalidar submissão incorreta de artigo como sitemap quando GSC estiver disponível. Não declarar resolvido sem inspeção.",
+    "estado": "429 não reproduzido; dependência de renderização permanece como hipótese"
+  },
+  {
+    "id": "A5",
+    "prioridade": "P2",
+    "acao": "Medir o próximo passo por serviço e validar posições divergentes",
+    "evidencia": "Histórico da planilha: 95 registros em ultrassonografia e 71 em exames de sangue. Ubersuggest local: ultrassom 1º desktop e não encontrado no Top 100 mobile em 16/11.",
+    "pagina_exame": "Ultrassonografia, Laboratorial e páginas de contato",
+    "responsavel": "Conteúdo + SEO + mensuração",
+    "prazo": "Até 06/12/2026, após A1",
+    "criterio": "Preservar CTAs existentes, revisar clareza e classificar sangue em Laboratorial; observar posições com mesma grafia/local/dispositivo e validar contato recebido. Usar dados históricos como hipótese, sem extrapolar demanda atual ou planejar gasto por cluster.",
+    "estado": "Nova linha de base de rankings e agrupamento exploratório; sem promessa de conversão"
+  }
+]

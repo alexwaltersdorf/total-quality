@@ -1,0 +1,52 @@
+{
+  "run_id": "2026-12-12_171622-aplicacao-prioridades",
+  "data_referencia": "2026-12-12",
+  "consolidado_em": "2026-12-12T17:20:56-03:00",
+  "fuso": "America/Sao_Paulo",
+  "fontes": [
+    {
+      "fonte": "GitHub PR",
+      "estado": "aberto_em_rascunho",
+      "url": "https://github.com/alexwaltersdorf/total-quality/pull/123",
+      "commit": "34740beacf320b79b68463ddb952e602e48702df",
+      "base": "main@c079cf3675bd3b68075b5d6c43e08dba21034956",
+      "arquivos_alterados": 8
+    },
+    {
+      "fonte": "GitHub Actions CI",
+      "estado": "sucesso",
+      "url": "https://github.com/alexwaltersdorf/total-quality/actions/runs/49020373863",
+      "run_id": 49020373863,
+      "job": "Testes, tipos e build",
+      "itens": [
+        "Testes",
+        "Tipos (limite dos 13 erros herdados)",
+        "Build"
+      ]
+    },
+    {
+      "fonte": "n8n ADS-01",
+      "estado": "inspecionado_em_sessao_autorizada",
+      "url": "https://n8n-edqm.srv1554023.hstgr.cloud/workflow/g8Fgxc7Kqt2SQgws",
+      "observacao": "Validação descarta entradas inválidas; a aba de execuções não apresenta histórico salvo para este workflow."
+    },
+    {
+      "fonte": "n8n painel e diagnóstico read-only",
+      "estado": "agregado",
+      "url": "https://n8n-edqm.srv1554023.hstgr.cloud/home/workflows",
+      "observacao": "Credencial PostgreSQL compartilhada; 2 funções, 4 tabelas/views, cache atualizado e 2.792 linhas agregadas. Sem dados identificáveis."
+    },
+    {
+      "fonte": "Automação semanal",
+      "estado": "ativa_conforme_verificacao_2026_12_10",
+      "proxima_execucao": "2026-12-13T00:00:00-03:00"
+    }
+  ],
+  "limites": [
+    "A interface do Supabase Studio não autenticou nesta execução; a identidade física foi corroborada por credencial, resolução do serviço e tabelas/cache, mas não confirmada por consulta de endereço do servidor nesta sessão.",
+    "As 327 falhas são métrica geral da instância n8n e não foram atribuídas ao ADS-01.",
+    "Nenhuma alteração foi publicada no site, tracking, anúncio, banco ou workflow ativo.",
+    "Sem 7 dias completos após restauração validada, atribuição de agendamentos, CAC e ROAS permanecem não mensurados.",
+    "Não foram coletados nem incluídos dados identificáveis de pacientes, números telefônicos ou conteúdo de mensagens."
+  ]
+}

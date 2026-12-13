@@ -1,0 +1,42 @@
+{
+  "coletado_em": "2026-11-29",
+  "sheet_filter_active": true,
+  "sheet_displayed_count": "481 de 551; filtro preservado",
+  "sheet_period": [
+    "2026-09-12",
+    "2026-10-29"
+  ],
+  "sheet_timezone": "America/Los_Angeles",
+  "sheet_capture_timezone": "não verificado; textos de datas civis",
+  "panel_completeness_verified": false,
+  "panel_all_totals": {
+    "conversations": 2498,
+    "replied": 2159,
+    "exam": 988,
+    "date_discussed": 510,
+    "scheduled": 330
+  },
+  "panel_period": [
+    "2026-08-16",
+    "2026-11-28"
+  ],
+  "panel_source_read_at": "2026-11-29T00:03:00-03:00",
+  "panel_original_filter": [
+    "2026-10-31",
+    "2026-11-29"
+  ],
+  "panel_filter_restored": true,
+  "panel_method": "105 leituras diárias pelo DOM agregado do painel; cabeçalhos e datas iguais validados; somas reconciliadas com o total da interface. Dia 29 parcial excluído.",
+  "joint_alignment": "Calendário civil provisório; não há atribuição entre fontes; fuso de captura da planilha precisa ser confirmado.",
+  "gsc_current": [
+    "2026-10-30",
+    "2026-11-26"
+  ],
+  "gsc_previous": [
+    "2026-10-02",
+    "2026-10-29"
+  ],
+  "gsc_ml_policy": "Somente consultas observadas nas duas exportações; não imputar zero a consultas ausentes. Excluir demais do agrupamento de variação e manter exportação integral como evidência.",
+  "panel_definitions": "Coortes de conversas iniciadas no período, estágios alcançados até a leitura; maturação desigual; agendou declarado pela fonte como Agenda Google, não verificado contra agenda; filas atuais independem do período",
+  "no_patient_records_saved": true
+}

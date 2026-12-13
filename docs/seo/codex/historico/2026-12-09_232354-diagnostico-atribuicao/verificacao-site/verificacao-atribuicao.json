@@ -1,0 +1,40 @@
+{
+  "versao": "1.0.0",
+  "coletado_em": "2026-12-09T23:30:27.159009-03:00",
+  "tipo": "auditoria_estatica_publica",
+  "assets": [
+    {
+      "url": "https://totalquality.med.br/assets/index-BhrtjzYg.js",
+      "http_status": 200,
+      "arquivo": "asset-1.js",
+      "sha256": "25255197fd8082520abd5a978d747c0f074bae33238c36b3912d93ba29a48981",
+      "bytes": 358847,
+      "status": "falha_confirmada_no_codigo",
+      "achados": [
+        {
+          "id": "endpoint_nulo_beacon",
+          "status": "falha_confirmada_no_codigo",
+          "funcao_destino": "KO",
+          "offset": 342662,
+          "evidencia_destino": "function KO(){return null}",
+          "evidencia_envio": "const u=KO();if(!u||!VO.test(a)||typeof navigator>\"u\"||!navigator.sendBeacon)return!1;const s=JSON.stringify({codigo:a,source:i,...QO(),page_url:window.location.href,referrer:document.referrer||null});return navigator.sendBeacon(u,new Blob([s],{type:\"text/plain\"}))}catch{return!1}}",
+          "alcance": "Este caminho retorna false antes de navigator.sendBeacon; não demonstra o estado de caminhos alternativos ou do banco."
+        }
+      ],
+      "termos": {
+        "ads-whatsapp-click": 0,
+        "gclid": 8,
+        "gbraid": 8,
+        "wbraid": 8,
+        "TQ-": 2,
+        "sendBeacon": 2
+      }
+    }
+  ],
+  "limites": [
+    "nao_envia_eventos",
+    "nao_executa_javascript_remoto",
+    "nao_acessa_dados_de_pacientes"
+  ],
+  "status": "falha_confirmada_no_codigo"
+}

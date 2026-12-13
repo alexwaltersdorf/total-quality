@@ -1,0 +1,38 @@
+[
+  {
+    "consulta": "laboratorio caraguatatuba",
+    "posicao_fornecedor": 3,
+    "url": "https://totalquality.med.br/",
+    "local": "Brasil",
+    "idioma": "Português",
+    "dispositivo": "Desktop",
+    "atualizacao_interface": "26/10/2026 04:23; fuso não confirmado",
+    "profundidade": null,
+    "status": "observacao_fornecedor_com_ressalvas",
+    "ranking_caraguatatuba": false
+  },
+  {
+    "consulta": "laboratórios em caraguatatuba",
+    "posicao_fornecedor": 4,
+    "url": "https://totalquality.med.br/",
+    "local": "Brasil",
+    "idioma": "Português",
+    "dispositivo": "Desktop",
+    "atualizacao_interface": "26/10/2026 04:23; fuso não confirmado",
+    "profundidade": null,
+    "status": "observacao_fornecedor_com_ressalvas",
+    "ranking_caraguatatuba": false
+  },
+  {
+    "consulta": "ultrassom caraguatatuba",
+    "posicao_fornecedor": 4,
+    "url": "https://totalquality.med.br/checkup",
+    "local": "Brasil",
+    "idioma": "Português",
+    "dispositivo": "Desktop",
+    "atualizacao_interface": "26/10/2026 04:23; fuso não confirmado",
+    "profundidade": null,
+    "status": "observacao_fornecedor_com_ressalvas",
+    "ranking_caraguatatuba": false
+  }
+]

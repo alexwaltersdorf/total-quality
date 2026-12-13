@@ -1,0 +1,14 @@
+{
+  "site": "falha_confirmada_no_codigo",
+  "fonte": "dependencia de variavel de build e ausencia de mapeamento explicito no workflow",
+  "correcao": "patch local testado",
+  "banco": "atualizado via SELECT agregado",
+  "trigger": "formato compativel, ativo",
+  "limites": [
+    "conexao fisica n8n/Studio nao conciliada",
+    "teste ponta a ponta pendente",
+    "nao publicado",
+    "tipos globais com 13 erros preexistentes",
+    "sem leitura atual de contas de anuncios"
+  ]
+}

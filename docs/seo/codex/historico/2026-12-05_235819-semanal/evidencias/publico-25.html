@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="pt-BR">
+
+  <head>
+    <!-- Consent Mode v2 (LGPD): TEM de vir ANTES do GTM. Padrao NEGADO para
+         armazenamento de anuncios/analytics; o banner de cookies
+         (client/src/components/CookieConsent.tsx) atualiza para "granted"
+         quando o visitante aceita, e a escolha fica em localStorage. Com
+         consentimento negado o GA4 opera em modo cookieless (pings
+         modelados) — mede sem identificar. -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      (function () {
+        var stored = null;
+        try { stored = localStorage.getItem('tq-consent'); } catch (e) {}
+        // O padrao e SEMPRE negado; quem ja aceitou recebe um 'update' logo
+        // em seguida. Ate 29/10/2026 o padrao ja nascia "granted" para quem
+        // voltava ao site, e nesse caminho o GA4 e o Google Ads nao enviavam
+        // nada (pericia de rastreamento, 28/10/2026). Com padrao negado +
+        // update, quem volta faz o mesmo caminho da primeira visita, que mede.
+        gtag('consent', 'default', {
+          ad_storage: 'denied',
+          analytics_storage: 'denied',
+          ad_user_data: 'denied',
+          ad_personalization: 'denied',
+          functionality_storage: 'granted',
+          security_storage: 'granted',
+          wait_for_update: 500
+        });
+        if (stored === 'granted') {
+          gtag('consent', 'update', {
+            ad_storage: 'granted',
+            analytics_storage: 'granted',
+            ad_user_data: 'granted',
+            ad_personalization: 'granted'
+          });
+        }
+      })();
+    </script>
+
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;
+    /* Gateway da tag (first-party): serve o GTM por /metrics no nosso dominio
+       (proxy em server/_core/tag-gateway.ts). Se o loader falhar, tenta o
+       dominio do Google. O transporte dos hits continua sendo monitorado
+       separadamente, pois o fallback do loader nao o recupera. */
+    j.src='/metrics/?id='+i+dl;
+    j.onerror=function(){var k=d.createElement(s);k.async=true;
+    k.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
+    f.parentNode.insertBefore(k,f);};
+    f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-WLR7JD57');</script>
+    <!-- End Google Tag Manager -->
+
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0" />
+
+    <!-- SEO: Title -->
+    <title>Saúde do Coração: 7 Hábitos e Exames | Total Quality</title>
+
+    <!-- SEO: Meta Description com palavras-chave -->
+    <meta name="description" content="Conheça 7 hábitos que ajudam a reduzir o risco de doenças do coração, os exames que o médico pode pedir e os sinais de alerta que pedem emergência." />
+
+    <!-- SEO: Canonical URL -->
+    <link rel="canonical" href="https://totalquality.med.br/blog/saude-do-coracao-prevencao" />
+
+    <!-- SEO: Robots -->
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+
+    <!-- SEO: Sitemap -->
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+
+    <!-- SEO: Author -->
+    <meta name="author" content="Total Quality Medicina Diagnóstica" />
+
+    <!-- SEO: Open Graph (Facebook, WhatsApp, LinkedIn) -->
+    <meta property="og:type" content="article" />
+    <meta property="article:published_time" content="2026-03-28" />
+    <meta property="article:modified_time" content="2026-10-22" />
+    <meta property="og:title" content="Saúde do Coração: 7 Hábitos e os Exames de Acompanhamento" />
+    <meta property="og:description" content="Conheça 7 hábitos que ajudam a reduzir o risco de doenças do coração, os exames que o médico pode pedir e os sinais de alerta que pedem emergência." />
+    <meta property="og:url" content="https://totalquality.med.br/blog/saude-do-coracao-prevencao" />
+    <meta property="og:site_name" content="Total Quality Medicina Diagnóstica" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:image" content="https://totalquality.med.br/images/blog/saude-do-coracao-prevencao.webp" />
+    <meta property="og:image:width" content="1024" />
+    <meta property="og:image:height" content="843" />
+    <meta property="og:image:alt" content="Saúde do Coração: 7 Hábitos e os Exames de Acompanhamento" />
+
+    <!-- SEO: Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Saúde do Coração: 7 Hábitos e os Exames de Acompanhamento" />
+    <meta name="twitter:description" content="Conheça 7 hábitos que ajudam a reduzir o risco de doenças do coração, os exames que o médico pode pedir e os sinais de alerta que pedem emergência." />
+    <meta name="twitter:image" content="https://totalquality.med.br/images/blog/saude-do-coracao-prevencao.webp" />
+
+    <!-- SEO: Geo Tags -->
+    <meta name="geo.region" content="BR-SP" />
+    <meta name="geo.placename" content="Caraguatatuba" />
+    <meta name="geo.position" content="-23.6225;-45.4132" />
+    <meta name="ICBM" content="-23.6225, -45.4132" />
+
+    <!-- SEO: Schema.org JSON-LD — LocalBusiness (Google Maps / Local Pack) -->
+
+    <!-- SEO: Schema.org JSON-LD — MedicalBusiness (Serviços Médicos)
+
+         medicalSpecialty espera valores da ENUMERACAO MedicalSpecialty do
+         schema.org, nao texto livre. Ate 06/09/2026 havia aqui "Diagnostic
+         Imaging", "Cardiology" e "Clinical Laboratory" — nenhum dos tres e
+         membro da enumeracao, e era o que fazia o Semrush marcar o bloco como
+         invalido em 12 paginas.
+
+         Cada especialidade abaixo corresponde a exame que a clinica REALMENTE
+         faz. Nao acrescentar especialidade sem servico correspondente: vale a
+         mesma regra do guard-rail de servico nao prestado. A "Mamografia
+         Digital" saiu do availableService em 31/10/2026: a clinica nao
+         realiza o exame no momento.
+
+         A explicacao fica AQUI, em comentario HTML, e nao dentro do JSON: JSON
+         nao tem comentario, e um campo inventado poluiria o dado estruturado
+         com propriedade que nao existe no schema. -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": ["MedicalBusiness", "DiagnosticLab", "MedicalClinic"],
+      "@id": "https://totalquality.med.br/#medicalbusiness",
+      "name": "Total Quality Laboratório e Medicina Diagnóstica Caraguatatuba",
+      "alternateName": ["Total Quality Medicina Diagnóstica", "Total Quality"],
+      "description": "Laboratório de análises clínicas e clínica de medicina diagnóstica em Caraguatatuba - SP. Exames de sangue (hemograma, glicemia, colesterol, triglicerídeos, TSH, T4 livre, PSA, vitamina D, ácido úrico, ureia, creatinina, TGO, TGP, hemoglobina glicada), tomografia, ultrassonografia, raio-X, eletrocardiograma, holter, MAPA, bioimpedância e check-up preventivo.",
+      "url": "https://totalquality.med.br/",
+      "logo": "https://totalquality.med.br/images/logo-414.webp",
+      "telephone": "+55-12-3887-3535",
+      "email": "[email removido]",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Rua Padre Anchieta, 1010",
+        "addressLocality": "Caraguatatuba",
+        "addressRegion": "SP",
+        "postalCode": "11660-010",
+        "addressCountry": "BR",
+        "addressNeighborhood": "Centro"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": -23.6225,
+        "longitude": -45.4132
+      },
+      "hasMap": "https://www.google.com/maps/search/?api=1&query=Total%20Quality%20Laborat%C3%B3rio%20Caraguatatuba&query_place_id=ChIJl9cmhfhjzZQRANUzZnnRLF8",
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "07:30",
+        "closes": "18:00"
+      },
+      "foundingDate": "2003-07-08",
+      "areaServed": [
+        {
+          "@type": "GeoCircle",
+          "geoMidpoint": {
+            "@type": "GeoCoordinates",
+            "latitude": -23.6225,
+            "longitude": -45.4132
+          },
+          "geoRadius": "50000"
+        },
+        { "@type": "City", "name": "Caraguatatuba" },
+        { "@type": "City", "name": "Ubatuba" },
+        { "@type": "City", "name": "São Sebastião" },
+        { "@type": "City", "name": "Ilhabela" }
+      ],
+      "isAcceptingNewPatients": true,
+      "priceRange": "$$",
+      "currenciesAccepted": "BRL",
+      "paymentAccepted": "Cash, Credit Card, Debit Card, PIX",
+      "medicalSpecialty": ["https://schema.org/Radiography", "https://schema.org/LaboratoryScience", "https://schema.org/Cardiovascular", "https://schema.org/Pulmonary", "https://schema.org/Neurologic", "https://schema.org/Toxicologic", "https://schema.org/Endocrine", "https://schema.org/Gastroenterologic", "https://schema.org/Pediatric"],
+      "availableService": [
+        {
+          "@type": "MedicalTest",
+          "name": "Tomografia Computadorizada Multislice"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Ultrassonografia Geral e Doppler"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Raio-X Digital"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Holter 24h"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "MAPA 24h"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Eletrocardiograma"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Espirometria"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Eletroencefalograma"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Bioimpedância"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Check-up Preventivo"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Exames Laboratoriais e Análises Clínicas"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Hemograma Completo"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Glicemia em Jejum"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Colesterol Total e Frações"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Triglicerídeos"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "TSH e T4 Livre"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "PSA Total e Livre"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Vitamina D"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Hemoglobina Glicada"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Ureia e Creatinina"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "TGO e TGP"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Ácido Úrico"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Exame de Urina"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Hormônios (Estradiol, Progesterona, Testosterona, LH, FSH)"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Marcadores Tumorais"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Coagulograma"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Exame de Fezes (Parasitológico)"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Exame Toxicológico"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "name": "Exames Ocupacionais (admissional, periódico e demissional)"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "name": "Coleta Domiciliar de Exames Laboratoriais"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "name": "PCMSO (Programa de Controle Médico de Saúde Ocupacional)"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "name": "Consulta com Endocrinologista"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "name": "Consulta com Gastroenterologista"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "name": "Consulta com Cardiologista"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "name": "Consulta com Pediatra"
+        }
+      ],
+      "image": ["https://totalquality.med.br/images/fachada-1024.webp", "https://totalquality.med.br/images/recepcao-1024.webp", "https://totalquality.med.br/images/laboratorio-1440.webp"],
+      "sameAs": ["https://www.instagram.com/totalqualitymedicina/"]
+    }
+    </script>
+
+
+    <!-- SEO: Schema.org JSON-LD — WebSite (Sitelinks Search Box) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Total Quality Medicina Diagnóstica",
+      "url": "https://totalquality.med.br/",
+      "inLanguage": "pt-BR",
+      "publisher": { "@id": "https://totalquality.med.br/#medicalbusiness" }
+    }
+    </script>
+
+    <!-- CSS critico. O bloco pre-renderizado (server/_core/seo-content.ts) e o
+         primeiro paint da pagina, e desde a P1.2 a folha principal nao bloqueia
+         mais a renderizacao (ver nonBlockingCss em vite.config.ts) — entao tudo
+         que esse bloco precisa para aparecer certo tem que estar aqui.
+         Nao ocultar o bloco: o conteudo precisa ser rastreavel. -->
+    <style>
+      /* Reset minimo: a preflight do Tailwind chega junto com a folha principal,
+         que agora e assincrona. Sem isto o body teria a margem de 8px do
+         navegador no primeiro paint e o texto saltaria quando o CSS chegasse. */
+      *, *::before, *::after { box-sizing: border-box; }
+      body { margin: 0; background: #fff; }
+      /* CLS: o fallback metrico tem que estar AQUI. Este bloco e o primeiro
+         paint; a folha principal e assincrona (nonBlockingCss), entao citar
+         "DM Sans Fallback" sem definir a @font-face aqui nao teria efeito —
+         o navegador pularia direto para system-ui e o texto saltaria quando
+         a DM Sans chegasse. Metricas iguais as de client/src/index.css. */
+      @font-face {
+        font-family: 'DM Sans Fallback';
+        src: local('Arial'), local('Helvetica');
+        size-adjust: 95%;
+        ascent-override: 95%;
+        descent-override: 25%;
+        line-gap-override: 0%;
+      }
+      @font-face {
+        font-family: 'Bebas Neue Fallback';
+        src: local('Arial Black'), local('Impact');
+        size-adjust: 86%;
+        ascent-override: 90%;
+        descent-override: 20%;
+        line-gap-override: 0%;
+      }
+      .seo-prerender h1, .seo-prerender h2, .seo-prerender h3 { font-weight: 600; }
+      .seo-prerender ul { list-style: disc; }
+      .seo-prerender a { text-decoration: none; }
+      .seo-prerender {
+        max-width: 68ch;
+        margin: 0 auto;
+        padding: 6rem 1.5rem 4rem;
+        font-family: "DM Sans", "DM Sans Fallback", system-ui, -apple-system, sans-serif;
+        color: #5a5a5a;
+        line-height: 1.7;
+      }
+      .seo-prerender h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; color: #1a1a1a; margin-bottom: 1rem; }
+      .seo-prerender h2 { font-size: 1.5rem; color: #1a1a1a; margin: 2.5rem 0 0.75rem; }
+      .seo-prerender h3 { font-size: 1.125rem; color: #1a1a1a; margin: 1.5rem 0 0.5rem; }
+      .seo-prerender p, .seo-prerender ul, .seo-prerender address { margin-bottom: 1rem; }
+      .seo-prerender ul { padding-left: 1.25rem; }
+      .seo-prerender a { color: #9b212b; }
+    </style>
+
+    <!-- LCP: o preload da foto da recepcao (LCP da home) entra SO na home,
+         no marcador abaixo (routes-metadata.ts, LCP_PRELOAD_HOME). Ate
+         15/11/2026 ele estava aqui para todas as rotas, e as paginas de exame
+         e o blog baixavam uma imagem que nao exibiam. -->
+    <!-- lcp-preload -->
+
+    <!-- Fontes self-hosted: @font-face em client/src/index.css, arquivos em
+         client/public/fonts. Sem preconnect e sem folha de estilo de terceiro.
+         Preload apenas do subset latin, o unico usado em toda pagina; o latin-ext
+         o navegador busca so quando algum caractere daquele intervalo aparece. -->
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/dm-sans-latin.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/bebas-neue-latin.woff2" crossorigin />
+
+    <!-- Favicon (SEO nov/2026, Fase 6): simbolo do logo (o "Q" com o coracao)
+         recortado do logo-414.webp, em formato quadrado. Antes o icone era o
+         logo inteiro 276x96 e /favicon.ico dava 404. -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#9B212B" />
+
+    <!-- Rastreamento: SOMENTE o container GTM-WLR7JD57 (decisao do Alex,
+         01/08/2026). O Meta Pixel direto, o gtag direto do Google Ads e o
+         widget Trysoro foram removidos daqui — pixels e conversoes devem ser
+         configurados DENTRO do container GTM. Os eventos do site chegam la
+         via dataLayer (client/src/lib/tracking.ts e useGoogleAdsConversion). -->
+
+    <!-- SEO nov/2026, Fase 2: os CTAs de WhatsApp sao links de verdade
+         (<a data-cta href="https://api.whatsapp.com/...">) e, nas paginas
+         renderizadas no servidor, aparecem antes de o JavaScript chegar. Um
+         clique nesse intervalo abriria a conversa sem o formulario de
+         qualificacao e sem o whatsapp_click. Este ouvinte segura o clique e
+         guarda o link; quando o componente hidrata, ele executa o clique com
+         o mesmo onClick de sempre (client/src/components/CtaWhatsApp.tsx).
+         Depois da hidratacao (data-hidratado) nao faz nada. Nao e pixel nem
+         tag: nao empurra nada no dataLayer. -->
+    <script>
+      (function () {
+        function segura(e) {
+          if (e.type === "auxclick" && e.button !== 1) return;
+          var a = e.target && e.target.closest ? e.target.closest("a[data-cta]") : null;
+          if (!a || a.hasAttribute("data-hidratado")) return;
+          e.preventDefault();
+          window.__tqCtaPendente = a;
+        }
+        document.addEventListener("click", segura, true);
+        document.addEventListener("auxclick", segura, true);
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-Cl6pKMud.js"></script>
+    <link rel="preload" as="style" crossorigin href="/assets/index-K5kT7eWy.css" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" crossorigin href="/assets/index-K5kT7eWy.css"></noscript>
+  <script type="application/ld+json" data-route-ld="">{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://totalquality.med.br/blog/saude-do-coracao-prevencao#article","headline":"Saúde do Coração: 7 Hábitos e os Exames de Acompanhamento","description":"Conheça 7 hábitos que ajudam a reduzir o risco de doenças do coração, os exames que o médico pode pedir e os sinais de alerta que pedem emergência.","url":"https://totalquality.med.br/blog/saude-do-coracao-prevencao","inLanguage":"pt-BR","datePublished":"2026-03-28","dateModified":"2026-10-22","author":{"@id":"https://totalquality.med.br/#medicalbusiness"},"publisher":{"@id":"https://totalquality.med.br/#medicalbusiness"},"image":{"@type":"ImageObject","url":"https://totalquality.med.br/images/blog/saude-do-coracao-prevencao.webp"},"citation":[{"@type":"CreativeWork","name":"Hipertensão (pressão alta)","url":"https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/h/hipertensao","publisher":{"@type":"Organization","name":"Ministério da Saúde"}},{"@type":"CreativeWork","name":"Infarto","url":"https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/i/infarto","publisher":{"@type":"Organization","name":"Ministério da Saúde"}},{"@type":"CreativeWork","name":"Doenças cardiovasculares","url":"https://www.paho.org/pt/topicos/doencas-cardiovasculares","publisher":{"@type":"Organization","name":"OPAS/OMS"}},{"@type":"CreativeWork","name":"Atividade física para adultos: Guia de Atividade Física para a População Brasileira (Rev Bras Ativ Fís Saúde 2021;26:e0215)","url":"https://rbafs.org.br/RBAFS/article/download/14557/11173/57775","publisher":{"@type":"Organization","name":"Revista Brasileira de Atividade Física & Saúde"}},{"@type":"CreativeWork","name":"How to Prevent Heart Disease","url":"https://medlineplus.gov/howtopreventheartdisease.html","publisher":{"@type":"Organization","name":"MedlinePlus (NIH)"}}],"mainEntityOfPage":{"@type":"MedicalWebPage","@id":"https://totalquality.med.br/blog/saude-do-coracao-prevencao#webpage","url":"https://totalquality.med.br/blog/saude-do-coracao-prevencao","reviewedBy":{"@type":"Person","@id":"https://totalquality.med.br/#responsavel-tecnico","name":"Alex Waltersdorf","jobTitle":"Responsável Técnico","worksFor":{"@id":"https://totalquality.med.br/#medicalbusiness"}},"lastReviewed":"2026-10-22","about":{"@type":"MedicalTest","name":"eletrocardiograma"}}}</script>
+<script type="application/ld+json" data-route-ld="">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://totalquality.med.br/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://totalquality.med.br/blog"},{"@type":"ListItem","position":3,"name":"Saúde do Coração: 7 Hábitos e os Exames de Acompanhamento","item":"https://totalquality.med.br/blog/saude-do-coracao-prevencao"}]}</script>
+<script type="application/ld+json" data-route-ld="">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Quais exames avaliam a saúde do coração?","acceptedAnswer":{"@type":"Answer","text":"Os mais comuns são o lipidograma, a glicemia, a hemoglobina glicada, a creatinina e o eletrocardiograma; MAPA e Holter entram em situações específicas. Quem define os exames do seu caso é o médico."}},{"@type":"Question","name":"A partir de que idade devo fazer exames do coração?","acceptedAnswer":{"@type":"Answer","text":"Não há uma idade única. O médico considera histórico de doença na família, pressão, peso, tabagismo e outros fatores para indicar quando começar e com que frequência repetir."}},{"@type":"Question","name":"Eletrocardiograma normal significa que o coração está saudável?","acceptedAnswer":{"@type":"Answer","text":"Não necessariamente. O eletrocardiograma mostra a atividade elétrica naquele momento e não detecta todas as alterações; o médico interpreta o resultado junto com a consulta e outros exames."}},{"@type":"Question","name":"Qual a diferença entre MAPA e Holter?","acceptedAnswer":{"@type":"Answer","text":"A MAPA mede a pressão arterial ao longo de 24 horas, e o Holter registra o ritmo do coração pelo mesmo período. Na Total Quality, os dois são feitos com hora marcada pelo WhatsApp."}},{"@type":"Question","name":"Estou com dor no peito. Devo fazer um exame no laboratório?","acceptedAnswer":{"@type":"Answer","text":"Não. Dor ou aperto no peito, sobretudo com falta de ar, suor frio ou mal-estar, é sinal de emergência: ligue para o SAMU 192 ou procure o pronto-socorro."}},{"@type":"Question","name":"Colesterol alto sempre dá sintoma?","acceptedAnswer":{"@type":"Answer","text":"Não. Na maioria das vezes, o colesterol alto não causa sintomas, e só o exame de sangue mostra o valor. O médico interpreta o resultado junto com os outros fatores de risco."}},{"@type":"Question","name":"Onde fazer exames do coração em Caraguatatuba?","acceptedAnswer":{"@type":"Answer","text":"Na Total Quality Medicina Diagnóstica, na Rua Padre Anchieta, 1010 – Centro, Caraguatatuba-SP. Eletrocardiograma, MAPA e Holter são feitos com hora marcada pelo WhatsApp (12) 99774-3535, de segunda a sexta, das 7h30 às 18h, com as orientações de preparo enviadas pela equipe."}}]}</script>
+</head>
+
+  <body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WLR7JD57"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
+    <div id="root"><main class="seo-prerender">
+    <nav aria-label="Trilha de navegação"><a href="/">Início</a> › <a href="/blog">Blog</a> › Saúde do Coração: 7 Hábitos e os Exames de Acompanhamento</nav>
+    <article>
+      <h1>Saúde do Coração: 7 Hábitos e os Exames de Acompanhamento</h1>
+      <p><em>Hábitos que ajudam a reduzir o risco de doenças do coração e os exames que o médico pode pedir para acompanhar</em></p>
+      <p>Equipe Total Quality · Total Quality Medicina Diagnóstica · 6 min de leitura</p>
+      <p>Revisado por Dr. Alex Waltersdorf - 267.339</p>
+      <p>Publicado em <time datetime="2026-03-28">28/03/2026</time> · Atualizado em <time datetime="2026-10-22">22/10/2026</time></p>
+      <nav aria-label="Sumário"><p>Neste artigo</p><ol><li><a href="#1-movimente-o-corpo-com-regularidade">1. Movimente o corpo com regularidade</a></li><li><a href="#2-coma-comida-de-verdade-e-use-menos-sal">2. Coma comida de verdade e use menos sal</a></li><li><a href="#3-nao-fume">3. Não fume</a></li><li><a href="#4-cuide-do-peso-e-da-cintura">4. Cuide do peso e da cintura</a></li><li><a href="#5-durma-bem">5. Durma bem</a></li><li><a href="#6-controle-o-estresse-e-modere-o-alcool">6. Controle o estresse e modere o álcool</a></li><li><a href="#7-faca-o-acompanhamento-medico-e-os-exames-indicados">7. Faça o acompanhamento médico e os exames indicados</a></li><li><a href="#exames-que-ajudam-a-acompanhar-a-saude-do-coracao">Exames que ajudam a acompanhar a saúde do coração</a></li><li><a href="#onde-fazer-os-exames-em-caraguatatuba">Onde fazer os exames em Caraguatatuba</a></li><li><a href="#perguntas-frequentes">Perguntas frequentes</a></li><li><a href="#referencias">Referências</a></li></ol></nav>
+      <p>Boa parte do risco de doenças do coração está ligada a fatores que podem ser acompanhados e modificados: pressão alta, colesterol elevado, diabetes, tabagismo, sedentarismo e excesso de peso. As doenças cardiovasculares estão entre as principais causas de morte no Brasil, segundo o <a href="https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/i/infarto" target="_blank" rel="noopener noreferrer">Ministério da Saúde</a>, e por isso o acompanhamento de rotina faz diferença.</p><p>Este artigo reúne sete hábitos que ajudam a cuidar do coração e explica os exames que o médico pode pedir para acompanhar a saúde cardiovascular. Nenhum deles substitui a consulta: quem avalia o seu risco e indica os exames é o médico.</p><p><strong>Sinais de alerta:</strong> dor ou aperto no peito, falta de ar súbita, desmaio, fraqueza ou formigamento de um lado do corpo, boca torta ou dificuldade para falar são sinais de emergência. Nesses casos, ligue para o SAMU 192 ou procure o pronto-socorro mais próximo. Laboratório e clínica de exames não são o lugar para esse atendimento.</p><h2 id="1-movimente-o-corpo-com-regularidade">1. Movimente o corpo com regularidade</h2><p>O Guia de Atividade Física para a População Brasileira, do Ministério da Saúde, recomenda que adultos façam pelo menos 150 minutos por semana de atividade física moderada, como caminhada em ritmo acelerado, ou pelo menos 75 minutos de atividade vigorosa. Dá para dividir ao longo da semana, por exemplo em 30 minutos, cinco dias por semana. A atividade física ajuda a controlar a pressão arterial, a glicose, o colesterol e o peso. Quem tem doença do coração, sintomas ou está parado há muito tempo deve conversar com o médico antes de começar.</p>
+    <aside>
+      <p><strong>Faça eletrocardiograma em Caraguatatuba</strong></p>
+      <p>Na unidade da Rua Padre Anchieta, 1010 – Centro, este exame é feito com hora marcada pelo WhatsApp (12) 99774-3535, de segunda a sexta, das 7h30 às 18h. Traga o pedido médico e um documento com foto.</p>
+      <p>A coleta de exames laboratoriais do mesmo pedido é sem agendamento, por ordem de chegada. Dúvidas de preparo e convênio também pelo WhatsApp.</p>
+      <p>Convênios: Cartão de Todos, Solumedi e Leader. Fora deles, o atendimento é particular.</p>
+      <p><a href="https://api.whatsapp.com/send?phone=5512997743535&amp;text=Ol%C3%A1!%20Vim%20pelo%20blog%20e%20quero%20agendar%20eletrocardiograma." target="_blank" rel="noopener noreferrer">Agendar pelo WhatsApp</a> · <a href="/exames/eletrocardiograma">Eletrocardiograma em Caraguatatuba</a> · <a href="/exames/holter">Holter 24h em Caraguatatuba</a> · <a href="/exames/mapa">MAPA 24h em Caraguatatuba</a></p>
+    </aside><h2 id="2-coma-comida-de-verdade-e-use-menos-sal">2. Coma comida de verdade e use menos sal</h2><p>O Guia Alimentar para a População Brasileira, também do Ministério da Saúde, orienta basear a alimentação em alimentos in natura ou minimamente processados, como frutas, verduras, legumes, feijão, arroz, ovos e carnes, e evitar os ultraprocessados, como salgadinhos de pacote, embutidos, refrigerantes e refeições prontas. O sal em excesso favorece a pressão alta: cozinhe com pouco sal e use temperos naturais, como alho, cebola e ervas.</p><h2 id="3-nao-fume">3. Não fume</h2><p>O tabagismo danifica os vasos sanguíneos e está entre os principais fatores de risco para infarto e AVC. Parar de fumar reduz esse risco ao longo do tempo, em qualquer idade. O cigarro eletrônico não é uma alternativa segura. O SUS oferece tratamento gratuito para quem quer parar de fumar; informe-se na unidade básica de saúde do seu bairro.</p><h2 id="4-cuide-do-peso-e-da-cintura">4. Cuide do peso e da cintura</h2><p>O excesso de peso, sobretudo a gordura acumulada na barriga, está associado a pressão alta, diabetes e alterações do colesterol. Mesmo uma perda de peso modesta pode ajudar a controlar a pressão e a glicose em quem está acima do peso. O acompanhamento com médico e nutricionista ajuda a definir metas realistas.</p><h2 id="5-durma-bem">5. Durma bem</h2><p>Dormir pouco ou mal, de forma frequente, está associado a pressão alta e a outros problemas cardiovasculares. Para a maioria dos adultos, dormir pouco de forma frequente já é motivo de atenção. Ronco alto com pausas na respiração pode indicar apneia do sono, que merece avaliação médica.</p><h2 id="6-controle-o-estresse-e-modere-o-alcool">6. Controle o estresse e modere o álcool</h2><p>O estresse crônico pode elevar a pressão arterial e favorecer hábitos que prejudicam o coração, como comer mal, fumar e dormir pouco. Atividade física, lazer, convivência com amigos e, quando necessário, apoio profissional ajudam. O álcool em excesso também eleva a pressão e os triglicerídeos; se você bebe, faça isso com moderação e converse com o médico sobre o seu caso.</p><h2 id="7-faca-o-acompanhamento-medico-e-os-exames-indicados">7. Faça o acompanhamento médico e os exames indicados</h2><p>Pressão alta, colesterol elevado e diabetes costumam não dar sintomas por anos. A pressão alta, por exemplo, é caracterizada por valores iguais ou acima de 140/90 mmHg (14 por 9), segundo o <a href="https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/h/hipertensao" target="_blank" rel="noopener noreferrer">Ministério da Saúde</a>, e muitas vezes só é descoberta numa medição de rotina. Medir a pressão com regularidade e fazer os exames que o médico indicar ajuda a identificar alterações cedo, quando há mais opções de cuidado. Se houver casos de doença do coração em pais ou irmãos, principalmente em idade jovem, conte isso ao médico.</p><h2 id="exames-que-ajudam-a-acompanhar-a-saude-do-coracao">Exames que ajudam a acompanhar a saúde do coração</h2><h3><a href="/exames/exames-de-sangue">Exames de sangue</a></h3><p>Os <a href="/laboratorio-caraguatatuba">exames laboratoriais</a> mostram fatores de risco que não aparecem no espelho:</p><ul><li><strong>Lipidograma:</strong> colesterol total, HDL, LDL e triglicerídeos</li><li><strong>Glicemia e hemoglobina glicada:</strong> avaliam a glicose e ajudam a identificar pré-diabetes e diabetes</li><li><strong>Creatinina:</strong> avalia os rins, que têm relação próxima com a pressão arterial</li><li><strong>Outros exames</strong>, conforme o caso, definidos pelo médico</li></ul><p>A coleta é simples e pode reunir todos os <a href="/exames/exames-de-sangue">exames de sangue</a> do pedido num só atendimento.</p><h3><a href="/exames/eletrocardiograma">Eletrocardiograma</a></h3><p>O <a href="/exames/eletrocardiograma">eletrocardiograma</a> registra a atividade elétrica do coração em repouso, por meio de eletrodos colados na pele. Leva poucos minutos, não dói e ajuda o médico a avaliar o ritmo e a frequência cardíaca e a identificar alguns sinais de alteração.</p><h3>MAPA e Holter</h3><p>A MAPA, monitorização ambulatorial da pressão arterial, mede a pressão automaticamente ao longo de 24 horas, durante a rotina e o sono. O Holter registra o eletrocardiograma de forma contínua, em geral por 24 horas, e ajuda a investigar palpitações, tonturas e arritmias que nem sempre aparecem num exame de poucos minutos. Entenda quando cada um é indicado no artigo sobre <a href="/blog/mapa-ou-holter-diferenca">a diferença entre MAPA e Holter</a>.</p><p>Quais exames fazer, e com que frequência, depende da sua idade, do seu histórico e dos seus fatores de risco. Para uma visão geral da avaliação preventiva, veja o artigo sobre <a href="/blog/check-up-medico-quais-exames-fazer">quais exames fazer no check-up médico</a>.</p><h2 id="onde-fazer-os-exames-em-caraguatatuba">Onde fazer os exames em Caraguatatuba</h2><p>A Total Quality Medicina Diagnóstica realiza eletrocardiograma, MAPA e Holter com hora marcada pelo WhatsApp (12) 99774-3535. Os exames de sangue, como lipidograma e glicemia, são coletados sem agendamento, por ordem de chegada, de segunda a sexta, das 7h30 às 18h, na Rua Padre Anchieta, 1010, no Centro. Atendemos os <a href="/convenios">convênios</a> Cartão de Todos, Solumedi e Leader; fora deles, o atendimento é particular. O prazo de cada resultado é informado no atendimento.</p><h2 id="perguntas-frequentes">Perguntas frequentes</h2><h3>Quais exames avaliam a saúde do coração?</h3><p>Os mais comuns são o lipidograma, a glicemia, a hemoglobina glicada, a creatinina e o eletrocardiograma; MAPA e Holter entram em situações específicas. Quem define os exames do seu caso é o médico.</p><h3>A partir de que idade devo fazer exames do coração?</h3><p>Não há uma idade única. O médico considera histórico de doença na família, pressão, peso, tabagismo e outros fatores para indicar quando começar e com que frequência repetir.</p><h3>Eletrocardiograma normal significa que o coração está saudável?</h3><p>Não necessariamente. O eletrocardiograma mostra a atividade elétrica naquele momento e não detecta todas as alterações; o médico interpreta o resultado junto com a consulta e outros exames.</p><h3>Qual a diferença entre MAPA e Holter?</h3><p>A MAPA mede a pressão arterial ao longo de 24 horas, e o Holter registra o ritmo do coração pelo mesmo período. Na Total Quality, os dois são feitos com hora marcada pelo WhatsApp.</p><h3>Estou com dor no peito. Devo fazer um exame no laboratório?</h3><p>Não. Dor ou aperto no peito, sobretudo com falta de ar, suor frio ou mal-estar, é sinal de emergência: ligue para o SAMU 192 ou procure o pronto-socorro.</p><h3>Colesterol alto sempre dá sintoma?</h3><p>Não. Na maioria das vezes, o colesterol alto não causa sintomas, e só o exame de sangue mostra o valor. O médico interpreta o resultado junto com os outros fatores de risco.</p><h3>Onde fazer exames do coração em Caraguatatuba?</h3><p>Na Total Quality Medicina Diagnóstica, na Rua Padre Anchieta, 1010 – Centro, Caraguatatuba-SP. Eletrocardiograma, MAPA e Holter são feitos com hora marcada pelo WhatsApp (12) 99774-3535, de segunda a sexta, das 7h30 às 18h, com as orientações de preparo enviadas pela equipe.</p><h2 id="referencias">Referências</h2><ul><li><a href="https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/h/hipertensao" target="_blank" rel="noopener noreferrer">Hipertensão (pressão alta)</a> — Ministério da Saúde</li><li><a href="https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/i/infarto" target="_blank" rel="noopener noreferrer">Infarto</a> — Ministério da Saúde</li><li><a href="https://www.paho.org/pt/topicos/doencas-cardiovasculares" target="_blank" rel="noopener noreferrer">Doenças cardiovasculares</a> — OPAS/OMS</li><li><a href="https://rbafs.org.br/RBAFS/article/download/14557/11173/57775" target="_blank" rel="noopener noreferrer">Atividade física para adultos: Guia de Atividade Física para a População Brasileira (Rev Bras Ativ Fís Saúde 2021;26:e0215)</a> — Revista Brasileira de Atividade Física &amp; Saúde</li><li><a href="https://medlineplus.gov/howtopreventheartdisease.html" target="_blank" rel="noopener noreferrer">How to Prevent Heart Disease</a> — MedlinePlus (NIH)</li></ul>
+      
+    <aside>
+      <p><strong>Faça eletrocardiograma em Caraguatatuba</strong></p>
+      <p>Na unidade da Rua Padre Anchieta, 1010 – Centro, este exame é feito com hora marcada pelo WhatsApp (12) 99774-3535, de segunda a sexta, das 7h30 às 18h. Traga o pedido médico e um documento com foto.</p>
+      <p>A coleta de exames laboratoriais do mesmo pedido é sem agendamento, por ordem de chegada. Dúvidas de preparo e convênio também pelo WhatsApp.</p>
+      <p>Convênios: Cartão de Todos, Solumedi e Leader. Fora deles, o atendimento é particular.</p>
+      <p><a href="https://api.whatsapp.com/send?phone=5512997743535&amp;text=Ol%C3%A1!%20Vim%20pelo%20blog%20e%20quero%20agendar%20eletrocardiograma." target="_blank" rel="noopener noreferrer">Agendar pelo WhatsApp</a> · <a href="/exames/eletrocardiograma">Eletrocardiograma em Caraguatatuba</a> · <a href="/exames/holter">Holter 24h em Caraguatatuba</a> · <a href="/exames/mapa">MAPA 24h em Caraguatatuba</a></p>
+    </aside>
+      
+    <footer>
+      <p><strong>Este conteúdo é informativo e não substitui a consulta médica. A interpretação dos resultados deve ser feita pelo seu médico.</strong></p>
+      <p>Total Quality Medicina Diagnóstica — Registro 970616<br>Responsável Técnico: Alex Waltersdorf - 267.339<br>Rua Padre Anchieta, 1010 – Centro – Caraguatatuba-SP · (12) 3887-3535</p>
+      <p>Publicado em 28/03/2026 · Última atualização: 22/10/2026</p>
+      
+    </footer>
+    </article>
+    <h2>Artigos relacionados</h2><ul><li><a href="/blog/mapa-ou-holter-diferenca">MAPA ou Holter: Qual a Diferença Entre os Exames?</a></li><li><a href="/blog/eletrocardiograma-o-que-e-como-e-feito">Eletrocardiograma (ECG): Para Que Serve e Como É Feito</a></li></ul>
+    
+    <h2>Onde fazer em Caraguatatuba</h2>
+    <address>
+      <strong>Total Quality Laboratório e Medicina Diagnóstica</strong><br />
+      Rua Padre Anchieta, 1010 – Centro<br />
+      Caraguatatuba – SP, 11660-010<br />
+      Telefone: <a href="tel:+551238873535">(12) 3887-3535</a> ·
+      <a href="https://api.whatsapp.com/send?phone=5512997743535">Agende pelo WhatsApp</a><br />
+      Horário de atendimento: Segunda a sexta, das 7h30 às 18h · Sábado e domingo fechado
+    </address>
+    <p>Coleta laboratorial sem agendamento, por ordem de chegada, e resultados online. Dúvidas de preparo e convênio pelo WhatsApp.</p>
+    
+    <p>
+      <strong>Total Quality Medicina Diagnóstica</strong> — Registro 970616 ·
+      Responsável Técnico: Alex Waltersdorf - 267.339
+    </p>
+    <h2>Outros exames na Total Quality</h2><ul><li><a href="/laboratorio-caraguatatuba">Análises clínicas</a></li><li><a href="/exames/exames-de-sangue">Exames de sangue</a></li><li><a href="/exames/tomografia-computadorizada">Tomografia computadorizada</a></li><li><a href="/exames/ultrassonografia">Ultrassonografia</a></li><li><a href="/exames/mapa">MAPA 24h</a></li><li><a href="/exames/holter">Holter 24h</a></li><li><a href="/exames/exame-toxicologico">Exame toxicológico</a></li><li><a href="/exames/espirometria">Espirometria</a></li><li><a href="/bioimpedancia">Bioimpedância</a></li><li><a href="/checkup">Check-up preventivo</a></li><li><a href="/exames/eletrocardiograma">Eletrocardiograma (ECG)</a></li><li><a href="/especialidades/endocrinologista">Consulta com endocrinologista</a></li><li><a href="/especialidades/gastroenterologista">Consulta com gastroenterologista</a></li><li><a href="/especialidades/medicina-do-trabalho">Medicina do trabalho (PCMSO e ASO)</a></li><li><a href="/especialidades/cardiologista">Consulta com cardiologista</a></li><li><a href="/especialidades/pediatra">Consulta com pediatra</a></li><li><a href="/especialidades">Todas as especialidades</a></li><li><a href="/exames/exame-admissional">Exame admissional e ASO</a></li><li><a href="/blog">Blog: saúde e diagnóstico</a></li></ul>
+    </main></div>
+  </body>
+
+</html>

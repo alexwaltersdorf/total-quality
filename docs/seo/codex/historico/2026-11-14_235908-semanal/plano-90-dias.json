@@ -1,0 +1,34 @@
+{
+  "revisao": "2026-11-15",
+  "horizonte_original": [
+    "2026-11-01",
+    "2027-01-29"
+  ],
+  "fases": [
+    {
+      "fase": "15–22/11 · correções imediatas",
+      "foco": "A1 a A4: dados confiáveis e clareza da oferta",
+      "entregas": "Conciliar GSC/GA4, validar etapas e fila, definir destino de mamografia, corrigir o cadastro de sitemap.",
+      "aceite": "Evidência de execução e critérios das ações satisfeitos; nenhuma conclusão presumida nesta revisão."
+    },
+    {
+      "fase": "23–30/11 · consolidar mensuração",
+      "foco": "A5 e base agregada",
+      "entregas": "Revisar próximos passos em Laboratorial, série diária da planilha sem identificadores e regra de maturação; documentar eventos comerciais.",
+      "aceite": "Amostras agregadas reconciliadas, sem duplicações, com vínculos de origem permitidos e definições registradas."
+    },
+    {
+      "fase": "01–30/12 · medir oportunidades locais",
+      "foco": "25 consultas, 10 empresas, unidades e serviços",
+      "entregas": "Quando a sessão estiver disponível, revalidar plano e limites do Ubersuggest; registrar local/dispositivo/data/profundidade. Separar orgânico, pacote local e Maps; comparar páginas por exame.",
+      "aceite": "Medições equivalentes ou nao_medido explícito; não prometer dez concorrentes em plano com limite inferior."
+    },
+    {
+      "fase": "31/12–29/01 · avaliar impacto e modelos",
+      "foco": "Retenção das melhorias e teste temporal",
+      "entregas": "Comparar períodos completos, controlar maturação, reexecutar clusters e previsão apenas com dados elegíveis; revisar prioridades de conteúdo e atendimento.",
+      "aceite": "Previsão somente com ingestão validada, ≥84 dias e melhora ≥10% contra melhor referência, vencendo ambas em ≥3/4 blocos. Sem garantia de aprovação."
+    }
+  ],
+  "observacao": "Horizonte de 90 dias da revisão anterior preservado; não reiniciado a cada semana."
+}

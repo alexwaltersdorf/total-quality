@@ -1,0 +1,467 @@
+[
+  {
+    "url_solicitada": "https://www.totalquality.med.br/blog/exame-de-sangue-caraguatatuba",
+    "consultado_em": "2026-10-12T05:07:23.960602+00:00",
+    "metodo": "HTTP GET público; sem executar JavaScript",
+    "status_http": 200,
+    "url_final": "https://totalquality.med.br/blog/exames-de-sangue-guia-completo",
+    "evidencia_arquivo": "evidencias/publico-seguimento-01.html",
+    "titulo": [
+      "Exames de Sangue: Guia de Resultados | Total Quality"
+    ],
+    "links": [
+      "/exames/exames-de-sangue",
+      "/laboratorio-caraguatatuba",
+      "/exames/hemograma",
+      "/exames/exames-de-sangue",
+      "/convenios",
+      "tel:+551238873535",
+      "https://wa.me/551238873535",
+      "/laboratorio-caraguatatuba",
+      "/exames/exames-de-sangue",
+      "/exames/tomografia-computadorizada",
+      "/exames/ultrassonografia",
+      "/exames/mapa",
+      "/exames/holter",
+      "/exames/exame-toxicologico",
+      "/exames/espirometria",
+      "/bioimpedancia",
+      "/checkup",
+      "/exames/eletrocardiograma",
+      "/blog"
+    ],
+    "canonical": [
+      "https://totalquality.med.br/blog/exames-de-sangue-guia-completo"
+    ],
+    "status_coleta": "coletado"
+  },
+  {
+    "url_solicitada": "https://totalquality.med.br/blog/index",
+    "consultado_em": "2026-10-12T05:07:23.961626+00:00",
+    "metodo": "HTTP GET público; sem executar JavaScript",
+    "status_http": 200,
+    "url_final": "https://totalquality.med.br/blog",
+    "evidencia_arquivo": "evidencias/publico-seguimento-02.html",
+    "titulo": [
+      "Blog Total Quality | Artigos sobre Saúde e Diagnóstico"
+    ],
+    "links": [
+      "/blog/laboratorio-regiao-sul-caraguatatuba",
+      "/blog/como-escolher-laboratorio-analises-clinicas",
+      "/blog/resultado-de-exames-online-seguranca",
+      "/blog/exame-de-urina-eas-como-coletar",
+      "/blog/hemograma-completo-o-que-avalia",
+      "/blog/tomografia-computadorizada-como-funciona",
+      "/blog/mapa-ou-holter-diferenca",
+      "/blog/check-up-medico-quais-exames-fazer",
+      "/blog/diferenca-ultrassom-comum-doppler",
+      "/blog/mamografia-ultrassom-mamas-diferencas",
+      "/blog/diferenca-raio-x-tomografia",
+      "/blog/aso-exames-ocupacionais",
+      "/blog/exame-toxicologico-cnh",
+      "/blog/eletrocardiograma-o-que-e-como-e-feito",
+      "/blog/convenios-laboratorio-caraguatatuba",
+      "/blog/hemograma-caraguatatuba",
+      "/blog/ultrassonografia-caraguatatuba",
+      "/blog/tomografia-caraguatatuba",
+      "/blog/check-up-preventivo-quando-fazer",
+      "/blog/exames-de-sangue-guia-completo",
+      "/blog/saude-do-coracao-prevencao",
+      "/blog/alimentacao-e-exames-laboratoriais",
+      "/blog/vitamina-d-importancia-saude",
+      "/laboratorio-caraguatatuba",
+      "/exames/exames-de-sangue",
+      "/exames/tomografia-computadorizada",
+      "/exames/ultrassonografia",
+      "/exames/mapa",
+      "/exames/holter",
+      "/exames/exame-toxicologico",
+      "/exames/espirometria",
+      "/bioimpedancia",
+      "/checkup",
+      "/exames/eletrocardiograma"
+    ],
+    "canonical": [
+      "https://totalquality.med.br/blog"
+    ],
+    "status_coleta": "coletado"
+  },
+  {
+    "url_solicitada": "https://totalquality.med.br/blog/privacidade",
+    "consultado_em": "2026-10-12T05:07:23.962625+00:00",
+    "metodo": "HTTP GET público; sem executar JavaScript",
+    "status_http": 200,
+    "url_final": "https://totalquality.med.br/privacidade",
+    "evidencia_arquivo": "evidencias/publico-seguimento-03.html",
+    "titulo": [
+      "Política de Privacidade | Total Quality Medicina Diagnóstica"
+    ],
+    "links": [
+      "tel:+551238873535",
+      "https://wa.me/551238873535"
+    ],
+    "canonical": [
+      "https://totalquality.med.br/privacidade"
+    ],
+    "status_coleta": "coletado"
+  },
+  {
+    "url_solicitada": "https://totalquality.med.br/mapa",
+    "consultado_em": "2026-10-12T05:07:23.962625+00:00",
+    "metodo": "HTTP GET público; sem executar JavaScript",
+    "status_http": 200,
+    "url_final": "https://totalquality.med.br/exames/mapa",
+    "evidencia_arquivo": "evidencias/publico-seguimento-04.html",
+    "titulo": [
+      "MAPA 24h em Caraguatatuba | Total Quality"
+    ],
+    "links": [
+      "tel:+551238873535",
+      "https://wa.me/551238873535",
+      "/laboratorio-caraguatatuba",
+      "/exames/exames-de-sangue",
+      "/exames/tomografia-computadorizada",
+      "/exames/ultrassonografia",
+      "/exames/holter",
+      "/exames/exame-toxicologico",
+      "/exames/espirometria",
+      "/bioimpedancia",
+      "/checkup",
+      "/exames/eletrocardiograma",
+      "/blog"
+    ],
+    "canonical": [
+      "https://totalquality.med.br/exames/mapa"
+    ],
+    "status_coleta": "coletado"
+  },
+  {
+    "url_solicitada": "https://www.totalquality.med.br/mapa",
+    "consultado_em": "2026-10-12T05:07:24.221198+00:00",
+    "metodo": "HTTP GET público; sem executar JavaScript",
+    "status_http": 200,
+    "url_final": "https://totalquality.med.br/exames/mapa",
+    "evidencia_arquivo": "evidencias/publico-seguimento-05.html",
+    "titulo": [
+      "MAPA 24h em Caraguatatuba | Total Quality"
+    ],
+    "links": [
+      "tel:+551238873535",
+      "https://wa.me/551238873535",
+      "/laboratorio-caraguatatuba",
+      "/exames/exames-de-sangue",
+      "/exames/tomografia-computadorizada",
+      "/exames/ultrassonografia",
+      "/exames/holter",
+      "/exames/exame-toxicologico",
+      "/exames/espirometria",
+      "/bioimpedancia",
+      "/checkup",
+      "/exames/eletrocardiograma",
+      "/blog"
+    ],
+    "canonical": [
+      "https://totalquality.med.br/exames/mapa"
+    ],
+    "status_coleta": "coletado"
+  },
+  {
+    "url_solicitada": "https://totalquality.med.br/medicos",
+    "consultado_em": "2026-10-12T05:07:24.225201+00:00",
+    "metodo": "HTTP GET público; sem executar JavaScript",
+    "status_http": 200,
+    "url_final": "https://totalquality.med.br/",
+    "evidencia_arquivo": "evidencias/publico-seguimento-06.html",
+    "titulo": [
+      "Laboratório em Caraguatatuba | Total Quality | Ligue Agora"
+    ],
+    "links": [
+      "/laboratorio-caraguatatuba",
+      "/exames/exames-de-sangue",
+      "/exames/tomografia-computadorizada",
+      "/exames/ultrassonografia",
+      "/exames/mamografia",
+      "/exames/raio-x",
+      "/exames/mapa",
+      "/exames/holter",
+      "/exames/eletrocardiograma",
+      "/exames/eletroencefalograma",
+      "/exames/espirometria",
+      "/exames/exame-toxicologico",
+      "/bioimpedancia",
+      "/checkup",
+      "/exames/exame-admissional",
+      "tel:+551238873535",
+      "https://wa.me/551238873535",
+      "/laboratorio-caraguatatuba",
+      "/exames/exames-de-sangue",
+      "/exames/tomografia-computadorizada",
+      "/exames/ultrassonografia",
+      "/exames/mapa",
+      "/exames/holter",
+      "/exames/exame-toxicologico",
+      "/exames/espirometria",
+      "/bioimpedancia",
+      "/checkup",
+      "/exames/eletrocardiograma",
+      "/blog"
+    ],
+    "canonical": [
+      "https://totalquality.med.br/"
+    ],
+    "status_coleta": "coletado"
+  },
+  {
+    "url_solicitada": "https://www.totalquality.med.br/medicos",
+    "consultado_em": "2026-10-12T05:07:24.290198+00:00",
+    "metodo": "HTTP GET público; sem executar JavaScript",
+    "status_http": 200,
+    "url_final": "https://totalquality.med.br/",
+    "evidencia_arquivo": "evidencias/publico-seguimento-07.html",
+    "titulo": [
+      "Laboratório em Caraguatatuba | Total Quality | Ligue Agora"
+    ],
+    "links": [
+      "/laboratorio-caraguatatuba",
+      "/exames/exames-de-sangue",
+      "/exames/tomografia-computadorizada",
+      "/exames/ultrassonografia",
+      "/exames/mamografia",
+      "/exames/raio-x",
+      "/exames/mapa",
+      "/exames/holter",
+      "/exames/eletrocardiograma",
+      "/exames/eletroencefalograma",
+      "/exames/espirometria",
+      "/exames/exame-toxicologico",
+      "/bioimpedancia",
+      "/checkup",
+      "/exames/exame-admissional",
+      "tel:+551238873535",
+      "https://wa.me/551238873535",
+      "/laboratorio-caraguatatuba",
+      "/exames/exames-de-sangue",
+      "/exames/tomografia-computadorizada",
+      "/exames/ultrassonografia",
+      "/exames/mapa",
+      "/exames/holter",
+      "/exames/exame-toxicologico",
+      "/exames/espirometria",
+      "/bioimpedancia",
+      "/checkup",
+      "/exames/eletrocardiograma",
+      "/blog"
+    ],
+    "canonical": [
+      "https://totalquality.med.br/"
+    ],
+    "status_coleta": "coletado"
+  },
+  {
+    "url_solicitada": "https://totalquality.med.br/login",
+    "consultado_em": "2026-10-12T05:07:24.353710+00:00",
+    "metodo": "HTTP GET público; sem executar JavaScript",
+    "status_http": 200,
+    "url_final": "https://totalquality.med.br/",
+    "evidencia_arquivo": "evidencias/publico-seguimento-08.html",
+    "titulo": [
+      "Laboratório em Caraguatatuba | Total Quality | Ligue Agora"
+    ],
+    "links": [
+      "/laboratorio-caraguatatuba",
+      "/exames/exames-de-sangue",
+      "/exames/tomografia-computadorizada",
+      "/exames/ultrassonografia",
+      "/exames/mamografia",
+      "/exames/raio-x",
+      "/exames/mapa",
+      "/exames/holter",
+      "/exames/eletrocardiograma",
+      "/exames/eletroencefalograma",
+      "/exames/espirometria",
+      "/exames/exame-toxicologico",
+      "/bioimpedancia",
+      "/checkup",
+      "/exames/exame-admissional",
+      "tel:+551238873535",
+      "https://wa.me/551238873535",
+      "/laboratorio-caraguatatuba",
+      "/exames/exames-de-sangue",
+      "/exames/tomografia-computadorizada",
+      "/exames/ultrassonografia",
+      "/exames/mapa",
+      "/exames/holter",
+      "/exames/exame-toxicologico",
+      "/exames/espirometria",
+      "/bioimpedancia",
+      "/checkup",
+      "/exames/eletrocardiograma",
+      "/blog"
+    ],
+    "canonical": [
+      "https://totalquality.med.br/"
+    ],
+    "status_coleta": "coletado"
+  },
+  {
+    "url_solicitada": "https://www.totalquality.med.br/login",
+    "consultado_em": "2026-10-12T05:07:24.395711+00:00",
+    "metodo": "HTTP GET público; sem executar JavaScript",
+    "status_http": 200,
+    "url_final": "https://totalquality.med.br/",
+    "evidencia_arquivo": "evidencias/publico-seguimento-09.html",
+    "titulo": [
+      "Laboratório em Caraguatatuba | Total Quality | Ligue Agora"
+    ],
+    "links": [
+      "/laboratorio-caraguatatuba",
+      "/exames/exames-de-sangue",
+      "/exames/tomografia-computadorizada",
+      "/exames/ultrassonografia",
+      "/exames/mamografia",
+      "/exames/raio-x",
+      "/exames/mapa",
+      "/exames/holter",
+      "/exames/eletrocardiograma",
+      "/exames/eletroencefalograma",
+      "/exames/espirometria",
+      "/exames/exame-toxicologico",
+      "/bioimpedancia",
+      "/checkup",
+      "/exames/exame-admissional",
+      "tel:+551238873535",
+      "https://wa.me/551238873535",
+      "/laboratorio-caraguatatuba",
+      "/exames/exames-de-sangue",
+      "/exames/tomografia-computadorizada",
+      "/exames/ultrassonografia",
+      "/exames/mapa",
+      "/exames/holter",
+      "/exames/exame-toxicologico",
+      "/exames/espirometria",
+      "/bioimpedancia",
+      "/checkup",
+      "/exames/eletrocardiograma",
+      "/blog"
+    ],
+    "canonical": [
+      "https://totalquality.med.br/"
+    ],
+    "status_coleta": "coletado"
+  },
+  {
+    "url_solicitada": "https://totalquality.med.br/sobre",
+    "consultado_em": "2026-10-12T05:07:24.441712+00:00",
+    "metodo": "HTTP GET público; sem executar JavaScript",
+    "status_http": 200,
+    "url_final": "https://totalquality.med.br/#sobre",
+    "evidencia_arquivo": "evidencias/publico-seguimento-10.html",
+    "titulo": [
+      "Laboratório em Caraguatatuba | Total Quality | Ligue Agora"
+    ],
+    "links": [
+      "/laboratorio-caraguatatuba",
+      "/exames/exames-de-sangue",
+      "/exames/tomografia-computadorizada",
+      "/exames/ultrassonografia",
+      "/exames/mamografia",
+      "/exames/raio-x",
+      "/exames/mapa",
+      "/exames/holter",
+      "/exames/eletrocardiograma",
+      "/exames/eletroencefalograma",
+      "/exames/espirometria",
+      "/exames/exame-toxicologico",
+      "/bioimpedancia",
+      "/checkup",
+      "/exames/exame-admissional",
+      "tel:+551238873535",
+      "https://wa.me/551238873535",
+      "/laboratorio-caraguatatuba",
+      "/exames/exames-de-sangue",
+      "/exames/tomografia-computadorizada",
+      "/exames/ultrassonografia",
+      "/exames/mapa",
+      "/exames/holter",
+      "/exames/exame-toxicologico",
+      "/exames/espirometria",
+      "/bioimpedancia",
+      "/checkup",
+      "/exames/eletrocardiograma",
+      "/blog"
+    ],
+    "canonical": [
+      "https://totalquality.med.br/"
+    ],
+    "status_coleta": "coletado"
+  },
+  {
+    "url_solicitada": "https://totalquality.med.br/blog/eletrocardiograma-o-que-e-como-e-feito",
+    "consultado_em": "2026-10-12T05:07:24.445712+00:00",
+    "metodo": "HTTP GET público; sem executar JavaScript",
+    "status_http": 200,
+    "url_final": "https://totalquality.med.br/blog/eletrocardiograma-o-que-e-como-e-feito",
+    "evidencia_arquivo": "evidencias/publico-seguimento-11.html",
+    "titulo": [
+      "Eletrocardiograma (ECG): O Que É | Total Quality"
+    ],
+    "links": [
+      "/exames/eletrocardiograma",
+      "/checkup",
+      "/blog/mapa-ou-holter-diferenca",
+      "tel:+551238873535",
+      "https://wa.me/551238873535",
+      "/laboratorio-caraguatatuba",
+      "/exames/exames-de-sangue",
+      "/exames/tomografia-computadorizada",
+      "/exames/ultrassonografia",
+      "/exames/mapa",
+      "/exames/holter",
+      "/exames/exame-toxicologico",
+      "/exames/espirometria",
+      "/bioimpedancia",
+      "/checkup",
+      "/exames/eletrocardiograma",
+      "/blog"
+    ],
+    "canonical": [
+      "https://totalquality.med.br/blog/eletrocardiograma-o-que-e-como-e-feito"
+    ],
+    "status_coleta": "coletado"
+  },
+  {
+    "url_solicitada": "https://totalquality.med.br/blog/hemograma-completo-o-que-avalia",
+    "consultado_em": "2026-10-12T05:07:24.510077+00:00",
+    "metodo": "HTTP GET público; sem executar JavaScript",
+    "status_http": 200,
+    "url_final": "https://totalquality.med.br/blog/hemograma-completo-o-que-avalia",
+    "evidencia_arquivo": "evidencias/publico-seguimento-12.html",
+    "titulo": [
+      "Hemograma Completo: O Que o Exame Avalia? | Total Quality"
+    ],
+    "links": [
+      "/exames/hemograma",
+      "/exames/exames-de-sangue",
+      "/laboratorio-caraguatatuba",
+      "/checkup",
+      "tel:+551238873535",
+      "https://wa.me/551238873535",
+      "/laboratorio-caraguatatuba",
+      "/exames/exames-de-sangue",
+      "/exames/tomografia-computadorizada",
+      "/exames/ultrassonografia",
+      "/exames/mapa",
+      "/exames/holter",
+      "/exames/exame-toxicologico",
+      "/exames/espirometria",
+      "/bioimpedancia",
+      "/checkup",
+      "/exames/eletrocardiograma",
+      "/blog"
+    ],
+    "canonical": [
+      "https://totalquality.med.br/blog/hemograma-completo-o-que-avalia"
+    ],
+    "status_coleta": "coletado"
+  }
+]

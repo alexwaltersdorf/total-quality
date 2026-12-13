@@ -1,0 +1,36 @@
+{
+  "registrado_em": "2026-12-10T06:15:43.685890-03:00",
+  "comando_executado": "python -X utf8 [caminho local] -v",
+  "casos": [
+    {
+      "nome": "test_neighbor_does_not_count",
+      "status": "pass"
+    },
+    {
+      "nome": "test_no_positive_assumption",
+      "status": "pass"
+    },
+    {
+      "nome": "test_null_guard",
+      "status": "pass"
+    },
+    {
+      "nome": "test_refuse_credentials",
+      "status": "pass"
+    },
+    {
+      "nome": "test_refuse_external_url",
+      "status": "pass"
+    },
+    {
+      "nome": "test_renamed_and_spaces",
+      "status": "pass"
+    },
+    {
+      "nome": "test_unrelated_null",
+      "status": "pass"
+    }
+  ],
+  "resultado": "7 testes, OK",
+  "origem": "resultado observado do unittest no terminal; módulo instalado"
+}

@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="pt-BR">
+
+  <head>
+    <!-- Consent Mode v2 (LGPD): TEM de vir ANTES do GTM. Padrao NEGADO para
+         armazenamento de anuncios/analytics; o banner de cookies
+         (client/src/components/CookieConsent.tsx) atualiza para "granted"
+         quando o visitante aceita, e a escolha fica em localStorage. Com
+         consentimento negado o GA4 opera em modo cookieless (pings
+         modelados) — mede sem identificar. -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      (function () {
+        var stored = null;
+        try { stored = localStorage.getItem('tq-consent'); } catch (e) {}
+        // O padrao e SEMPRE negado; quem ja aceitou recebe um 'update' logo
+        // em seguida. Ate 29/10/2026 o padrao ja nascia "granted" para quem
+        // voltava ao site, e nesse caminho o GA4 e o Google Ads nao enviavam
+        // nada (pericia de rastreamento, 28/10/2026). Com padrao negado +
+        // update, quem volta faz o mesmo caminho da primeira visita, que mede.
+        gtag('consent', 'default', {
+          ad_storage: 'denied',
+          analytics_storage: 'denied',
+          ad_user_data: 'denied',
+          ad_personalization: 'denied',
+          functionality_storage: 'granted',
+          security_storage: 'granted',
+          wait_for_update: 500
+        });
+        if (stored === 'granted') {
+          gtag('consent', 'update', {
+            ad_storage: 'granted',
+            analytics_storage: 'granted',
+            ad_user_data: 'granted',
+            ad_personalization: 'granted'
+          });
+        }
+      })();
+    </script>
+
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;
+    /* Gateway da tag (first-party): serve o GTM por /metrics no nosso dominio
+       (proxy em server/_core/tag-gateway.ts). Se o loader falhar, tenta o
+       dominio do Google. O transporte dos hits continua sendo monitorado
+       separadamente, pois o fallback do loader nao o recupera. */
+    j.src='/metrics/?id='+i+dl;
+    j.onerror=function(){var k=d.createElement(s);k.async=true;
+    k.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
+    f.parentNode.insertBefore(k,f);};
+    f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-WLR7JD57');</script>
+    <!-- End Google Tag Manager -->
+
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0" />
+
+    <!-- SEO: Title -->
+    <title>Exame de Urina EAS: Passo a Passo da Coleta e 5 Erros</title>
+
+    <!-- SEO: Meta Description com palavras-chave -->
+    <meta name="description" content="Passo a passo da coleta do EAS (urina tipo 1), os 5 erros que fazem repetir o exame, se precisa de jejum e a diferença para a urocultura em tabela." />
+
+    <!-- SEO: Canonical URL -->
+    <link rel="canonical" href="https://totalquality.med.br/blog/exame-de-urina-eas-como-coletar" />
+
+    <!-- SEO: Robots -->
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+
+    <!-- SEO: Sitemap -->
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+
+    <!-- SEO: Author -->
+    <meta name="author" content="Total Quality Medicina Diagnóstica" />
+
+    <!-- SEO: Open Graph (Facebook, WhatsApp, LinkedIn) -->
+    <meta property="og:type" content="article" />
+    <meta property="article:published_time" content="2026-10-09" />
+    <meta property="article:modified_time" content="2026-11-16" />
+    <meta property="og:title" content="Exame de Urina (EAS): O Que É e Como Coletar Corretamente" />
+    <meta property="og:description" content="Passo a passo da coleta do EAS (urina tipo 1), os 5 erros que fazem repetir o exame, se precisa de jejum e a diferença para a urocultura em tabela." />
+    <meta property="og:url" content="https://totalquality.med.br/blog/exame-de-urina-eas-como-coletar" />
+    <meta property="og:site_name" content="Total Quality Medicina Diagnóstica" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:image" content="https://totalquality.med.br/images/blog/exame-de-urina-eas-como-coletar.webp" />
+    <meta property="og:image:width" content="1024" />
+    <meta property="og:image:height" content="843" />
+    <meta property="og:image:alt" content="Exame de Urina (EAS): O Que É e Como Coletar Corretamente" />
+
+    <!-- SEO: Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Exame de Urina (EAS): O Que É e Como Coletar Corretamente" />
+    <meta name="twitter:description" content="Passo a passo da coleta do EAS (urina tipo 1), os 5 erros que fazem repetir o exame, se precisa de jejum e a diferença para a urocultura em tabela." />
+    <meta name="twitter:image" content="https://totalquality.med.br/images/blog/exame-de-urina-eas-como-coletar.webp" />
+
+    <!-- SEO: Geo Tags -->
+    <meta name="geo.region" content="BR-SP" />
+    <meta name="geo.placename" content="Caraguatatuba" />
+    <meta name="geo.position" content="-23.6225;-45.4132" />
+    <meta name="ICBM" content="-23.6225, -45.4132" />
+
+    <!-- SEO: Schema.org JSON-LD — LocalBusiness (Google Maps / Local Pack) -->
+
+    <!-- SEO: Schema.org JSON-LD — MedicalBusiness (Serviços Médicos)
+
+         medicalSpecialty espera valores da ENUMERACAO MedicalSpecialty do
+         schema.org, nao texto livre. Ate 06/09/2026 havia aqui "Diagnostic
+         Imaging", "Cardiology" e "Clinical Laboratory" — nenhum dos tres e
+         membro da enumeracao, e era o que fazia o Semrush marcar o bloco como
+         invalido em 12 paginas.
+
+         Cada especialidade abaixo corresponde a exame que a clinica REALMENTE
+         faz. Nao acrescentar especialidade sem servico correspondente: vale a
+         mesma regra do guard-rail de servico nao prestado. A "Mamografia
+         Digital" saiu do availableService em 31/10/2026: a clinica nao
+         realiza o exame no momento.
+
+         A explicacao fica AQUI, em comentario HTML, e nao dentro do JSON: JSON
+         nao tem comentario, e um campo inventado poluiria o dado estruturado
+         com propriedade que nao existe no schema. -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": ["MedicalBusiness", "DiagnosticLab", "MedicalClinic"],
+      "@id": "https://totalquality.med.br/#medicalbusiness",
+      "name": "Total Quality Laboratório e Medicina Diagnóstica Caraguatatuba",
+      "alternateName": ["Total Quality Medicina Diagnóstica", "Total Quality"],
+      "description": "Laboratório de análises clínicas e clínica de medicina diagnóstica em Caraguatatuba - SP. Exames de sangue (hemograma, glicemia, colesterol, triglicerídeos, TSH, T4 livre, PSA, vitamina D, ácido úrico, ureia, creatinina, TGO, TGP, hemoglobina glicada), tomografia, ultrassonografia, raio-X, eletrocardiograma, holter, MAPA, bioimpedância e check-up preventivo.",
+      "url": "https://totalquality.med.br/",
+      "logo": "https://totalquality.med.br/images/logo-414.webp",
+      "telephone": "+55-12-3887-3535",
+      "email": "[email removido]",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Rua Padre Anchieta, 1010",
+        "addressLocality": "Caraguatatuba",
+        "addressRegion": "SP",
+        "postalCode": "11660-010",
+        "addressCountry": "BR",
+        "addressNeighborhood": "Centro"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": -23.6225,
+        "longitude": -45.4132
+      },
+      "hasMap": "https://www.google.com/maps/search/?api=1&query=Total%20Quality%20Laborat%C3%B3rio%20Caraguatatuba&query_place_id=ChIJl9cmhfhjzZQRANUzZnnRLF8",
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "07:30",
+        "closes": "18:00"
+      },
+      "foundingDate": "2003-07-08",
+      "areaServed": [
+        {
+          "@type": "GeoCircle",
+          "geoMidpoint": {
+            "@type": "GeoCoordinates",
+            "latitude": -23.6225,
+            "longitude": -45.4132
+          },
+          "geoRadius": "50000"
+        },
+        { "@type": "City", "name": "Caraguatatuba" },
+        { "@type": "City", "name": "Ubatuba" },
+        { "@type": "City", "name": "São Sebastião" },
+        { "@type": "City", "name": "Ilhabela" }
+      ],
+      "isAcceptingNewPatients": true,
+      "priceRange": "$$",
+      "currenciesAccepted": "BRL",
+      "paymentAccepted": "Cash, Credit Card, Debit Card, PIX",
+      "medicalSpecialty": ["https://schema.org/Radiography", "https://schema.org/LaboratoryScience", "https://schema.org/Cardiovascular", "https://schema.org/Pulmonary", "https://schema.org/Neurologic", "https://schema.org/Toxicologic", "https://schema.org/Endocrine", "https://schema.org/Gastroenterologic", "https://schema.org/Pediatric"],
+      "availableService": [
+        {
+          "@type": "MedicalTest",
+          "name": "Tomografia Computadorizada Multislice"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Ultrassonografia Geral e Doppler"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Raio-X Digital"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Holter 24h"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "MAPA 24h"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Eletrocardiograma"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Espirometria"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Eletroencefalograma"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Bioimpedância"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Check-up Preventivo"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Exames Laboratoriais e Análises Clínicas"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Hemograma Completo"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Glicemia em Jejum"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Colesterol Total e Frações"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Triglicerídeos"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "TSH e T4 Livre"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "PSA Total e Livre"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Vitamina D"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Hemoglobina Glicada"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Ureia e Creatinina"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "TGO e TGP"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Ácido Úrico"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Exame de Urina"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Hormônios (Estradiol, Progesterona, Testosterona, LH, FSH)"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Marcadores Tumorais"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Coagulograma"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Exame de Fezes (Parasitológico)"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Exame Toxicológico"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "name": "Exames Ocupacionais (admissional, periódico e demissional)"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "name": "Coleta Domiciliar de Exames Laboratoriais"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "name": "PCMSO (Programa de Controle Médico de Saúde Ocupacional)"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "name": "Consulta com Endocrinologista"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "name": "Consulta com Gastroenterologista"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "name": "Consulta com Cardiologista"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "name": "Consulta com Pediatra"
+        }
+      ],
+      "image": ["https://totalquality.med.br/images/fachada-1024.webp", "https://totalquality.med.br/images/recepcao-1024.webp", "https://totalquality.med.br/images/laboratorio-1440.webp"],
+      "sameAs": ["https://www.instagram.com/totalqualitymedicina/"]
+    }
+    </script>
+
+
+    <!-- SEO: Schema.org JSON-LD — WebSite (Sitelinks Search Box) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Total Quality Medicina Diagnóstica",
+      "url": "https://totalquality.med.br/",
+      "inLanguage": "pt-BR",
+      "publisher": { "@id": "https://totalquality.med.br/#medicalbusiness" }
+    }
+    </script>
+
+    <!-- CSS critico. O bloco pre-renderizado (server/_core/seo-content.ts) e o
+         primeiro paint da pagina, e desde a P1.2 a folha principal nao bloqueia
+         mais a renderizacao (ver nonBlockingCss em vite.config.ts) — entao tudo
+         que esse bloco precisa para aparecer certo tem que estar aqui.
+         Nao ocultar o bloco: o conteudo precisa ser rastreavel. -->
+    <style>
+      /* Reset minimo: a preflight do Tailwind chega junto com a folha principal,
+         que agora e assincrona. Sem isto o body teria a margem de 8px do
+         navegador no primeiro paint e o texto saltaria quando o CSS chegasse. */
+      *, *::before, *::after { box-sizing: border-box; }
+      body { margin: 0; background: #fff; }
+      /* CLS: o fallback metrico tem que estar AQUI. Este bloco e o primeiro
+         paint; a folha principal e assincrona (nonBlockingCss), entao citar
+         "DM Sans Fallback" sem definir a @font-face aqui nao teria efeito —
+         o navegador pularia direto para system-ui e o texto saltaria quando
+         a DM Sans chegasse. Metricas iguais as de client/src/index.css. */
+      @font-face {
+        font-family: 'DM Sans Fallback';
+        src: local('Arial'), local('Helvetica');
+        size-adjust: 95%;
+        ascent-override: 95%;
+        descent-override: 25%;
+        line-gap-override: 0%;
+      }
+      @font-face {
+        font-family: 'Bebas Neue Fallback';
+        src: local('Arial Black'), local('Impact');
+        size-adjust: 86%;
+        ascent-override: 90%;
+        descent-override: 20%;
+        line-gap-override: 0%;
+      }
+      .seo-prerender h1, .seo-prerender h2, .seo-prerender h3 { font-weight: 600; }
+      .seo-prerender ul { list-style: disc; }
+      .seo-prerender a { text-decoration: none; }
+      .seo-prerender {
+        max-width: 68ch;
+        margin: 0 auto;
+        padding: 6rem 1.5rem 4rem;
+        font-family: "DM Sans", "DM Sans Fallback", system-ui, -apple-system, sans-serif;
+        color: #5a5a5a;
+        line-height: 1.7;
+      }
+      .seo-prerender h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; color: #1a1a1a; margin-bottom: 1rem; }
+      .seo-prerender h2 { font-size: 1.5rem; color: #1a1a1a; margin: 2.5rem 0 0.75rem; }
+      .seo-prerender h3 { font-size: 1.125rem; color: #1a1a1a; margin: 1.5rem 0 0.5rem; }
+      .seo-prerender p, .seo-prerender ul, .seo-prerender address { margin-bottom: 1rem; }
+      .seo-prerender ul { padding-left: 1.25rem; }
+      .seo-prerender a { color: #9b212b; }
+    </style>
+
+    <!-- LCP: o preload da foto da recepcao (LCP da home) entra SO na home,
+         no marcador abaixo (routes-metadata.ts, LCP_PRELOAD_HOME). Ate
+         15/11/2026 ele estava aqui para todas as rotas, e as paginas de exame
+         e o blog baixavam uma imagem que nao exibiam. -->
+    <!-- lcp-preload -->
+
+    <!-- Fontes self-hosted: @font-face em client/src/index.css, arquivos em
+         client/public/fonts. Sem preconnect e sem folha de estilo de terceiro.
+         Preload apenas do subset latin, o unico usado em toda pagina; o latin-ext
+         o navegador busca so quando algum caractere daquele intervalo aparece. -->
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/dm-sans-latin.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/bebas-neue-latin.woff2" crossorigin />
+
+    <!-- Favicon (SEO nov/2026, Fase 6): simbolo do logo (o "Q" com o coracao)
+         recortado do logo-414.webp, em formato quadrado. Antes o icone era o
+         logo inteiro 276x96 e /favicon.ico dava 404. -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#9B212B" />
+
+    <!-- Rastreamento: SOMENTE o container GTM-WLR7JD57 (decisao do Alex,
+         01/08/2026). O Meta Pixel direto, o gtag direto do Google Ads e o
+         widget Trysoro foram removidos daqui — pixels e conversoes devem ser
+         configurados DENTRO do container GTM. Os eventos do site chegam la
+         via dataLayer (client/src/lib/tracking.ts e useGoogleAdsConversion). -->
+
+    <!-- SEO nov/2026, Fase 2: os CTAs de WhatsApp sao links de verdade
+         (<a data-cta href="https://api.whatsapp.com/...">) e, nas paginas
+         renderizadas no servidor, aparecem antes de o JavaScript chegar. Um
+         clique nesse intervalo abriria a conversa sem o formulario de
+         qualificacao e sem o whatsapp_click. Este ouvinte segura o clique e
+         guarda o link; quando o componente hidrata, ele executa o clique com
+         o mesmo onClick de sempre (client/src/components/CtaWhatsApp.tsx).
+         Depois da hidratacao (data-hidratado) nao faz nada. Nao e pixel nem
+         tag: nao empurra nada no dataLayer. -->
+    <script>
+      (function () {
+        function segura(e) {
+          if (e.type === "auxclick" && e.button !== 1) return;
+          var a = e.target && e.target.closest ? e.target.closest("a[data-cta]") : null;
+          if (!a || a.hasAttribute("data-hidratado")) return;
+          e.preventDefault();
+          window.__tqCtaPendente = a;
+        }
+        document.addEventListener("click", segura, true);
+        document.addEventListener("auxclick", segura, true);
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-ByXYvkRK.js"></script>
+    <link rel="preload" as="style" crossorigin href="/assets/index-BkRs-1B-.css" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" crossorigin href="/assets/index-BkRs-1B-.css"></noscript>
+  <script type="application/ld+json" data-route-ld="">{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://totalquality.med.br/blog/exame-de-urina-eas-como-coletar#article","headline":"Exame de Urina (EAS): O Que É e Como Coletar Corretamente","description":"Passo a passo da coleta do EAS (urina tipo 1), os 5 erros que fazem repetir o exame, se precisa de jejum e a diferença para a urocultura em tabela.","url":"https://totalquality.med.br/blog/exame-de-urina-eas-como-coletar","inLanguage":"pt-BR","datePublished":"2026-10-09","dateModified":"2026-11-16","author":{"@id":"https://totalquality.med.br/#medicalbusiness"},"publisher":{"@id":"https://totalquality.med.br/#medicalbusiness"},"image":{"@type":"ImageObject","url":"https://totalquality.med.br/images/blog/exame-de-urina-eas-como-coletar.webp"},"citation":[{"@type":"CreativeWork","name":"Urinalysis","url":"https://medlineplus.gov/ency/article/003579.htm","publisher":{"@type":"Organization","name":"MedlinePlus (NIH)"}},{"@type":"CreativeWork","name":"Clean catch urine sample","url":"https://medlineplus.gov/ency/article/007487.htm","publisher":{"@type":"Organization","name":"MedlinePlus (NIH)"}},{"@type":"CreativeWork","name":"Urine culture","url":"https://medlineplus.gov/ency/article/003751.htm","publisher":{"@type":"Organization","name":"MedlinePlus (NIH)"}},{"@type":"CreativeWork","name":"24-hour urine protein","url":"https://medlineplus.gov/ency/article/003425.htm","publisher":{"@type":"Organization","name":"MedlinePlus (NIH)"}}],"mainEntityOfPage":{"@type":"MedicalWebPage","@id":"https://totalquality.med.br/blog/exame-de-urina-eas-como-coletar#webpage","url":"https://totalquality.med.br/blog/exame-de-urina-eas-como-coletar","reviewedBy":{"@type":"Person","@id":"https://totalquality.med.br/#responsavel-tecnico","name":"Alex Waltersdorf","jobTitle":"Responsável Técnico","worksFor":{"@id":"https://totalquality.med.br/#medicalbusiness"}},"lastReviewed":"2026-10-22","about":{"@type":"MedicalTest","name":"exame de urina (EAS)"}}}</script>
+<script type="application/ld+json" data-route-ld="">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://totalquality.med.br/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://totalquality.med.br/blog"},{"@type":"ListItem","position":3,"name":"Exame de Urina (EAS): O Que É e Como Coletar Corretamente","item":"https://totalquality.med.br/blog/exame-de-urina-eas-como-coletar"}]}</script>
+<script type="application/ld+json" data-route-ld="">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"O que é o exame EAS?","acceptedAnswer":{"@type":"Answer","text":"EAS é o exame de urina de rotina, sigla de Elementos Anormais e Sedimentos; também aparece como urina tipo 1, urina rotina ou parcial de urina. Ele avalia o aspecto, a química e o sedimento da urina."}},{"@type":"Question","name":"Exame de urina EAS precisa de jejum?","acceptedAnswer":{"@type":"Answer","text":"Não. O EAS não exige jejum; o que importa é a primeira urina da manhã, o jato médio e o frasco estéril. Se o seu pedido tiver exames de sangue junto, siga o jejum pedido para eles."}},{"@type":"Question","name":"Como coletar a urina para o exame EAS?","acceptedAnswer":{"@type":"Answer","text":"Lave as mãos, faça a higiene íntima, despreze o primeiro jato e colete o jato do meio no frasco estéril fornecido pelo laboratório — nunca em pote de casa. Entregue em até 2 horas ou mantenha a amostra na geladeira até levar."}},{"@type":"Question","name":"Posso fazer o exame menstruada?","acceptedAnswer":{"@type":"Answer","text":"Pode, mas avise na recepção. O sangue menstrual altera o resultado, e em muitos casos vale aguardar o fim do período para evitar repetir o exame."}},{"@type":"Question","name":"Quanto tempo a urina pode ficar guardada?","acceptedAnswer":{"@type":"Answer","text":"Até 2 horas em temperatura ambiente. Acima disso, mantenha refrigerada e leve o quanto antes. Congelar invalida a amostra."}},{"@type":"Question","name":"Leucócitos na urina significa infecção?","acceptedAnswer":{"@type":"Answer","text":"Não necessariamente. Leucócitos aumentados são um sinal que pede interpretação junto com o restante do exame, os sintomas e, quando indicado, a urocultura. Quem conclui é o médico."}},{"@type":"Question","name":"Onde fazer exame de urina em Caraguatatuba?","acceptedAnswer":{"@type":"Answer","text":"Na Total Quality Medicina Diagnóstica, na Rua Padre Anchieta, 1010 – Centro, Caraguatatuba-SP. A coleta é sem agendamento, por ordem de chegada, ou com hora marcada pelo WhatsApp, de segunda a sexta, das 7h30 às 18h. Leve o pedido médico e um documento com foto. Dúvidas de preparo pelo WhatsApp (12) 3887-3535."}}]}</script>
+</head>
+
+  <body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WLR7JD57"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
+    <div id="root"><main class="seo-prerender">
+    <nav aria-label="Trilha de navegação"><a href="/">Início</a> › <a href="/blog">Blog</a> › Exame de Urina (EAS): O Que É e Como Coletar Corretamente</nav>
+    <article>
+      <h1>Exame de Urina (EAS): O Que É e Como Coletar Corretamente</h1>
+      <p><em>O que o EAS avalia, se precisa de jejum e o passo a passo da coleta para reduzir a chance de repetir o exame</em></p>
+      <p>Equipe Total Quality · Total Quality Medicina Diagnóstica · 6 min de leitura</p>
+      <p>Revisado por Dr. Alex Waltersdorf - 267.339</p>
+      <p>Publicado em <time datetime="2026-10-09">09/10/2026</time> · Atualizado em <time datetime="2026-11-16">16/11/2026</time></p>
+      <nav aria-label="Sumário"><p>Neste artigo</p><ol><li><a href="#o-que-e-o-exame-eas">O que é o exame EAS?</a></li><li><a href="#o-que-o-exame-avalia">O que o exame avalia</a></li><li><a href="#exame-de-urina-eas-precisa-de-jejum">Exame de urina EAS precisa de jejum?</a></li><li><a href="#exame-de-urina-eas-como-coletar">Exame de urina EAS: como coletar</a></li><li><a href="#cinco-erros-que-fazem-repetir-o-exame">Cinco erros que fazem repetir o exame</a></li><li><a href="#eas-e-urocultura-nao-sao-o-mesmo-exame">EAS e urocultura não são o mesmo exame</a></li><li><a href="#urina-de-24-horas-e-outra-coisa">Urina de 24 horas é outra coisa</a></li><li><a href="#onde-fazer-exame-de-urina-em-caraguatatuba">Onde fazer exame de urina em Caraguatatuba</a></li><li><a href="#perguntas-frequentes">Perguntas frequentes</a></li><li><a href="#referencias">Referências</a></li></ol></nav>
+      <p>O <strong>EAS</strong> (Elementos Anormais e Sedimentos), também chamado de urina tipo 1, é o exame de urina de rotina; serve para triar sinais de infecção urinária, alterações nos rins e pistas metabólicas, como glicose na urina. Não precisa de jejum, mas depende de uma coleta bem feita.</p><p>Ele aparece em boa parte dos pedidos de rotina, inclusive no <a href="/blog/check-up-medico-quais-exames-fazer">check-up médico</a>. É também um exame em que a coleta pesa no resultado: alguns cuidados simples em casa evitam os motivos mais comuns de repetição.</p><p>O passo a passo correto leva poucos minutos e ajuda a evitar os motivos mais comuns de repetição.</p><h2 id="o-que-e-o-exame-eas">O que é o exame EAS?</h2><p>EAS quer dizer Elementos Anormais e Sedimentos. Você também vai encontrar os nomes urina tipo I, urina rotina ou parcial de urina — é o mesmo exame.</p><p>Ele tem três partes: o aspecto físico da amostra, a análise química por fita reagente e a leitura do sedimento no microscópio.</p><h2 id="o-que-o-exame-avalia">O que o exame avalia</h2><ul><li><strong>Sinais de infecção urinária:</strong> leucócitos, nitrito, bactérias e, às vezes, sangue</li><li><strong>Sinais de alteração nos rins:</strong> proteína na urina, cilindros e densidade</li><li><strong>Pistas metabólicas:</strong> glicose e corpos cetônicos, que podem indicar alteração no controle da glicose</li><li><strong>Hidratação:</strong> densidade e cor da amostra</li><li><strong>Cristais e cálculos:</strong> cristais que podem se relacionar com pedra nos rins</li></ul><p>Nenhum desses achados fecha diagnóstico sozinho. O EAS é um exame de triagem: ele mostra onde olhar, e o médico decide o próximo passo. Leucócitos aumentados, por exemplo, são um sinal que pede interpretação junto com o restante do exame, os sintomas e, quando indicado, a urocultura.</p>
+    <aside>
+      <p><strong>Faça exame de urina (EAS) em Caraguatatuba</strong></p>
+      <p>Na unidade da Rua Padre Anchieta, 1010 – Centro, a coleta de exames laboratoriais é sem agendamento, por ordem de chegada, de segunda a sexta, das 7h30 às 18h. Traga o pedido médico e um documento com foto.</p>
+      <p>Também fazemos coleta domiciliar: área atendida, horário e valor são confirmados pelo WhatsApp (12) 3887-3535, que também tira dúvidas de preparo e convênio.</p>
+      <p>Convênios: Cartão de Todos, Solumedi e Leader. Fora deles, o atendimento é particular.</p>
+      <p><a href="https://api.whatsapp.com/send?phone=551238873535&amp;text=Ol%C3%A1!%20Vim%20pelo%20blog%20e%20tenho%20uma%20d%C3%BAvida%20sobre%20exame%20de%20urina%20(EAS)." target="_blank" rel="noopener noreferrer">Tirar dúvidas pelo WhatsApp</a> · <a href="/laboratorio-caraguatatuba">Análises clínicas em Caraguatatuba</a></p>
+    </aside><h2 id="exame-de-urina-eas-precisa-de-jejum">Exame de urina EAS precisa de jejum?</h2><p>Não. O EAS não exige jejum, e você pode beber água normalmente, sem exagerar na quantidade logo antes da coleta para a amostra não ficar diluída. O que faz diferença é a amostra: de preferência a primeira urina da manhã, com o jato médio e frasco estéril.</p><p>Se o pedido tiver <a href="/exames/exames-de-sangue">exames de sangue</a> junto, siga o jejum indicado para eles. Para entender por que o preparo muda de um exame para outro, veja <a href="/blog/alimentacao-e-exames-laboratoriais">como a alimentação influencia os exames laboratoriais</a>.</p><h2 id="exame-de-urina-eas-como-coletar">Exame de urina EAS: como coletar</h2><p>Antes de coletar, peça as instruções do laboratório que receberá a amostra. As orientações abaixo são gerais; recipiente, prazo de entrega e conservação devem seguir o protocolo informado pela equipe.</p><h3>A amostra certa é a primeira urina da manhã</h3><p>A urina que ficou na bexiga durante a noite está mais concentrada, e isso torna visível o que uma amostra diluída esconde. Se não for possível, confirme com o laboratório o intervalo de retenção adequado ao exame e ao protocolo de coleta.</p><h3>O passo a passo</h3><ul><li>Lave bem as mãos</li><li>Faça a higiene da região genital com água e sabonete, e seque</li><li>Despreze o <strong>primeiro jato</strong> no vaso sanitário</li><li>Colete o <strong>jato do meio</strong> direto no frasco, sem tocar a borda interna</li><li>Despreze o jato final</li><li>Feche o frasco, identifique com nome e horário e leve ao laboratório</li></ul><h3>O prazo entre coletar e entregar</h3><p>A amostra deve chegar ao laboratório em até 2 horas em temperatura ambiente. Se não conseguir entregar nesse intervalo, confirme com o laboratório o prazo de aceitação e as condições de refrigeração antes de coletar; não congele a amostra.</p><p>Urina parada em temperatura ambiente multiplica bactérias e muda o resultado. Um erro frequente de quem mora longe do Centro é coletar às 6h e entregar às 11h.</p><h2 id="cinco-erros-que-fazem-repetir-o-exame">Cinco erros que fazem repetir o exame</h2><ul><li>Coletar o primeiro jato, que carrega células e bactérias da própria uretra</li><li>Usar frasco de casa, não estéril, ou reaproveitado</li><li>Coletar durante a menstruação sem avisar o laboratório</li><li>Deixar a amostra horas no carro ou na bolsa</li><li>Encher o frasco até a borda — o volume indicado é suficiente</li></ul><p>Se você faz uso de algum medicamento, não suspenda por conta própria para fazer o exame. Avise na recepção: alguns medicamentos e suplementos mudam a cor e a leitura química da amostra.</p><h2 id="eas-e-urocultura-nao-sao-o-mesmo-exame">EAS e urocultura não são o mesmo exame</h2><table><thead><tr><th></th><th>EAS</th><th>Urocultura</th></tr></thead><tbody><tr><td>O que faz</td><td>Triagem: aspecto, química e sedimento</td><td>Cultiva a bactéria e identifica</td></tr><tr><td>Para que serve</td><td>Indica se há sinal de infecção</td><td>Identifica a bactéria; com antibiograma, mostra a quais antibióticos ela é sensível, para o médico escolher o tratamento</td></tr><tr><td>Prazo</td><td>Resultado rápido</td><td>Depende do crescimento, geralmente alguns dias</td></tr><tr><td>Coleta</td><td>Jato médio, frasco estéril</td><td>Jato médio, frasco estéril, cuidado maior com assepsia</td></tr></tbody></table><p>É comum o médico pedir os dois juntos: o EAS aponta o problema, a urocultura orienta o tratamento. Nesse caso, uma única coleta bem feita costuma servir para ambos — confirme na recepção.</p><h2 id="urina-de-24-horas-e-outra-coisa">Urina de 24 horas é outra coisa</h2><p>Alguns exames exigem toda a urina produzida em 24 horas, em um recipiente próprio fornecido pelo laboratório.</p><p>Nesse caso a regra muda: descarta-se a primeira urina da manhã, anota-se o horário e colhe-se tudo até a primeira urina do dia seguinte, inclusive. O frasco fica refrigerado durante o período.</p><h2 id="onde-fazer-exame-de-urina-em-caraguatatuba">Onde fazer exame de urina em Caraguatatuba</h2><p>O EAS é feito no laboratório de análises clínicas da Total Quality, na Rua Padre Anchieta, 1010, no Centro. Para <a href="/laboratorio-caraguatatuba">exames laboratoriais</a> a coleta é sem agendamento, por ordem de chegada, de segunda a sexta, das 7h30 às 18h: basta chegar com o pedido médico e um documento com foto. Se o pedido trouxer também <a href="/exames/exames-de-sangue">exames de sangue</a>, a coleta é feita no mesmo atendimento.</p><p>O frasco estéril é fornecido pelo laboratório. Se você mora em um bairro distante do Centro — Perequê-Mirim, Travessão, Porto Novo, Morro do Algodão — vale pedir o frasco antes, para coletar a primeira urina da manhã em casa e não perder a amostra no caminho. Dúvidas pelo WhatsApp (12) 3887-3535.</p><h2 id="perguntas-frequentes">Perguntas frequentes</h2><h3>O que é o exame EAS?</h3><p>EAS é o exame de urina de rotina, sigla de Elementos Anormais e Sedimentos; também aparece como urina tipo 1, urina rotina ou parcial de urina. Ele avalia o aspecto, a química e o sedimento da urina.</p><h3>Exame de urina EAS precisa de jejum?</h3><p>Não. O EAS não exige jejum; o que importa é a primeira urina da manhã, o jato médio e o frasco estéril. Se o seu pedido tiver exames de sangue junto, siga o jejum pedido para eles.</p><h3>Como coletar a urina para o exame EAS?</h3><p>Lave as mãos, faça a higiene íntima, despreze o primeiro jato e colete o jato do meio no frasco estéril fornecido pelo laboratório — nunca em pote de casa. Entregue em até 2 horas ou mantenha a amostra na geladeira até levar.</p><h3>Posso fazer o exame menstruada?</h3><p>Pode, mas avise na recepção. O sangue menstrual altera o resultado, e em muitos casos vale aguardar o fim do período para evitar repetir o exame.</p><h3>Quanto tempo a urina pode ficar guardada?</h3><p>Até 2 horas em temperatura ambiente. Acima disso, mantenha refrigerada e leve o quanto antes. Congelar invalida a amostra.</p><h3>Leucócitos na urina significa infecção?</h3><p>Não necessariamente. Leucócitos aumentados são um sinal que pede interpretação junto com o restante do exame, os sintomas e, quando indicado, a urocultura. Quem conclui é o médico.</p><h3>Onde fazer exame de urina em Caraguatatuba?</h3><p>Na Total Quality Medicina Diagnóstica, na Rua Padre Anchieta, 1010 – Centro, Caraguatatuba-SP. A coleta é sem agendamento, por ordem de chegada, ou com hora marcada pelo WhatsApp, de segunda a sexta, das 7h30 às 18h. Leve o pedido médico e um documento com foto. Dúvidas de preparo pelo WhatsApp (12) 3887-3535.</p><h2 id="referencias">Referências</h2><ul><li><a href="https://medlineplus.gov/ency/article/003579.htm" target="_blank" rel="noopener noreferrer">Urinalysis</a> — MedlinePlus (NIH)</li><li><a href="https://medlineplus.gov/ency/article/007487.htm" target="_blank" rel="noopener noreferrer">Clean catch urine sample</a> — MedlinePlus (NIH)</li><li><a href="https://medlineplus.gov/ency/article/003751.htm" target="_blank" rel="noopener noreferrer">Urine culture</a> — MedlinePlus (NIH)</li><li><a href="https://medlineplus.gov/ency/article/003425.htm" target="_blank" rel="noopener noreferrer">24-hour urine protein</a> — MedlinePlus (NIH)</li></ul>
+      
+    <aside>
+      <p><strong>Faça exame de urina (EAS) em Caraguatatuba</strong></p>
+      <p>Na unidade da Rua Padre Anchieta, 1010 – Centro, a coleta de exames laboratoriais é sem agendamento, por ordem de chegada, de segunda a sexta, das 7h30 às 18h. Traga o pedido médico e um documento com foto.</p>
+      <p>Também fazemos coleta domiciliar: área atendida, horário e valor são confirmados pelo WhatsApp (12) 3887-3535, que também tira dúvidas de preparo e convênio.</p>
+      <p>Convênios: Cartão de Todos, Solumedi e Leader. Fora deles, o atendimento é particular.</p>
+      <p><a href="https://api.whatsapp.com/send?phone=551238873535&amp;text=Ol%C3%A1!%20Vim%20pelo%20blog%20e%20tenho%20uma%20d%C3%BAvida%20sobre%20exame%20de%20urina%20(EAS)." target="_blank" rel="noopener noreferrer">Tirar dúvidas pelo WhatsApp</a> · <a href="/laboratorio-caraguatatuba">Análises clínicas em Caraguatatuba</a></p>
+    </aside>
+      
+    <footer>
+      <p><strong>Este conteúdo é informativo e não substitui a consulta médica. A interpretação dos resultados deve ser feita pelo seu médico.</strong></p>
+      <p>Total Quality Medicina Diagnóstica — Registro 970616<br>Responsável Técnico: Alex Waltersdorf - 267.339<br>Rua Padre Anchieta, 1010 – Centro – Caraguatatuba-SP · (12) 3887-3535</p>
+      <p>Publicado em 09/10/2026 · Última atualização: 16/11/2026</p>
+      <p>Última revisão médica: 22/10/2026</p>
+    </footer>
+    </article>
+    <h2>Artigos relacionados</h2><ul><li><a href="/blog/hipoglicemia-sintomas-e-exames">Hipoglicemia: Sintomas, Causas e Quais Exames Fazer</a></li><li><a href="/blog/exames-de-sangue-guia-completo">Exames de Sangue: Tipos e Como Entender o Resultado</a></li><li><a href="/blog/hemograma-completo-o-que-avalia">Hemograma Completo: O Que Avalia e Quais Exames Inclui</a></li></ul>
+    
+    <h2>Onde fazer em Caraguatatuba</h2>
+    <address>
+      <strong>Total Quality Laboratório e Medicina Diagnóstica</strong><br />
+      Rua Padre Anchieta, 1010 – Centro<br />
+      Caraguatatuba – SP, 11660-010<br />
+      Telefone: <a href="tel:+551238873535">(12) 3887-3535</a> ·
+      <a href="https://api.whatsapp.com/send?phone=551238873535">Agende pelo WhatsApp</a><br />
+      Horário de atendimento: Segunda a sexta, das 7h30 às 18h · Sábado e domingo fechado
+    </address>
+    <p>Coleta laboratorial sem agendamento, por ordem de chegada, e resultados online. Dúvidas de preparo e convênio pelo WhatsApp.</p>
+    
+    <p>
+      <strong>Total Quality Medicina Diagnóstica</strong> — Registro 970616 ·
+      Responsável Técnico: Alex Waltersdorf - 267.339
+    </p>
+    <h2>Outros exames na Total Quality</h2><ul><li><a href="/laboratorio-caraguatatuba">Análises clínicas</a></li><li><a href="/exames/exames-de-sangue">Exames de sangue</a></li><li><a href="/exames/tomografia-computadorizada">Tomografia computadorizada</a></li><li><a href="/exames/ultrassonografia">Ultrassonografia</a></li><li><a href="/exames/mapa">MAPA 24h</a></li><li><a href="/exames/holter">Holter 24h</a></li><li><a href="/exames/exame-toxicologico">Exame toxicológico</a></li><li><a href="/exames/espirometria">Espirometria</a></li><li><a href="/bioimpedancia">Bioimpedância</a></li><li><a href="/checkup">Check-up preventivo</a></li><li><a href="/exames/eletrocardiograma">Eletrocardiograma (ECG)</a></li><li><a href="/especialidades/endocrinologista">Consulta com endocrinologista</a></li><li><a href="/especialidades/gastroenterologista">Consulta com gastroenterologista</a></li><li><a href="/especialidades/medicina-do-trabalho">Medicina do trabalho (PCMSO e ASO)</a></li><li><a href="/especialidades/cardiologista">Consulta com cardiologista</a></li><li><a href="/especialidades/pediatra">Consulta com pediatra</a></li><li><a href="/especialidades">Todas as especialidades</a></li><li><a href="/exames/exame-admissional">Exame admissional e ASO</a></li><li><a href="/blog">Blog: saúde e diagnóstico</a></li></ul>
+    </main></div>
+  </body>
+
+</html>

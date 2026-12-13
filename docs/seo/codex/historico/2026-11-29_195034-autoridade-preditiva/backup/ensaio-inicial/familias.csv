@@ -1,0 +1,18 @@
+id,name,queries,clicks,impressions,local_impressions,commercial_impressions,brand_impressions,info_impressions,unreviewed_impressions,core_paths,ctr
+laboratorial,Laboratorial,2598,119,86404,718,900,35,24676,60075,"['/laboratorio-caraguatatuba', '/exames/exames-de-sangue', '/exames/hemograma', '/exames/sexagem-fetal']",0.0013772510531919818
+ultrassom,Ultrassonografia,196,12,2038,301,17,0,900,820,['/exames/ultrassonografia'],0.005888125613346418
+endocrinologia,Endocrinologia,18,9,435,309,1,0,0,125,['/especialidades/endocrinologista'],0.020689655172413793
+ocupacional,Medicina do trabalho,40,2,327,207,4,0,2,114,"['/especialidades/medicina-do-trabalho', '/exames/exame-admissional']",0.0061162079510703364
+gastroenterologia,Gastroenterologia,17,4,230,165,0,0,0,65,['/especialidades/gastroenterologista'],0.017391304347826087
+cardiologia,Cardiologia,12,0,148,111,0,0,35,2,['/especialidades/cardiologista'],0.0
+toxicologico,Toxicológico,144,2,727,78,14,0,342,293,['/exames/exame-toxicologico'],0.002751031636863824
+tomografia,Tomografia,112,0,727,67,5,0,466,189,['/exames/tomografia-computadorizada'],0.0
+pediatria,Pediatria,5,0,51,45,0,0,0,6,['/especialidades/pediatra'],0.0
+raio-x,Raio-X,40,1,257,39,1,0,19,198,['/exames/raio-x'],0.0038910505836575876
+ecg,Eletrocardiograma,773,9,27623,27,1,0,12562,15033,['/exames/eletrocardiograma'],0.0003258154436520291
+eeg,Eletroencefalograma,23,0,362,0,4,0,0,358,['/exames/eletroencefalograma'],0.0
+espirometria,Espirometria,9,0,19,0,3,0,1,15,['/exames/espirometria'],0.0
+checkup,Check-up,31,0,309,0,3,0,3,303,['/checkup'],0.0
+bioimpedancia,Bioimpedância,12,0,30,0,2,0,6,22,['/bioimpedancia'],0.0
+holter,Holter,135,1,2892,0,1,0,1319,1572,['/exames/holter'],0.00034578146611341634
+mapa,MAPA,0,0,0,0,0,0,0,0,['/exames/mapa'],

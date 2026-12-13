@@ -1,0 +1,10 @@
+{
+  "conclusao": "destino constante nulo interrompe o caminho de beacon e a referência na mensagem",
+  "confianca": "confirmada no componente cliente com reprodução local",
+  "causa_configuracao_origem": "nao_verificada",
+  "data_inicio_falha": "nao_verificada",
+  "perda_pacientes": "nao_quantificavel",
+  "retomada_atribuicao_no_banco": "nao_verificada",
+  "checagem_semanal": "instalada_localmente",
+  "correcao_producao": "proposta_nao_aplicada"
+}

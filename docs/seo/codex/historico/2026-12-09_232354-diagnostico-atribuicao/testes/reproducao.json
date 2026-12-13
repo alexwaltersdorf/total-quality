@@ -1,0 +1,36 @@
+{
+  "tested_at": "2026-12-10T02:30:27.156Z",
+  "node": "v24.14.1",
+  "tests": [
+    {
+      "name": "Código publicado: retorno false, sem chamada de rede",
+      "status": "pass"
+    },
+    {
+      "name": "Código publicado: mensagem permanece sem referência",
+      "status": "pass"
+    },
+    {
+      "name": "Hipótese local com destino: um beacon enfileirado",
+      "status": "pass"
+    },
+    {
+      "name": "Hipótese local com destino: código acompanha a mensagem",
+      "status": "pass"
+    },
+    {
+      "name": "Código inválido não é enviado",
+      "status": "pass"
+    },
+    {
+      "name": "Falha de enfileiramento preserva o contato sem código",
+      "status": "pass"
+    },
+    {
+      "name": "Exceção do transporte não impede o texto do contato",
+      "status": "pass"
+    }
+  ],
+  "network": "nenhuma chamada real; navigator.sendBeacon simulado",
+  "scope": "reprodução do caminho cliente e hipótese de configuração; não valida servidor, consentimento nem produção"
+}

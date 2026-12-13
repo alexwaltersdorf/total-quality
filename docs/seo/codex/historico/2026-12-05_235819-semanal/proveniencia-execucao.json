@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-06",
+  "source": "Coleta atual; ver datas de referência por fonte.",
+  "raw_patients_exported": false,
+  "external_mutations": false,
+  "reports": [
+    "relatorio-semanal.html",
+    "plano-90-dias.html",
+    "protocolo-auditoria.html",
+    "modelos/relatorio-modelos.html",
+    "crescimento/relatorio-crescimento.html"
+  ],
+  "skill_updates": [
+    "Releitura de intervalos e maturação; cache; denominadores; falta de atualização da planilha; avisos das plataformas.",
+    "Limites atuais Ubersuggest substituem premissa histórica sem mudar projeto."
+  ],
+  "tests": {
+    "ml": 5,
+    "seo_growth": 8,
+    "acquisition": 8,
+    "all_passed": true
+  },
+  "script_hashes": {
+    "acquisition_analysis.py": "00b3460e42f7b262150bd432c899977c81ff28f6987aabee6c4b9c5937cf9283",
+    "ml_analysis.py": "e1f7af7adf3cab7a8794586dd6d74314c3e401e40f72cd90c9a9bf55336f388a",
+    "seo_data.py": "b6adbf776dc46027f210bda8da378b4e29e9722039c5dff4b248272b3998d478",
+    "seo_growth.py": "b63aef2b8f0a02a3435395238d1c6819e941317eb40137787bc0fb3e8fb9b7c5"
+  }
+}
