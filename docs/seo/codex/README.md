@@ -23,6 +23,16 @@ Esta cópia aplica as instruções do [prompt de trabalho do Codex](https://gith
 - comparações devem usar janelas, definições e fontes equivalentes. Hipóteses observacionais não são prova causal;
 - entregas de análise ficam em `docs/seo/codex/`. O registro geral `docs/seo/README.md` está sendo criado/alterado no PR #125; esta branch evita editar o mesmo arquivo em paralelo.
 
+## Regra obrigatória: histórico no GitHub
+
+Todo ajuste feito para este projeto deve ficar registrado no GitHub. Isso inclui código, documentação, configurações, prompts, skills, rotinas e relatórios ou análises agregadas. Uma entrega não está concluída enquanto suas alterações permanecerem apenas no chat, no computador local ou em uma conta externa.
+
+- Agrupe ajustes relacionados em commits descritivos numa branch `codex/...` e envie um PR para revisão; não faça commit direto na branch principal nem deixe mudanças finais sem commit.
+- Registre mudanças de SEO, conversão e campanhas no histórico da frente correspondente, com hipótese, métrica, linha de base, janela e critério de sucesso antes de aplicar a intervenção.
+- Cada análise recorrente deve ser salva em pasta datada, com relatório HTML e anexos agregados; atualize o índice, o ponteiro da coleta mais recente e o registro geral de entregas.
+- Se outro PR estiver alterando o arquivo do registro geral, documente a entrega no README desta pasta e complete o registro geral após a resolução da sobreposição, sem escrever na branch de outra pessoa.
+- Para alterações feitas em contas externas, registre no repositório o escopo, a data, o resultado e evidência agregada. Nunca copie credenciais, dados identificáveis de pacientes ou conversas para o histórico.
+
 ## Revisão de divergências
 
 Os documentos mantêm evidências e análises históricas sem reescrever os registros de origem. Menções encontradas em consultas, URLs capturadas, listas de palavras-chave e snapshots devem ser lidas conforme a classificação em [DIVERGENCIAS-REGRAS-ATUAIS.md](DIVERGENCIAS-REGRAS-ATUAIS.md); não são autorização para divulgar um serviço ou reutilizar uma afirmação antiga.
