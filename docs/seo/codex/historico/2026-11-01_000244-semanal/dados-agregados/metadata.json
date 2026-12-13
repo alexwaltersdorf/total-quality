@@ -1,0 +1,41 @@
+{
+  "generated_utc": "2026-11-01T03:07:26.861857+00:00",
+  "gsc_current": [
+    "2026-10-02",
+    "2026-10-29"
+  ],
+  "gsc_previous": [
+    "2026-09-04",
+    "2026-10-01"
+  ],
+  "gsc_week": [
+    "2026-10-23",
+    "2026-10-29"
+  ],
+  "gsc_previous_week": [
+    "2026-10-16",
+    "2026-10-22"
+  ],
+  "gsc_scope": "Web; todos os países e dispositivos; exportação oficial CSV por interface autenticada",
+  "panel_read_at": "2026-10-31T00:03:00-03:00",
+  "panel_period": [
+    "2026-08-16",
+    "2026-10-30"
+  ],
+  "panel_excluded": "2026-10-31 incompleto no fechamento informado",
+  "panel_all_totals": {
+    "conversations": 2092,
+    "replied": 1867,
+    "exam": 933,
+    "date_discussed": 440,
+    "scheduled": 261
+  },
+  "panel_completeness_verified": false,
+  "panel_definition": "Fontes: ana_leads, ana_mensagens e ana_envios_log, lidos em 31/10/2026 00:03. Dados disponíveis de 16/08/2026 a 31/10/2026. O funil conta conversas iniciadas no período e classifica cada uma pelo estágio que alcançou até hoje. \"Agendou\" é agendamento confirmado na Agenda do Google. A taxa de conversão não usa todas as conversas como base: usa quem pediu um exame que a clínica realiza, mais quem agendou sem ter nomeado o exame na conversa — quem só perguntou outra coisa, ou pediu exame que não fazemos, não é venda perdida. Tempo de resposta mede o intervalo entre a mensagem do paciente e a resposta seguinte da Ana, limitado a 2h no topo, o que não afeta mediana nem percentil 90. A demanda por exame indisponível sai dos exames registrados na conversa. A tabela do que está travado mostra a situação de hoje e não acompanha o filtro.",
+  "sheet_filter_active": true,
+  "sheet_displayed_count": "481 de 551 linhas; contagem de interface não equivale a leads válidos",
+  "unavailable": [
+    "sheet_daily: conector indisponível, clipboard retornou vazio; filtro preservado"
+  ],
+  "no_seo_attribution": true
+}

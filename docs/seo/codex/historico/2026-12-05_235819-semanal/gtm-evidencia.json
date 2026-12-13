@@ -1,0 +1,12 @@
+{
+  "container": "GTM-WLR7JD57",
+  "active_version": 18,
+  "published": "2026-10-29",
+  "version_name": "v18 - Meta lead_qualificado",
+  "pending_workspace_changes": 1,
+  "quality_badge": "Excelente; diagnóstico do GTM, não reconciliação ponta a ponta",
+  "published_trigger_filter": "DLV - event_label = formulario_qualificacao",
+  "event_name_evidence": "whatsapp_click identificado na auditoria 29/11 da mesma versão; detalhe interno não reaberto nesta coleta",
+  "clinical_privacy": "Nomes de variáveis de user_data e exam_type presentes; valores individuais não lidos. Consentimento/disparo/transmissão real não demonstrados.",
+  "no_publication": true
+}

@@ -1,0 +1,46 @@
+{
+  "current28": {
+    "start": "2026-11-01",
+    "end": "2026-11-28",
+    "days": 28,
+    "conversations": 396,
+    "replied": 274,
+    "exam": 35,
+    "date_discussed": 57,
+    "scheduled": 56,
+    "reported_empty": 6
+  },
+  "previous28": {
+    "start": "2026-10-04",
+    "end": "2026-10-31",
+    "days": 28,
+    "conversations": 745,
+    "replied": 629,
+    "exam": 218,
+    "date_discussed": 145,
+    "scheduled": 116,
+    "reported_empty": 0
+  },
+  "current7": {
+    "start": "2026-11-22",
+    "end": "2026-11-28",
+    "days": 7,
+    "conversations": 76,
+    "replied": 61,
+    "exam": 3,
+    "date_discussed": 9,
+    "scheduled": 9,
+    "reported_empty": 1
+  },
+  "previous7": {
+    "start": "2026-11-15",
+    "end": "2026-11-21",
+    "days": 7,
+    "conversations": 40,
+    "replied": 31,
+    "exam": 2,
+    "date_discussed": 5,
+    "scheduled": 5,
+    "reported_empty": 4
+  }
+}

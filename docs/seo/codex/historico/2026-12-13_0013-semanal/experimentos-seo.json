@@ -1,0 +1,233 @@
+{
+  "version": "1.0.0",
+  "experiments": [
+    {
+      "id": "TQ-SEM-001",
+      "service": "Laboratorial",
+      "urls": [
+        "/blog/siglas-exames-laboratoriais",
+        "/blog/hemograma-completo-o-que-avalia",
+        "/blog/exame-de-urina-eas-como-coletar",
+        "/laboratorio-caraguatatuba",
+        "/exames/exames-de-sangue"
+      ],
+      "hypothesis": "Dar contexto local e um próximo passo claro aos leitores pertinentes pode melhorar transições ao serviço, preservando a resposta informacional.",
+      "evidence": "GSC: siglas 225 cliques; EAS 76; hemograma 72 no período 30/10–26/11. Os artigos já possuem links para serviços: avaliar qualidade e percurso, não supor ausência.",
+      "proposed_change": "Revisar um bloco contextual de atendimento local e sua âncora por vez; separar preparo clínico da orientação operacional; manter TGO/TGP/Hemograma em Laboratorial.",
+      "primary_metric": "Transições artigo→serviço por sessão orgânica elegível, após validar medição; cliques locais GSC como indicador paralelo.",
+      "owner": "SEO + conteúdo + responsável técnico + analista de dados",
+      "guardrails": "Não induzir exames sem indicação; não reduzir clareza da resposta; preservar URLs e cliques informacionais úteis.",
+      "status": "proposto",
+      "published_at": null,
+      "approved_at": null,
+      "baseline": {
+        "start": "2026-11-12",
+        "end": "2026-12-09",
+        "source_run": "2026-12-13_0013-semanal",
+        "refresh_before_publication": true
+      },
+      "measurement_window": "28 dias completos de baseline; 28 após publicação/rastreamento estabilizado. Sete dias apenas alerta. Sem volume suficiente, inconclusivo.",
+      "control": "A definir antes de publicação; sem controle, associação e não causalidade.",
+      "result": null,
+      "decision": null,
+      "weekly_review": {
+        "date": "2026-12-13",
+        "run": "2026-12-13_0013-semanal",
+        "decision": "Sem evidência de aprovação/publicação no site nesta coleta. Manter proposto; atualizar baseline para 12/11–09/12 e avaliar uma intervenção por vez, com controle e revisão clínica.",
+        "new_opportunity_evidence": [
+          {
+            "query": "laboratório caraguatatuba",
+            "clicks": 2,
+            "impressions": 180
+          },
+          {
+            "page": "/blog/siglas-exames-laboratoriais",
+            "clicks": 315,
+            "impressions": 40687
+          },
+          {
+            "page": "/blog/hemograma-completo-o-que-avalia",
+            "clicks": 121,
+            "impressions": 50578
+          }
+        ]
+      }
+    },
+    {
+      "id": "TQ-SEM-002",
+      "service": "Ultrassonografia",
+      "urls": [
+        "/exames/ultrassonografia",
+        "/blog/diferenca-ultrassom-comum-doppler",
+        "/blog/ultrassom-de-tireoide"
+      ],
+      "hypothesis": "Alinhar página comercial e dúvidas específicas pode ajudar quem busca ultrassom em Caraguatatuba a solicitar o serviço correto.",
+      "evidence": "Consulta exata ultrassom caraguatatuba: 8 cliques / 197 impressões; par com a página de serviço observado.",
+      "proposed_change": "Revisar abertura, modalidades realmente oferecidas, pedido/preparo quando confirmado, responsável e chamada de contato; contextualizar os links dos artigos existentes.",
+      "primary_metric": "Cliques e CTR das consultas locais de ultrassom com recortes iguais; contato recebido somente se verificado.",
+      "owner": "SEO + responsável técnico + recepção",
+      "guardrails": "Não apresentar mamografia como substituível; não inventar preço, modalidade, agenda ou preparo.",
+      "status": "proposto",
+      "published_at": null,
+      "approved_at": null,
+      "baseline": {
+        "start": "2026-11-12",
+        "end": "2026-12-09",
+        "source_run": "2026-12-13_0013-semanal",
+        "refresh_before_publication": true
+      },
+      "measurement_window": "28 dias completos de baseline; 28 após publicação/rastreamento estabilizado. Sete dias apenas alerta. Sem volume suficiente, inconclusivo.",
+      "control": "A definir antes de publicação; sem controle, associação e não causalidade.",
+      "result": null,
+      "decision": null,
+      "weekly_review": {
+        "date": "2026-12-13",
+        "run": "2026-12-13_0013-semanal",
+        "decision": "Sem evidência de aprovação/publicação no site nesta coleta. Manter proposto; atualizar baseline para 12/11–09/12 e avaliar uma intervenção por vez, com controle e revisão clínica.",
+        "new_opportunity_evidence": [
+          {
+            "query": "ultrassom caraguatatuba",
+            "clicks": 6,
+            "impressions": 208
+          },
+          {
+            "page": "/exames/ultrassonografia",
+            "clicks": 38,
+            "impressions": 1793
+          }
+        ]
+      }
+    },
+    {
+      "id": "TQ-SEM-003",
+      "service": "Endocrinologia",
+      "urls": [
+        "/especialidades/endocrinologista"
+      ],
+      "hypothesis": "Informações verificadas sobre profissional, público atendido e solicitação da consulta podem melhorar a resposta à demanda local já observada.",
+      "evidence": "Consulta exata endocrinologista caraguatatuba: 2 cliques / 196 impressões; 38 impressões no período anterior. Página recebeu 20 cliques / 897 impressões no total de consultas.",
+      "proposed_change": "Revisar trecho inicial e informações operacionais; validar credenciais e público; melhorar uma chamada de atendimento; só sugerir conteúdo de apoio com relação clínica pertinente.",
+      "primary_metric": "Cliques locais não relacionados à marca para a página, por consulta/dispositivo/país comparáveis.",
+      "owner": "Responsável médico + conteúdo + SEO",
+      "guardrails": "Não prometer tratamento, diagnóstico, perda de peso ou atribuir prescrições à campanha.",
+      "status": "proposto",
+      "published_at": null,
+      "approved_at": null,
+      "baseline": {
+        "start": "2026-11-12",
+        "end": "2026-12-09",
+        "source_run": "2026-12-13_0013-semanal",
+        "refresh_before_publication": true
+      },
+      "measurement_window": "28 dias completos de baseline; 28 após publicação/rastreamento estabilizado. Sete dias apenas alerta. Sem volume suficiente, inconclusivo.",
+      "control": "A definir antes de publicação; sem controle, associação e não causalidade.",
+      "result": null,
+      "decision": null,
+      "weekly_review": {
+        "date": "2026-12-13",
+        "run": "2026-12-13_0013-semanal",
+        "decision": "Sem evidência de aprovação/publicação no site nesta coleta. Manter proposto; atualizar baseline para 12/11–09/12 e avaliar uma intervenção por vez, com controle e revisão clínica.",
+        "new_opportunity_evidence": [
+          {
+            "query": "endocrinologista caraguatatuba",
+            "clicks": 1,
+            "impressions": 222
+          },
+          {
+            "page": "/especialidades/endocrinologista",
+            "query_page_clicks": 1,
+            "query_page_impressions": 218
+          }
+        ]
+      }
+    },
+    {
+      "id": "TQ-SEM-004",
+      "service": "Gastroenterologia",
+      "urls": [
+        "/especialidades/gastroenterologista"
+      ],
+      "hypothesis": "Explicitar o escopo da consulta e o próximo passo pode atender melhor buscas locais.",
+      "evidence": "Consulta exata gastroenterologista caraguatatuba: 1 clique / 69 impressões; página com 14 cliques / 729 impressões no total de consultas.",
+      "proposed_change": "Revisar informações de consulta, identidade do profissional e ação de contato; confirmar oferta antes de mencionar procedimentos.",
+      "primary_metric": "Cliques locais não relacionados à marca e atendimento recebido validado; janela ampliada se amostra pequena.",
+      "owner": "Responsável médico + recepção + SEO",
+      "guardrails": "Gastroenterologista não comprova oferta de endoscopia; evitar páginas duplicadas por variação de grafia.",
+      "status": "proposto",
+      "published_at": null,
+      "approved_at": null,
+      "baseline": {
+        "start": "2026-11-12",
+        "end": "2026-12-09",
+        "source_run": "2026-12-13_0013-semanal",
+        "refresh_before_publication": true
+      },
+      "measurement_window": "28 dias completos de baseline; 28 após publicação/rastreamento estabilizado. Sete dias apenas alerta. Sem volume suficiente, inconclusivo.",
+      "control": "A definir antes de publicação; sem controle, associação e não causalidade.",
+      "result": null,
+      "decision": null,
+      "weekly_review": {
+        "date": "2026-12-13",
+        "run": "2026-12-13_0013-semanal",
+        "decision": "Sem evidência de aprovação/publicação no site nesta coleta. Manter proposto; atualizar baseline para 12/11–09/12 e avaliar uma intervenção por vez, com controle e revisão clínica.",
+        "new_opportunity_evidence": [
+          {
+            "query": "gastroenterologista caraguatatuba",
+            "clicks": 1,
+            "impressions": 63
+          },
+          {
+            "page": "/especialidades/gastroenterologista",
+            "query_page_clicks": 1,
+            "query_page_impressions": 54
+          }
+        ]
+      }
+    },
+    {
+      "id": "TQ-SEM-005",
+      "service": "Eletrocardiograma",
+      "urls": [
+        "/blog/eletrocardiograma-o-que-e-como-e-feito",
+        "/exames/eletrocardiograma"
+      ],
+      "hypothesis": "Melhor conexão entre explicação do ECG e página de atendimento pode beneficiar usuários com intenção local sem alterar a resposta educativa.",
+      "evidence": "Artigo com 26 cliques / 50.335 impressões; ligação ao serviço já presente. A maior parte da procura observada não comprova intenção local.",
+      "proposed_change": "Avaliar clareza do link existente, preparo e solicitação verificados; revisão clínica das afirmações; não criar dezenas de páginas para siglas/variações.",
+      "primary_metric": "Transições orgânicas ao serviço e cliques locais de ECG; tráfego geral do artigo como guardrail.",
+      "owner": "Conteúdo + responsável técnico + SEO",
+      "guardrails": "Não interpretar laudos ou sintomas; não prometer que ECG substitui avaliação médica.",
+      "status": "proposto",
+      "published_at": null,
+      "approved_at": null,
+      "baseline": {
+        "start": "2026-11-12",
+        "end": "2026-12-09",
+        "source_run": "2026-12-13_0013-semanal",
+        "refresh_before_publication": true
+      },
+      "measurement_window": "28 dias completos de baseline; 28 após publicação/rastreamento estabilizado. Sete dias apenas alerta. Sem volume suficiente, inconclusivo.",
+      "control": "A definir antes de publicação; sem controle, associação e não causalidade.",
+      "result": null,
+      "decision": null,
+      "weekly_review": {
+        "date": "2026-12-13",
+        "run": "2026-12-13_0013-semanal",
+        "decision": "Sem evidência de aprovação/publicação no site nesta coleta. Manter proposto; atualizar baseline para 12/11–09/12 e avaliar uma intervenção por vez, com controle e revisão clínica.",
+        "new_opportunity_evidence": [
+          {
+            "query": "eletrocardiograma caraguatatuba",
+            "clicks": 1,
+            "impressions": 38
+          },
+          {
+            "page": "/blog/eletrocardiograma-o-que-e-como-e-feito",
+            "clicks": 59,
+            "impressions": 97787
+          }
+        ]
+      }
+    }
+  ],
+  "updated_at": "2026-12-13"
+}

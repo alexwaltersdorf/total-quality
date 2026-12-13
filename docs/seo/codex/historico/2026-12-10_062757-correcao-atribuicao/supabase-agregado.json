@@ -1,0 +1,45 @@
+{
+  "lido_em": "2026-12-10T09:24:23.675746+00:00",
+  "banco": "postgres",
+  "fuso": "UTC",
+  "origem": "Supabase Studio autenticado; SELECT agregado pela interface; resultado hexadecimal decodificado",
+  "ads": {
+    "registros": 172,
+    "vinculados": 105,
+    "marcados_enviados": 0,
+    "primeiro": "2026-10-30T13:05:20+00:00",
+    "ultimo": "2026-11-23T01:59:51+00:00"
+  },
+  "diario": [
+    {
+      "dia": "2026-11-20",
+      "registros": 4
+    },
+    {
+      "dia": "2026-11-21",
+      "registros": 9
+    },
+    {
+      "dia": "2026-11-22",
+      "registros": 3
+    }
+  ],
+  "janela_diario": {
+    "inicio_inclusivo": "2026-11-20T00:00:00-03:00",
+    "fim_exclusivo": "2026-12-10T00:00:00-03:00"
+  },
+  "dias_completos_sem_registro": 17,
+  "mensagens_total": 64651,
+  "mensagens_ultima": "2026-12-10T09:06:55.515508+00:00",
+  "cache_gerado_em": "2026-12-10T03:03:00.038555+00:00",
+  "trigger": {
+    "nome": "trg_ana_ads_vincula_codigo",
+    "funcao": "ana_ads_vincula_codigo",
+    "tgenabled": "O",
+    "evento": "AFTER INSERT ON public.ana_mensagens FOR EACH ROW",
+    "regex": "TQ-([A-HJ-NP-Z2-9]{5})",
+    "condicao": "new.role = 'user' and new.conteudo is not null",
+    "vinculo": "codigo correspondente e phone is null"
+  },
+  "interpretacao": "Vinculados sao registros, nao pacientes unicos. Zero marcados_enviados nao comprova ausencia global de conversoes no Google. Sem coleta atual das contas de anuncios nesta etapa."
+}

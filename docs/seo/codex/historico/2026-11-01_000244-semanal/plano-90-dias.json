@@ -1,0 +1,33 @@
+{
+  "revisao": "2026-11-01T00:21:50.419112-03:00",
+  "horizonte": [
+    "2026-11-01",
+    "2027-01-29"
+  ],
+  "fases": [
+    {
+      "fase": "Dias 1–7 · 01 a 07/11",
+      "foco": "Confiabilidade e coerência",
+      "entregas": "A1: definições e reconciliação; A2: disponibilidade de mamografia; A3: sitemap e revisão das respostas HTTP. Designar responsáveis pelas pendências de atendimento.",
+      "aceite": "Regras documentadas e testes concluídos; sem equiparar clique a agendamento."
+    },
+    {
+      "fase": "Dias 8–30 · 08 a 30/11",
+      "foco": "Próximo passo e dados locais",
+      "entregas": "A4: conteúdo Laboratorial e clareza do CTA; A5: consultas/localização e concorrentes. Disponibilizar exportação diária agregada da planilha mantendo o filtro compartilhado.",
+      "aceite": "28 dias equivalentes por página; origem definida; séries agregadas conciliadas e sem pacientes."
+    },
+    {
+      "fase": "Dias 31–60 · 01 a 30/12",
+      "foco": "Avaliar resultados com coortes maduras",
+      "entregas": "Reavaliar ações sem misturar janelas sobrepostas. Comparar contatos recebidos e agendamentos com maturação constante. Reexecutar agrupamentos e teste temporal apenas com dados elegíveis.",
+      "aceite": "Pelo menos 84 dias completos e ingestão verificada para considerar previsão; 4 blocos temporais, ganho ≥10% e vitória em ≥3/4."
+    },
+    {
+      "fase": "Dias 61–90 · 31/12 a 29/01/2027",
+      "foco": "Priorizar investimento por resultado comprovado",
+      "entregas": "Revisar páginas/exames com origem reconciliada; avaliar CTR e conversões validadas. Atualizar cadastro local e manter apenas modelos úteis frente às referências simples.",
+      "aceite": "Decisões por evidência de demanda e capacidade; projeção rejeitada continua sem publicação até cumprir os critérios."
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "versao_html_em": "2026-10-12T05:15:55.906663+00:00",
+  "dados_originais_preservados": true,
+  "arquivos": [
+    {
+      "arquivo": "relatorio-inicial.html",
+      "sha256": "168236b5b6e20e5943ea70f0b22a345a729aef90f6709df74bb8a5ebf81cd0cc"
+    },
+    {
+      "arquivo": "manifesto-sha256.json",
+      "sha256": "56e86faf15ea8eb78676079c3f14747c8605fcd4998b228f84137f307b4d8d7d"
+    }
+  ]
+}

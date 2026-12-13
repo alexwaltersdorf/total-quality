@@ -1,0 +1,46 @@
+{
+  "all": {
+    "conversations": 2498,
+    "replied": 2159,
+    "exam": 988,
+    "date_discussed": 510,
+    "scheduled": 330
+  },
+  "default30": {
+    "conversations": 406,
+    "replied": 283,
+    "exam": 35,
+    "date_discussed": 58,
+    "scheduled": 57,
+    "eligible": 82
+  },
+  "backlog": {
+    "escalated": 180,
+    "oldest_escalated_days": 105,
+    "unanswered": 23,
+    "oldest_unanswered_days": 97,
+    "bot_paused": 18
+  },
+  "unavailable_exam_requests": [
+    [
+      "Ecocardiograma",
+      2
+    ],
+    [
+      "Teste ergométrico",
+      1
+    ],
+    [
+      "Ressonância magnética",
+      1
+    ]
+  ],
+  "default_period": [
+    "2026-10-31",
+    "2026-11-29"
+  ],
+  "source_read": "2026-11-29T00:03:00-03:00",
+  "all_days": 105,
+  "dates_headers_valid": true,
+  "totals_reconciled": true
+}

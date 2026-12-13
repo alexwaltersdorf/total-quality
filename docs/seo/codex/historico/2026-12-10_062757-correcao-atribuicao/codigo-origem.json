@@ -1,0 +1,48 @@
+{
+  "repositorio": "https://github.com/alexwaltersdorf/total-quality",
+  "base_commit": "5903ebfa52f2b4647021b2acc74a220a05f1283e",
+  "branch_local": "codex/attribution-config-guard-20261210",
+  "arquivos": [
+    {
+      "arquivo": ".github/workflows/ci.yml",
+      "antes_sha256": "8d8c2fbf18d8a53c5eb332d06432c390a43002a9fe3d963165eb7e969fdda6c1",
+      "proposto_sha256": "a4e61497fd7e7f2ffb23553a33f676f524398f1a876113cbf57bf6dc19f73892"
+    },
+    {
+      "arquivo": ".github/workflows/deploy.yml",
+      "antes_sha256": "3f63cd6622705cc37b8a02250ca15b4bc0e17f0469f4f1c49ac5dfe842df5efc",
+      "proposto_sha256": "8da5a3c893dd501b7ada0847cb7c3c7a743f8e28038b309bd87c595ecd876523"
+    },
+    {
+      "arquivo": "client/src/contexts/ContatoLeadContext.tsx",
+      "antes_sha256": "124db0f0486f97b9a80714596a67522b393c055c76bde46df212e4d08b938cc9",
+      "proposto_sha256": "2541a5ac7e9e59bb429563237f236fc4e5be672c1110b1d0d0f425887a6d640b"
+    },
+    {
+      "arquivo": "client/src/lib/adsClickTracker.ts",
+      "antes_sha256": "ecadf28f84ba5a995cf6d36556905f92083355bfb951c45b2a6ea29ff2ae9396",
+      "proposto_sha256": "68fd2ea7f94f6e7244df8a8256615fbe5579573e45a4ce22987c1c6df0ef73f2"
+    },
+    {
+      "arquivo": "docs/gclid-e-conversoes-offline.md",
+      "antes_sha256": "b453dd6008bc38d0d739786564408e886a85bbc79ca9da49b64a57fcf4ba9cb1",
+      "proposto_sha256": "11a01aba99fd3a3a6a5f2edbf28b34679031ba3ab6534c9f35d37789dc443d10"
+    },
+    {
+      "arquivo": "server/ads-click-config.test.ts",
+      "antes_sha256": null,
+      "proposto_sha256": "33979f28f9e852af7d160b6d8e783fdcd747d675aeb1fff111de13104cc3ab19"
+    },
+    {
+      "arquivo": "shared/adsClickConfig.ts",
+      "antes_sha256": null,
+      "proposto_sha256": "281f24b9aa1c9a117b31d16b0da21630a6db9492861da10e75c569b0b0388cef"
+    },
+    {
+      "arquivo": "vite.config.ts",
+      "antes_sha256": "a3d059e719df5d93b0830c4e0631f32ea928bf78c853ff8ad6a03bae0167d623",
+      "proposto_sha256": "6391e1826b4fdf15f00eeb0b26c37e5f00fe3b319320a8971a25b2ea79fcae91"
+    }
+  ],
+  "publicado": false
+}

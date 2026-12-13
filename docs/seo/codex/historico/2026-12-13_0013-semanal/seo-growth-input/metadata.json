@@ -1,0 +1,14 @@
+{
+  "as_of": "2026-12-13",
+  "property": "sc-domain:totalquality.med.br",
+  "data_state": "final",
+  "daily_complete_verified": true,
+  "known_break_in_series": false,
+  "context_report": "../relatorio-semanal.html",
+  "daily_coverage": {
+    "start": "2025-08-13",
+    "end": "2026-12-09",
+    "rows": 484
+  },
+  "query_scope": "25 monitored terms only; separate exact phrases; unobserved phrases omitted, not zero"
+}

@@ -1,0 +1,52 @@
+[
+  {
+    "id": "P1",
+    "title": "Restabelecer e reconciliar a atribuição Google → WhatsApp",
+    "evidence": "13 dias completos sem novos registros em ana_ads_clicks, após 22/11. Na semana 29/11–05/12 houve R$ 1.387,44 e 1.112 cliques no Google Ads. A planilha original permanece em 29/10.",
+    "target": "Google Ads, GTM, formulário/redirect, n8n, Supabase e planilha Leads",
+    "owner": "Responsável por dados + n8n + site",
+    "time": "07–09/12",
+    "done": "Identificar o ponto da interrupção com logs internos; documentar esquema/fonte vigente e migração da planilha; reconciliar 7 dias completos de registros e ligações, sem fabricar zeros. Demonstrar contato recebido e resultado operacional separadamente.",
+    "limit": "Diagnóstico proposto. Não prova perda de contatos nem autoriza enviar conversões/testes em produção."
+  },
+  {
+    "id": "P2",
+    "title": "Revisar impedimentos de veiculação antes de aumentar investimento",
+    "evidence": "Google Ads mostra “Nova forma de pagamento exigida”; Cardiologista/Pediatra com pendência de Merchant Center. Na Meta, três campanhas com gasto exibem erros de anúncio. Gasto Meta R$ 296,23 e sete alterações não publicadas.",
+    "target": "Contas Google Ads/Meta; campanhas Laboratorial, Cardiologia, Pediatria e WhatsApp",
+    "owner": "Gestor de mídia + titular da conta",
+    "time": "07–09/12",
+    "done": "Titular verificar aviso de pagamento; gestor registrar causa e solução de cada restrição e metas de conversão utilizadas. Reavaliar com 7 dias de entrega íntegra e atribuição validada.",
+    "limit": "Nenhum pagamento, alteração de campanha, orçamento, público, lance ou publicação foi realizado. Não contornar restrições por renomear evento."
+  },
+  {
+    "id": "P3",
+    "title": "Transformar procura local em informação clara nas páginas existentes",
+    "evidence": "GSC: ultrassom caraguatatuba 6 cliques/188 impressões; endocrinologista caraguatatuba 1/197; medicina do trabalho caraguatatuba 0/167. Laboratorial lidera os grupos com 718 impressões de consultas que citam local.",
+    "target": "Laboratório, Ultrassonografia, Endocrinologia e Medicina do trabalho; artigos de apoio pertinentes",
+    "owner": "SEO + conteúdo + responsável médico + recepção",
+    "time": "07–20/12",
+    "done": "Preparar uma melhoria principal por página com oferta, profissional, modalidade e próximo passo verificados. Registrar baseline por consulta/página/dispositivo/país, aprovação e data real de publicação. Avaliar 28 dias completos após estabilização.",
+    "limit": "Regras editoriais inspiradas na pesquisa de Koray; não reproduzem o algoritmo Google. Experimentos continuam propostos; sem promessa de posição ou criação automática de URLs."
+  },
+  {
+    "id": "P4",
+    "title": "Validar os estágios e reduzir pendências de atendimento",
+    "evidence": "Painel: 28 conversas com exame nomeado contra 49 com data discutida; 25/111 dias não seguem sequência monotônica. Cache em 05/12 00:03; 185 escaladas abertas e 25 perguntas pendentes.",
+    "target": "Painel Jornada, coortes ana_leads e supervisão da Ana",
+    "owner": "Recepção + responsável pela Ana + dados",
+    "time": "07–13/12",
+    "done": "Definir cada estágio e denominador, reconciliar cache com banco na mesma data, distinguir status IA/manual/agendamento. Revisar antiguidade das filas e critérios de encerramento; comparar conversões com maturação igual.",
+    "limit": "Fila é posição operacional, não contatos perdidos comprovados. Não foram lidas ou exportadas mensagens individuais."
+  },
+  {
+    "id": "P5",
+    "title": "Resolver a ambiguidade de oferta e completar verificações técnicas",
+    "evidence": "/exames/mamografia continua redirecionando para /exames/ultrassonografia. Home + 11 rotas centrais retornam 200; sitemap contém 51 URLs. Sem inspeção de indexação/CWV ou medição Maps nesta coleta.",
+    "target": "Mamografia/Ultrassom, sitemap, páginas comerciais e presença local",
+    "owner": "Responsável técnico + site + SEO",
+    "time": "Até 20/12",
+    "done": "Confirmar oferta real; propor destino semanticamente adequado e testar após autorização. Validar indexação e experiência móvel nas ferramentas disponíveis; preservar dez concorrentes com estado por serviço.",
+    "limit": "HTTP 200 e canonical não provam indexação. Não anunciar mamografia com base no redirect. Projetos/perfil/site permaneceram inalterados."
+  }
+]

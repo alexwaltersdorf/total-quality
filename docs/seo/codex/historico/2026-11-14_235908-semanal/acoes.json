@@ -1,0 +1,57 @@
+[
+  {
+    "id": "A1",
+    "prioridade": "P1",
+    "acao": "Conciliar tráfego, clique e resultado comercial",
+    "evidencia": "GSC: 565 vs 266 cliques; GA4: 98 vs 123 sessões orgânicas e 92 vs 105 whatsapp_click. Divergência também na semana.",
+    "pagina_exame": "Home, artigos de Laboratorial e hosts totalquality.med.br / blog.totalquality.med.br",
+    "responsavel": "Analista de mensuração + responsável pelo site",
+    "prazo": "Até 22/11/2026",
+    "criterio": "Comparação por página de entrada/host nas mesmas datas; documentar consentimento, cobertura e acionamento de whatsapp_click; validar evento de contato recebido e vínculo com agendamento antes de atribuir vendas ao SEO.",
+    "estado": "Pendente de implementação; continuidade da revisão anterior"
+  },
+  {
+    "id": "A2",
+    "prioridade": "P1",
+    "acao": "Validar estágios, ingestão e fila de atendimento",
+    "evidencia": "15 dias com etapas não monotônicas; 12/11 vazio; 171 escaladas abertas e 19 perguntas sem resposta.",
+    "pagina_exame": "Painel Jornada do Paciente e série agregada da planilha",
+    "responsavel": "Gestão de atendimento + responsável pela integração",
+    "prazo": "Até 22/11/2026",
+    "criterio": "Conciliar contagens com fontes, explicar os cinco dias vazios, fixar denominadores e maturação; revisar fila por estado sem supor perda comercial; disponibilizar série diária anônima da planilha preservando filtro.",
+    "estado": "Pendente; pré-requisito para agrupamento conjunto e previsão"
+  },
+  {
+    "id": "A3",
+    "prioridade": "P1",
+    "acao": "Revisar o destino da página de mamografia",
+    "evidencia": "Home não anuncia mais mamografia; /exames/mamografia retorna 301 para ultrassonografia. O próprio blog diferencia os exames.",
+    "pagina_exame": "/exames/mamografia → /exames/ultrassonografia",
+    "responsavel": "Gestão clínica + conteúdo + desenvolvimento",
+    "prazo": "Até 22/11/2026",
+    "criterio": "Confirmar oferta real e escolher resposta/destino coerente com a intenção original; explicitar disponibilidade e próximo passo. Validar redirecionamento e links após alteração autorizada.",
+    "estado": "Oferta anterior mudou; destino atual ainda precisa de revisão"
+  },
+  {
+    "id": "A4",
+    "prioridade": "P2",
+    "acao": "Corrigir cadastro de sitemap e conferir URLs úteis excluídas",
+    "evidencia": "Artigo de siglas enviado como sitemap continua com erro HTML em 14/11; GSC aponta 11 soft 404 (10 exemplos capturados).",
+    "pagina_exame": "Cadastro de /blog/siglas-exames-laboratoriais; /sitemap.xml; /login e URLs listadas pelo GSC",
+    "responsavel": "SEO técnico + desenvolvimento",
+    "prazo": "Até 22/11/2026",
+    "criterio": "Manter somente sitemaps em formato válido no cadastro, sem remover o artigo; classificar URLs úteis/removidas, validar respostas e inspeções; mapear coexistência dos dois blogs antes de decidir migração.",
+    "estado": "Erro de sitemap persiste desde a revisão de 01/11"
+  },
+  {
+    "id": "A5",
+    "prioridade": "P2",
+    "acao": "Tornar mensurável o próximo passo nos conteúdos de Laboratorial",
+    "evidencia": "Siglas: 127 cliques; EAS: 58.580 impressões, CTR 0,07%. Cluster de alta exposição soma 40.029 impressões e 26 cliques.",
+    "pagina_exame": "Artigos de siglas, EAS, hemograma; /exames/exames-de-sangue; /laboratorio-caraguatatuba",
+    "responsavel": "Conteúdo + profissional responsável + mensuração",
+    "prazo": "Até 29/11/2026, após validação de A1",
+    "criterio": "Revisar chamadas e orientações já existentes sem duplicá-las; distinguir coleta sem agendamento, dúvidas de preparo e coleta domiciliar; manter Hemograma/TGO/TGP em Laboratorial; avaliar cliques e contatos com origem validada em janela equivalente.",
+    "estado": "Oportunidade sustentada por dados; sem promessa de conversão"
+  }
+]

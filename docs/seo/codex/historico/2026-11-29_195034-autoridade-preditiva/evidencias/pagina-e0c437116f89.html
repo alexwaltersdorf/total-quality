@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="pt-BR">
+
+  <head>
+    <!-- Consent Mode v2 (LGPD): TEM de vir ANTES do GTM. Padrao NEGADO para
+         armazenamento de anuncios/analytics; o banner de cookies
+         (client/src/components/CookieConsent.tsx) atualiza para "granted"
+         quando o visitante aceita, e a escolha fica em localStorage. Com
+         consentimento negado o GA4 opera em modo cookieless (pings
+         modelados) — mede sem identificar. -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      (function () {
+        var stored = null;
+        try { stored = localStorage.getItem('tq-consent'); } catch (e) {}
+        // O padrao e SEMPRE negado; quem ja aceitou recebe um 'update' logo
+        // em seguida. Ate 29/10/2026 o padrao ja nascia "granted" para quem
+        // voltava ao site, e nesse caminho o GA4 e o Google Ads nao enviavam
+        // nada (pericia de rastreamento, 28/10/2026). Com padrao negado +
+        // update, quem volta faz o mesmo caminho da primeira visita, que mede.
+        gtag('consent', 'default', {
+          ad_storage: 'denied',
+          analytics_storage: 'denied',
+          ad_user_data: 'denied',
+          ad_personalization: 'denied',
+          functionality_storage: 'granted',
+          security_storage: 'granted',
+          wait_for_update: 500
+        });
+        if (stored === 'granted') {
+          gtag('consent', 'update', {
+            ad_storage: 'granted',
+            analytics_storage: 'granted',
+            ad_user_data: 'granted',
+            ad_personalization: 'granted'
+          });
+        }
+      })();
+    </script>
+
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;
+    /* Gateway da tag (first-party): serve o GTM por /metrics no nosso dominio
+       (proxy em server/_core/tag-gateway.ts). Se o loader falhar, tenta o
+       dominio do Google. O transporte dos hits continua sendo monitorado
+       separadamente, pois o fallback do loader nao o recupera. */
+    j.src='/metrics/?id='+i+dl;
+    j.onerror=function(){var k=d.createElement(s);k.async=true;
+    k.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
+    f.parentNode.insertBefore(k,f);};
+    f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-WLR7JD57');</script>
+    <!-- End Google Tag Manager -->
+
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0" />
+
+    <!-- SEO: Title -->
+    <title>Eletrocardiograma (ECG): Passo a Passo, Preparo e Duração</title>
+
+    <!-- SEO: Meta Description com palavras-chave -->
+    <meta name="description" content="Como é feito o eletrocardiograma passo a passo, quanto tempo demora, se precisa de jejum e uma tabela que compara ECG, Holter e MAPA. Exame sem dor." />
+
+    <!-- SEO: Canonical URL -->
+    <link rel="canonical" href="https://totalquality.med.br/blog/eletrocardiograma-o-que-e-como-e-feito" />
+
+    <!-- SEO: Robots -->
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+
+    <!-- SEO: Sitemap -->
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+
+    <!-- SEO: Author -->
+    <meta name="author" content="Total Quality Medicina Diagnóstica" />
+
+    <!-- SEO: Open Graph (Facebook, WhatsApp, LinkedIn) -->
+    <meta property="og:type" content="article" />
+    <meta property="article:published_time" content="2026-09-12" />
+    <meta property="article:modified_time" content="2026-10-22" />
+    <meta property="og:title" content="Eletrocardiograma (ECG): Para Que Serve e Como É Feito" />
+    <meta property="og:description" content="Como é feito o eletrocardiograma passo a passo, quanto tempo demora, se precisa de jejum e uma tabela que compara ECG, Holter e MAPA. Exame sem dor." />
+    <meta property="og:url" content="https://totalquality.med.br/blog/eletrocardiograma-o-que-e-como-e-feito" />
+    <meta property="og:site_name" content="Total Quality Medicina Diagnóstica" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:image" content="https://totalquality.med.br/images/blog/eletrocardiograma-o-que-e-como-e-feito.webp" />
+    <meta property="og:image:width" content="1024" />
+    <meta property="og:image:height" content="843" />
+    <meta property="og:image:alt" content="Eletrocardiograma (ECG): Para Que Serve e Como É Feito" />
+
+    <!-- SEO: Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Eletrocardiograma (ECG): Para Que Serve e Como É Feito" />
+    <meta name="twitter:description" content="Como é feito o eletrocardiograma passo a passo, quanto tempo demora, se precisa de jejum e uma tabela que compara ECG, Holter e MAPA. Exame sem dor." />
+    <meta name="twitter:image" content="https://totalquality.med.br/images/blog/eletrocardiograma-o-que-e-como-e-feito.webp" />
+
+    <!-- SEO: Geo Tags -->
+    <meta name="geo.region" content="BR-SP" />
+    <meta name="geo.placename" content="Caraguatatuba" />
+    <meta name="geo.position" content="-23.6225;-45.4132" />
+    <meta name="ICBM" content="-23.6225, -45.4132" />
+
+    <!-- SEO: Schema.org JSON-LD — LocalBusiness (Google Maps / Local Pack) -->
+
+    <!-- SEO: Schema.org JSON-LD — MedicalBusiness (Serviços Médicos)
+
+         medicalSpecialty espera valores da ENUMERACAO MedicalSpecialty do
+         schema.org, nao texto livre. Ate 06/09/2026 havia aqui "Diagnostic
+         Imaging", "Cardiology" e "Clinical Laboratory" — nenhum dos tres e
+         membro da enumeracao, e era o que fazia o Semrush marcar o bloco como
+         invalido em 12 paginas.
+
+         Cada especialidade abaixo corresponde a exame que a clinica REALMENTE
+         faz. Nao acrescentar especialidade sem servico correspondente: vale a
+         mesma regra do guard-rail de servico nao prestado. A "Mamografia
+         Digital" saiu do availableService em 31/10/2026: a clinica nao
+         realiza o exame no momento.
+
+         A explicacao fica AQUI, em comentario HTML, e nao dentro do JSON: JSON
+         nao tem comentario, e um campo inventado poluiria o dado estruturado
+         com propriedade que nao existe no schema. -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": ["MedicalBusiness", "DiagnosticLab", "MedicalClinic"],
+      "@id": "https://totalquality.med.br/#medicalbusiness",
+      "name": "Total Quality Laboratório e Medicina Diagnóstica Caraguatatuba",
+      "alternateName": ["Total Quality Medicina Diagnóstica", "Total Quality"],
+      "description": "Laboratório de análises clínicas e clínica de medicina diagnóstica em Caraguatatuba - SP. Exames de sangue (hemograma, glicemia, colesterol, triglicerídeos, TSH, T4 livre, PSA, vitamina D, ácido úrico, ureia, creatinina, TGO, TGP, hemoglobina glicada), tomografia, ultrassonografia, raio-X, eletrocardiograma, holter, MAPA, bioimpedância e check-up preventivo.",
+      "url": "https://totalquality.med.br/",
+      "logo": "https://totalquality.med.br/images/logo-414.webp",
+      "telephone": "+55-12-3887-3535",
+      "email": "[email removido]",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Rua Padre Anchieta, 1010",
+        "addressLocality": "Caraguatatuba",
+        "addressRegion": "SP",
+        "postalCode": "11660-010",
+        "addressCountry": "BR",
+        "addressNeighborhood": "Centro"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": -23.6225,
+        "longitude": -45.4132
+      },
+      "hasMap": "https://www.google.com/maps/search/?api=1&query=Total%20Quality%20Laborat%C3%B3rio%20Caraguatatuba&query_place_id=ChIJl9cmhfhjzZQRANUzZnnRLF8",
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "07:30",
+        "closes": "18:00"
+      },
+      "foundingDate": "2003-07-08",
+      "areaServed": [
+        {
+          "@type": "GeoCircle",
+          "geoMidpoint": {
+            "@type": "GeoCoordinates",
+            "latitude": -23.6225,
+            "longitude": -45.4132
+          },
+          "geoRadius": "50000"
+        },
+        { "@type": "City", "name": "Caraguatatuba" },
+        { "@type": "City", "name": "Ubatuba" },
+        { "@type": "City", "name": "São Sebastião" },
+        { "@type": "City", "name": "Ilhabela" }
+      ],
+      "isAcceptingNewPatients": true,
+      "priceRange": "$$",
+      "currenciesAccepted": "BRL",
+      "paymentAccepted": "Cash, Credit Card, Debit Card, PIX",
+      "medicalSpecialty": ["https://schema.org/Radiography", "https://schema.org/LaboratoryScience", "https://schema.org/Cardiovascular", "https://schema.org/Pulmonary", "https://schema.org/Neurologic", "https://schema.org/Toxicologic", "https://schema.org/Endocrine", "https://schema.org/Gastroenterologic", "https://schema.org/Pediatric"],
+      "availableService": [
+        {
+          "@type": "MedicalTest",
+          "name": "Tomografia Computadorizada Multislice"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Ultrassonografia Geral e Doppler"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Raio-X Digital"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Holter 24h"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "MAPA 24h"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Eletrocardiograma"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Espirometria"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Eletroencefalograma"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Bioimpedância"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Check-up Preventivo"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Exames Laboratoriais e Análises Clínicas"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Hemograma Completo"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Glicemia em Jejum"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Colesterol Total e Frações"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Triglicerídeos"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "TSH e T4 Livre"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "PSA Total e Livre"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Vitamina D"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Hemoglobina Glicada"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Ureia e Creatinina"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "TGO e TGP"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Ácido Úrico"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Exame de Urina"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Hormônios (Estradiol, Progesterona, Testosterona, LH, FSH)"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Marcadores Tumorais"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Coagulograma"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Exame de Fezes (Parasitológico)"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Exame Toxicológico"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "name": "Exames Ocupacionais (admissional, periódico e demissional)"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "name": "Coleta Domiciliar de Exames Laboratoriais"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "name": "PCMSO (Programa de Controle Médico de Saúde Ocupacional)"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "name": "Consulta com Endocrinologista"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "name": "Consulta com Gastroenterologista"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "name": "Consulta com Cardiologista"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "name": "Consulta com Pediatra"
+        }
+      ],
+      "image": ["https://totalquality.med.br/images/fachada-1024.webp", "https://totalquality.med.br/images/recepcao-1024.webp", "https://totalquality.med.br/images/laboratorio-1440.webp"],
+      "sameAs": ["https://www.instagram.com/totalqualitymedicina/"]
+    }
+    </script>
+
+
+    <!-- SEO: Schema.org JSON-LD — WebSite (Sitelinks Search Box) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Total Quality Medicina Diagnóstica",
+      "url": "https://totalquality.med.br/",
+      "inLanguage": "pt-BR",
+      "publisher": { "@id": "https://totalquality.med.br/#medicalbusiness" }
+    }
+    </script>
+
+    <!-- CSS critico. O bloco pre-renderizado (server/_core/seo-content.ts) e o
+         primeiro paint da pagina, e desde a P1.2 a folha principal nao bloqueia
+         mais a renderizacao (ver nonBlockingCss em vite.config.ts) — entao tudo
+         que esse bloco precisa para aparecer certo tem que estar aqui.
+         Nao ocultar o bloco: o conteudo precisa ser rastreavel. -->
+    <style>
+      /* Reset minimo: a preflight do Tailwind chega junto com a folha principal,
+         que agora e assincrona. Sem isto o body teria a margem de 8px do
+         navegador no primeiro paint e o texto saltaria quando o CSS chegasse. */
+      *, *::before, *::after { box-sizing: border-box; }
+      body { margin: 0; background: #fff; }
+      /* CLS: o fallback metrico tem que estar AQUI. Este bloco e o primeiro
+         paint; a folha principal e assincrona (nonBlockingCss), entao citar
+         "DM Sans Fallback" sem definir a @font-face aqui nao teria efeito —
+         o navegador pularia direto para system-ui e o texto saltaria quando
+         a DM Sans chegasse. Metricas iguais as de client/src/index.css. */
+      @font-face {
+        font-family: 'DM Sans Fallback';
+        src: local('Arial'), local('Helvetica');
+        size-adjust: 95%;
+        ascent-override: 95%;
+        descent-override: 25%;
+        line-gap-override: 0%;
+      }
+      @font-face {
+        font-family: 'Bebas Neue Fallback';
+        src: local('Arial Black'), local('Impact');
+        size-adjust: 86%;
+        ascent-override: 90%;
+        descent-override: 20%;
+        line-gap-override: 0%;
+      }
+      .seo-prerender h1, .seo-prerender h2, .seo-prerender h3 { font-weight: 600; }
+      .seo-prerender ul { list-style: disc; }
+      .seo-prerender a { text-decoration: none; }
+      .seo-prerender {
+        max-width: 68ch;
+        margin: 0 auto;
+        padding: 6rem 1.5rem 4rem;
+        font-family: "DM Sans", "DM Sans Fallback", system-ui, -apple-system, sans-serif;
+        color: #5a5a5a;
+        line-height: 1.7;
+      }
+      .seo-prerender h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; color: #1a1a1a; margin-bottom: 1rem; }
+      .seo-prerender h2 { font-size: 1.5rem; color: #1a1a1a; margin: 2.5rem 0 0.75rem; }
+      .seo-prerender h3 { font-size: 1.125rem; color: #1a1a1a; margin: 1.5rem 0 0.5rem; }
+      .seo-prerender p, .seo-prerender ul, .seo-prerender address { margin-bottom: 1rem; }
+      .seo-prerender ul { padding-left: 1.25rem; }
+      .seo-prerender a { color: #9b212b; }
+    </style>
+
+    <!-- LCP: o preload da foto da recepcao (LCP da home) entra SO na home,
+         no marcador abaixo (routes-metadata.ts, LCP_PRELOAD_HOME). Ate
+         15/11/2026 ele estava aqui para todas as rotas, e as paginas de exame
+         e o blog baixavam uma imagem que nao exibiam. -->
+    <!-- lcp-preload -->
+
+    <!-- Fontes self-hosted: @font-face em client/src/index.css, arquivos em
+         client/public/fonts. Sem preconnect e sem folha de estilo de terceiro.
+         Preload apenas do subset latin, o unico usado em toda pagina; o latin-ext
+         o navegador busca so quando algum caractere daquele intervalo aparece. -->
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/dm-sans-latin.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/bebas-neue-latin.woff2" crossorigin />
+
+    <!-- Favicon (SEO nov/2026, Fase 6): simbolo do logo (o "Q" com o coracao)
+         recortado do logo-414.webp, em formato quadrado. Antes o icone era o
+         logo inteiro 276x96 e /favicon.ico dava 404. -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#9B212B" />
+
+    <!-- Rastreamento: SOMENTE o container GTM-WLR7JD57 (decisao do Alex,
+         01/08/2026). O Meta Pixel direto, o gtag direto do Google Ads e o
+         widget Trysoro foram removidos daqui — pixels e conversoes devem ser
+         configurados DENTRO do container GTM. Os eventos do site chegam la
+         via dataLayer (client/src/lib/tracking.ts e useGoogleAdsConversion). -->
+
+    <!-- SEO nov/2026, Fase 2: os CTAs de WhatsApp sao links de verdade
+         (<a data-cta href="https://api.whatsapp.com/...">) e, nas paginas
+         renderizadas no servidor, aparecem antes de o JavaScript chegar. Um
+         clique nesse intervalo abriria a conversa sem o formulario de
+         qualificacao e sem o whatsapp_click. Este ouvinte segura o clique e
+         guarda o link; quando o componente hidrata, ele executa o clique com
+         o mesmo onClick de sempre (client/src/components/CtaWhatsApp.tsx).
+         Depois da hidratacao (data-hidratado) nao faz nada. Nao e pixel nem
+         tag: nao empurra nada no dataLayer. -->
+    <script>
+      (function () {
+        function segura(e) {
+          if (e.type === "auxclick" && e.button !== 1) return;
+          var a = e.target && e.target.closest ? e.target.closest("a[data-cta]") : null;
+          if (!a || a.hasAttribute("data-hidratado")) return;
+          e.preventDefault();
+          window.__tqCtaPendente = a;
+        }
+        document.addEventListener("click", segura, true);
+        document.addEventListener("auxclick", segura, true);
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-ByXYvkRK.js"></script>
+    <link rel="preload" as="style" crossorigin href="/assets/index-BkRs-1B-.css" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" crossorigin href="/assets/index-BkRs-1B-.css"></noscript>
+  <script type="application/ld+json" data-route-ld="">{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://totalquality.med.br/blog/eletrocardiograma-o-que-e-como-e-feito#article","headline":"Eletrocardiograma (ECG): Para Que Serve e Como É Feito","description":"Como é feito o eletrocardiograma passo a passo, quanto tempo demora, se precisa de jejum e uma tabela que compara ECG, Holter e MAPA. Exame sem dor.","url":"https://totalquality.med.br/blog/eletrocardiograma-o-que-e-como-e-feito","inLanguage":"pt-BR","datePublished":"2026-09-12","dateModified":"2026-10-22","author":{"@id":"https://totalquality.med.br/#medicalbusiness"},"publisher":{"@id":"https://totalquality.med.br/#medicalbusiness"},"image":{"@type":"ImageObject","url":"https://totalquality.med.br/images/blog/eletrocardiograma-o-que-e-como-e-feito.webp"},"citation":[{"@type":"CreativeWork","name":"Electrocardiogram","url":"https://medlineplus.gov/ency/article/003868.htm","publisher":{"@type":"Organization","name":"MedlinePlus (NIH)"}},{"@type":"CreativeWork","name":"Diretriz da SBC sobre a Análise e Emissão de Laudos Eletrocardiográficos – 2022 (Arq Bras Cardiol 2022;119(4):638-680)","url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC9563889/","publisher":{"@type":"Organization","name":"Sociedade Brasileira de Cardiologia"}},{"@type":"CreativeWork","name":"Holter heart monitor (24h)","url":"https://medlineplus.gov/ency/article/003877.htm","publisher":{"@type":"Organization","name":"MedlinePlus (NIH)"}},{"@type":"CreativeWork","name":"Diretrizes Brasileiras de Medidas da Pressão Arterial Dentro e Fora do Consultório – 2023","url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC11186661/","publisher":{"@type":"Organization","name":"Sociedade Brasileira de Cardiologia / SBH / SBN"}}],"mainEntityOfPage":{"@type":"MedicalWebPage","@id":"https://totalquality.med.br/blog/eletrocardiograma-o-que-e-como-e-feito#webpage","url":"https://totalquality.med.br/blog/eletrocardiograma-o-que-e-como-e-feito","reviewedBy":{"@type":"Person","@id":"https://totalquality.med.br/#responsavel-tecnico","name":"Alex Waltersdorf","jobTitle":"Responsável Técnico","worksFor":{"@id":"https://totalquality.med.br/#medicalbusiness"}},"lastReviewed":"2026-10-22","about":{"@type":"MedicalTest","name":"eletrocardiograma"}}}</script>
+<script type="application/ld+json" data-route-ld="">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://totalquality.med.br/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://totalquality.med.br/blog"},{"@type":"ListItem","position":3,"name":"Eletrocardiograma (ECG): Para Que Serve e Como É Feito","item":"https://totalquality.med.br/blog/eletrocardiograma-o-que-e-como-e-feito"}]}</script>
+<script type="application/ld+json" data-route-ld="">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"O que significa ECG?","acceptedAnswer":{"@type":"Answer","text":"ECG significa eletrocardiograma, o exame que registra a atividade elétrica do coração. A sigla EKG, que vem do alemão, indica o mesmo exame."}},{"@type":"Question","name":"Para que serve o eletrocardiograma?","acceptedAnswer":{"@type":"Answer","text":"Serve para avaliar a frequência, o ritmo e a condução elétrica do coração no momento do exame. O médico pode pedir em consultas de rotina, check-ups, antes de procedimentos ou para investigar sintomas como palpitação e dor no peito."}},{"@type":"Question","name":"Como é feito o eletrocardiograma?","acceptedAnswer":{"@type":"Answer","text":"Com o paciente deitado e em repouso, eletrodos adesivos são colados no tórax, nos braços e nas pernas e registram os sinais elétricos do coração. O aparelho não aplica corrente no corpo, e o exame não dói."}},{"@type":"Question","name":"Quanto tempo demora um eletrocardiograma?","acceptedAnswer":{"@type":"Answer","text":"O registro do traçado leva poucos minutos, e o exame todo costuma ficar abaixo de quinze minutos. O tempo de espera na recepção pode variar."}},{"@type":"Question","name":"Eletrocardiograma precisa de jejum?","acceptedAnswer":{"@type":"Answer","text":"Não. O ECG não exige jejum nem preparo especial; basta evitar creme ou óleo no tórax e usar roupa fácil de tirar. Se houver exames de sangue no mesmo pedido, siga o jejum indicado para eles."}},{"@type":"Question","name":"Precisa marcar horário para fazer eletrocardiograma na Total Quality?","acceptedAnswer":{"@type":"Answer","text":"Sim. O eletrocardiograma é feito com hora marcada pelo WhatsApp (12) 3887-3535, de segunda a sexta, das 7h30 às 18h. Leve o pedido médico e um documento com foto."}},{"@type":"Question","name":"Onde fazer eletrocardiograma em Caraguatatuba?","acceptedAnswer":{"@type":"Answer","text":"Na Total Quality Medicina Diagnóstica, na Rua Padre Anchieta, 1010 – Centro, Caraguatatuba-SP. O eletrocardiograma é feito com hora marcada pelo WhatsApp (12) 3887-3535, de segunda a sexta, das 7h30 às 18h, com as orientações de preparo enviadas pela equipe."}}]}</script>
+</head>
+
+  <body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WLR7JD57"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
+    <div id="root"><main class="seo-prerender">
+    <nav aria-label="Trilha de navegação"><a href="/">Início</a> › <a href="/blog">Blog</a> › Eletrocardiograma (ECG): Para Que Serve e Como É Feito</nav>
+    <article>
+      <h1>Eletrocardiograma (ECG): Para Que Serve e Como É Feito</h1>
+      <p><em>O que significa ECG, para que serve, como é feito, quanto tempo demora e se precisa de jejum ou preparo</em></p>
+      <p>Equipe Total Quality · Total Quality Medicina Diagnóstica · 7 min de leitura</p>
+      <p>Revisado por Dr. Alex Waltersdorf - 267.339</p>
+      <p>Publicado em <time datetime="2026-09-12">12/09/2026</time> · Atualizado em <time datetime="2026-10-22">22/10/2026</time></p>
+      <nav aria-label="Sumário"><p>Neste artigo</p><ol><li><a href="#o-que-e-o-eletrocardiograma-e-o-que-significa-ecg">O que é o eletrocardiograma e o que significa ECG?</a></li><li><a href="#para-que-serve-o-eletrocardiograma">Para que serve o eletrocardiograma?</a></li><li><a href="#como-funciona-o-eletrocardiograma">Como funciona o eletrocardiograma?</a></li><li><a href="#como-e-feito-o-eletrocardiograma">Como é feito o eletrocardiograma?</a></li><li><a href="#quanto-tempo-demora-um-eletrocardiograma">Quanto tempo demora um eletrocardiograma?</a></li><li><a href="#o-eletrocardiograma-doi-ou-machuca">O eletrocardiograma dói ou machuca?</a></li><li><a href="#eletrocardiograma-precisa-de-jejum-ou-preparo">Eletrocardiograma precisa de jejum ou preparo?</a></li><li><a href="#o-que-o-eletrocardiograma-pode-identificar">O que o eletrocardiograma pode identificar?</a></li><li><a href="#eletrocardiograma-normal-significa-que-esta-tudo-bem-com-o-coracao">Eletrocardiograma normal significa que está tudo bem com o coração?</a></li><li><a href="#qual-a-diferenca-entre-eletrocardiograma-holter-e-mapa">Qual a diferença entre eletrocardiograma, Holter e MAPA?</a></li><li><a href="#onde-fazer-eletrocardiograma-em-caraguatatuba">Onde fazer eletrocardiograma em Caraguatatuba?</a></li><li><a href="#perguntas-frequentes">Perguntas frequentes</a></li><li><a href="#referencias">Referências</a></li></ol></nav>
+      <p>O <strong><a href="/exames/eletrocardiograma">eletrocardiograma</a> (ECG)</strong> é um exame que registra a atividade elétrica do coração por meio de eletrodos colados na pele; serve para avaliar o ritmo, a frequência e a condução elétrica dos batimentos. É rápido, indolor e, em geral, não exige jejum nem preparo especial.</p><p>Apesar do nome comprido, o ECG está entre os exames cardiológicos mais simples de fazer. A seguir, você entende o que significa a sigla, para que o exame serve, como é feito, quanto tempo demora e o que ele consegue — e o que não consegue — mostrar.</p><h2 id="o-que-e-o-eletrocardiograma-e-o-que-significa-ecg">O que é o eletrocardiograma e o que significa ECG?</h2><p>ECG é a sigla de eletrocardiograma. Em alguns pedidos médicos aparece também como ECG de repouso ou EKG, abreviação que vem do alemão — todos os nomes se referem ao mesmo exame.</p><p>O eletrocardiograma registra os sinais elétricos responsáveis pelos batimentos do coração. Durante o exame, pequenos eletrodos são fixados no tórax, nos braços e nas pernas, captando a atividade elétrica cardíaca naquele momento específico. O aparelho transforma esses sinais em um traçado que ajuda o médico a avaliar a frequência, o ritmo e a condução elétrica do coração.</p><h2 id="para-que-serve-o-eletrocardiograma">Para que serve o eletrocardiograma?</h2><p>O eletrocardiograma serve para avaliar como está a atividade elétrica do coração no momento do exame. Ele pode auxiliar o médico a:</p><ul><li>Verificar a <strong>frequência cardíaca</strong>, ou seja, quantos batimentos por minuto</li><li>Avaliar o <strong>ritmo</strong> dos batimentos e observar sinais de arritmia presentes durante o registro</li><li>Analisar a <strong>condução elétrica</strong> entre as diferentes partes do coração</li><li>Investigar sintomas como palpitações, tontura, falta de ar ou dor no peito, sempre junto com a avaliação clínica</li><li>Acompanhar condições cardíacas já diagnosticadas e fazer avaliações antes de determinados procedimentos</li></ul><p><strong>Sinais de alerta:</strong> dor ou aperto no peito, falta de ar súbita, desmaio ou mal-estar intenso são sinais de emergência. Nesses casos, ligue para o SAMU 192 ou procure o pronto-socorro mais próximo; o eletrocardiograma com hora marcada não substitui esse atendimento.</p><p>O ECG está entre os exames mais pedidos em consultas de rotina e costuma fazer parte de um <a href="/blog/check-up-medico-quais-exames-fazer">check-up médico com os exames de cada fase da vida</a>. A decisão sobre quando solicitar o exame, e com que frequência repeti-lo, é sempre do médico responsável.</p>
+    <aside>
+      <p><strong>Faça eletrocardiograma em Caraguatatuba</strong></p>
+      <p>Na unidade da Rua Padre Anchieta, 1010 – Centro, este exame é feito com hora marcada pelo WhatsApp (12) 3887-3535, de segunda a sexta, das 7h30 às 18h. Traga o pedido médico e um documento com foto.</p>
+      <p>A coleta de exames laboratoriais do mesmo pedido é sem agendamento, por ordem de chegada. Dúvidas de preparo e convênio também pelo WhatsApp.</p>
+      <p>Convênios: Cartão de Todos, Solumedi e Leader. Fora deles, o atendimento é particular.</p>
+      <p><a href="https://api.whatsapp.com/send?phone=551238873535&amp;text=Ol%C3%A1!%20Vim%20pelo%20blog%20e%20quero%20agendar%20eletrocardiograma." target="_blank" rel="noopener noreferrer">Agendar pelo WhatsApp</a> · <a href="/exames/eletrocardiograma">Eletrocardiograma em Caraguatatuba</a></p>
+    </aside><h2 id="como-funciona-o-eletrocardiograma">Como funciona o eletrocardiograma?</h2><p>O coração se contrai a partir de estímulos elétricos que se propagam por suas estruturas. Os eletrodos posicionados na pele captam esses sinais, sem enviar nenhuma corrente elétrica para o corpo: eles apenas registram o que o próprio coração já produz.</p><p>Um equipamento reúne esses sinais e os representa graficamente em um traçado, composto por ondas que refletem diferentes etapas do ciclo cardíaco.</p><h2 id="como-e-feito-o-eletrocardiograma">Como é feito o eletrocardiograma?</h2><p>O exame é feito com o paciente deitado, em repouso. O passo a passo costuma ser este:</p><ul><li>O paciente deixa o tórax descoberto e se deita na maca</li><li>A pele é limpa nos pontos de contato; em algumas pessoas, pode ser preciso aparar os pelos em pequenas áreas do tórax para os eletrodos aderirem bem</li><li>Os eletrodos adesivos são colados no tórax, nos braços e nas pernas e ligados ao aparelho por cabos</li><li>Durante o registro, é importante ficar parado, relaxado e respirar normalmente, já que movimentos podem interferir no traçado</li><li>Ao final, os eletrodos são retirados e a pessoa já pode voltar às atividades normais</li></ul><p>Como o registro dura poucos minutos, o eletrocardiograma mostra principalmente o que acontece com o coração naquele momento — diferente de exames que acompanham o coração por um período prolongado, como o <a href="/exames/holter">Holter, que monitora o ritmo cardíaco por 24 horas</a>.</p><h2 id="quanto-tempo-demora-um-eletrocardiograma">Quanto tempo demora um eletrocardiograma?</h2><p>A captura do traçado leva apenas alguns minutos. Somando o posicionamento dos eletrodos e a preparação, o exame em si costuma ser concluído em menos de quinze minutos. O tempo total na clínica pode variar conforme o movimento da recepção.</p><h2 id="o-eletrocardiograma-doi-ou-machuca">O eletrocardiograma dói ou machuca?</h2><p>Não. O exame é indolor e não invasivo. Os eletrodos apenas captam os sinais elétricos já produzidos pelo coração, sem aplicar nenhum tipo de corrente ou estímulo no paciente.</p><p>Pode existir um leve desconforto ao remover os adesivos dos eletrodos, mas isso é passageiro e não representa risco.</p><h2 id="eletrocardiograma-precisa-de-jejum-ou-preparo">Eletrocardiograma precisa de jejum ou preparo?</h2><p>Não. Em geral, o eletrocardiograma não exige jejum nem preparo especial. Algumas orientações simples ajudam o exame a sair sem necessidade de repetição:</p><ul><li>Use roupa que facilite o acesso ao tórax, como blusa de botão ou camiseta fácil de tirar</li><li>Evite passar creme, óleo ou hidratante no tórax no dia do exame, porque eles dificultam a fixação dos eletrodos</li><li>Não suspenda medicamentos por conta própria; se tiver dúvida, pergunte ao médico que pediu o exame</li><li>Leve o pedido médico e um documento com foto</li></ul><p>Se o eletrocardiograma fizer parte de uma avaliação ampla, como um <a href="/checkup">check-up</a> com <a href="/exames/exames-de-sangue">exames de sangue</a>, siga também o preparo dos demais exames incluídos: alguns deles podem pedir jejum, mesmo que o ECG não peça.</p><h2 id="o-que-o-eletrocardiograma-pode-identificar">O que o eletrocardiograma pode identificar?</h2><p>O eletrocardiograma pode auxiliar o médico a avaliar a frequência cardíaca, o ritmo dos batimentos e a condução elétrica do coração naquele momento. Ele também pode contribuir para a investigação de sintomas como palpitações, tontura ou dor no peito, sempre em conjunto com a avaliação clínica.</p><p>Como o registro é pontual, alterações que aparecem de forma intermitente podem não ser captadas durante os poucos minutos do exame.</p><h2 id="eletrocardiograma-normal-significa-que-esta-tudo-bem-com-o-coracao">Eletrocardiograma normal significa que está tudo bem com o coração?</h2><p>Não necessariamente. Como o eletrocardiograma registra apenas um momento pontual, um traçado normal não descarta, por si só, a presença de alterações intermitentes ou que não estejam ativas durante o exame. Da mesma forma, um resultado alterado não define um diagnóstico isolado.</p><p>A interpretação deve sempre considerar o contexto clínico, os sintomas e o histórico de saúde do paciente, avaliados por um médico. Este conteúdo tem caráter informativo e não substitui essa avaliação.</p><h2 id="qual-a-diferenca-entre-eletrocardiograma-holter-e-mapa">Qual a diferença entre eletrocardiograma, Holter e MAPA?</h2><p>Os três exames olham para o coração e a circulação, mas respondem a perguntas clínicas diferentes:</p><table><thead><tr><th>Exame</th><th>O que registra</th><th>Por quanto tempo</th></tr></thead><tbody><tr><td><strong>Eletrocardiograma</strong></td><td>Atividade elétrica do coração</td><td>Poucos minutos, em repouso</td></tr><tr><td><strong>Holter</strong></td><td>Ritmo do coração durante a rotina</td><td>Geralmente 24 horas</td></tr><tr><td><strong>MAPA</strong></td><td>Pressão arterial</td><td>Geralmente 24 horas, de dia e de noite</td></tr></tbody></table><p>Para entender essa comparação em detalhe, veja nosso artigo sobre <a href="/blog/mapa-ou-holter-diferenca">MAPA ou Holter: qual a diferença entre os exames</a>.</p><h2 id="onde-fazer-eletrocardiograma-em-caraguatatuba">Onde fazer eletrocardiograma em Caraguatatuba?</h2><p>A <strong>Total Quality</strong> realiza <a href="/exames/eletrocardiograma">eletrocardiograma em Caraguatatuba</a>, além de MAPA e Holter, na Rua Padre Anchieta, 1010 – Centro. O ECG é feito com hora marcada pelo WhatsApp (12) 3887-3535, de segunda a sexta, das 7h30 às 18h.</p><p>Se o mesmo pedido trouxer exames de sangue, a coleta laboratorial é sem agendamento, por ordem de chegada, no mesmo horário de funcionamento.</p><h2 id="perguntas-frequentes">Perguntas frequentes</h2><h3>O que significa ECG?</h3><p>ECG significa eletrocardiograma, o exame que registra a atividade elétrica do coração. A sigla EKG, que vem do alemão, indica o mesmo exame.</p><h3>Para que serve o eletrocardiograma?</h3><p>Serve para avaliar a frequência, o ritmo e a condução elétrica do coração no momento do exame. O médico pode pedir em consultas de rotina, check-ups, antes de procedimentos ou para investigar sintomas como palpitação e dor no peito.</p><h3>Como é feito o eletrocardiograma?</h3><p>Com o paciente deitado e em repouso, eletrodos adesivos são colados no tórax, nos braços e nas pernas e registram os sinais elétricos do coração. O aparelho não aplica corrente no corpo, e o exame não dói.</p><h3>Quanto tempo demora um eletrocardiograma?</h3><p>O registro do traçado leva poucos minutos, e o exame todo costuma ficar abaixo de quinze minutos. O tempo de espera na recepção pode variar.</p><h3>Eletrocardiograma precisa de jejum?</h3><p>Não. O ECG não exige jejum nem preparo especial; basta evitar creme ou óleo no tórax e usar roupa fácil de tirar. Se houver exames de sangue no mesmo pedido, siga o jejum indicado para eles.</p><h3>Precisa marcar horário para fazer eletrocardiograma na Total Quality?</h3><p>Sim. O eletrocardiograma é feito com hora marcada pelo WhatsApp (12) 3887-3535, de segunda a sexta, das 7h30 às 18h. Leve o pedido médico e um documento com foto.</p><h3>Onde fazer eletrocardiograma em Caraguatatuba?</h3><p>Na Total Quality Medicina Diagnóstica, na Rua Padre Anchieta, 1010 – Centro, Caraguatatuba-SP. O eletrocardiograma é feito com hora marcada pelo WhatsApp (12) 3887-3535, de segunda a sexta, das 7h30 às 18h, com as orientações de preparo enviadas pela equipe.</p><h2 id="referencias">Referências</h2><ul><li><a href="https://medlineplus.gov/ency/article/003868.htm" target="_blank" rel="noopener noreferrer">Electrocardiogram</a> — MedlinePlus (NIH)</li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9563889/" target="_blank" rel="noopener noreferrer">Diretriz da SBC sobre a Análise e Emissão de Laudos Eletrocardiográficos – 2022 (Arq Bras Cardiol 2022;119(4):638-680)</a> — Sociedade Brasileira de Cardiologia</li><li><a href="https://medlineplus.gov/ency/article/003877.htm" target="_blank" rel="noopener noreferrer">Holter heart monitor (24h)</a> — MedlinePlus (NIH)</li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11186661/" target="_blank" rel="noopener noreferrer">Diretrizes Brasileiras de Medidas da Pressão Arterial Dentro e Fora do Consultório – 2023</a> — Sociedade Brasileira de Cardiologia / SBH / SBN</li></ul>
+      
+    <aside>
+      <p><strong>Faça eletrocardiograma em Caraguatatuba</strong></p>
+      <p>Na unidade da Rua Padre Anchieta, 1010 – Centro, este exame é feito com hora marcada pelo WhatsApp (12) 3887-3535, de segunda a sexta, das 7h30 às 18h. Traga o pedido médico e um documento com foto.</p>
+      <p>A coleta de exames laboratoriais do mesmo pedido é sem agendamento, por ordem de chegada. Dúvidas de preparo e convênio também pelo WhatsApp.</p>
+      <p>Convênios: Cartão de Todos, Solumedi e Leader. Fora deles, o atendimento é particular.</p>
+      <p><a href="https://api.whatsapp.com/send?phone=551238873535&amp;text=Ol%C3%A1!%20Vim%20pelo%20blog%20e%20quero%20agendar%20eletrocardiograma." target="_blank" rel="noopener noreferrer">Agendar pelo WhatsApp</a> · <a href="/exames/eletrocardiograma">Eletrocardiograma em Caraguatatuba</a></p>
+    </aside>
+      
+    <footer>
+      <p><strong>Este conteúdo é informativo e não substitui a consulta médica. A interpretação dos resultados deve ser feita pelo seu médico.</strong></p>
+      <p>Total Quality Medicina Diagnóstica — Registro 970616<br>Responsável Técnico: Alex Waltersdorf - 267.339<br>Rua Padre Anchieta, 1010 – Centro – Caraguatatuba-SP · (12) 3887-3535</p>
+      <p>Publicado em 12/09/2026 · Última atualização: 22/10/2026</p>
+      
+    </footer>
+    </article>
+    <h2>Artigos relacionados</h2><ul><li><a href="/blog/hipoglicemia-sintomas-e-exames">Hipoglicemia: Sintomas, Causas e Quais Exames Fazer</a></li><li><a href="/blog/exames-de-sangue-guia-completo">Exames de Sangue: Tipos e Como Entender o Resultado</a></li><li><a href="/blog/saude-do-coracao-prevencao">Saúde do Coração: 7 Hábitos e os Exames de Acompanhamento</a></li></ul>
+    
+    <h2>Onde fazer em Caraguatatuba</h2>
+    <address>
+      <strong>Total Quality Laboratório e Medicina Diagnóstica</strong><br />
+      Rua Padre Anchieta, 1010 – Centro<br />
+      Caraguatatuba – SP, 11660-010<br />
+      Telefone: <a href="tel:+551238873535">(12) 3887-3535</a> ·
+      <a href="https://api.whatsapp.com/send?phone=551238873535">Agende pelo WhatsApp</a><br />
+      Horário de atendimento: Segunda a sexta, das 7h30 às 18h · Sábado e domingo fechado
+    </address>
+    <p>Coleta laboratorial sem agendamento, por ordem de chegada, e resultados online. Dúvidas de preparo e convênio pelo WhatsApp.</p>
+    
+    <p>
+      <strong>Total Quality Medicina Diagnóstica</strong> — Registro 970616 ·
+      Responsável Técnico: Alex Waltersdorf - 267.339
+    </p>
+    <h2>Outros exames na Total Quality</h2><ul><li><a href="/laboratorio-caraguatatuba">Análises clínicas</a></li><li><a href="/exames/exames-de-sangue">Exames de sangue</a></li><li><a href="/exames/tomografia-computadorizada">Tomografia computadorizada</a></li><li><a href="/exames/ultrassonografia">Ultrassonografia</a></li><li><a href="/exames/mapa">MAPA 24h</a></li><li><a href="/exames/holter">Holter 24h</a></li><li><a href="/exames/exame-toxicologico">Exame toxicológico</a></li><li><a href="/exames/espirometria">Espirometria</a></li><li><a href="/bioimpedancia">Bioimpedância</a></li><li><a href="/checkup">Check-up preventivo</a></li><li><a href="/exames/eletrocardiograma">Eletrocardiograma (ECG)</a></li><li><a href="/especialidades/endocrinologista">Consulta com endocrinologista</a></li><li><a href="/especialidades/gastroenterologista">Consulta com gastroenterologista</a></li><li><a href="/especialidades/medicina-do-trabalho">Medicina do trabalho (PCMSO e ASO)</a></li><li><a href="/especialidades/cardiologista">Consulta com cardiologista</a></li><li><a href="/especialidades/pediatra">Consulta com pediatra</a></li><li><a href="/especialidades">Todas as especialidades</a></li><li><a href="/exames/exame-admissional">Exame admissional e ASO</a></li><li><a href="/blog">Blog: saúde e diagnóstico</a></li></ul>
+    </main></div>
+  </body>
+
+</html>

@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "siteUrl": "sc-domain:totalquality.med.br",
+  "startDate": "2026-11-06",
+  "endDate": "2026-12-03",
+  "dimensions": [
+    "device"
+  ],
+  "rowCount": 3,
+  "rows": [
+    {
+      "keys": [
+        "MOBILE"
+      ],
+      "clicks": 617,
+      "impressions": 297614,
+      "ctr": 0.0021,
+      "position": 7.2
+    },
+    {
+      "keys": [
+        "DESKTOP"
+      ],
+      "clicks": 283,
+      "impressions": 85448,
+      "ctr": 0.0033,
+      "position": 6
+    },
+    {
+      "keys": [
+        "TABLET"
+      ],
+      "clicks": 12,
+      "impressions": 1604,
+      "ctr": 0.0075,
+      "position": 7.2
+    }
+  ],
+  "hasMore": false,
+  "meta": {
+    "projectId": "07b72cdb-4246-44ea-9f24-e825d49170e5",
+    "url": "https://app.openseo.so/p/07b72cdb-4246-44ea-9f24-e825d49170e5/search-performance"
+  },
+  "resultId": "9ac9d786-84fc-46ba-a666-2671c80ab710",
+  "pages_collected": 1,
+  "startRow": 0
+}

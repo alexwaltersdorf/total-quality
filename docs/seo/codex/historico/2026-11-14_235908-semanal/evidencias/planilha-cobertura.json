@@ -1,0 +1,44 @@
+{
+  "titulo": "Total_Quality_Leads",
+  "aba": "Leads",
+  "headers": [
+    [
+      "A",
+      "Data/Hora\n"
+    ],
+    [
+      "B",
+      "Nome\n"
+    ],
+    [
+      "C",
+      "Telefone\n"
+    ],
+    [
+      "D",
+      "Email\n"
+    ],
+    [
+      "E",
+      "Canal\n"
+    ],
+    [
+      "F",
+      "Origem (source)\n"
+    ],
+    [
+      "G",
+      "Página\n"
+    ],
+    [
+      "H",
+      "Referrer\n"
+    ]
+  ],
+  "filtro_preservado": true,
+  "linhas_exibidas": 481,
+  "linhas_total_interface": 551,
+  "copia_intervalo": "A1:A10",
+  "clipboard_length": 0,
+  "estado": "estrutura_verificada; série agregada não extraída"
+}

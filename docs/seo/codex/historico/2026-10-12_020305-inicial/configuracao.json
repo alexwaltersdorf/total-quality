@@ -1,0 +1,41 @@
+{
+  "config_id": "tq-inicial-gsc-ga4-uber-br-desktop-v1",
+  "dominio": "totalquality.med.br",
+  "mercado_alvo": {
+    "pais": "BR",
+    "cidade": "Caraguatatuba",
+    "fuso": "America/Sao_Paulo"
+  },
+  "canais": [
+    "organico",
+    "pacote_local",
+    "maps"
+  ],
+  "modo": "dados_autenticados_e_auditoria_publica_sem_ranking_local",
+  "localizacao_medida": null,
+  "dispositivo_medido": null,
+  "profundidade_medida": null,
+  "criterio_posicao": null,
+  "fontes_privadas": {
+    "gsc": "acesso autenticado; CSV 28 dias exportado",
+    "ga4": "acesso autenticado; tabela transcrita",
+    "ubersuggest": "acesso autenticado; 7 consultas Brasil Desktop, todas Sem dados"
+  },
+  "concorrentes_ubersuggest": null,
+  "palavras_chave": "15 originais e 10 extensões propostas; preservar consultas exatas",
+  "comparacao": "28 dias completos disponíveis versus 28 anteriores, sem substituir dados ausentes",
+  "agendamento_desejado": {
+    "dia": "domingo",
+    "hora": "00:00",
+    "fuso": "America/Sao_Paulo"
+  },
+  "nota": "Primeira coleta real. Períodos GSC/GA4 iguais no calendário; fuso GA4 não verificado. Comparações de desempenho são internas às fontes, não contra a preparação sem dados. Ranking local não medido.",
+  "run_id": "2026-10-12_020305-inicial",
+  "coletado_em": "2026-10-12T02:10:14-03:00",
+  "artefatos": {
+    "gsc": "gsc-resumo.json",
+    "ga4": "ga4-metadados.json",
+    "ubersuggest": "ubersuggest-metadados.json",
+    "relatorio": "relatorio-inicial.md"
+  }
+}

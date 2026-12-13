@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="pt-BR">
+
+  <head>
+    <!-- Consent Mode v2 (LGPD): TEM de vir ANTES do GTM. Padrao NEGADO para
+         armazenamento de anuncios/analytics; o banner de cookies
+         (client/src/components/CookieConsent.tsx) atualiza para "granted"
+         quando o visitante aceita, e a escolha fica em localStorage. Com
+         consentimento negado o GA4 opera em modo cookieless (pings
+         modelados) — mede sem identificar. -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      (function () {
+        var stored = null;
+        try { stored = localStorage.getItem('tq-consent'); } catch (e) {}
+        // O padrao e SEMPRE negado; quem ja aceitou recebe um 'update' logo
+        // em seguida. Ate 29/10/2026 o padrao ja nascia "granted" para quem
+        // voltava ao site, e nesse caminho o GA4 e o Google Ads nao enviavam
+        // nada (pericia de rastreamento, 28/10/2026). Com padrao negado +
+        // update, quem volta faz o mesmo caminho da primeira visita, que mede.
+        gtag('consent', 'default', {
+          ad_storage: 'denied',
+          analytics_storage: 'denied',
+          ad_user_data: 'denied',
+          ad_personalization: 'denied',
+          functionality_storage: 'granted',
+          security_storage: 'granted',
+          wait_for_update: 500
+        });
+        if (stored === 'granted') {
+          gtag('consent', 'update', {
+            ad_storage: 'granted',
+            analytics_storage: 'granted',
+            ad_user_data: 'granted',
+            ad_personalization: 'granted'
+          });
+        }
+      })();
+    </script>
+
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;
+    /* Gateway da tag (first-party): serve o GTM por /metrics no nosso dominio
+       (proxy em server/_core/tag-gateway.ts). Se o loader falhar, tenta o
+       dominio do Google. O transporte dos hits continua sendo monitorado
+       separadamente, pois o fallback do loader nao o recupera. */
+    j.src='/metrics/?id='+i+dl;
+    j.onerror=function(){var k=d.createElement(s);k.async=true;
+    k.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
+    f.parentNode.insertBefore(k,f);};
+    f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-WLR7JD57');</script>
+    <!-- End Google Tag Manager -->
+
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0" />
+
+    <!-- SEO: Title -->
+    <title>Siglas de Exames Laboratoriais: Guia | Total Quality</title>
+
+    <!-- SEO: Meta Description com palavras-chave -->
+    <meta name="description" content="Entenda as siglas de exames laboratoriais do pedido médico: HMG, TGO, TGP, TSH, HbA1c, EAS, PSA e outras. Saiba o que avaliam e quando pedem jejum." />
+
+    <!-- SEO: Canonical URL -->
+    <link rel="canonical" href="https://totalquality.med.br/blog/siglas-exames-laboratoriais" />
+
+    <!-- SEO: Robots -->
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+
+    <!-- SEO: Sitemap -->
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+
+    <!-- SEO: Author -->
+    <meta name="author" content="Total Quality Medicina Diagnóstica" />
+
+    <!-- SEO: Open Graph (Facebook, WhatsApp, LinkedIn) -->
+    <meta property="og:type" content="article" />
+    <meta property="article:published_time" content="2026-10-22" />
+    <meta property="article:modified_time" content="2026-11-16" />
+    <meta property="og:title" content="Siglas de exames laboratoriais: o que significa cada uma no pedido médico" />
+    <meta property="og:description" content="Entenda as siglas de exames laboratoriais do pedido médico: HMG, TGO, TGP, TSH, HbA1c, EAS, PSA e outras. Saiba o que avaliam e quando pedem jejum." />
+    <meta property="og:url" content="https://totalquality.med.br/blog/siglas-exames-laboratoriais" />
+    <meta property="og:site_name" content="Total Quality Medicina Diagnóstica" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:image" content="https://totalquality.med.br/images/blog/siglas-exames-laboratoriais.webp" />
+    <meta property="og:image:width" content="1024" />
+    <meta property="og:image:height" content="843" />
+    <meta property="og:image:alt" content="Siglas de exames laboratoriais: o que significa cada uma no pedido médico" />
+
+    <!-- SEO: Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Siglas de exames laboratoriais: o que significa cada uma no pedido médico" />
+    <meta name="twitter:description" content="Entenda as siglas de exames laboratoriais do pedido médico: HMG, TGO, TGP, TSH, HbA1c, EAS, PSA e outras. Saiba o que avaliam e quando pedem jejum." />
+    <meta name="twitter:image" content="https://totalquality.med.br/images/blog/siglas-exames-laboratoriais.webp" />
+
+    <!-- SEO: Geo Tags -->
+    <meta name="geo.region" content="BR-SP" />
+    <meta name="geo.placename" content="Caraguatatuba" />
+    <meta name="geo.position" content="-23.6225;-45.4132" />
+    <meta name="ICBM" content="-23.6225, -45.4132" />
+
+    <!-- SEO: Schema.org JSON-LD — LocalBusiness (Google Maps / Local Pack) -->
+
+    <!-- SEO: Schema.org JSON-LD — MedicalBusiness (Serviços Médicos)
+
+         medicalSpecialty espera valores da ENUMERACAO MedicalSpecialty do
+         schema.org, nao texto livre. Ate 06/09/2026 havia aqui "Diagnostic
+         Imaging", "Cardiology" e "Clinical Laboratory" — nenhum dos tres e
+         membro da enumeracao, e era o que fazia o Semrush marcar o bloco como
+         invalido em 12 paginas.
+
+         Cada especialidade abaixo corresponde a exame que a clinica REALMENTE
+         faz. Nao acrescentar especialidade sem servico correspondente: vale a
+         mesma regra do guard-rail de servico nao prestado. A "Mamografia
+         Digital" saiu do availableService em 31/10/2026: a clinica nao
+         realiza o exame no momento.
+
+         A explicacao fica AQUI, em comentario HTML, e nao dentro do JSON: JSON
+         nao tem comentario, e um campo inventado poluiria o dado estruturado
+         com propriedade que nao existe no schema. -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": ["MedicalBusiness", "DiagnosticLab", "MedicalClinic"],
+      "@id": "https://totalquality.med.br/#medicalbusiness",
+      "name": "Total Quality Laboratório e Medicina Diagnóstica Caraguatatuba",
+      "alternateName": ["Total Quality Medicina Diagnóstica", "Total Quality"],
+      "description": "Laboratório de análises clínicas e clínica de medicina diagnóstica em Caraguatatuba - SP. Exames de sangue (hemograma, glicemia, colesterol, triglicerídeos, TSH, T4 livre, PSA, vitamina D, ácido úrico, ureia, creatinina, TGO, TGP, hemoglobina glicada), tomografia, ultrassonografia, raio-X, eletrocardiograma, holter, MAPA, bioimpedância e check-up preventivo.",
+      "url": "https://totalquality.med.br/",
+      "logo": "https://totalquality.med.br/images/logo-414.webp",
+      "telephone": "+55-12-3887-3535",
+      "email": "[email removido]",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Rua Padre Anchieta, 1010",
+        "addressLocality": "Caraguatatuba",
+        "addressRegion": "SP",
+        "postalCode": "11660-010",
+        "addressCountry": "BR",
+        "addressNeighborhood": "Centro"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": -23.6225,
+        "longitude": -45.4132
+      },
+      "hasMap": "https://www.google.com/maps/search/?api=1&query=Total%20Quality%20Laborat%C3%B3rio%20Caraguatatuba&query_place_id=ChIJl9cmhfhjzZQRANUzZnnRLF8",
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "07:30",
+        "closes": "18:00"
+      },
+      "foundingDate": "2003-07-08",
+      "areaServed": [
+        {
+          "@type": "GeoCircle",
+          "geoMidpoint": {
+            "@type": "GeoCoordinates",
+            "latitude": -23.6225,
+            "longitude": -45.4132
+          },
+          "geoRadius": "50000"
+        },
+        { "@type": "City", "name": "Caraguatatuba" },
+        { "@type": "City", "name": "Ubatuba" },
+        { "@type": "City", "name": "São Sebastião" },
+        { "@type": "City", "name": "Ilhabela" }
+      ],
+      "isAcceptingNewPatients": true,
+      "priceRange": "$$",
+      "currenciesAccepted": "BRL",
+      "paymentAccepted": "Cash, Credit Card, Debit Card, PIX",
+      "medicalSpecialty": ["https://schema.org/Radiography", "https://schema.org/LaboratoryScience", "https://schema.org/Cardiovascular", "https://schema.org/Pulmonary", "https://schema.org/Neurologic", "https://schema.org/Toxicologic", "https://schema.org/Endocrine", "https://schema.org/Gastroenterologic", "https://schema.org/Pediatric"],
+      "availableService": [
+        {
+          "@type": "MedicalTest",
+          "name": "Tomografia Computadorizada Multislice"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Ultrassonografia Geral e Doppler"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Raio-X Digital"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Holter 24h"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "MAPA 24h"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Eletrocardiograma"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Espirometria"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Eletroencefalograma"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Bioimpedância"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Check-up Preventivo"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Exames Laboratoriais e Análises Clínicas"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Hemograma Completo"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Glicemia em Jejum"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Colesterol Total e Frações"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Triglicerídeos"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "TSH e T4 Livre"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "PSA Total e Livre"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Vitamina D"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Hemoglobina Glicada"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Ureia e Creatinina"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "TGO e TGP"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Ácido Úrico"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Exame de Urina"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Hormônios (Estradiol, Progesterona, Testosterona, LH, FSH)"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Marcadores Tumorais"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Coagulograma"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Exame de Fezes (Parasitológico)"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Exame Toxicológico"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "name": "Exames Ocupacionais (admissional, periódico e demissional)"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "name": "Coleta Domiciliar de Exames Laboratoriais"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "name": "PCMSO (Programa de Controle Médico de Saúde Ocupacional)"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "name": "Consulta com Endocrinologista"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "name": "Consulta com Gastroenterologista"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "name": "Consulta com Cardiologista"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "name": "Consulta com Pediatra"
+        }
+      ],
+      "image": ["https://totalquality.med.br/images/fachada-1024.webp", "https://totalquality.med.br/images/recepcao-1024.webp", "https://totalquality.med.br/images/laboratorio-1440.webp"],
+      "sameAs": ["https://www.instagram.com/totalqualitymedicina/"]
+    }
+    </script>
+
+
+    <!-- SEO: Schema.org JSON-LD — WebSite (Sitelinks Search Box) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Total Quality Medicina Diagnóstica",
+      "url": "https://totalquality.med.br/",
+      "inLanguage": "pt-BR",
+      "publisher": { "@id": "https://totalquality.med.br/#medicalbusiness" }
+    }
+    </script>
+
+    <!-- CSS critico. O bloco pre-renderizado (server/_core/seo-content.ts) e o
+         primeiro paint da pagina, e desde a P1.2 a folha principal nao bloqueia
+         mais a renderizacao (ver nonBlockingCss em vite.config.ts) — entao tudo
+         que esse bloco precisa para aparecer certo tem que estar aqui.
+         Nao ocultar o bloco: o conteudo precisa ser rastreavel. -->
+    <style>
+      /* Reset minimo: a preflight do Tailwind chega junto com a folha principal,
+         que agora e assincrona. Sem isto o body teria a margem de 8px do
+         navegador no primeiro paint e o texto saltaria quando o CSS chegasse. */
+      *, *::before, *::after { box-sizing: border-box; }
+      body { margin: 0; background: #fff; }
+      /* CLS: o fallback metrico tem que estar AQUI. Este bloco e o primeiro
+         paint; a folha principal e assincrona (nonBlockingCss), entao citar
+         "DM Sans Fallback" sem definir a @font-face aqui nao teria efeito —
+         o navegador pularia direto para system-ui e o texto saltaria quando
+         a DM Sans chegasse. Metricas iguais as de client/src/index.css. */
+      @font-face {
+        font-family: 'DM Sans Fallback';
+        src: local('Arial'), local('Helvetica');
+        size-adjust: 95%;
+        ascent-override: 95%;
+        descent-override: 25%;
+        line-gap-override: 0%;
+      }
+      @font-face {
+        font-family: 'Bebas Neue Fallback';
+        src: local('Arial Black'), local('Impact');
+        size-adjust: 86%;
+        ascent-override: 90%;
+        descent-override: 20%;
+        line-gap-override: 0%;
+      }
+      .seo-prerender h1, .seo-prerender h2, .seo-prerender h3 { font-weight: 600; }
+      .seo-prerender ul { list-style: disc; }
+      .seo-prerender a { text-decoration: none; }
+      .seo-prerender {
+        max-width: 68ch;
+        margin: 0 auto;
+        padding: 6rem 1.5rem 4rem;
+        font-family: "DM Sans", "DM Sans Fallback", system-ui, -apple-system, sans-serif;
+        color: #5a5a5a;
+        line-height: 1.7;
+      }
+      .seo-prerender h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; color: #1a1a1a; margin-bottom: 1rem; }
+      .seo-prerender h2 { font-size: 1.5rem; color: #1a1a1a; margin: 2.5rem 0 0.75rem; }
+      .seo-prerender h3 { font-size: 1.125rem; color: #1a1a1a; margin: 1.5rem 0 0.5rem; }
+      .seo-prerender p, .seo-prerender ul, .seo-prerender address { margin-bottom: 1rem; }
+      .seo-prerender ul { padding-left: 1.25rem; }
+      .seo-prerender a { color: #9b212b; }
+    </style>
+
+    <!-- LCP: o preload da foto da recepcao (LCP da home) entra SO na home,
+         no marcador abaixo (routes-metadata.ts, LCP_PRELOAD_HOME). Ate
+         15/11/2026 ele estava aqui para todas as rotas, e as paginas de exame
+         e o blog baixavam uma imagem que nao exibiam. -->
+    <!-- lcp-preload -->
+
+    <!-- Fontes self-hosted: @font-face em client/src/index.css, arquivos em
+         client/public/fonts. Sem preconnect e sem folha de estilo de terceiro.
+         Preload apenas do subset latin, o unico usado em toda pagina; o latin-ext
+         o navegador busca so quando algum caractere daquele intervalo aparece. -->
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/dm-sans-latin.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/bebas-neue-latin.woff2" crossorigin />
+
+    <!-- Favicon (SEO nov/2026, Fase 6): simbolo do logo (o "Q" com o coracao)
+         recortado do logo-414.webp, em formato quadrado. Antes o icone era o
+         logo inteiro 276x96 e /favicon.ico dava 404. -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#9B212B" />
+
+    <!-- Rastreamento: SOMENTE o container GTM-WLR7JD57 (decisao do Alex,
+         01/08/2026). O Meta Pixel direto, o gtag direto do Google Ads e o
+         widget Trysoro foram removidos daqui — pixels e conversoes devem ser
+         configurados DENTRO do container GTM. Os eventos do site chegam la
+         via dataLayer (client/src/lib/tracking.ts e useGoogleAdsConversion). -->
+
+    <!-- SEO nov/2026, Fase 2: os CTAs de WhatsApp sao links de verdade
+         (<a data-cta href="https://api.whatsapp.com/...">) e, nas paginas
+         renderizadas no servidor, aparecem antes de o JavaScript chegar. Um
+         clique nesse intervalo abriria a conversa sem o formulario de
+         qualificacao e sem o whatsapp_click. Este ouvinte segura o clique e
+         guarda o link; quando o componente hidrata, ele executa o clique com
+         o mesmo onClick de sempre (client/src/components/CtaWhatsApp.tsx).
+         Depois da hidratacao (data-hidratado) nao faz nada. Nao e pixel nem
+         tag: nao empurra nada no dataLayer. -->
+    <script>
+      (function () {
+        function segura(e) {
+          if (e.type === "auxclick" && e.button !== 1) return;
+          var a = e.target && e.target.closest ? e.target.closest("a[data-cta]") : null;
+          if (!a || a.hasAttribute("data-hidratado")) return;
+          e.preventDefault();
+          window.__tqCtaPendente = a;
+        }
+        document.addEventListener("click", segura, true);
+        document.addEventListener("auxclick", segura, true);
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index--7hWSjxf.js"></script>
+    <link rel="preload" as="style" crossorigin href="/assets/index-BkRs-1B-.css" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" crossorigin href="/assets/index-BkRs-1B-.css"></noscript>
+  <script type="application/ld+json" data-route-ld="">{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://totalquality.med.br/blog/siglas-exames-laboratoriais#article","headline":"Siglas de exames laboratoriais: o que significa cada uma no pedido médico","description":"Entenda as siglas de exames laboratoriais do pedido médico: HMG, TGO, TGP, TSH, HbA1c, EAS, PSA e outras. Saiba o que avaliam e quando pedem jejum.","url":"https://totalquality.med.br/blog/siglas-exames-laboratoriais","inLanguage":"pt-BR","datePublished":"2026-10-22","dateModified":"2026-11-16","author":{"@id":"https://totalquality.med.br/#medicalbusiness"},"publisher":{"@id":"https://totalquality.med.br/#medicalbusiness"},"image":{"@type":"ImageObject","url":"https://totalquality.med.br/images/blog/siglas-exames-laboratoriais.webp"},"citation":[{"@type":"CreativeWork","name":"Complete Blood Count (CBC)","url":"https://medlineplus.gov/lab-tests/complete-blood-count-cbc/","publisher":{"@type":"Organization","name":"MedlinePlus (NIH)"}},{"@type":"CreativeWork","name":"Fasting for a Blood Test","url":"https://medlineplus.gov/lab-tests/fasting-for-a-blood-test/","publisher":{"@type":"Organization","name":"MedlinePlus (NIH)"}},{"@type":"CreativeWork","name":"Hemoglobin A1C (HbA1c) Test","url":"https://medlineplus.gov/lab-tests/hemoglobin-a1c-hba1c-test/","publisher":{"@type":"Organization","name":"MedlinePlus (NIH)"}},{"@type":"CreativeWork","name":"Cholesterol Levels","url":"https://medlineplus.gov/lab-tests/cholesterol-levels/","publisher":{"@type":"Organization","name":"MedlinePlus (NIH)"}},{"@type":"CreativeWork","name":"Liver Function Tests","url":"https://medlineplus.gov/lab-tests/liver-function-tests/","publisher":{"@type":"Organization","name":"MedlinePlus (NIH)"}},{"@type":"CreativeWork","name":"Câncer de próstata — versão para a população","url":"https://www.gov.br/inca/pt-br/assuntos/cancer/tipos/prostata/versao-para-populacao","publisher":{"@type":"Organization","name":"Instituto Nacional de Câncer (INCA)"}},{"@type":"CreativeWork","name":"Prostate-Specific Antigen (PSA) Test","url":"https://medlineplus.gov/lab-tests/prostate-specific-antigen-psa-test/","publisher":{"@type":"Organization","name":"MedlinePlus (NIH)"}}],"mainEntityOfPage":{"@type":"MedicalWebPage","@id":"https://totalquality.med.br/blog/siglas-exames-laboratoriais#webpage","url":"https://totalquality.med.br/blog/siglas-exames-laboratoriais","reviewedBy":{"@type":"Person","@id":"https://totalquality.med.br/#responsavel-tecnico","name":"Alex Waltersdorf","jobTitle":"Responsável Técnico","worksFor":{"@id":"https://totalquality.med.br/#medicalbusiness"}},"lastReviewed":"2026-10-22","about":{"@type":"MedicalTest","name":"exames laboratoriais"}}}</script>
+<script type="application/ld+json" data-route-ld="">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://totalquality.med.br/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://totalquality.med.br/blog"},{"@type":"ListItem","position":3,"name":"Siglas de exames laboratoriais: o que significa cada uma no pedido médico","item":"https://totalquality.med.br/blog/siglas-exames-laboratoriais"}]}</script>
+<script type="application/ld+json" data-route-ld="">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"O que significa HMG no pedido médico?","acceptedAnswer":{"@type":"Answer","text":"HMG é a abreviação de hemograma completo, o exame que avalia glóbulos vermelhos, glóbulos brancos e plaquetas. Ele costuma não exigir jejum quando feito sozinho. Saiba mais na página do hemograma."}},{"@type":"Question","name":"TGO e AST são o mesmo exame?","acceptedAnswer":{"@type":"Answer","text":"Sim. TGO e AST são dois nomes da mesma enzima, assim como TGP e ALT. O laudo pode usar qualquer um dos dois."}},{"@type":"Question","name":"Quais siglas de exame de sangue pedem jejum?","acceptedAnswer":{"@type":"Answer","text":"Glicemia de jejum (GJ) e curva glicêmica (TOTG) exigem jejum. Perfil lipídico e alguns exames do fígado e dos rins podem exigir, conforme o pedido. Hemograma, VHS e PCR em geral não. Confirme o preparo do seu pedido pelo WhatsApp."}},{"@type":"Question","name":"O que é EAS no pedido de exame?","acceptedAnswer":{"@type":"Answer","text":"EAS significa elementos anormais e sedimento. É o exame de urina tipo 1, que avalia características da urina e a presença de proteína, glicose, sangue e células. Não exige jejum, mas a coleta precisa seguir as orientações de higiene e de jato médio."}},{"@type":"Question","name":"Posso fazer todos os exames do pedido na mesma coleta?","acceptedAnswer":{"@type":"Answer","text":"Na maioria das vezes, sim: vários exames de sangue saem da mesma punção. A exceção são testes com várias coletas, como a curva glicêmica. Se o pedido misturar exames com e sem jejum, faça o jejum."}},{"@type":"Question","name":"Onde fazer exames laboratoriais em Caraguatatuba?","acceptedAnswer":{"@type":"Answer","text":"Na Total Quality, na Rua Padre Anchieta, 1010 – Centro, Caraguatatuba-SP. A coleta de exames de sangue e de urina é sem agendamento, por ordem de chegada, de segunda a sexta, das 7h30 às 18h. Leve o pedido médico e um documento com foto. Dúvidas sobre siglas e preparo pelo WhatsApp (12) 3887-3535."}}]}</script>
+</head>
+
+  <body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WLR7JD57"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
+    <div id="root"><main class="seo-prerender">
+    <nav aria-label="Trilha de navegação"><a href="/">Início</a> › <a href="/blog">Blog</a> › Siglas de exames laboratoriais: o que significa cada uma no pedido médico</nav>
+    <article>
+      <h1>Siglas de exames laboratoriais: o que significa cada uma no pedido médico</h1>
+      <p><em>HMG, VHS, PCR, TGO, TGP, TSH, HbA1c, EAS, PSA e outras: o que cada sigla avalia e quais costumam pedir jejum</em></p>
+      <p>Equipe Total Quality · Total Quality Medicina Diagnóstica · 10 min de leitura</p>
+      <p>Revisado por Dr. Alex Waltersdorf - 267.339</p>
+      <p>Publicado em <time datetime="2026-10-22">22/10/2026</time> · Atualizado em <time datetime="2026-11-16">16/11/2026</time></p>
+      <nav aria-label="Sumário"><p>Neste artigo</p><ol><li><a href="#consulta-rapida-sigla-e-nome-do-exame">Consulta rápida: sigla e nome do exame</a></li><li><a href="#por-que-o-pedido-de-exame-de-sangue-vem-cheio-de-siglas">Por que o pedido de exame de sangue vem cheio de siglas</a></li><li><a href="#siglas-do-hemograma-e-da-inflamacao">Siglas do hemograma e da inflamação</a></li><li><a href="#siglas-da-glicose-gj-hba1c-e-totg">Siglas da glicose: GJ, HbA1c e TOTG</a></li><li><a href="#siglas-do-colesterol-ct-hdl-ldl-vldl-e-tg">Siglas do colesterol: CT, HDL, LDL, VLDL e TG</a></li><li><a href="#siglas-do-figado-tgo-ast-tgp-alt-ggt-fa-e-bt">Siglas do fígado: TGO/AST, TGP/ALT, GGT, FA e BT</a></li><li><a href="#siglas-dos-rins-e-dos-sais-minerais-ur-cr-na-k-e-au">Siglas dos rins e dos sais minerais: Ur, Cr, Na, K e AU</a></li><li><a href="#siglas-da-tireoide-tsh-t4l-e-t3">Siglas da tireoide: TSH, T4L e T3</a></li><li><a href="#siglas-de-vitaminas-e-ferro-25-oh-vitamina-d-b12-e-ferritina">Siglas de vitaminas e ferro: 25-OH vitamina D, B12 e ferritina</a></li><li><a href="#siglas-de-hormonios-e-marcadores-beta-hcg-e-psa">Siglas de hormônios e marcadores: beta HCG e PSA</a></li><li><a href="#siglas-do-exame-de-urina-eas-e-urc">Siglas do exame de urina: EAS e URC</a></li><li><a href="#tabela-resumo-siglas-e-jejum">Tabela-resumo: siglas e jejum</a></li><li><a href="#como-se-preparar-quando-o-pedido-tem-varias-siglas">Como se preparar quando o pedido tem várias siglas</a></li><li><a href="#conclusao">Conclusão</a></li><li><a href="#qual-e-a-abreviacao-de-glicemia">Qual é a abreviação de glicemia?</a></li><li><a href="#perguntas-frequentes">Perguntas frequentes</a></li><li><a href="#referencias">Referências</a></li></ol></nav>
+      <p>As <strong>siglas de <a href="/laboratorio-caraguatatuba">exames laboratoriais</a></strong> são abreviações que o médico usa para pedir, em poucas letras, cada análise de sangue ou de urina. HMG é o <a href="/exames/hemograma">hemograma</a>, TGO e TGP avaliam o fígado, TSH e T4L avaliam a tireoide, HbA1c é a hemoglobina glicada e EAS é o exame de urina tipo 1. Cada sigla corresponde a um exame diferente, com finalidade e preparo próprios.</p><p>Abaixo, as siglas mais comuns do pedido de <a href="/exames/exames-de-sangue">exame de sangue</a> e de urina, organizadas por grupo, com o nome completo e a finalidade de cada exame. Não há valores de referência aqui: eles dependem do método e vêm no laudo. Como o preparo varia, confirme o preparo do seu pedido antes da coleta.</p><h2 id="consulta-rapida-sigla-e-nome-do-exame">Consulta rápida: sigla e nome do exame</h2><table><thead><tr><th>Sigla ou abreviação</th><th>Nome do exame</th></tr></thead><tbody><tr><td>GJ, Glic</td><td>Glicemia de jejum</td></tr><tr><td>HMG</td><td>Hemograma completo</td></tr><tr><td>HbA1c</td><td>Hemoglobina glicada</td></tr><tr><td>TGO / AST</td><td>Aspartato aminotransferase</td></tr><tr><td>TGP / ALT</td><td>Alanina aminotransferase</td></tr><tr><td>EAS</td><td><a href="/blog/exame-de-urina-eas-como-coletar">Urina tipo 1</a></td></tr></tbody></table><p>As abreviações podem variar entre serviços. Se o pedido estiver ilegível ou usar outra sigla, confirme com a equipe; não substitua um exame por suposição.</p><h2 id="por-que-o-pedido-de-exame-de-sangue-vem-cheio-de-siglas">Por que o pedido de exame de sangue vem cheio de siglas</h2><p>As siglas economizam espaço num pedido com vários exames. Algumas vêm do português, como VHS e TGO; outras, do inglês, como TSH, PSA e HbA1c.</p><p>Por isso, o mesmo exame pode aparecer com nomes diferentes: TGO e AST são a mesma enzima, assim como TGP e ALT. Se a letra do pedido estiver difícil de ler, não tente adivinhar: envie uma foto pelo WhatsApp e a equipe confere cada item e o preparo.</p><p>Entender as siglas ajuda a chegar preparado, mas a escolha dos exames e a leitura do resultado são do médico.</p><h2 id="siglas-do-hemograma-e-da-inflamacao">Siglas do hemograma e da inflamação</h2><h3>HMG: hemograma completo</h3><p>HMG, ou hemograma completo, é um dos exames de sangue mais pedidos. Segundo o <a href="https://medlineplus.gov/lab-tests/complete-blood-count-cbc/" target="_blank" rel="noopener noreferrer">MedlinePlus, da Biblioteca Nacional de Medicina dos EUA</a>, ele mede as células do sangue: glóbulos vermelhos, que levam oxigênio, glóbulos brancos, que combatem infecções, e plaquetas, que participam da coagulação. Ajuda a investigar anemia, infecções e outras alterações. O hemograma isolado não costuma exigir preparo especial, mas, se o pedido tiver outros exames, o jejum deles prevalece. O artigo sobre <a href="/blog/hemograma-completo-o-que-avalia">o que o hemograma completo avalia</a> detalha cada parte, e a página do <a href="/exames/hemograma">hemograma na Total Quality</a> explica a coleta.</p><h3>VHS e PCR: marcadores de inflamação</h3><p>VHS é a velocidade de hemossedimentação, o tempo que os glóbulos vermelhos levam para se depositar no fundo de um tubo. PCR é a proteína C reativa, produzida pelo fígado quando há inflamação. Os dois sinalizam que existe um processo inflamatório, mas não dizem onde nem por quê. Por isso, são lidos junto com a consulta e com outros exames.</p><p>A PCR do pedido de sangue não tem relação com o teste de PCR usado para detectar vírus. Às vezes aparece PCR-us, a versão ultrassensível, que o médico pode usar na avaliação do risco cardiovascular.</p><h3>TP, TAP, INR e TTPa: coagulação</h3><p>Essas siglas formam o coagulograma: tempo e atividade de protrombina (TP e TAP), INR, que padroniza o TP, e tempo de tromboplastina parcial ativada (TTPa). Mostram como o sangue coagula e são comuns antes de cirurgias e no acompanhamento de alguns anticoagulantes. Se você usa um deles, siga a orientação do seu médico e informe na coleta.</p>
+    <aside>
+      <p><strong>Faça exames laboratoriais em Caraguatatuba</strong></p>
+      <p>Na unidade da Rua Padre Anchieta, 1010 – Centro, a coleta de exames laboratoriais é sem agendamento, por ordem de chegada, de segunda a sexta, das 7h30 às 18h. Traga o pedido médico e um documento com foto.</p>
+      <p>Também fazemos coleta domiciliar: área atendida, horário e valor são confirmados pelo WhatsApp (12) 3887-3535, que também tira dúvidas de preparo e convênio.</p>
+      <p>Convênios: Cartão de Todos, Solumedi e Leader. Fora deles, o atendimento é particular.</p>
+      <p><a href="https://api.whatsapp.com/send?phone=551238873535&amp;text=Ol%C3%A1!%20Vim%20pelo%20blog%20e%20tenho%20uma%20d%C3%BAvida%20sobre%20exames%20laboratoriais." target="_blank" rel="noopener noreferrer">Tirar dúvidas pelo WhatsApp</a> · <a href="/exames/exames-de-sangue">Exames de sangue em Caraguatatuba</a> · <a href="/exames/hemograma">Hemograma completo em Caraguatatuba</a></p>
+    </aside><h2 id="siglas-da-glicose-gj-hba1c-e-totg">Siglas da glicose: GJ, HbA1c e TOTG</h2><h3>GJ ou Glic: glicemia de jejum</h3><p>A glicemia mede a quantidade de açúcar no sangue naquele momento. É um dos exames que costumam exigir jejum, segundo o <a href="https://medlineplus.gov/lab-tests/fasting-for-a-blood-test/" target="_blank" rel="noopener noreferrer">guia de jejum para exames do MedlinePlus</a>, e é usada no rastreamento e no acompanhamento do diabetes e do pré-diabetes.</p><h3>HbA1c: hemoglobina glicada</h3><p>A HbA1c mostra a média da glicose no sangue nos últimos dois a três meses, como explica o <a href="https://medlineplus.gov/lab-tests/hemoglobin-a1c-hba1c-test/" target="_blank" rel="noopener noreferrer">MedlinePlus sobre a hemoglobina glicada</a>. Costuma ser pedida no diagnóstico e no controle do diabetes. Em geral, não exige jejum, mas, se vier com a glicemia, o jejum da glicemia vale para a coleta.</p><h3>TOTG: curva glicêmica</h3><p>TOTG é o teste oral de tolerância à glicose, conhecido como curva glicêmica. A pessoa colhe sangue em jejum, toma uma solução com açúcar e colhe de novo após um intervalo definido no pedido. O exame exige jejum e permanência no laboratório durante todo o teste. Confirme o preparo e o tempo de permanência pelo WhatsApp antes de ir.</p><h2 id="siglas-do-colesterol-ct-hdl-ldl-vldl-e-tg">Siglas do colesterol: CT, HDL, LDL, VLDL e TG</h2><p>Essas siglas formam o perfil lipídico, ou lipidograma. CT é o colesterol total. HDL é a fração conhecida como colesterol bom e LDL, como colesterol ruim. VLDL é outra fração transportadora de gordura, e TG são os triglicerídeos. Alguns laudos também trazem o colesterol não HDL, calculado a partir dos outros valores.</p><p>O perfil lipídico ajuda a estimar o risco de doenças do coração e dos vasos. O <a href="https://medlineplus.gov/lab-tests/cholesterol-levels/" target="_blank" rel="noopener noreferrer">MedlinePlus sobre exames de colesterol</a> informa que o jejum pode ser necessário e que cabe ao médico indicar. Há pedidos que dispensam o jejum e outros que o exigem: siga o seu pedido e confirme o preparo.</p><h2 id="siglas-do-figado-tgo-ast-tgp-alt-ggt-fa-e-bt">Siglas do fígado: TGO/AST, TGP/ALT, GGT, FA e BT</h2><p>As provas de função hepática reúnem várias siglas. De acordo com o <a href="https://medlineplus.gov/lab-tests/liver-function-tests/" target="_blank" rel="noopener noreferrer">MedlinePlus sobre exames do fígado</a>, os mais comuns medem enzimas como ALT, AST, GGT e fosfatase alcalina, além de bilirrubina e proteínas como a albumina.</p><ul><li><strong>TGO ou AST:</strong> transaminase glutâmico-oxalacética, enzima presente no fígado e também em outros tecidos, como os músculos</li><li><strong>TGP ou ALT:</strong> transaminase glutâmico-pirúvica, enzima encontrada sobretudo no fígado</li><li><strong>GGT:</strong> gama-glutamiltransferase, enzima ligada ao fígado e às vias biliares</li><li><strong>FA:</strong> fosfatase alcalina, enzima do fígado, das vias biliares e dos ossos</li><li><strong>BT, BD e BI:</strong> bilirrubina total, direta e indireta, substância formada na renovação dos glóbulos vermelhos e eliminada pelo fígado</li><li><strong>ALB:</strong> albumina, a principal proteína produzida pelo fígado</li></ul><p>Em alguns casos, esses exames pedem jejum. Uma enzima alterada não indica, sozinha, uma doença.</p><h2 id="siglas-dos-rins-e-dos-sais-minerais-ur-cr-na-k-e-au">Siglas dos rins e dos sais minerais: Ur, Cr, Na, K e AU</h2><ul><li><strong>Ur:</strong> ureia, resíduo formado a partir das proteínas e eliminado pelos rins</li><li><strong>Cr:</strong> creatinina, resíduo dos músculos usado para avaliar a função dos rins</li><li><strong>TFG ou TFGe:</strong> taxa de filtração glomerular estimada, um cálculo feito a partir da creatinina</li><li><strong>Na e K:</strong> sódio e potássio, minerais que participam do equilíbrio de líquidos, dos músculos e do ritmo do coração</li><li><strong>AU:</strong> ácido úrico, acompanhado na investigação da gota e em algumas doenças dos rins</li></ul><p>Aparecem em check-ups e no acompanhamento de hipertensão e diabetes. Em alguns casos, pedem jejum: confirme o preparo.</p><h2 id="siglas-da-tireoide-tsh-t4l-e-t3">Siglas da tireoide: TSH, T4L e T3</h2><p>TSH é o hormônio estimulante da tireoide, produzido pela hipófise, uma glândula na base do cérebro, para comandar a tireoide. T4L é o T4 livre, a fração do hormônio da tireoide que fica disponível para o corpo. T3 é outro hormônio da tireoide. Às vezes o pedido inclui anticorpos, como o anti-TPO.</p><p>Em geral, TSH e T4L são pedidos juntos para investigar e acompanhar hipotireoidismo e hipertireoidismo. Se você toma remédio para a tireoide, pergunte ao seu médico se deve tomá-lo antes ou depois da coleta e siga a orientação dele.</p><h2 id="siglas-de-vitaminas-e-ferro-25-oh-vitamina-d-b12-e-ferritina">Siglas de vitaminas e ferro: 25-OH vitamina D, B12 e ferritina</h2><ul><li><strong>25-OH vitamina D:</strong> a forma medida no sangue para avaliar os estoques de vitamina D; veja a <a href="/blog/vitamina-d-importancia-saude">importância da vitamina D</a></li><li><strong>B12:</strong> vitamina B12, importante para a formação do sangue e para os nervos</li><li><strong>Ferritina:</strong> reflete os estoques de ferro; também sobe em inflamações</li><li><strong>Fe sérico:</strong> ferro circulante no sangue</li><li><strong>Ácido fólico:</strong> vitamina B9, avaliada com a B12 na investigação de anemias</li></ul><p>Confirme o preparo antes da coleta e informe se você usa suplementos.</p><h2 id="siglas-de-hormonios-e-marcadores-beta-hcg-e-psa">Siglas de hormônios e marcadores: beta HCG e PSA</h2><h3>Beta HCG</h3><p>O beta HCG é a gonadotrofina coriônica humana, hormônio produzido na gravidez. O exame de sangue pode ser qualitativo, que responde sim ou não, ou quantitativo, que informa a quantidade do hormônio. O médico usa o resultado para confirmar e acompanhar a gestação.</p><h3>PSA</h3><p>PSA é o antígeno prostático específico, proteína produzida pela próstata; o pedido pode trazer PSA total e livre. O <a href="https://www.gov.br/inca/pt-br/assuntos/cancer/tipos/prostata/versao-para-populacao" target="_blank" rel="noopener noreferrer">Instituto Nacional de Câncer (INCA)</a> explica que PSA e toque retal são usados na investigação do câncer de próstata e não recomenda esses exames de rotina em homens sem sintomas, por falta de evidência de que o rastreamento traga mais benefícios do que riscos. A decisão é conversada com o médico.</p><p>Quanto ao preparo, o <a href="https://medlineplus.gov/lab-tests/prostate-specific-antigen-psa-test/" target="_blank" rel="noopener noreferrer">MedlinePlus sobre o exame de PSA</a> orienta evitar relação sexual e ejaculação nas 24 horas anteriores, porque isso pode alterar o resultado. Confirme as demais orientações antes da coleta.</p><h2 id="siglas-do-exame-de-urina-eas-e-urc">Siglas do exame de urina: EAS e URC</h2><p>EAS significa elementos anormais e sedimento e é o mesmo exame chamado de urina tipo 1 ou urina rotina. Ele avalia aspecto, densidade, presença de proteína, glicose, sangue e células na urina. URC é a urocultura, que pesquisa bactérias na urina e costuma vir acompanhada do antibiograma, também chamado de TSA, que mostra quais antibióticos agem sobre a bactéria encontrada.</p><p>A forma de coleta faz diferença no resultado. O passo a passo está no artigo sobre <a href="/blog/exame-de-urina-eas-como-coletar">como coletar a urina para o EAS</a>.</p><h2 id="tabela-resumo-siglas-e-jejum">Tabela-resumo: siglas e jejum</h2><p>Em todos os casos, confirme o preparo do seu pedido: o exame mais exigente define o preparo da coleta.</p><table><thead><tr><th>Sigla</th><th>O que avalia</th><th>Jejum</th></tr></thead><tbody><tr><td>HMG</td><td>Células do sangue</td><td>Em geral, não</td></tr><tr><td>VHS, PCR</td><td>Inflamação</td><td>Em geral, não</td></tr><tr><td>GJ, TOTG</td><td>Glicose</td><td>Sim</td></tr><tr><td>HbA1c</td><td>Média da glicose</td><td>Em geral, não</td></tr><tr><td>CT, HDL, LDL, TG</td><td>Gorduras do sangue</td><td>Depende do pedido</td></tr><tr><td>TGO, TGP, GGT, FA</td><td>Fígado</td><td>Depende do pedido</td></tr><tr><td>Ur, Cr, Na, K</td><td>Rins e minerais</td><td>Depende do pedido</td></tr><tr><td>TSH, T4L</td><td>Tireoide</td><td>Confirme</td></tr><tr><td>B12, ferritina, 25-OH vit. D</td><td>Vitaminas e ferro</td><td>Confirme</td></tr><tr><td>PSA</td><td>Próstata</td><td>Confirme</td></tr><tr><td>EAS, URC</td><td>Urina</td><td>Não; siga a orientação de coleta</td></tr></tbody></table><h2 id="como-se-preparar-quando-o-pedido-tem-varias-siglas">Como se preparar quando o pedido tem várias siglas</h2><p>Vários exames costumam sair de uma só punção, e o preparo do mais exigente vale para a coleta inteira: se um deles pede jejum, faça o jejum.</p><ul><li><strong>Água:</strong> durante o jejum, água pura é permitida; sucos, café e refrigerante não, de acordo com o <a href="https://medlineplus.gov/lab-tests/fasting-for-a-blood-test/" target="_blank" rel="noopener noreferrer">MedlinePlus</a></li><li><strong>Durante o jejum:</strong> evite também mascar chiclete, fumar e fazer exercício</li><li><strong>Remédios:</strong> siga a orientação do seu médico e não suspenda nenhum por conta própria; informe na coleta o que você usa</li><li><strong>Documentos:</strong> leve o pedido médico e um documento com foto</li><li><strong>Dúvidas:</strong> se uma sigla estiver ilegível ou o preparo não estiver claro, confirme pelo WhatsApp (12) 3887-3535 antes de ir</li></ul><p>Na Total Quality, a coleta de <a href="/exames/exames-de-sangue">exames de sangue</a> e de urina é sem agendamento, por ordem de chegada. Para um panorama dos tipos de exame, veja também o <a href="/blog/exames-de-sangue-guia-completo">guia de exames de sangue</a>.</p><h3>As siglas também aparecem no laudo</h3><p>O laudo repete as siglas do pedido e traz o intervalo de referência de cada resultado. Os valores de referência variam conforme o método e o laboratório. Consulte os valores impressos no seu laudo e leve o resultado ao seu médico. Um número fora do intervalo não significa, sozinho, que existe uma doença.</p><h2 id="conclusao">Conclusão</h2><p>As siglas do pedido médico identificam exames laboratoriais diferentes: o hemograma avalia as células do sangue, a glicemia e a HbA1c acompanham a glicose, o lipidograma avalia as gorduras, e TGO, TGP, ureia, creatinina, TSH e EAS olham para fígado, rins, tireoide e urina. Muitas vezes, esses exames são pedidos juntos, num <a href="/checkup">check-up</a> ou numa investigação, e o resultado deve ser sempre interpretado pelo médico, junto com a história clínica.</p><p>Se você tem pedido médico para exames laboratoriais, como hemograma, glicemia, colesterol ou exame de urina, a coleta é sem agendamento, por ordem de chegada, na Total Quality, de segunda a sexta, das 7h30 às 18h, na Rua Padre Anchieta, 1010 – Centro, Caraguatatuba-SP. Conheça a página de <a href="/exames/exames-de-sangue">exames de sangue e análises clínicas</a>. Dúvidas de preparo pelo WhatsApp (12) 3887-3535.</p><h2 id="qual-e-a-abreviacao-de-glicemia">Qual é a abreviação de glicemia?</h2><p>GJ pode indicar glicemia de jejum, e Glic pode aparecer como abreviação de glicemia. Confirme o nome completo no pedido: glicemia de jejum, hemoglobina glicada e curva glicêmica são exames diferentes.</p><h2 id="perguntas-frequentes">Perguntas frequentes</h2><h3>O que significa HMG no pedido médico?</h3><p>HMG é a abreviação de hemograma completo, o exame que avalia glóbulos vermelhos, glóbulos brancos e plaquetas. Ele costuma não exigir jejum quando feito sozinho. Saiba mais na página do <a href="/exames/hemograma">hemograma</a>.</p><h3>TGO e AST são o mesmo exame?</h3><p>Sim. TGO e AST são dois nomes da mesma enzima, assim como TGP e ALT. O laudo pode usar qualquer um dos dois.</p><h3>Quais siglas de exame de sangue pedem jejum?</h3><p>Glicemia de jejum (GJ) e curva glicêmica (TOTG) exigem jejum. Perfil lipídico e alguns exames do fígado e dos rins podem exigir, conforme o pedido. Hemograma, VHS e PCR em geral não. Confirme o preparo do seu pedido pelo WhatsApp.</p><h3>O que é EAS no pedido de exame?</h3><p>EAS significa elementos anormais e sedimento. É o exame de urina tipo 1, que avalia características da urina e a presença de proteína, glicose, sangue e células. Não exige jejum, mas a coleta precisa seguir as orientações de higiene e de jato médio.</p><h3>Posso fazer todos os exames do pedido na mesma coleta?</h3><p>Na maioria das vezes, sim: vários exames de sangue saem da mesma punção. A exceção são testes com várias coletas, como a curva glicêmica. Se o pedido misturar exames com e sem jejum, faça o jejum.</p><h3>Onde fazer exames laboratoriais em Caraguatatuba?</h3><p>Na Total Quality, na Rua Padre Anchieta, 1010 – Centro, Caraguatatuba-SP. A coleta de exames de sangue e de urina é sem agendamento, por ordem de chegada, de segunda a sexta, das 7h30 às 18h. Leve o pedido médico e um documento com foto. Dúvidas sobre siglas e preparo pelo WhatsApp (12) 3887-3535.</p><h2 id="referencias">Referências</h2><ul><li><a href="https://medlineplus.gov/lab-tests/complete-blood-count-cbc/" target="_blank" rel="noopener noreferrer">Complete Blood Count (CBC)</a> — MedlinePlus (NIH)</li><li><a href="https://medlineplus.gov/lab-tests/fasting-for-a-blood-test/" target="_blank" rel="noopener noreferrer">Fasting for a Blood Test</a> — MedlinePlus (NIH)</li><li><a href="https://medlineplus.gov/lab-tests/hemoglobin-a1c-hba1c-test/" target="_blank" rel="noopener noreferrer">Hemoglobin A1C (HbA1c) Test</a> — MedlinePlus (NIH)</li><li><a href="https://medlineplus.gov/lab-tests/cholesterol-levels/" target="_blank" rel="noopener noreferrer">Cholesterol Levels</a> — MedlinePlus (NIH)</li><li><a href="https://medlineplus.gov/lab-tests/liver-function-tests/" target="_blank" rel="noopener noreferrer">Liver Function Tests</a> — MedlinePlus (NIH)</li><li><a href="https://www.gov.br/inca/pt-br/assuntos/cancer/tipos/prostata/versao-para-populacao" target="_blank" rel="noopener noreferrer">Câncer de próstata — versão para a população</a> — Instituto Nacional de Câncer (INCA)</li><li><a href="https://medlineplus.gov/lab-tests/prostate-specific-antigen-psa-test/" target="_blank" rel="noopener noreferrer">Prostate-Specific Antigen (PSA) Test</a> — MedlinePlus (NIH)</li></ul>
+      
+    <aside>
+      <p><strong>Faça exames laboratoriais em Caraguatatuba</strong></p>
+      <p>Na unidade da Rua Padre Anchieta, 1010 – Centro, a coleta de exames laboratoriais é sem agendamento, por ordem de chegada, de segunda a sexta, das 7h30 às 18h. Traga o pedido médico e um documento com foto.</p>
+      <p>Também fazemos coleta domiciliar: área atendida, horário e valor são confirmados pelo WhatsApp (12) 3887-3535, que também tira dúvidas de preparo e convênio.</p>
+      <p>Convênios: Cartão de Todos, Solumedi e Leader. Fora deles, o atendimento é particular.</p>
+      <p><a href="https://api.whatsapp.com/send?phone=551238873535&amp;text=Ol%C3%A1!%20Vim%20pelo%20blog%20e%20tenho%20uma%20d%C3%BAvida%20sobre%20exames%20laboratoriais." target="_blank" rel="noopener noreferrer">Tirar dúvidas pelo WhatsApp</a> · <a href="/exames/exames-de-sangue">Exames de sangue em Caraguatatuba</a> · <a href="/exames/hemograma">Hemograma completo em Caraguatatuba</a></p>
+    </aside>
+      
+    <footer>
+      <p><strong>Este conteúdo é informativo e não substitui a consulta médica. A interpretação dos resultados deve ser feita pelo seu médico.</strong></p>
+      <p>Total Quality Medicina Diagnóstica — Registro 970616<br>Responsável Técnico: Alex Waltersdorf - 267.339<br>Rua Padre Anchieta, 1010 – Centro – Caraguatatuba-SP · (12) 3887-3535</p>
+      <p>Publicado em 22/10/2026 · Última atualização: 16/11/2026</p>
+      <p>Última revisão médica: 22/10/2026</p>
+    </footer>
+    </article>
+    <h2>Artigos relacionados</h2><ul><li><a href="/blog/hemograma-completo-o-que-avalia">Hemograma Completo: O Que Avalia e Quais Exames Inclui</a></li><li><a href="/blog/exames-de-sangue-guia-completo">Exames de Sangue: Tipos e Como Entender o Resultado</a></li><li><a href="/blog/exame-de-urina-eas-como-coletar">Exame de Urina (EAS): O Que É e Como Coletar Corretamente</a></li></ul>
+    
+    <h2>Onde fazer em Caraguatatuba</h2>
+    <address>
+      <strong>Total Quality Laboratório e Medicina Diagnóstica</strong><br />
+      Rua Padre Anchieta, 1010 – Centro<br />
+      Caraguatatuba – SP, 11660-010<br />
+      Telefone: <a href="tel:+551238873535">(12) 3887-3535</a> ·
+      <a href="https://api.whatsapp.com/send?phone=551238873535">Agende pelo WhatsApp</a><br />
+      Horário de atendimento: Segunda a sexta, das 7h30 às 18h · Sábado e domingo fechado
+    </address>
+    <p>Coleta laboratorial sem agendamento, por ordem de chegada, e resultados online. Dúvidas de preparo e convênio pelo WhatsApp.</p>
+    
+    <p>
+      <strong>Total Quality Medicina Diagnóstica</strong> — Registro 970616 ·
+      Responsável Técnico: Alex Waltersdorf - 267.339
+    </p>
+    <h2>Outros exames na Total Quality</h2><ul><li><a href="/laboratorio-caraguatatuba">Análises clínicas</a></li><li><a href="/exames/exames-de-sangue">Exames de sangue</a></li><li><a href="/exames/tomografia-computadorizada">Tomografia computadorizada</a></li><li><a href="/exames/ultrassonografia">Ultrassonografia</a></li><li><a href="/exames/mapa">MAPA 24h</a></li><li><a href="/exames/holter">Holter 24h</a></li><li><a href="/exames/exame-toxicologico">Exame toxicológico</a></li><li><a href="/exames/espirometria">Espirometria</a></li><li><a href="/bioimpedancia">Bioimpedância</a></li><li><a href="/checkup">Check-up preventivo</a></li><li><a href="/exames/eletrocardiograma">Eletrocardiograma (ECG)</a></li><li><a href="/especialidades/endocrinologista">Consulta com endocrinologista</a></li><li><a href="/especialidades/gastroenterologista">Consulta com gastroenterologista</a></li><li><a href="/especialidades/medicina-do-trabalho">Medicina do trabalho (PCMSO e ASO)</a></li><li><a href="/especialidades/cardiologista">Consulta com cardiologista</a></li><li><a href="/especialidades/pediatra">Consulta com pediatra</a></li><li><a href="/especialidades">Todas as especialidades</a></li><li><a href="/exames/exame-admissional">Exame admissional e ASO</a></li><li><a href="/blog">Blog: saúde e diagnóstico</a></li></ul>
+    </main></div>
+  </body>
+
+</html>

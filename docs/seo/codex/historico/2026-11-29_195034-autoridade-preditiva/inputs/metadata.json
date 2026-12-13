@@ -1,0 +1,32 @@
+{
+  "as_of": "2026-11-29",
+  "property": "sc-domain:totalquality.med.br",
+  "search_type": "web",
+  "gsc_timezone": "America/Los_Angeles",
+  "data_state": "final",
+  "daily_complete_verified": true,
+  "source_run": "[caminho local]",
+  "reuse": "Consultas e páginas reutilizam coleta datada de hoje; série de 184 dias e consulta×página são novas leituras. Não é nova auditoria semanal completa.",
+  "query_page_scope": "Exportação paginada; limitações do GSC permanecem mesmo após hasMore=false.",
+  "context_report": "../relatorio-implantacao.html",
+  "gsc_daily_request": {
+    "dataState": "final",
+    "startDate": "2026-05-27",
+    "endDate": "2026-11-26",
+    "dimensions": [
+      "date"
+    ],
+    "rowLimit": 1000
+  },
+  "gsc_query_page_request": {
+    "dataState": "final",
+    "startDate": "2026-10-30",
+    "endDate": "2026-11-26",
+    "dimensions": [
+      "query",
+      "page"
+    ],
+    "pagination_pages": 9,
+    "hasMore": false
+  }
+}

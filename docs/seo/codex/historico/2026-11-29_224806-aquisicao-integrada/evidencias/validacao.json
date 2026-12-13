@@ -1,0 +1,42 @@
+{
+  "validated_at": "2026-11-29T23:00:53.580262-03:00",
+  "automation_preserved": true,
+  "automation_prompt_sha256": "fb3a53fad14576f98179eabeb821978cd6be2cd1a784eec62a2f6b30e61473aa",
+  "skill_checks": [
+    {
+      "path": "[caminho local]",
+      "result": "Skill is valid!"
+    },
+    {
+      "path": "[caminho local]",
+      "result": "Skill is valid!"
+    }
+  ],
+  "html": [
+    {
+      "file": "relatorio-aquisicao-integrada.html",
+      "internal_links_verified": 14,
+      "offline_css": true,
+      "lang": "pt-BR"
+    },
+    {
+      "file": "protocolo-auditoria.html",
+      "internal_links_verified": 0,
+      "offline_css": true,
+      "lang": "pt-BR"
+    },
+    {
+      "file": "plano-90-dias.html",
+      "internal_links_verified": 3,
+      "offline_css": true,
+      "lang": "pt-BR"
+    }
+  ],
+  "browser_visual_check": "Não realizada: política do navegador bloqueou abertura file://. Nenhuma alternativa de renderização foi tentada. Validação local estrutural e testes JS, sem navegação.",
+  "unit_tests": {
+    "count": 8,
+    "status": "passed"
+  },
+  "copies_identical": true,
+  "dashboard_tests": "passed: 28d/7d, invalid dates, family filter/reset; simulated DOM only"
+}

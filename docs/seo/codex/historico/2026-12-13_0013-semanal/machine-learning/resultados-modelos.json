@@ -1,0 +1,24 @@
+{
+  "version": "1.1.0",
+  "generated_utc": "2026-12-13T03:25:48.979758+00:00",
+  "libraries": {
+    "python": "3.12.10",
+    "numpy": "2.4.4",
+    "scipy": "1.18.0",
+    "pandas": "2.3.3"
+  },
+  "models": {},
+  "coverage": {
+    "gsc_queries": {
+      "export_rows": 16,
+      "eligible_rows": 11,
+      "clicks_visible_queries": 11,
+      "impressions_visible_queries": 3478
+    }
+  },
+  "quality": [],
+  "input_sha256": {
+    "gsc-queries.csv": "07fc826f5bf7b013a2eb6a1c07bb2570eb7e5c7ea429de1b9992185bb94805d9",
+    "metadata.json": "54c4c4e57fcfc9bd8fb5de18c50b24e1d579f04a52fc6bed084012e096d3a533"
+  }
+}

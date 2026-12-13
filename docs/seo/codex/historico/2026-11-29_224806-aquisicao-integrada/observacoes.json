@@ -1,0 +1,14 @@
+{
+  "method": "Observações transcritas de interfaces autorizadas e SELECT agregados; não é exportação bruta das contas.",
+  "time": "29/11/2026, coleta noturna; horário individual de cada tela não cronometrado.",
+  "limitations": [
+    "Apenas 23 dias com registros; mínimo 84 dias íntegros e não sobrepostos.",
+    "Ingestão e ausência válida de registros não verificadas.",
+    "Custos diários comparáveis não coletados.",
+    "Série não contínua; dias sem linha não podem virar zeros automaticamente.",
+    "Resultado de agendamento confirmado e atribuição ainda não reconciliados."
+  ],
+  "provenance": "Dados numéricos em dados-agregados/aquisicao.json; identidades e métodos em fontes.json.",
+  "operational_writes": "Nenhuma campanha, tag, fluxo ou tabela operacional alterada. O editor SQL salvou automaticamente um rascunho privado de consulta SELECT.",
+  "history": "Coletas anteriores preservadas; documentos anteriores usados como contexto explicitamente datado."
+}

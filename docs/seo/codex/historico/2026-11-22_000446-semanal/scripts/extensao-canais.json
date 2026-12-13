@@ -1,0 +1,10 @@
+{
+  "base_sha256": "acd6e5a6efe872ccaf38d2e9af682b41dd92caaac28443d9570c6e2544e1e4c9",
+  "purpose": "Preservar 1 Referência, 5 Outras Campanhas UTM e 6 canais vazios sem reclassificar como tráfego direto/orgânico. Alteração local de esquema; algoritmo inalterado.",
+  "categories": {
+    "Referência": "referral",
+    "Outras Campanhas (UTM)": "other_campaign",
+    "vazio": "unknown"
+  },
+  "installed_skill_changed": false
+}

@@ -1,0 +1,270 @@
+{
+  "ok": true,
+  "siteUrl": "sc-domain:totalquality.med.br",
+  "startDate": "2025-10-30",
+  "endDate": "2025-11-26",
+  "dimensions": [
+    "date"
+  ],
+  "rowCount": 28,
+  "rows": [
+    {
+      "keys": [
+        "2025-10-30"
+      ],
+      "clicks": 2,
+      "impressions": 117,
+      "ctr": 0.0171,
+      "position": 4.3
+    },
+    {
+      "keys": [
+        "2025-10-31"
+      ],
+      "clicks": 4,
+      "impressions": 89,
+      "ctr": 0.0449,
+      "position": 3.9
+    },
+    {
+      "keys": [
+        "2025-11-01"
+      ],
+      "clicks": 1,
+      "impressions": 42,
+      "ctr": 0.0238,
+      "position": 4.3
+    },
+    {
+      "keys": [
+        "2025-11-02"
+      ],
+      "clicks": 0,
+      "impressions": 39,
+      "ctr": 0,
+      "position": 4.3
+    },
+    {
+      "keys": [
+        "2025-11-03"
+      ],
+      "clicks": 2,
+      "impressions": 121,
+      "ctr": 0.0165,
+      "position": 5.1
+    },
+    {
+      "keys": [
+        "2025-11-04"
+      ],
+      "clicks": 2,
+      "impressions": 102,
+      "ctr": 0.0196,
+      "position": 3.4
+    },
+    {
+      "keys": [
+        "2025-11-05"
+      ],
+      "clicks": 1,
+      "impressions": 150,
+      "ctr": 0.0067,
+      "position": 4.8
+    },
+    {
+      "keys": [
+        "2025-11-06"
+      ],
+      "clicks": 2,
+      "impressions": 129,
+      "ctr": 0.0155,
+      "position": 3.8
+    },
+    {
+      "keys": [
+        "2025-11-07"
+      ],
+      "clicks": 2,
+      "impressions": 82,
+      "ctr": 0.0244,
+      "position": 3.8
+    },
+    {
+      "keys": [
+        "2025-11-08"
+      ],
+      "clicks": 0,
+      "impressions": 38,
+      "ctr": 0,
+      "position": 4.1
+    },
+    {
+      "keys": [
+        "2025-11-09"
+      ],
+      "clicks": 1,
+      "impressions": 16,
+      "ctr": 0.0625,
+      "position": 6.3
+    },
+    {
+      "keys": [
+        "2025-11-10"
+      ],
+      "clicks": 1,
+      "impressions": 133,
+      "ctr": 0.0075,
+      "position": 3.8
+    },
+    {
+      "keys": [
+        "2025-11-11"
+      ],
+      "clicks": 4,
+      "impressions": 83,
+      "ctr": 0.0482,
+      "position": 4.2
+    },
+    {
+      "keys": [
+        "2025-11-12"
+      ],
+      "clicks": 2,
+      "impressions": 131,
+      "ctr": 0.0153,
+      "position": 4.2
+    },
+    {
+      "keys": [
+        "2025-11-13"
+      ],
+      "clicks": 3,
+      "impressions": 98,
+      "ctr": 0.0306,
+      "position": 4.3
+    },
+    {
+      "keys": [
+        "2025-11-14"
+      ],
+      "clicks": 1,
+      "impressions": 132,
+      "ctr": 0.0076,
+      "position": 3.5
+    },
+    {
+      "keys": [
+        "2025-11-15"
+      ],
+      "clicks": 1,
+      "impressions": 34,
+      "ctr": 0.0294,
+      "position": 5.7
+    },
+    {
+      "keys": [
+        "2025-11-16"
+      ],
+      "clicks": 0,
+      "impressions": 26,
+      "ctr": 0,
+      "position": 4.8
+    },
+    {
+      "keys": [
+        "2025-11-17"
+      ],
+      "clicks": 3,
+      "impressions": 114,
+      "ctr": 0.0263,
+      "position": 4.4
+    },
+    {
+      "keys": [
+        "2025-11-18"
+      ],
+      "clicks": 4,
+      "impressions": 158,
+      "ctr": 0.0253,
+      "position": 4.4
+    },
+    {
+      "keys": [
+        "2025-11-19"
+      ],
+      "clicks": 3,
+      "impressions": 132,
+      "ctr": 0.0227,
+      "position": 5.1
+    },
+    {
+      "keys": [
+        "2025-11-20"
+      ],
+      "clicks": 3,
+      "impressions": 75,
+      "ctr": 0.04,
+      "position": 7.1
+    },
+    {
+      "keys": [
+        "2025-11-21"
+      ],
+      "clicks": 3,
+      "impressions": 152,
+      "ctr": 0.0197,
+      "position": 6.5
+    },
+    {
+      "keys": [
+        "2025-11-22"
+      ],
+      "clicks": 1,
+      "impressions": 77,
+      "ctr": 0.013,
+      "position": 4.5
+    },
+    {
+      "keys": [
+        "2025-11-23"
+      ],
+      "clicks": 0,
+      "impressions": 54,
+      "ctr": 0,
+      "position": 7.8
+    },
+    {
+      "keys": [
+        "2025-11-24"
+      ],
+      "clicks": 8,
+      "impressions": 301,
+      "ctr": 0.0266,
+      "position": 5.9
+    },
+    {
+      "keys": [
+        "2025-11-25"
+      ],
+      "clicks": 7,
+      "impressions": 273,
+      "ctr": 0.0256,
+      "position": 5.3
+    },
+    {
+      "keys": [
+        "2025-11-26"
+      ],
+      "clicks": 8,
+      "impressions": 219,
+      "ctr": 0.0365,
+      "position": 5.9
+    }
+  ],
+  "hasMore": false,
+  "meta": {
+    "projectId": "07b72cdb-4246-44ea-9f24-e825d49170e5",
+    "url": "https://app.openseo.so/p/07b72cdb-4246-44ea-9f24-e825d49170e5/search-performance"
+  },
+  "resultId": "ab6af6b0-4e14-44e7-9c90-d18bd741361f"
+}

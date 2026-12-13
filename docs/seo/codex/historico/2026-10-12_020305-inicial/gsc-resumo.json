@@ -1,0 +1,54 @@
+{
+  "fonte": "Search Console sc-domain:totalquality.med.br",
+  "coletado_em_data": "2026-10-12",
+  "periodo_atual": [
+    "2026-09-12",
+    "2026-10-09"
+  ],
+  "periodo_anterior": [
+    "2026-08-15",
+    "2026-09-11"
+  ],
+  "filtros": "Pesquisa Web; todos os países e dispositivos; sem filtro de consulta/página",
+  "cliques_atual": 298,
+  "cliques_anterior": 258,
+  "impressoes_atual": 65610,
+  "impressoes_anterior": 35101,
+  "ctr_atual_pct": 0.45419905502210023,
+  "ctr_anterior_pct": 0.735021794250876,
+  "posicao_media_atual_ui": 7.9,
+  "posicao_media_anterior_ui": 6.6,
+  "posicao_media_precisao": "arredondada na interface; agregada, não ranking local",
+  "origem_totais": "Cliques conferidos na interface; impressões exatas somadas das três categorias mutuamente exclusivas da exportação por dispositivo",
+  "linhas_exportadas": {
+    "consultas": 1619,
+    "paginas": 42,
+    "paises": 116
+  },
+  "limite_consultas": "Consultas da tabela não abrangem necessariamente todo o tráfego; não somar consultas para substituir o total da propriedade.",
+  "variacao_cliques_pct": 15.503875968992254,
+  "variacao_impressoes_pct": 86.91775163100766,
+  "janela_7d": {
+    "metodo": "transcrição da interface; segundo download bloqueado pelo navegador",
+    "seletor": "Últimos 7 dias comparados aos 7 anteriores",
+    "cliques_atual": 59,
+    "cliques_anterior": 80,
+    "variacao_cliques_pct": -26.25,
+    "impressoes_atual_ui": "17,3 mil",
+    "impressoes_anterior_ui": "21,4 mil",
+    "ctr_atual_ui": "0,3%",
+    "ctr_anterior_ui": "0,4%",
+    "posicao_media_atual_ui": 8.2,
+    "posicao_media_anterior_ui": 8.1,
+    "datas_estimadas_atual": [
+      "2026-10-03",
+      "2026-10-09"
+    ],
+    "datas_estimadas_anterior": [
+      "2026-09-26",
+      "2026-10-02"
+    ],
+    "datas_status": "inferidas do último dia completo da janela de 28 dias; diálogo específico de 7 dias não preservado",
+    "nota": "Não calcular percentuais precisos de impressões a partir dos valores arredondados."
+  }
+}

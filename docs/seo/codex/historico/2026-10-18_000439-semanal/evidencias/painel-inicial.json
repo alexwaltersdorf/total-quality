@@ -1,0 +1,29 @@
+{
+  "ate": "2026-10-17",
+  "attributes": [
+    {
+      "label": null,
+      "title": "Chamaram no WhatsApp: 812 pessoas, 100%"
+    },
+    {
+      "label": null,
+      "title": "Trocaram mais de uma mensagem: 722 pessoas, 89%"
+    },
+    {
+      "label": null,
+      "title": "Disseram qual exame queriam: 445 pessoas, 55%"
+    },
+    {
+      "label": null,
+      "title": "Chegaram a falar de data: 203 pessoas, 25%"
+    },
+    {
+      "label": null,
+      "title": "Agendaram: 104 pessoas, 13%"
+    }
+  ],
+  "de": "2026-09-18",
+  "footer": "Fontes: ana_leads, ana_mensagens e ana_envios_log, lidos em 18/10/2026 00:03. Dados disponíveis de 16/08/2026 a 17/10/2026. O funil conta conversas iniciadas no período e classifica cada uma pelo estágio que alcançou até hoje. \"Agendou\" é agendamento confirmado na Agenda do Google. Tempo de resposta mede o intervalo entre a mensagem do paciente e a resposta seguinte da Ana, limitado a 2h no topo, o que não afeta mediana nem percentil 90. A demanda por exame indisponível sai dos exames registrados na conversa. A tabela do que está travado mostra a situação de hoje e não acompanha o filtro.",
+  "funnel": "Chamaram no WhatsApp\n812 · 100%\n\n↓ saíram 90 aqui (11%)\n\nTrocaram mais de uma mensagem\n722 · 89%\n\n↓ saíram 277 aqui (38%)\n\nDisseram qual exame queriam\n445 · 55%\n\n↓ saíram 242 aqui (54%)\n\nChegaram a falar de data\n203 · 25%\n\n↓ saíram 99 aqui (49%)\n\nAgendaram\n104 · 13%",
+  "hero": "12,8%\n104 agendamentos em 812 conversas iniciadas. Para cada agendamento, 6,8 pessoas conversaram e saíram sem marcar."
+}

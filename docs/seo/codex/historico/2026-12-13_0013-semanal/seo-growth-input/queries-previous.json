@@ -1,0 +1,157 @@
+{
+  "ok": true,
+  "siteUrl": "sc-domain:totalquality.med.br",
+  "startDate": "2026-10-15",
+  "endDate": "2026-11-11",
+  "dimensions": [
+    "query"
+  ],
+  "rowCount": 16,
+  "rows": [
+    {
+      "keys": [
+        "laboratorio"
+      ],
+      "clicks": 0,
+      "impressions": 19,
+      "ctr": 0,
+      "position": 2.9
+    },
+    {
+      "keys": [
+        "laboratório"
+      ],
+      "clicks": 0,
+      "impressions": 56,
+      "ctr": 0,
+      "position": 3.8
+    },
+    {
+      "keys": [
+        "laboratorio caraguatatuba"
+      ],
+      "clicks": 2,
+      "impressions": 85,
+      "ctr": 0.0235,
+      "position": 5.4
+    },
+    {
+      "keys": [
+        "laboratório caraguatatuba"
+      ],
+      "clicks": 2,
+      "impressions": 193,
+      "ctr": 0.0104,
+      "position": 2.2
+    },
+    {
+      "keys": [
+        "tomografia computadorizada"
+      ],
+      "clicks": 0,
+      "impressions": 8,
+      "ctr": 0,
+      "position": 2.9
+    },
+    {
+      "keys": [
+        "ultrassom"
+      ],
+      "clicks": 0,
+      "impressions": 153,
+      "ctr": 0,
+      "position": 12.2
+    },
+    {
+      "keys": [
+        "ultrassonografia"
+      ],
+      "clicks": 0,
+      "impressions": 24,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "keys": [
+        "usg"
+      ],
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 2.7
+    },
+    {
+      "keys": [
+        "toxicológico"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "keys": [
+        "espirometria"
+      ],
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "keys": [
+        "eletroencefalograma"
+      ],
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "keys": [
+        "eletrocardiograma"
+      ],
+      "clicks": 0,
+      "impressions": 147,
+      "ctr": 0,
+      "position": 58.8
+    },
+    {
+      "keys": [
+        "tomografia computadorizada caraguatatuba"
+      ],
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "keys": [
+        "ultrassom caraguatatuba"
+      ],
+      "clicks": 7,
+      "impressions": 193,
+      "ctr": 0.0363,
+      "position": 6.3
+    },
+    {
+      "keys": [
+        "ultrassonografia caraguatatuba"
+      ],
+      "clicks": 1,
+      "impressions": 22,
+      "ctr": 0.0455,
+      "position": 2.8
+    },
+    {
+      "keys": [
+        "eletrocardiograma caraguatatuba"
+      ],
+      "clicks": 1,
+      "impressions": 29,
+      "ctr": 0.0345,
+      "position": 5.4
+    }
+  ],
+  "hasMore": false
+}

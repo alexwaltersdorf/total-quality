@@ -1,0 +1,52 @@
+[
+  {
+    "id": "P1",
+    "priority": "Alta · até 06/12",
+    "title": "Verificar o caminho anúncio → site → WhatsApp → banco",
+    "evidence": "Última linha Google em 22/11 às 22:59; 23–28/11 sem novas linhas. Em 22–28/11 houve 944 cliques Ads e R$ 1.453,50 de gasto; banco tem 3 linhas, nenhuma vinculada.",
+    "target": "Todas as páginas/campanhas Google com destino WhatsApp; captura de click IDs e webhooks.",
+    "owner": "Desenvolvimento + automação + mensuração",
+    "done": "Mapear rotas e mudanças; reconciliar agregados de entrada/saída com a mesma definição; evidenciar sete dias de captura íntegra ou ausência válida; documentar a causa da lacuna. Não esperar igualdade entre cliques Ads e contatos.",
+    "status": "Proposta; nenhuma alteração operacional realizada."
+  },
+  {
+    "id": "P2",
+    "priority": "Alta · até 06/12",
+    "title": "Reconciliar conversões e definir o evento usado nos lances",
+    "evidence": "17 “Exame agendado” na plataforma com “Requer atenção”; outra ação “Agendamento WhatsApp” com configuração incorreta. Banco tem 15 flags de agendamento na coorte de cliques de novembro e zero timestamp de envio.",
+    "target": "Google Ads, GTM v18, importações e chaves de deduplicação.",
+    "owner": "Especialista de mídia + mensuração + automação",
+    "done": "Documentar data-base e regra de cada evento; localizar origem dos 17 créditos, confirmar deduplicação e recebimento agregado; separar formulário, mensagem e confirmação. Verificar metas efetivas por campanha antes de propor mudança.",
+    "status": "Proposta; não foi alterada ação de conversão, meta ou lance."
+  },
+  {
+    "id": "P3",
+    "priority": "Alta · até 06/12",
+    "title": "Validar o desfecho da Ana e a atualização do painel",
+    "evidence": "Coorte 01–28/11: 499 registros, 128 com agendado_em, 62 classificados pela IA como Agendou e nenhum status_manual preenchido. Cache às 14:41, mensagens até 22:37 na leitura.",
+    "target": "Supabase, painel Jornada do Paciente, atendimento e definição de confirmação.",
+    "owner": "Gestão de atendimento + responsável pela Ana",
+    "done": "Definir confirmação e maturação, reconciliar cache/filtros com banco, estabelecer verificação operacional agregada e separar status IA de confirmação. Incorporar “O cliente quer clareza para dar o próximo passo.”",
+    "status": "Proposta; não foram alterados registros nem base operacional da Ana."
+  },
+  {
+    "id": "P4",
+    "priority": "Média · até 06/12",
+    "title": "Validar o início da operação Meta e a entrega da CAPI",
+    "evidence": "Conta validada sem gasto em 01–28/11; campanhas novas e 2 registros Meta em 29/11. META-02 publicado a cada 30 min; entrega não comprovada. Nota do GTM menciona restrição de Lead/Contact.",
+    "target": "Conta Meta 427203942321758, Gerenciador de Eventos, Pixel/CAPI e n8n META-02.",
+    "owner": "Especialista Meta + automação + responsável por privacidade",
+    "done": "Revisar diagnóstico/restrição oficial e destinos; comprovar contagens de envio/aceite e deduplicação por event_id sem exportar indivíduos; validar consentimento e vínculos CTWA. Não contornar restrição apenas renomeando evento.",
+    "status": "Proposta; sem publicação, envio de evento ou criação de público."
+  },
+  {
+    "id": "P5",
+    "priority": "Média · até 13/12",
+    "title": "Alinhar campanhas, páginas e próximos passos por serviço",
+    "evidence": "Laboratorial concentra R$ 1.961,77 em quatro campanhas. Sexagem tem R$ 438,34 e 1 conversão da plataforma. Cardiologia/Pediatria exibem impedimento por Merchant Center; algumas campanhas mudaram lances recentemente.",
+    "target": "Laboratorial, sexagem, ultrassom, gastro e páginas já existentes; oferta confirmada no mapa SEO.",
+    "owner": "Mídia + SEO + gestão clínica + conteúdo",
+    "done": "Validar procura real por termos/região e destino; revisar clareza de oferta, localização e contato; resolver dependências de veiculação quando autorizado; propor experimento com baseline após P1–P3. Manter validação de mamografia e demais pendências SEO anteriores.",
+    "status": "Proposta; não aumentar verba nem julgar qualidade comercial pelo CPA de eventos mistos."
+  }
+]

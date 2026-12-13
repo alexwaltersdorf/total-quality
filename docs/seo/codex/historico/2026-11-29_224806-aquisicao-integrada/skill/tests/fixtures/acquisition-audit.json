@@ -1,0 +1,464 @@
+{
+  "periods": {
+    "current28": {
+      "start": "2026-11-01",
+      "end": "2026-11-28",
+      "timezone": "America/Sao_Paulo",
+      "google_ads": {
+        "spend": 4880.16,
+        "clicks": 2806,
+        "impressions": 57285,
+        "reported_conversions": 302.15,
+        "reported_calls": 218,
+        "currency": "BRL"
+      },
+      "database_google": {
+        "records": 159,
+        "linked": 92,
+        "distinct_contacts": 85,
+        "scheduled_flag": 15,
+        "with_click_id": 159,
+        "sent_timestamp": 0
+      },
+      "leads_cohort": {
+        "conversations": 499,
+        "scheduled_timestamp": 128,
+        "manual_status": 0,
+        "ai_status": 272,
+        "escalated": 6
+      }
+    },
+    "previous28": {
+      "start": "2026-10-04",
+      "end": "2026-10-31",
+      "timezone": "America/Sao_Paulo",
+      "google_ads": {
+        "spend": 4180.04,
+        "clicks": 2770,
+        "impressions": 62832,
+        "reported_conversions": 269.19,
+        "reported_calls": 155,
+        "currency": "BRL"
+      },
+      "database_google": {
+        "records": 13,
+        "linked": 13,
+        "distinct_contacts": 12,
+        "scheduled_flag": 2,
+        "with_click_id": 13,
+        "sent_timestamp": 0
+      },
+      "leads_cohort": {
+        "conversations": 776,
+        "scheduled_timestamp": 138,
+        "manual_status": 40,
+        "ai_status": 566,
+        "escalated": 40
+      }
+    },
+    "current7": {
+      "start": "2026-11-22",
+      "end": "2026-11-28",
+      "timezone": "America/Sao_Paulo",
+      "google_ads": {
+        "spend": 1453.5,
+        "clicks": 944,
+        "impressions": 19089,
+        "reported_conversions": 79,
+        "reported_calls": 52,
+        "currency": "BRL"
+      },
+      "database_google": {
+        "records": 3,
+        "linked": 0,
+        "distinct_contacts": 0,
+        "scheduled_flag": 0,
+        "with_click_id": 3,
+        "sent_timestamp": 0
+      },
+      "leads_cohort": {
+        "conversations": 95,
+        "scheduled_timestamp": 27,
+        "manual_status": 0,
+        "ai_status": 63,
+        "escalated": 0
+      }
+    },
+    "previous7": {
+      "start": "2026-11-15",
+      "end": "2026-11-21",
+      "timezone": "America/Sao_Paulo",
+      "google_ads": {
+        "spend": 991.57,
+        "clicks": 563,
+        "impressions": 10601,
+        "reported_conversions": 62,
+        "reported_calls": 37,
+        "currency": "BRL"
+      },
+      "database_google": {
+        "records": 57,
+        "linked": 16,
+        "distinct_contacts": 14,
+        "scheduled_flag": 6,
+        "with_click_id": 57,
+        "sent_timestamp": 0
+      },
+      "leads_cohort": {
+        "conversations": 67,
+        "scheduled_timestamp": 32,
+        "manual_status": 0,
+        "ai_status": 29,
+        "escalated": 1
+      }
+    }
+  },
+  "campaigns": [
+    {
+      "campaign": "Leads-Search-15[ PQ ] [ LABORATÓRIO ]",
+      "family": "Laboratorial",
+      "spend": 1275.96,
+      "clicks": 391,
+      "impressions": 3666,
+      "reported_conversions": 58.99,
+      "reported_calls": 80,
+      "previous_spend": 616.78,
+      "previous_clicks": 175,
+      "previous_conversions": 27
+    },
+    {
+      "campaign": "[TQ] Pesquisa | Ultrassom Modo B | Caraguá 40km",
+      "family": "Ultrassonografia",
+      "spend": 588.64,
+      "clicks": 135,
+      "impressions": 1699,
+      "reported_conversions": 18,
+      "reported_calls": 18,
+      "previous_spend": 852.52,
+      "previous_clicks": 185,
+      "previous_conversions": 41.5
+    },
+    {
+      "campaign": "[TQ] Pesquisa | Gastroenterologista | Caraguá 40km",
+      "family": "Gastroenterologia",
+      "spend": 452.98,
+      "clicks": 110,
+      "impressions": 1547,
+      "reported_conversions": 3,
+      "reported_calls": 8,
+      "previous_spend": 351.38,
+      "previous_clicks": 69,
+      "previous_conversions": 1
+    },
+    {
+      "campaign": "[TQ] Pesquisa | Sexagem Fetal | Litoral Norte",
+      "family": "Laboratorial",
+      "spend": 438.34,
+      "clicks": 88,
+      "impressions": 1132,
+      "reported_conversions": 1,
+      "reported_calls": 2,
+      "previous_spend": 93,
+      "previous_clicks": 25,
+      "previous_conversions": 0
+    },
+    {
+      "campaign": "[ PQ ] [ TOXICOLÓGICO ] - Caraguatatuba",
+      "family": "Toxicológico",
+      "spend": 435.17,
+      "clicks": 237,
+      "impressions": 4294,
+      "reported_conversions": 14,
+      "reported_calls": 7,
+      "previous_spend": 413.29,
+      "previous_clicks": 214,
+      "previous_conversions": 16
+    },
+    {
+      "campaign": "[ CARDIOLOGISTA ]",
+      "family": "Cardiologia",
+      "spend": 391.97,
+      "clicks": 523,
+      "impressions": 6268,
+      "reported_conversions": 47,
+      "reported_calls": 39,
+      "previous_spend": 477.3,
+      "previous_clicks": 635,
+      "previous_conversions": 77.82
+    },
+    {
+      "campaign": "[ PQ ] [HOLTER]",
+      "family": "Holter",
+      "spend": 342.59,
+      "clicks": 220,
+      "impressions": 6464,
+      "reported_conversions": 11,
+      "reported_calls": 10,
+      "previous_spend": 324.14,
+      "previous_clicks": 195,
+      "previous_conversions": 11
+    },
+    {
+      "campaign": "[ PQ ] [ TOMOGRAFIA ]",
+      "family": "Tomografia",
+      "spend": 304.6,
+      "clicks": 175,
+      "impressions": 3149,
+      "reported_conversions": 20,
+      "reported_calls": 21,
+      "previous_spend": 387.89,
+      "previous_clicks": 176,
+      "previous_conversions": 21.99
+    },
+    {
+      "campaign": "[ PQ ] [ ESPIROMETRIA ]",
+      "family": "Espirometria",
+      "spend": 194.93,
+      "clicks": 167,
+      "impressions": 8666,
+      "reported_conversions": 3,
+      "reported_calls": 2,
+      "previous_spend": 0,
+      "previous_clicks": 0,
+      "previous_conversions": 0
+    },
+    {
+      "campaign": "Visite o Nosso Laboratório",
+      "family": "Laboratorial",
+      "spend": 143.7,
+      "clicks": 244,
+      "impressions": 6252,
+      "reported_conversions": 113.16,
+      "reported_calls": 22,
+      "previous_spend": 89.49,
+      "previous_clicks": 116,
+      "previous_conversions": 53.88
+    },
+    {
+      "campaign": "YT-LAB-Caragua-40km | Exames de Sangue",
+      "family": "Laboratorial",
+      "spend": 103.77,
+      "clicks": 293,
+      "impressions": 8753,
+      "reported_conversions": 0,
+      "reported_calls": 0,
+      "previous_spend": 263.43,
+      "previous_clicks": 811,
+      "previous_conversions": 1
+    },
+    {
+      "campaign": "[TQ] Pesquisa | ASO | Litoral Norte",
+      "family": "Medicina ocupacional",
+      "spend": 77.75,
+      "clicks": 51,
+      "impressions": 813,
+      "reported_conversions": 3,
+      "reported_calls": 2,
+      "previous_spend": 0,
+      "previous_clicks": 0,
+      "previous_conversions": 0
+    },
+    {
+      "campaign": "[ PQ ] [ RAIO-X ]",
+      "family": "Raio-X",
+      "spend": 62.73,
+      "clicks": 67,
+      "impressions": 1532,
+      "reported_conversions": 9,
+      "reported_calls": 6,
+      "previous_spend": 129.43,
+      "previous_clicks": 73,
+      "previous_conversions": 6
+    },
+    {
+      "campaign": "[ PM ] [ PEDIATRA ] [ DRA. CYNTHIA ]",
+      "family": "Pediatria",
+      "spend": 40.03,
+      "clicks": 58,
+      "impressions": 1388,
+      "reported_conversions": 0,
+      "reported_calls": 0,
+      "previous_spend": 0,
+      "previous_clicks": 0,
+      "previous_conversions": 0
+    },
+    {
+      "campaign": "[ PQ ] [ MAPA ]",
+      "family": "MAPA",
+      "spend": 26.99,
+      "clicks": 47,
+      "impressions": 1662,
+      "reported_conversions": 1,
+      "reported_calls": 1,
+      "previous_spend": 20.78,
+      "previous_clicks": 30,
+      "previous_conversions": 0
+    }
+  ],
+  "database_daily": [
+    {
+      "date": "2026-10-30",
+      "records": 8,
+      "linked": 8,
+      "distinct_contacts": 8,
+      "scheduled_flag": 1
+    },
+    {
+      "date": "2026-10-31",
+      "records": 5,
+      "linked": 5,
+      "distinct_contacts": 4,
+      "scheduled_flag": 1
+    },
+    {
+      "date": "2026-11-01",
+      "records": 2,
+      "linked": 2,
+      "distinct_contacts": 2,
+      "scheduled_flag": 1
+    },
+    {
+      "date": "2026-11-02",
+      "records": 8,
+      "linked": 6,
+      "distinct_contacts": 6,
+      "scheduled_flag": 0
+    },
+    {
+      "date": "2026-11-03",
+      "records": 5,
+      "linked": 5,
+      "distinct_contacts": 5,
+      "scheduled_flag": 1
+    },
+    {
+      "date": "2026-11-04",
+      "records": 1,
+      "linked": 1,
+      "distinct_contacts": 1,
+      "scheduled_flag": 0
+    },
+    {
+      "date": "2026-11-05",
+      "records": 5,
+      "linked": 5,
+      "distinct_contacts": 5,
+      "scheduled_flag": 0
+    },
+    {
+      "date": "2026-11-06",
+      "records": 10,
+      "linked": 8,
+      "distinct_contacts": 7,
+      "scheduled_flag": 1
+    },
+    {
+      "date": "2026-11-07",
+      "records": 3,
+      "linked": 2,
+      "distinct_contacts": 2,
+      "scheduled_flag": 0
+    },
+    {
+      "date": "2026-11-08",
+      "records": 6,
+      "linked": 6,
+      "distinct_contacts": 5,
+      "scheduled_flag": 0
+    },
+    {
+      "date": "2026-11-09",
+      "records": 16,
+      "linked": 16,
+      "distinct_contacts": 14,
+      "scheduled_flag": 3
+    },
+    {
+      "date": "2026-11-10",
+      "records": 10,
+      "linked": 10,
+      "distinct_contacts": 10,
+      "scheduled_flag": 0
+    },
+    {
+      "date": "2026-11-11",
+      "records": 10,
+      "linked": 9,
+      "distinct_contacts": 9,
+      "scheduled_flag": 0
+    },
+    {
+      "date": "2026-11-12",
+      "records": 10,
+      "linked": 4,
+      "distinct_contacts": 4,
+      "scheduled_flag": 1
+    },
+    {
+      "date": "2026-11-13",
+      "records": 9,
+      "linked": 2,
+      "distinct_contacts": 2,
+      "scheduled_flag": 2
+    },
+    {
+      "date": "2026-11-14",
+      "records": 4,
+      "linked": 0,
+      "distinct_contacts": 0,
+      "scheduled_flag": 0
+    },
+    {
+      "date": "2026-11-15",
+      "records": 2,
+      "linked": 0,
+      "distinct_contacts": 0,
+      "scheduled_flag": 0
+    },
+    {
+      "date": "2026-11-17",
+      "records": 12,
+      "linked": 3,
+      "distinct_contacts": 3,
+      "scheduled_flag": 2
+    },
+    {
+      "date": "2026-11-18",
+      "records": 13,
+      "linked": 5,
+      "distinct_contacts": 5,
+      "scheduled_flag": 2
+    },
+    {
+      "date": "2026-11-19",
+      "records": 17,
+      "linked": 4,
+      "distinct_contacts": 3,
+      "scheduled_flag": 0
+    },
+    {
+      "date": "2026-11-20",
+      "records": 4,
+      "linked": 1,
+      "distinct_contacts": 1,
+      "scheduled_flag": 0
+    },
+    {
+      "date": "2026-11-21",
+      "records": 9,
+      "linked": 3,
+      "distinct_contacts": 2,
+      "scheduled_flag": 2
+    },
+    {
+      "date": "2026-11-22",
+      "records": 3,
+      "linked": 0,
+      "distinct_contacts": 0,
+      "scheduled_flag": 0
+    }
+  ],
+  "ingestion_verified": false,
+  "daily_spend_complete": false,
+  "confirmed_outcomes_validated": false
+}

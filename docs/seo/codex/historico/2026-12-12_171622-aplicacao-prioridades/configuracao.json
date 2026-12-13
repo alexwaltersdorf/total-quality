@@ -1,0 +1,11 @@
+{
+  "run_id": "2026-12-12_171622-aplicacao-prioridades",
+  "tipo": "aplicacao_prioridades_atribuicao",
+  "data_referencia": "2026-12-12",
+  "consolidado_em": "2026-12-12T17:20:56-03:00",
+  "fuso": "America/Sao_Paulo",
+  "somente_dados_agregados": true,
+  "site_ou_fluxo_publicado": false,
+  "pr": "https://github.com/alexwaltersdorf/total-quality/pull/123",
+  "ci": "https://github.com/alexwaltersdorf/total-quality/actions/runs/49020373863"
+}

@@ -1,0 +1,11 @@
+{
+  "ok": false,
+  "reason": "not_connected",
+  "connectionRequired": true,
+  "connectUrl": "https://app.openseo.so/p/07b72cdb-4246-44ea-9f24-e825d49170e5/search-performance",
+  "meta": {
+    "projectId": "07b72cdb-4246-44ea-9f24-e825d49170e5",
+    "url": "https://app.openseo.so/p/07b72cdb-4246-44ea-9f24-e825d49170e5/search-performance"
+  },
+  "resultId": "0d2e34b7-d698-44a4-8013-781a6e7f7b15"
+}

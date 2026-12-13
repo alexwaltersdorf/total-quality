@@ -1,0 +1,65 @@
+[
+  {
+    "fonte": "GSC",
+    "estado": "Recuperado via OpenSEO",
+    "cobertura": "93 datas até 26/11; 28×28, 7×7; comparação anual 28 datas; 5.928/3.191 consultas; 103/73 páginas",
+    "limitacao": "Consultas não reconciliam com totais; posição diária arredondada. Dados finais em calendário Pacific Time.",
+    "evidencia": "evidencias/gsc.json"
+  },
+  {
+    "fonte": "GA4",
+    "estado": "Recuperado via navegador",
+    "cobertura": "Propriedade 294418772; 01–28/11 × 04–31/10 e 22–28/11 × 15–21/11",
+    "limitacao": "Conector sem vínculo; fuso da propriedade e disparos não revalidados integralmente.",
+    "evidencia": "evidencias/ga4-ui-agregado.json"
+  },
+  {
+    "fonte": "Planilha Leads",
+    "estado": "Acessível, histórico sem novas datas",
+    "cobertura": "551 registros em 48 dias até 29/10; A e E:G; filtro visual 481/551 preservado",
+    "limitacao": "Sem sobreposição com GSC atual; registros de CTA não são pessoas únicas; eventual v2 não validada.",
+    "evidencia": "dados-agregados/planilha-cobertura.json"
+  },
+  {
+    "fonte": "Painel Jornada",
+    "estado": "Acessível com ressalvas",
+    "cobertura": "105 dias até 28/11; fonte de 29/11 00:03; totais reconciliados",
+    "limitacao": "Ingestão não validada; coortes por início e estágios até leitura; 20 dias com etapas não monotônicas.",
+    "evidencia": "dados-agregados/panel-daily.csv"
+  },
+  {
+    "fonte": "Ubersuggest",
+    "estado": "Autenticado; tier1",
+    "cobertura": "47 combinações palavra/local; duas localidades; desktop/mobile locais lidos",
+    "limitacao": "7/25 exatas por dispositivo; datas individuais e instabilidades; zero concorrentes configurados de limite cinco.",
+    "evidencia": "evidencias/uberproject.json"
+  },
+  {
+    "fonte": "Site e concorrentes",
+    "estado": "Leitura pública atual",
+    "cobertura": "36 URLs da coleta + 5 verificações focadas; 12 páginas principais; dez empresas",
+    "limitacao": "HTML recebido não mede CWV nem conteúdo renderizado; confirmação de oferta específica limitada à página lida.",
+    "evidencia": "auditoria-http.json"
+  },
+  {
+    "fonte": "Inspeção Google",
+    "estado": "Recuperada via OpenSEO",
+    "cobertura": "14 URLs: 12 principais + cartão + mamografia",
+    "limitacao": "Estado do índice e último rastreio; não teste ao vivo.",
+    "evidencia": "evidencias/inspecao-google-0.json"
+  },
+  {
+    "fonte": "Auditoria OpenSEO existente",
+    "estado": "Histórica, sem nova execução",
+    "cobertura": "49 páginas em 20/11; sem Lighthouse",
+    "limitacao": "Não iniciar rastreio pago; alerta /cartao não prova desindexação, pois agora indexado.",
+    "evidencia": "evidencias/audits.json"
+  },
+  {
+    "fonte": "Maps e pacote local",
+    "estado": "nao_medido",
+    "cobertura": "25 estados por canal",
+    "limitacao": "Sem medição validada nesta execução; orgânico não substitui esses canais.",
+    "evidencia": "observacoes.csv"
+  }
+]

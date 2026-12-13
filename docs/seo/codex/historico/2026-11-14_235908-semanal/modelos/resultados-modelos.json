@@ -1,0 +1,320 @@
+{
+  "version": "1.0.0",
+  "generated_utc": "2026-11-15T03:05:01.512294+00:00",
+  "libraries": {
+    "python": "3.12.10",
+    "numpy": "2.4.4",
+    "scipy": "1.18.0",
+    "pandas": "2.3.3"
+  },
+  "models": {
+    "volume_ridge": {
+      "status": "piloto_sem_previsao_publicada",
+      "algorithm": "Regressão Ridge, solução fechada NumPy",
+      "alpha": 1.0,
+      "horizon_days": 7,
+      "target": "conversas iniciadas de todos os canais; não leads SEO",
+      "n": 90,
+      "features": [
+        "semana_desde_inicio",
+        "dia_semana_0_a_5",
+        "lag_7",
+        "media_passados_7"
+      ],
+      "mae": {
+        "ridge": 9.129308539229331,
+        "last_week": 11.75,
+        "weekday_mean": 9.176046176046176
+      },
+      "best_baseline": "weekday_mean",
+      "relative_improvement": 0.005093439583908399,
+      "fold_wins": 2,
+      "folds": [
+        {
+          "train_end": "2026-10-16",
+          "test_start": "2026-10-17",
+          "test_end": "2026-10-23",
+          "mae_ridge": 5.173540263450816,
+          "mae_last_week": 13.0,
+          "mae_weekday_mean": 5.738095238095238,
+          "train_n": 62,
+          "test_n": 7
+        },
+        {
+          "train_end": "2026-10-23",
+          "test_start": "2026-10-24",
+          "test_end": "2026-10-30",
+          "mae_ridge": 4.340324745549337,
+          "mae_last_week": 4.857142857142857,
+          "mae_weekday_mean": 2.9587301587301593,
+          "train_n": 69,
+          "test_n": 7
+        },
+        {
+          "train_end": "2026-10-30",
+          "test_start": "2026-10-31",
+          "test_end": "2026-11-06",
+          "mae_ridge": 8.318653365878546,
+          "mae_last_week": 7.571428571428571,
+          "mae_weekday_mean": 8.290909090909091,
+          "train_n": 76,
+          "test_n": 7
+        },
+        {
+          "train_end": "2026-11-06",
+          "test_start": "2026-11-07",
+          "test_end": "2026-11-13",
+          "mae_ridge": 18.68471578203863,
+          "mae_last_week": 21.571428571428573,
+          "mae_weekday_mean": 19.716450216450216,
+          "train_n": 83,
+          "test_n": 7
+        }
+      ],
+      "publication_blockers": [
+        "Completude da ingestão do painel não verificada.",
+        "Não melhora o MAE em pelo menos 10% contra a melhor referência.",
+        "Não supera ambas as referências em pelo menos 3 dos 4 blocos."
+      ],
+      "future_predictions_published": false,
+      "future": [],
+      "limitation": "Agendamentos e etapas posteriores não são features. Dias vazios reportados pelo painel permanecem zero e exigem verificação de ingestão."
+    },
+    "gsc_kmeans": {
+      "status": "exploratorio",
+      "algorithm": "K-means++ / scipy.cluster.vq.kmeans2",
+      "n": 604,
+      "k": 4,
+      "features": [
+        "log1p_impressions",
+        "log1p_position",
+        "sqrt_smoothed_ctr",
+        "delta_log_impressions"
+      ],
+      "mean": [
+        3.8664608057988645,
+        2.1134571332476257,
+        0.11902567841821136,
+        2.551886905302914
+      ],
+      "scale": [
+        0.8339513841363086,
+        0.36443078896948106,
+        0.04456058808590094,
+        1.9016193947115645
+      ],
+      "centers_standardized": [
+        [
+          1.7266209866640323,
+          -0.08598779896707677,
+          -1.3112756218170694,
+          0.9927357887705739
+        ],
+        [
+          -0.4141345252742311,
+          -0.017172464486287297,
+          0.13017685650481456,
+          0.4642872020869392
+        ],
+        [
+          -0.12542413975757288,
+          0.5802770016668519,
+          -0.09147537294875172,
+          -1.228537645597851
+        ],
+        [
+          -0.32080127579888007,
+          -1.5329401554107145,
+          1.8781117770355158,
+          -0.6650053554615559
+        ]
+      ],
+      "seed": 48,
+      "iterations": 100,
+      "silhouette": 0.33774275174191737,
+      "ari_seeds_mean": 0.8991478081067953,
+      "candidates": [
+        {
+          "k": 2,
+          "silhouette": 0.33535285691397665,
+          "ari_seeds_mean": 0.9792835684515968,
+          "valid_seeds": 10
+        },
+        {
+          "k": 3,
+          "silhouette": 0.3143315568995456,
+          "ari_seeds_mean": 0.5989547349301593,
+          "valid_seeds": 10
+        },
+        {
+          "k": 4,
+          "silhouette": 0.33774275174191737,
+          "ari_seeds_mean": 0.8991478081067953,
+          "valid_seeds": 10
+        },
+        {
+          "k": 5,
+          "silhouette": 0.32028190525490674,
+          "ari_seeds_mean": 0.646209276629264,
+          "valid_seeds": 10
+        }
+      ],
+      "limitation": "Validação interna descritiva; não mede acurácia, causalidade nem desempenho futuro."
+    }
+  },
+  "coverage": {
+    "panel": {
+      "days": 90,
+      "totals": {
+        "conversations": 2370,
+        "replied": 2051,
+        "exam": 978,
+        "date_discussed": 484,
+        "scheduled": 306
+      },
+      "reported_empty_days": [
+        "2026-08-22",
+        "2026-08-25",
+        "2026-09-09",
+        "2026-09-10",
+        "2026-11-12"
+      ]
+    },
+    "gsc_queries": {
+      "export_rows": 1644,
+      "eligible_rows": 604,
+      "clicks_visible_queries": 143,
+      "impressions_visible_queries": 68916
+    }
+  },
+  "quality": [
+    {
+      "date": "2026-09-20",
+      "issue": "Etapas não monotônicas no painel; não presumir funil individual encadeado."
+    },
+    {
+      "date": "2026-10-12",
+      "issue": "Etapas não monotônicas no painel; não presumir funil individual encadeado."
+    },
+    {
+      "date": "2026-10-15",
+      "issue": "Etapas não monotônicas no painel; não presumir funil individual encadeado."
+    },
+    {
+      "date": "2026-10-16",
+      "issue": "Etapas não monotônicas no painel; não presumir funil individual encadeado."
+    },
+    {
+      "date": "2026-10-21",
+      "issue": "Etapas não monotônicas no painel; não presumir funil individual encadeado."
+    },
+    {
+      "date": "2026-10-23",
+      "issue": "Etapas não monotônicas no painel; não presumir funil individual encadeado."
+    },
+    {
+      "date": "2026-10-26",
+      "issue": "Etapas não monotônicas no painel; não presumir funil individual encadeado."
+    },
+    {
+      "date": "2026-10-27",
+      "issue": "Etapas não monotônicas no painel; não presumir funil individual encadeado."
+    },
+    {
+      "date": "2026-10-28",
+      "issue": "Etapas não monotônicas no painel; não presumir funil individual encadeado."
+    },
+    {
+      "date": "2026-10-31",
+      "issue": "Etapas não monotônicas no painel; não presumir funil individual encadeado."
+    },
+    {
+      "date": "2026-11-01",
+      "issue": "Etapas não monotônicas no painel; não presumir funil individual encadeado."
+    },
+    {
+      "date": "2026-11-03",
+      "issue": "Etapas não monotônicas no painel; não presumir funil individual encadeado."
+    },
+    {
+      "date": "2026-11-04",
+      "issue": "Etapas não monotônicas no painel; não presumir funil individual encadeado."
+    },
+    {
+      "date": "2026-11-07",
+      "issue": "Etapas não monotônicas no painel; não presumir funil individual encadeado."
+    },
+    {
+      "date": "2026-11-10",
+      "issue": "Etapas não monotônicas no painel; não presumir funil individual encadeado."
+    }
+  ],
+  "gsc_profiles": [
+    {
+      "cluster": 1,
+      "queries": 93,
+      "clicks": 26,
+      "impressions": 40029,
+      "ctr": 0.0006495290914087287,
+      "median_position": 7.28,
+      "median_delta_log_impressions": 4.709530201312334,
+      "examples": [
+        "eas",
+        "eas exame",
+        "exame eas",
+        "exame eas para que serve"
+      ]
+    },
+    {
+      "cluster": 2,
+      "queries": 299,
+      "clicks": 7,
+      "impressions": 10525,
+      "ctr": 0.000665083135391924,
+      "median_position": 7.59,
+      "median_delta_log_impressions": 3.4011973816621555,
+      "examples": [
+        "endocrinologista caraguatatuba",
+        "qual o nome do exame de sangue",
+        "eas que exame é esse",
+        "exame de sangue nome"
+      ]
+    },
+    {
+      "cluster": 3,
+      "queries": 160,
+      "clicks": 8,
+      "impressions": 8189,
+      "ctr": 0.0009769202588838686,
+      "median_position": 8.245000000000001,
+      "median_delta_log_impressions": 0.27409354605589975,
+      "examples": [
+        "ecg o que é",
+        "exame ecg para que serve",
+        "como é feito o exame eletrocardiograma",
+        "hemograma completo"
+      ]
+    },
+    {
+      "cluster": 4,
+      "queries": 52,
+      "clicks": 77,
+      "impressions": 2289,
+      "ctr": 0.03363914373088685,
+      "median_position": 3.535,
+      "median_delta_log_impressions": 0.4938748479281503,
+      "examples": [
+        "ultrassom caraguatatuba",
+        "laboratório caraguatatuba",
+        "total quality caraguatatuba",
+        "total quality"
+      ]
+    }
+  ],
+  "input_sha256": {
+    "gsc-pages.csv": "5a614d9b0bb4394d3ac6658474fe6bfb996ffff1b3b4f4c9c15961061d9de2e2",
+    "gsc-queries.csv": "57ca80bc912276fbbd29971361e13ee78c733839e7134dd9cd24c6d2c2a52865",
+    "metadata.json": "a6936fb20ab5157330f44b1857ef243969861321e41f85be6405b589473603bb",
+    "panel-daily.csv": "45d3d98ad9601805a637270289787f9e6fa58ea23f81298557c5c09c26e0e936"
+  }
+}

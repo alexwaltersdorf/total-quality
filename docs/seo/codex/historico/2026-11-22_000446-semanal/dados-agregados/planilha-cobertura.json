@@ -1,0 +1,19 @@
+{
+  "records": 551,
+  "invalid_dates": 0,
+  "channels": {
+    "Google Orgânico": 147,
+    "vazio": 6,
+    "Google Ads": 355,
+    "Acesso Direto": 31,
+    "Bing Orgânico": 5,
+    "Twitter/X": 1,
+    "Referência": 1,
+    "Outras Campanhas (UTM)": 5
+  },
+  "first_date": "2026-09-12",
+  "last_date": "2026-10-29",
+  "days": 48,
+  "timezone_metadata": "America/Los_Angeles",
+  "scope": "Todas as linhas do intervalo A2:A994 e E2:G994; leitura inclui ocultas, sem alterar filtro. Datas civis textuais; origem do fuso não validada."
+}

@@ -1,0 +1,49 @@
+{
+  "run_id": "2026-11-29_224806-aquisicao-integrada",
+  "data_referencia": "2026-11-29",
+  "tipo": "extensao_aquisicao_paga",
+  "diretorio": "[caminho local]",
+  "relatorio": "[caminho local]",
+  "protocolo_html": "[caminho local]",
+  "status": "concluida_com_limitacoes_e_ml_pago_nao_elegivel",
+  "ultima_coleta_semanal": {
+    "run_id": "2026-11-29_090915-semanal",
+    "data_referencia": "2026-11-29",
+    "consolidado_em": "2026-11-29T09:27:06.127967-03:00",
+    "diretorio": "[caminho local]",
+    "relatorio": "[caminho local]",
+    "status": "concluida_com_limitacoes",
+    "proxima_execucao_prevista": "2026-12-06T00:00:00-03:00",
+    "formato_relatorio": "html",
+    "tipo": "semanal_seo_ml",
+    "plano_90_dias": "[caminho local]",
+    "zip_evidencias": "[caminho local]"
+  },
+  "ultima_extensao_semantica": {
+    "run_id": "2026-11-29_195034-autoridade-preditiva",
+    "data_referencia": "2026-11-29",
+    "tipo": "extensao_seo_semantico_preditivo",
+    "diretorio": "[caminho local]",
+    "relatorio": "[caminho local]",
+    "relatorio_modelos": "[caminho local]",
+    "ultima_coleta_semanal": {
+      "run_id": "2026-11-29_090915-semanal",
+      "data_referencia": "2026-11-29",
+      "consolidado_em": "2026-11-29T09:27:06.127967-03:00",
+      "diretorio": "[caminho local]",
+      "relatorio": "[caminho local]",
+      "status": "concluida_com_limitacoes",
+      "proxima_execucao_prevista": "2026-12-06T00:00:00-03:00",
+      "formato_relatorio": "html",
+      "tipo": "semanal_seo_ml",
+      "plano_90_dias": "[caminho local]",
+      "zip_evidencias": "[caminho local]"
+    },
+    "status": "concluida_com_modelos_rejeitados",
+    "proxima_execucao_prevista": "2026-12-06T00:00:00-03:00",
+    "zip_evidencias": "[caminho local]"
+  },
+  "proxima_execucao_prevista": "2026-12-06T00:00:00-03:00",
+  "plano_90_dias": "[caminho local]",
+  "zip_evidencias": "[caminho local]"
+}

@@ -1,0 +1,22 @@
+{
+  "plano": "Individual Mensal",
+  "palavras_chave": {
+    "uso": 47,
+    "limite": 125
+  },
+  "concorrentes": {
+    "uso": 5,
+    "limite": 5
+  },
+  "projetos": {
+    "uso": 1,
+    "limite": 1
+  },
+  "creditos": {
+    "usados": 64,
+    "limite": 250
+  },
+  "fonte": "https://ubersuggest.com/pt/settings/usage",
+  "coletado_em": "2026-11-01T03:07:59.012Z",
+  "acao": "Somente leitura; nenhum projeto ou assinatura alterado"
+}

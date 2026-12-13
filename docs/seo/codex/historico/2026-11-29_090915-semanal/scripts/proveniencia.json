@@ -1,0 +1,9 @@
+{
+  "base": "[caminho local]",
+  "executado": "ml_analysis.py",
+  "alteracao": "Extensão de esquema para referral, other_utm e unknown; algoritmos, sementes e critérios mantidos. Cópia local validada na execução 22/11.",
+  "sha256": {
+    "ml_analysis-original.py": "acd6e5a6efe872ccaf38d2e9af682b41dd92caaac28443d9570c6e2544e1e4c9",
+    "ml_analysis.py": "844c2769ba918a3f422e1ff9824afbe27c4a385ca5a8902d322a617da047ac98"
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "run_id": "2026-12-13_0013-semanal",
+  "timezone": "America/Sao_Paulo",
+  "sources": [
+    {
+      "name": "Google Search Console via OpenSEO",
+      "status": "connected_read_only",
+      "property": "sc-domain:totalquality.med.br",
+      "periods": [
+        "2026-11-12/2026-12-09",
+        "2026-10-15/2026-11-11",
+        "2026-12-03/2026-12-09",
+        "2026-11-26/2026-12-02"
+      ],
+      "coverage": {
+        "daily_rows": 484,
+        "daily_start": "2025-08-13",
+        "daily_end": "2026-12-09",
+        "query_rows_all": {
+          "current": 7477,
+          "previous": 3712
+        },
+        "query_page_pairs": {
+          "current": 11539,
+          "previous": 4743
+        },
+        "hasMore": false
+      },
+      "limits": [
+        "query report can omit anonymized queries",
+        "position is an average, not fixed local rank",
+        "25 monitored phrases preserve exact spelling; unobserved rows are not zero"
+      ]
+    },
+    {
+      "name": "Google Analytics 4",
+      "status": "connector_not_connected",
+      "property": "294418772",
+      "limit": "No current GA4 events available; organic sessions/contact click/contact received/bookings cannot be separated."
+    },
+    {
+      "name": "Google Ads",
+      "status": "account_not_authenticated_in_authorized_profile",
+      "limit": "No comparable current or previous Ads metrics."
+    },
+    {
+      "name": "Meta Ads",
+      "status": "read_only_account_view",
+      "account": "Total Quality (427203942321758)",
+      "period": "2026-11-15/2026-12-12",
+      "metrics": {
+        "campaigns": 19,
+        "spend_brl": 296.23,
+        "platform_results_seen": "5 message starts / R$37.92; 7 lead forms / R$100.18; 5 message starts / R$158.13 (campaign rows; not unique people or confirmed appointments)"
+      },
+      "pending_drafts": 7,
+      "limit": "Current visible window only; previous 28-day and 7×7 comparison not collected; drafts untouched."
+    },
+    {
+      "name": "GTM",
+      "status": "not_revalidated_current_published_version",
+      "limit": "No evidence this week of tag firing; configuration is not event proof."
+    },
+    {
+      "name": "Ubersuggest",
+      "status": "authenticated_project_read_only",
+      "project": "Total Quality Medicina",
+      "tracked_keywords": 23,
+      "complete_through": "2026-12-07",
+      "competitors_tracked": 0,
+      "competitor_limit": 5,
+      "limit": "All 23 compared snapshots were unchanged through Dec 7; not a fresh full weekly reading and not local Google rank."
+    },
+    {
+      "name": "Painel Jornada do Paciente",
+      "status": "read_only_aggregate_ui",
+      "period30": "2026-11-14/2026-12-13",
+      "totals30": {
+        "conversations": 433,
+        "eligible_service_requests": 195,
+        "confirmed_appointments": 63,
+        "eligible_conversion_percent": 32.3,
+        "unsupported_requests": 8,
+        "unnamed_exam": 230
+      },
+      "funnel30": {
+        "conversation_start": 433,
+        "multiple_messages": 351,
+        "exam_named": 171,
+        "date_discussed": 67,
+        "scheduled": 63
+      },
+      "period60": "2026-10-15/2026-12-13",
+      "totals60": {
+        "conversations": 1128,
+        "eligible_service_requests": 358,
+        "confirmed_appointments": 171,
+        "eligible_conversion_percent": 47.8,
+        "unsupported_requests": 12,
+        "unnamed_exam": 758
+      },
+      "limits": [
+        "The displayed 195 requested-service requests and 171 named-exam funnel stage do not reconcile by definition; kept as separate dashboard measures.",
+        "These are cohorts by conversation start and stages reached by extraction time; maturity and historical cache matter.",
+        "No daily aggregate series or reconciliation to full period was available through UI; not combined with Sheet or attributed to SEO/paid campaigns."
+      ]
+    },
+    {
+      "name": "Google Sheets Total_Quality_Leads",
+      "status": "not_used_aggregate_view_not_validated",
+      "limit": "Safe aggregate schema/filter could not be confirmed in this review; shared filter preserved; no individual records retained."
+    },
+    {
+      "name": "Supabase / Hostinger",
+      "status": "not_revalidated_this_run",
+      "limit": "No current safe aggregate SELECT output available."
+    },
+    {
+      "name": "Public site",
+      "status": "manual_browser_review",
+      "scope": "home + 11 service routes + relevant specialty/blog routes",
+      "limit": "Robots/sitemap retrieval failed in browser tool; render/crawl and full indexing coverage not verified."
+    }
+  ],
+  "not_measured": [
+    "GA4 attribution",
+    "Google Ads performance",
+    "Meta prior period comparison",
+    "confirmed SEO-sourced contacts",
+    "unique cross-platform people",
+    "CAC",
+    "ROAS",
+    "daily patient journey counts",
+    "local pack / Maps rank"
+  ]
+}

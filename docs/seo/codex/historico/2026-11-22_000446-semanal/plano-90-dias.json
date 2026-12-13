@@ -1,0 +1,33 @@
+{
+  "revisao": "2026-11-22",
+  "horizonte": [
+    "2026-11-01",
+    "2027-01-29"
+  ],
+  "fases": [
+    {
+      "fase": "22–29/11 · dados e atendimento",
+      "foco": "A1, A2 e A3",
+      "entrega": "Recuperar leitura Google, verificar captura da planilha, dias vazios e fila; decidir informação de mamografia.",
+      "aceite": "Fontes reconciliadas, fusos documentados e critérios das ações comprovados."
+    },
+    {
+      "fase": "30/11–06/12 · páginas e mensuração",
+      "foco": "A4 e A5",
+      "entrega": "Validar /cartao, revisar sitemaps e o próximo passo em Laboratorial/ultrassom; distinguir clique, contato e agendamento.",
+      "aceite": "Teste documentado por página/evento e primeira janela comercial com origem validada."
+    },
+    {
+      "fase": "07–30/12 · presença local",
+      "foco": "25 grafias, dois dispositivos, dez empresas",
+      "entrega": "Acompanhar dados armazenados equivalentes; completar unidades/serviços pendentes e registrar separadamente Maps/pacote local. Nenhuma inclusão automática em projeto.",
+      "aceite": "Cobertura explícita e datas por palavra; até cinco concorrentes por projeto segundo limite atual, zero configurados."
+    },
+    {
+      "fase": "31/12–29/01 · impacto e modelos",
+      "foco": "Avaliação e manutenção",
+      "entrega": "Repetir validação temporal, maturação e padrões com dados atuais; testar somente hipóteses sustentadas.",
+      "aceite": "Previsão exige ingestão validada, ≥84 dias, ganho de MAE ≥10% e vitória em ≥3/4 blocos; caso contrário continuar sem projeção."
+    }
+  ]
+}

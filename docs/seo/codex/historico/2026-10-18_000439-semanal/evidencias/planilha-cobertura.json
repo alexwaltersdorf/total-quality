@@ -1,0 +1,19 @@
+{
+  "source": "Total_Quality_Leads / Leads",
+  "collected_at": "2026-10-18T03:10:18.985Z",
+  "filter_active": true,
+  "initial_visible_of": "345 de 415 linhas exibidas",
+  "headers_confirmed": {
+    "A": "Data/Hora",
+    "B": "Nome",
+    "C": "Telefone",
+    "D": "Email",
+    "E": "Canal",
+    "F": "Origem (source)",
+    "G": "Página"
+  },
+  "status": "estrutura_verificada_extracao_agregada_indisponivel",
+  "reason": "A cópia dos intervalos selecionados pela interface não retornou conteúdo pela área de transferência. Não exportada a planilha integral para evitar nomes, telefones e emails. Nenhum dataset antigo foi reapresentado como atual.",
+  "shared_filter_modified": false,
+  "patient_rows_saved": false
+}

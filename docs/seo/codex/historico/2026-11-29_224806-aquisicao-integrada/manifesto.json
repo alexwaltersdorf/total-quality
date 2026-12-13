@@ -1,0 +1,192 @@
+{
+  "created_at": "2026-11-29T23:00:53.580262-03:00",
+  "run": "2026-11-29_224806-aquisicao-integrada",
+  "note": "SHA-256 dos arquivos, exceto manifesto e ZIP; sem dados individuais de pacientes.",
+  "files": [
+    {
+      "path": "acoes.json",
+      "bytes": 4375,
+      "sha256": "bcc45c3ef9cd7bc6c0877631c6e8b3e89a15da187e7897907d487de27be87e16"
+    },
+    {
+      "path": "backup/automacao-anterior.json",
+      "bytes": 9055,
+      "sha256": "59730c52b03cea4415776a93bd07512054f6accb404658127e0c3949e3607b20"
+    },
+    {
+      "path": "backup/index.html",
+      "bytes": 6649,
+      "sha256": "96c4f6664052571a8676a097ccb453abc19ebc9f1ad5f38a35aaeca238ad9149"
+    },
+    {
+      "path": "backup/plano-90-dias.html",
+      "bytes": 9627,
+      "sha256": "01f2083393420ae426eacf06c59ac0099bdb1bde0616f14a6af9d85cc48f6104"
+    },
+    {
+      "path": "backup/SKILL-copia.md",
+      "bytes": 7307,
+      "sha256": "ec4e5a74364eb6491b219256eab744bce04dcb049d644c13c8d3048520ef5013"
+    },
+    {
+      "path": "backup/SKILL-instalada.md",
+      "bytes": 7307,
+      "sha256": "ec4e5a74364eb6491b219256eab744bce04dcb049d644c13c8d3048520ef5013"
+    },
+    {
+      "path": "backup/ultima-coleta.json",
+      "bytes": 1905,
+      "sha256": "c9e7d2c8679a3de41923b2288e1545ff40af0be7d37d453c7a268f872a84edde"
+    },
+    {
+      "path": "codigo/acquisition_analysis.py",
+      "bytes": 7542,
+      "sha256": "00b3460e42f7b262150bd432c899977c81ff28f6987aabee6c4b9c5937cf9283"
+    },
+    {
+      "path": "codigo/dashboard-test-fixture.json",
+      "bytes": 4171,
+      "sha256": "c89d0dbd3cb7b42ffb44ccf2afe3290170db618dbd865b4e5da52589ee97efb0"
+    },
+    {
+      "path": "codigo/dashboard.js",
+      "bytes": 3713,
+      "sha256": "94755e74fd39bde726cd1c77cbe03550bda3f4701dc988925c17570f42bf02f4"
+    },
+    {
+      "path": "codigo/protocolo-completo.md",
+      "bytes": 14288,
+      "sha256": "0f3290c7a45f7910f0d43a29fd05a0e3dc98fd7313d07b6960f8abf83546d115"
+    },
+    {
+      "path": "codigo/protocolo-prompt.md",
+      "bytes": 6928,
+      "sha256": "8a9190c2b5e21ab4f13e7c940b011ee83712bbc4f484fca8bbf9338cf7f6531a"
+    },
+    {
+      "path": "codigo/test-dashboard.cjs",
+      "bytes": 1765,
+      "sha256": "b8e980864b790cab68ead92224043a81ea8424090c570505338a9ea24ae1290b"
+    },
+    {
+      "path": "configuracao.json",
+      "bytes": 561,
+      "sha256": "57522fe98d4c3a0a4424de217e33b723d8c5f86a1e14f6c0d2645f15516b814e"
+    },
+    {
+      "path": "consultas/consultas-aquisicao.sql",
+      "bytes": 3520,
+      "sha256": "075daac555ae8eea6bb42ae375db174c21d0aa8c0f6451203bf33376d434db8c"
+    },
+    {
+      "path": "dados-agregados/analise-aquisicao.json",
+      "bytes": 4337,
+      "sha256": "53fb5033af253470b72c623c643ee693ba7a75732be2be7ccb496f088deb8ac5"
+    },
+    {
+      "path": "dados-agregados/aquisicao.json",
+      "bytes": 20044,
+      "sha256": "14b858d75248ee711b44d2c5d6a3d7d27136a05bf1b424c03d25dcc349898272"
+    },
+    {
+      "path": "dados-agregados/atribuicao-diaria.csv",
+      "bytes": 529,
+      "sha256": "510ddb0dcc81e32562ccd154d9ebf6182a25c41f0217211224f5e61fd6d3b53b"
+    },
+    {
+      "path": "dados-agregados/campanhas.csv",
+      "bytes": 1306,
+      "sha256": "2db6e1f52d794854f478a5c9ca38b32f98db8ea23183b1516cf7dc18d0c34b79"
+    },
+    {
+      "path": "evidencias/automacao-atual.json",
+      "bytes": 12163,
+      "sha256": "f9993240762824f84cd8a257711c50313f8b493c8399a4f7288a664a902c42d0"
+    },
+    {
+      "path": "evidencias/fontes-aquisicao.json",
+      "bytes": 1713,
+      "sha256": "24022999605edffb8466f9975f3f79267e61a34843fa28681340c78c380680f2"
+    },
+    {
+      "path": "evidencias/testes-dashboard.txt",
+      "bytes": 95,
+      "sha256": "6af80be22dc8453cc2e54c7052484953498628413fec99841d5edfc226fd1513"
+    },
+    {
+      "path": "evidencias/testes.txt",
+      "bytes": 1235,
+      "sha256": "e13601a60775523a504750594142b81551c0bdf6a810da11033bc04bf03664c3"
+    },
+    {
+      "path": "evidencias/validacao.json",
+      "bytes": 1351,
+      "sha256": "68b3ee230b0aa4247aae091da317ce0d88f268ac7ed01d6b04a7f8672c21a7ca"
+    },
+    {
+      "path": "fontes.json",
+      "bytes": 3641,
+      "sha256": "ac7390397c1c9688b4d28d0e70ded1257dd9b5a2e5116fc356784b91f044e777"
+    },
+    {
+      "path": "observacoes.json",
+      "bytes": 1017,
+      "sha256": "3177423f11c649466fcd2a6df2f4932f671ca3280bff3a7eca13e21dafa6d68f"
+    },
+    {
+      "path": "plano-90-dias.html",
+      "bytes": 10793,
+      "sha256": "10ed799c9451491a5c85f6ab4444276ab93fc06f30aad13faf936fc7f4206683"
+    },
+    {
+      "path": "protocolo-auditoria.html",
+      "bytes": 20197,
+      "sha256": "9aba953a15cf041a7f28cdf662fac8af8a17fe8a8a77888974f65605ee9414fa"
+    },
+    {
+      "path": "relatorio-aquisicao-integrada.html",
+      "bytes": 44390,
+      "sha256": "05bad7b68e246eb9158ca220d997c7ac9d3eb9134dd2b3ce91785c571230e22f"
+    },
+    {
+      "path": "skill/assets/consultas-aquisicao.sql",
+      "bytes": 3520,
+      "sha256": "075daac555ae8eea6bb42ae375db174c21d0aa8c0f6451203bf33376d434db8c"
+    },
+    {
+      "path": "skill/assets/fontes-aquisicao.json",
+      "bytes": 1713,
+      "sha256": "24022999605edffb8466f9975f3f79267e61a34843fa28681340c78c380680f2"
+    },
+    {
+      "path": "skill/references/aquisicao-paga-e-jornada.md",
+      "bytes": 14288,
+      "sha256": "0f3290c7a45f7910f0d43a29fd05a0e3dc98fd7313d07b6960f8abf83546d115"
+    },
+    {
+      "path": "skill/scripts/acquisition_analysis.py",
+      "bytes": 7542,
+      "sha256": "00b3460e42f7b262150bd432c899977c81ff28f6987aabee6c4b9c5937cf9283"
+    },
+    {
+      "path": "skill/SKILL.md",
+      "bytes": 8538,
+      "sha256": "facc361dd92aa150fded45d18b91eac7aace1a9128be38fa4770c6428fdcf51f"
+    },
+    {
+      "path": "skill/tests/fixtures/acquisition-audit.json",
+      "bytes": 11406,
+      "sha256": "31e3afbc9b69f67a9fd9b756b9e725b922a6df5a7a14bf729c901c41a514f5ef"
+    },
+    {
+      "path": "skill/tests/test_acquisition_analysis.py",
+      "bytes": 2648,
+      "sha256": "f23085f200128320d0a34e36758493b4b56d8e897235091df36a35e2443390fd"
+    },
+    {
+      "path": "ultima-coleta.json",
+      "bytes": 4002,
+      "sha256": "e695a502bcbff360dbc63c278cac8852450c16a257dcf46ec2a9940e49965111"
+    }
+  ]
+}

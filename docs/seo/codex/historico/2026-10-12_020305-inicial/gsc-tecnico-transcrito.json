@@ -1,0 +1,63 @@
+{
+  "coletado_em_data": "2026-10-12",
+  "metodo": "Transcrição da interface autenticada",
+  "indexacao": {
+    "atualizacao": "2026-10-08",
+    "indexadas": 32,
+    "nao_indexadas": 56,
+    "motivos": [
+      [
+        "Página com redirecionamento",
+        22,
+        "Falha"
+      ],
+      [
+        "Erro soft 404",
+        14,
+        "Falha"
+      ],
+      [
+        "Página alternativa com tag canônica adequada",
+        1,
+        "Falha"
+      ],
+      [
+        "Rastreada, mas não indexada no momento",
+        6,
+        "Falha"
+      ],
+      [
+        "Bloqueada pelo robots.txt",
+        3,
+        "Não foi iniciado"
+      ],
+      [
+        "Cópia, o Google e o usuário selecionaram uma página canônica diferente",
+        3,
+        "Iniciado"
+      ],
+      [
+        "Detectada, mas não indexada no momento",
+        7,
+        "Aprovado"
+      ]
+    ],
+    "exemplos_soft404_coletados": 10,
+    "total_soft404_reportado": 14,
+    "ultimos_rastreamentos_exemplos": "08/05/2026 a 22/08/2026; anteriores à coleta pública atual",
+    "soft404_validacao": "iniciada em 20/08/2026; falhou em 05/09/2026"
+  },
+  "sitemap": {
+    "url": "https://totalquality.med.br/sitemap.xml",
+    "enviado": "2026-09-12",
+    "ultima_leitura": "2026-10-02",
+    "status": "Processado",
+    "paginas_encontradas": 41
+  },
+  "core_web_vitals": {
+    "atualizacao": "2026-10-09",
+    "celular": "dados de uso insuficientes nos últimos 90 dias",
+    "computador": "dados de uso insuficientes nos últimos 90 dias",
+    "score": null
+  }
+}

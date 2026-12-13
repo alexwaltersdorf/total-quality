@@ -1,0 +1,8 @@
+motivo,paginas,validacao_ui,data_referencia,coleta
+Página com redirecionamento,22,Falha,2026-10-08,2026-10-12
+Erro soft 404,14,Falha,2026-10-08,2026-10-12
+Página alternativa com tag canônica adequada,1,Falha,2026-10-08,2026-10-12
+"Rastreada, mas não indexada no momento",6,Falha,2026-10-08,2026-10-12
+Bloqueada pelo robots.txt,3,Não foi iniciado,2026-10-08,2026-10-12
+"Cópia, o Google e o usuário selecionaram uma página canônica diferente",3,Iniciado,2026-10-08,2026-10-12
+"Detectada, mas não indexada no momento",7,Aprovado,2026-10-08,2026-10-12

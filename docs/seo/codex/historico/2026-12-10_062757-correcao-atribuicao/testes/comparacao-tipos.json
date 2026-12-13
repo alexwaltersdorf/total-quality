@@ -1,0 +1,8 @@
+{
+  "commit": "5903ebfa52f2b4647021b2acc74a220a05f1283e",
+  "erros_original": 13,
+  "erros_patch": 13,
+  "mesmos_diagnosticos": true,
+  "novos": [],
+  "codigo_saida_original": 2
+}

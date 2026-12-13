@@ -1,0 +1,380 @@
+[
+  {
+    "query": "endocrinologista caraguatatuba",
+    "current": {
+      "keys": [
+        "endocrinologista caraguatatuba"
+      ],
+      "clicks": 1,
+      "impressions": 222,
+      "ctr": 0.0045,
+      "position": 5.2
+    },
+    "previous": {
+      "keys": [
+        "endocrinologista caraguatatuba"
+      ],
+      "clicks": 2,
+      "impressions": 113,
+      "ctr": 0.0177,
+      "position": 5.6
+    },
+    "observed_pages": [
+      {
+        "keys": [
+          "endocrinologista caraguatatuba",
+          "https://totalquality.med.br/especialidades/endocrinologista"
+        ],
+        "clicks": 1,
+        "impressions": 218,
+        "ctr": 0.0046,
+        "position": 4.9
+      },
+      {
+        "keys": [
+          "endocrinologista caraguatatuba",
+          "https://totalquality.med.br/"
+        ],
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 13
+      },
+      {
+        "keys": [
+          "endocrinologista caraguatatuba",
+          "https://totalquality.med.br/bioimpedancia"
+        ],
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 50
+      },
+      {
+        "keys": [
+          "endocrinologista caraguatatuba",
+          "https://totalquality.med.br/especialidades"
+        ],
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 16
+      }
+    ]
+  },
+  {
+    "query": "gastroenterologista caraguatatuba",
+    "current": {
+      "keys": [
+        "gastroenterologista caraguatatuba"
+      ],
+      "clicks": 1,
+      "impressions": 63,
+      "ctr": 0.0159,
+      "position": 4.4
+    },
+    "previous": {
+      "keys": [
+        "gastroenterologista caraguatatuba"
+      ],
+      "clicks": 0,
+      "impressions": 43,
+      "ctr": 0,
+      "position": 3.6
+    },
+    "observed_pages": [
+      {
+        "keys": [
+          "gastroenterologista caraguatatuba",
+          "https://totalquality.med.br/especialidades/gastroenterologista"
+        ],
+        "clicks": 1,
+        "impressions": 54,
+        "ctr": 0.0185,
+        "position": 4.3
+      },
+      {
+        "keys": [
+          "gastroenterologista caraguatatuba",
+          "https://totalquality.med.br/"
+        ],
+        "clicks": 0,
+        "impressions": 17,
+        "ctr": 0,
+        "position": 4.1
+      }
+    ]
+  },
+  {
+    "query": "cardiologista caraguatatuba",
+    "current": {
+      "keys": [
+        "cardiologista caraguatatuba"
+      ],
+      "clicks": 1,
+      "impressions": 155,
+      "ctr": 0.0065,
+      "position": 7.4
+    },
+    "previous": {
+      "keys": [
+        "cardiologista caraguatatuba"
+      ],
+      "clicks": 1,
+      "impressions": 20,
+      "ctr": 0.05,
+      "position": 10
+    },
+    "observed_pages": [
+      {
+        "keys": [
+          "cardiologista caraguatatuba",
+          "https://totalquality.med.br/especialidades/cardiologista"
+        ],
+        "clicks": 1,
+        "impressions": 133,
+        "ctr": 0.0075,
+        "position": 6.7
+      },
+      {
+        "keys": [
+          "cardiologista caraguatatuba",
+          "https://totalquality.med.br/"
+        ],
+        "clicks": 0,
+        "impressions": 22,
+        "ctr": 0,
+        "position": 11.5
+      },
+      {
+        "keys": [
+          "cardiologista caraguatatuba",
+          "https://totalquality.med.br/laboratorio-caraguatatuba"
+        ],
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 1
+      }
+    ]
+  },
+  {
+    "query": "sexagem fetal caraguatatuba",
+    "current": {
+      "keys": [
+        "sexagem fetal caraguatatuba"
+      ],
+      "clicks": 1,
+      "impressions": 40,
+      "ctr": 0.025,
+      "position": 6.3
+    },
+    "previous": {
+      "keys": [
+        "sexagem fetal caraguatatuba"
+      ],
+      "clicks": 0,
+      "impressions": 22,
+      "ctr": 0,
+      "position": 6.4
+    },
+    "observed_pages": [
+      {
+        "keys": [
+          "sexagem fetal caraguatatuba",
+          "https://totalquality.med.br/exames/sexagem-fetal"
+        ],
+        "clicks": 1,
+        "impressions": 30,
+        "ctr": 0.0333,
+        "position": 2.4
+      },
+      {
+        "keys": [
+          "sexagem fetal caraguatatuba",
+          "https://totalquality.med.br/laboratorio-caraguatatuba"
+        ],
+        "clicks": 0,
+        "impressions": 30,
+        "ctr": 0,
+        "position": 9.9
+      },
+      {
+        "keys": [
+          "sexagem fetal caraguatatuba",
+          "https://totalquality.med.br/"
+        ],
+        "clicks": 0,
+        "impressions": 10,
+        "ctr": 0,
+        "position": 23
+      },
+      {
+        "keys": [
+          "sexagem fetal caraguatatuba",
+          "https://totalquality.med.br/outubro-rosa"
+        ],
+        "clicks": 0,
+        "impressions": 6,
+        "ctr": 0,
+        "position": 53.2
+      },
+      {
+        "keys": [
+          "sexagem fetal caraguatatuba",
+          "https://totalquality.med.br/checkup"
+        ],
+        "clicks": 0,
+        "impressions": 5,
+        "ctr": 0,
+        "position": 80
+      }
+    ]
+  },
+  {
+    "query": "raio x caraguatatuba",
+    "current": {
+      "keys": [
+        "raio x caraguatatuba"
+      ],
+      "clicks": 0,
+      "impressions": 21,
+      "ctr": 0,
+      "position": 9.2
+    },
+    "previous": {
+      "keys": [
+        "raio x caraguatatuba"
+      ],
+      "clicks": 1,
+      "impressions": 44,
+      "ctr": 0.0227,
+      "position": 5.2
+    },
+    "observed_pages": [
+      {
+        "keys": [
+          "raio x caraguatatuba",
+          "https://totalquality.med.br/"
+        ],
+        "clicks": 0,
+        "impressions": 20,
+        "ctr": 0,
+        "position": 6.7
+      },
+      {
+        "keys": [
+          "raio x caraguatatuba",
+          "https://totalquality.med.br/exames/raio-x"
+        ],
+        "clicks": 0,
+        "impressions": 15,
+        "ctr": 0,
+        "position": 8.7
+      },
+      {
+        "keys": [
+          "raio x caraguatatuba",
+          "https://totalquality.med.br/exames/tomografia-computadorizada"
+        ],
+        "clicks": 0,
+        "impressions": 4,
+        "ctr": 0,
+        "position": 11.5
+      },
+      {
+        "keys": [
+          "raio x caraguatatuba",
+          "https://totalquality.med.br/exames/ultrassonografia"
+        ],
+        "clicks": 0,
+        "impressions": 4,
+        "ctr": 0,
+        "position": 34.8
+      },
+      {
+        "keys": [
+          "raio x caraguatatuba",
+          "https://totalquality.med.br/laboratorio-caraguatatuba"
+        ],
+        "clicks": 0,
+        "impressions": 4,
+        "ctr": 0,
+        "position": 53.3
+      }
+    ]
+  },
+  {
+    "query": "tomografia caraguatatuba",
+    "current": {
+      "keys": [
+        "tomografia caraguatatuba"
+      ],
+      "clicks": 1,
+      "impressions": 31,
+      "ctr": 0.0323,
+      "position": 4.3
+    },
+    "previous": {
+      "keys": [
+        "tomografia caraguatatuba"
+      ],
+      "clicks": 0,
+      "impressions": 52,
+      "ctr": 0,
+      "position": 1.2
+    },
+    "observed_pages": [
+      {
+        "keys": [
+          "tomografia caraguatatuba",
+          "https://totalquality.med.br/"
+        ],
+        "clicks": 0,
+        "impressions": 29,
+        "ctr": 0,
+        "position": 1.5
+      },
+      {
+        "keys": [
+          "tomografia caraguatatuba",
+          "https://totalquality.med.br/exames/tomografia-computadorizada"
+        ],
+        "clicks": 1,
+        "impressions": 20,
+        "ctr": 0.05,
+        "position": 6.1
+      },
+      {
+        "keys": [
+          "tomografia caraguatatuba",
+          "https://totalquality.med.br/convenios"
+        ],
+        "clicks": 0,
+        "impressions": 4,
+        "ctr": 0,
+        "position": 94.3
+      },
+      {
+        "keys": [
+          "tomografia caraguatatuba",
+          "https://totalquality.med.br/especialidades"
+        ],
+        "clicks": 0,
+        "impressions": 4,
+        "ctr": 0,
+        "position": 90
+      },
+      {
+        "keys": [
+          "tomografia caraguatatuba",
+          "https://totalquality.med.br/exames/raio-x"
+        ],
+        "clicks": 0,
+        "impressions": 4,
+        "ctr": 0,
+        "position": 35.3
+      }
+    ]
+  }
+]

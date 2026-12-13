@@ -1,0 +1,11 @@
+{
+  "run_id": "2026-12-13_0013-semanal",
+  "started_local": "2026-12-13T00:02:31-03:00",
+  "notes": [
+    "GSC daily coverage is continuous from 2025-08-13 through 2026-12-09 (484 rows).",
+    "28-day and 7-day windows are complete calendar dates, with four-day lag at report time.",
+    "Exact phrase results are reported as not_observed where GSC returned no visible row; absence is not treated as zero.",
+    "The export to the browser temp directory was verified deleted before analysis; no row-level spreadsheet data are retained.",
+    "No patient identifiers, phone numbers or message content are in this run."
+  ]
+}

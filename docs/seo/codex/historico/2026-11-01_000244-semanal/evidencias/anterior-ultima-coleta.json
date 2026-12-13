@@ -1,0 +1,11 @@
+{
+  "run_id": "2026-10-12_023906-machine-learning",
+  "consolidado_em": "2026-10-12T02:47:49.247016-03:00",
+  "diretorio": "[caminho local]",
+  "relatorio": "[caminho local]",
+  "status": "ml_executado_com_limitacoes_de_cobertura",
+  "proxima_execucao_prevista": "2026-10-18T00:00:00-03:00",
+  "formato_relatorio": "html",
+  "tipo": "complemento_ml",
+  "gsc_source_run": "2026-10-12_020305-inicial"
+}

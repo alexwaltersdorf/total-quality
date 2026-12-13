@@ -1,0 +1,175 @@
+{
+  "ok": true,
+  "siteUrl": "sc-domain:totalquality.med.br",
+  "startDate": "2026-11-12",
+  "endDate": "2026-12-09",
+  "dimensions": [
+    "query"
+  ],
+  "rowCount": 18,
+  "rows": [
+    {
+      "keys": [
+        "laboratorio"
+      ],
+      "clicks": 0,
+      "impressions": 17,
+      "ctr": 0,
+      "position": 2.1
+    },
+    {
+      "keys": [
+        "laboratório"
+      ],
+      "clicks": 0,
+      "impressions": 67,
+      "ctr": 0,
+      "position": 3.5
+    },
+    {
+      "keys": [
+        "laboratorio caraguatatuba"
+      ],
+      "clicks": 0,
+      "impressions": 97,
+      "ctr": 0,
+      "position": 7.4
+    },
+    {
+      "keys": [
+        "laboratório caraguatatuba"
+      ],
+      "clicks": 2,
+      "impressions": 180,
+      "ctr": 0.0111,
+      "position": 3.7
+    },
+    {
+      "keys": [
+        "tomografia computadorizada"
+      ],
+      "clicks": 0,
+      "impressions": 43,
+      "ctr": 0,
+      "position": 43.3
+    },
+    {
+      "keys": [
+        "raio-x"
+      ],
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 2.6
+    },
+    {
+      "keys": [
+        "ultrassom"
+      ],
+      "clicks": 0,
+      "impressions": 201,
+      "ctr": 0,
+      "position": 5.4
+    },
+    {
+      "keys": [
+        "ultrassonografia"
+      ],
+      "clicks": 0,
+      "impressions": 22,
+      "ctr": 0,
+      "position": 1.9
+    },
+    {
+      "keys": [
+        "usg"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "keys": [
+        "toxicológico"
+      ],
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "keys": [
+        "holter"
+      ],
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 5.3
+    },
+    {
+      "keys": [
+        "espirometria"
+      ],
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 4.2
+    },
+    {
+      "keys": [
+        "eletroencefalograma"
+      ],
+      "clicks": 1,
+      "impressions": 484,
+      "ctr": 0.0021,
+      "position": 10.9
+    },
+    {
+      "keys": [
+        "eletrocardiograma"
+      ],
+      "clicks": 1,
+      "impressions": 2076,
+      "ctr": 0.0005,
+      "position": 12.2
+    },
+    {
+      "keys": [
+        "tomografia computadorizada caraguatatuba"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 1.5
+    },
+    {
+      "keys": [
+        "ultrassom caraguatatuba"
+      ],
+      "clicks": 6,
+      "impressions": 208,
+      "ctr": 0.0288,
+      "position": 8
+    },
+    {
+      "keys": [
+        "ultrassonografia caraguatatuba"
+      ],
+      "clicks": 0,
+      "impressions": 34,
+      "ctr": 0,
+      "position": 5.5
+    },
+    {
+      "keys": [
+        "eletrocardiograma caraguatatuba"
+      ],
+      "clicks": 1,
+      "impressions": 38,
+      "ctr": 0.0263,
+      "position": 2.4
+    }
+  ],
+  "hasMore": false
+}

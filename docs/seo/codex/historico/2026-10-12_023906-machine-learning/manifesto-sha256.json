@@ -1,0 +1,21 @@
+{
+  "acoes-priorizadas.csv": "58bf3c8a16ab3f1345a53fc821a40f3e5b4d8bdb0387b0973b0c64f56b35f49d",
+  "configuracao-e-validacao.json": "f8235def344f8a967adc5ec10129ca3bf40b7a1902db4ce1b100f460a1c6dc3f",
+  "relatorio-machine-learning.html": "b8d55ca708b2fd0d2d9871497d27b1f53078aa1664e8e04701b4794827d54747",
+  "dados-agregados/gsc-pages.csv": "c2a56bb418116672c3a35ada3b9185908e2627b4128d136b096afa80b463af5f",
+  "dados-agregados/gsc-queries.csv": "f213f731dccabc5763c55c9d9d7551f9d8386c3c6e893c56e5b4bda8a9398461",
+  "dados-agregados/metadata.json": "3cbd41888e2cee618a4f9bdab2b3ba79ba137428ed6ced19847b454451deeed6",
+  "dados-agregados/panel-daily.csv": "1e9557691711090d92330b0bf617c5a6edfdf7c316c470544588c6e61c87ae95",
+  "dados-agregados/sheet-daily.csv": "b86f0886769b552ac67a6bfce562485bdc0e6b4df213c1a04eace0aa1dd2648b",
+  "dados-agregados/sheet-pages.csv": "30a60fbff8227addc93798dea1e705972fef8b88b6d031123544ad45418fed7e",
+  "modelos/backtest-volume.csv": "4e1691a3c5f56ee8f971eda995754a5cd2fba334a8101c6d8f046c822bbdbf5c",
+  "modelos/clusters-consultas.csv": "6c36414c240076a514746f78d403e24fd48f2360cfb5cf7f99884bcda57f6b0a",
+  "modelos/clusters-dias.csv": "402e63f7ca704e667576a212da4f3b37a0e20a9e258d6e1a59caddceedfaced1",
+  "modelos/resultados-modelos.json": "81e597c50aae81602c45c7ae2362f8dec7d3d6dedb947b7d312bcfd3bb5a04dd",
+  "modelos/seo-aquisicao-por-pagina.csv": "a1d9dd8c75bb6aed53aff498c33241c79bc1b3d0c4ccbcf5a2386e556fc43a8d",
+  "modelos-v1-0-0/backtest-volume.csv": "4e1691a3c5f56ee8f971eda995754a5cd2fba334a8101c6d8f046c822bbdbf5c",
+  "modelos-v1-0-0/clusters-consultas.csv": "6c36414c240076a514746f78d403e24fd48f2360cfb5cf7f99884bcda57f6b0a",
+  "modelos-v1-0-0/clusters-dias.csv": "402e63f7ca704e667576a212da4f3b37a0e20a9e258d6e1a59caddceedfaced1",
+  "modelos-v1-0-0/resultados-modelos.json": "c752ce98ddfcbdb9e077d795a529ef3029de5738ed9c76f71d5768b5865808bb",
+  "modelos-v1-0-0/seo-aquisicao-por-pagina.csv": "a1d9dd8c75bb6aed53aff498c33241c79bc1b3d0c4ccbcf5a2386e556fc43a8d"
+}

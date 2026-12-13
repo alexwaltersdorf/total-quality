@@ -1,0 +1,128 @@
+{
+  "property": "294418772",
+  "method": "Interface GA4, 100% dos dados disponíveis informado pelo relatório; conector retorna ga4_not_connected",
+  "start": "2026-11-08",
+  "end": "2026-12-05",
+  "previous_start": "2026-10-11",
+  "previous_end": "2026-11-07",
+  "sessions": [
+    383,
+    420
+  ],
+  "engaged_sessions": [
+    258,
+    324
+  ],
+  "channels": [
+    {
+      "name": "Organic Search",
+      "current_sessions": 137,
+      "previous_sessions": 103,
+      "current_key_events": 49,
+      "previous_key_events": 100
+    },
+    {
+      "name": "Paid Search",
+      "current_sessions": 74,
+      "previous_sessions": 81,
+      "current_key_events": 73,
+      "previous_key_events": 66
+    },
+    {
+      "name": "Cross-network",
+      "current_sessions": 58,
+      "previous_sessions": 66,
+      "current_key_events": 59,
+      "previous_key_events": 76
+    },
+    {
+      "name": "Direct",
+      "current_sessions": 42,
+      "previous_sessions": 67,
+      "current_key_events": 22,
+      "previous_key_events": 66
+    },
+    {
+      "name": "Display",
+      "current_sessions": 35,
+      "previous_sessions": 53,
+      "current_key_events": 9,
+      "previous_key_events": 37
+    },
+    {
+      "name": "Referral",
+      "current_sessions": 25,
+      "previous_sessions": 18,
+      "current_key_events": 6,
+      "previous_key_events": 12
+    },
+    {
+      "name": "AI Assistant",
+      "current_sessions": 9,
+      "previous_sessions": 8,
+      "current_key_events": 6,
+      "previous_key_events": 19
+    },
+    {
+      "name": "Organic Social",
+      "current_sessions": 1,
+      "previous_sessions": 9,
+      "current_key_events": 0,
+      "previous_key_events": 0
+    },
+    {
+      "name": "Unassigned",
+      "current_sessions": 1,
+      "previous_sessions": 13,
+      "current_key_events": 2,
+      "previous_key_events": 22
+    },
+    {
+      "name": "Outro canal anterior não transcrito",
+      "current_sessions": 0,
+      "previous_sessions": 1,
+      "current_key_events": 0,
+      "previous_key_events": 0
+    }
+  ],
+  "events": [
+    {
+      "name": "whatsapp_click",
+      "current": 226,
+      "previous": 398
+    },
+    {
+      "name": "phone_click",
+      "current": 22,
+      "previous": 26
+    },
+    {
+      "name": "form_submit",
+      "current": 100,
+      "previous": 283
+    },
+    {
+      "name": "whatsapp_redirect_requested",
+      "current": 59,
+      "previous": 36
+    },
+    {
+      "name": "whatsapp_modal_open",
+      "current": 146,
+      "previous": 97
+    },
+    {
+      "name": "consent_granted",
+      "current": 265,
+      "previous": 101
+    }
+  ],
+  "current_whatsapp_users": 112,
+  "previous_whatsapp_users": 171,
+  "revenue_validation": "Receita exibida zero não reconciliada com financeiro; valores de eventos não são faturamento.",
+  "limits": [
+    "7x7 não extraído do GA4 nesta execução; alerta semanal disponível no GSC/Ads/painel.",
+    "Fuso administrativo GA4 não reaberto; datas do relatório visíveis. Não reconciliar contagens diárias com outras fontes sem confirmar fuso.",
+    "Eventos de clique/formulário não comprovam recebimento no WhatsApp. Não foi feito envio de teste."
+  ]
+}

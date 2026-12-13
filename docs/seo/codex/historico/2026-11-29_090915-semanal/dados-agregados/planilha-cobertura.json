@@ -1,0 +1,18 @@
+{
+  "rows": 551,
+  "days": 48,
+  "first_date": "2026-09-12",
+  "last_date": "2026-10-29",
+  "ranges": [
+    "Leads!A2:A994",
+    "Leads!E2:G994"
+  ],
+  "header_range": "Leads!A1:Y1",
+  "ui_visible_rows": 481,
+  "api_all_underlying_rows": true,
+  "filter_preserved": true,
+  "timezone": "America/Los_Angeles",
+  "page_count": 26,
+  "no_gsc_current_overlap": true,
+  "v2": "Planilha diferente intitulada Total_Quality_Leads_v2 observada em aba aberta; vínculo e eventual migração não validados, dados não incorporados nesta rotina."
+}

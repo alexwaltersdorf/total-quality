@@ -1,0 +1,179 @@
+{
+  "version": "1.0.0",
+  "reviewed_at": "2026-11-29",
+  "source_context": "Clínica de medicina diagnóstica e consultas em Caraguatatuba; oferta publicada deve ser confirmada antes de campanha.",
+  "grouping_method": "Regras explícitas revisáveis; não é modelo semântico treinado. Consultas com múltiplos serviços ficam ambíguas.",
+  "groups": [
+    {
+      "id": "laboratorial",
+      "name": "Laboratorial",
+      "pattern": "\\b(laborator\\w*|hemograma\\w*|sangue|tgo|tgp|tsh|t4|t4l|glicose|glicemia|colesterol|triglicerides|ferritina|vitamina|urina|eas|urocultura|sexagem|hcg|creatinina|hba1c|ast|ggt)\\b",
+      "core_paths": [
+        "/laboratorio-caraguatatuba",
+        "/exames/exames-de-sangue",
+        "/exames/hemograma",
+        "/exames/sexagem-fetal"
+      ],
+      "offer_status": "oferta_publicada_validacao_operacional_pendente"
+    },
+    {
+      "id": "ultrassom",
+      "name": "Ultrassonografia",
+      "pattern": "\\b(ultrassom|ultrassonografia|usg|doppler)\\b",
+      "core_paths": [
+        "/exames/ultrassonografia"
+      ],
+      "offer_status": "oferta_publicada_validacao_operacional_pendente"
+    },
+    {
+      "id": "tomografia",
+      "name": "Tomografia",
+      "pattern": "\\b(tomografia|tomografico|tomografo)\\b",
+      "core_paths": [
+        "/exames/tomografia-computadorizada"
+      ],
+      "offer_status": "oferta_publicada_validacao_operacional_pendente"
+    },
+    {
+      "id": "raio-x",
+      "name": "Raio-X",
+      "pattern": "\\b(raio\\s*-?\\s*x|radiografia\\w*)\\b",
+      "core_paths": [
+        "/exames/raio-x"
+      ],
+      "offer_status": "oferta_publicada_validacao_operacional_pendente"
+    },
+    {
+      "id": "ecg",
+      "name": "Eletrocardiograma",
+      "pattern": "\\b(ecg|eletrocardiograma\\w*)\\b",
+      "core_paths": [
+        "/exames/eletrocardiograma"
+      ],
+      "offer_status": "oferta_publicada_validacao_operacional_pendente"
+    },
+    {
+      "id": "eeg",
+      "name": "Eletroencefalograma",
+      "pattern": "\\b(eeg|eletroencefalograma\\w*)\\b",
+      "core_paths": [
+        "/exames/eletroencefalograma"
+      ],
+      "offer_status": "oferta_publicada_validacao_operacional_pendente"
+    },
+    {
+      "id": "espirometria",
+      "name": "Espirometria",
+      "pattern": "\\b(espirometria|espirometrico)\\b",
+      "core_paths": [
+        "/exames/espirometria"
+      ],
+      "offer_status": "oferta_publicada_validacao_operacional_pendente"
+    },
+    {
+      "id": "mapa",
+      "name": "MAPA",
+      "pattern": "\\bmapa\\b.*\\b(24|pressao|arterial|exame)\\b|\\bexame\\b.*\\bmapa\\b|\\bmonitorizacao ambulatorial\\b",
+      "core_paths": [
+        "/exames/mapa"
+      ],
+      "offer_status": "oferta_publicada_validacao_operacional_pendente"
+    },
+    {
+      "id": "holter",
+      "name": "Holter",
+      "pattern": "\\bholter\\b",
+      "core_paths": [
+        "/exames/holter"
+      ],
+      "offer_status": "oferta_publicada_validacao_operacional_pendente"
+    },
+    {
+      "id": "toxicologico",
+      "name": "Toxicológico",
+      "pattern": "\\b(toxicologico\\w*|toxicologia)\\b",
+      "core_paths": [
+        "/exames/exame-toxicologico"
+      ],
+      "offer_status": "oferta_publicada_validacao_operacional_pendente"
+    },
+    {
+      "id": "endocrinologia",
+      "name": "Endocrinologia",
+      "pattern": "\\bendocrino\\w*\\b",
+      "core_paths": [
+        "/especialidades/endocrinologista"
+      ],
+      "offer_status": "oferta_publicada_validacao_operacional_pendente"
+    },
+    {
+      "id": "gastroenterologia",
+      "name": "Gastroenterologia",
+      "pattern": "\\b(gastro|gastroenterolog\\w*|gastrolog\\w*)\\b",
+      "core_paths": [
+        "/especialidades/gastroenterologista"
+      ],
+      "offer_status": "oferta_publicada_validacao_operacional_pendente"
+    },
+    {
+      "id": "cardiologia",
+      "name": "Cardiologia",
+      "pattern": "\\bcardiolog\\w*\\b",
+      "core_paths": [
+        "/especialidades/cardiologista"
+      ],
+      "offer_status": "oferta_publicada_validacao_operacional_pendente"
+    },
+    {
+      "id": "pediatria",
+      "name": "Pediatria",
+      "pattern": "\\bpediatr\\w*\\b",
+      "core_paths": [
+        "/especialidades/pediatra"
+      ],
+      "offer_status": "oferta_publicada_validacao_operacional_pendente"
+    },
+    {
+      "id": "ocupacional",
+      "name": "Medicina do trabalho",
+      "pattern": "\\b(ocupacional|ocupacionais|admissional|aso)\\b|medicina do trabalho",
+      "core_paths": [
+        "/especialidades/medicina-do-trabalho",
+        "/exames/exame-admissional"
+      ],
+      "offer_status": "oferta_publicada_validacao_operacional_pendente"
+    },
+    {
+      "id": "bioimpedancia",
+      "name": "Bioimpedância",
+      "pattern": "\\bbioimpedancia\\b",
+      "core_paths": [
+        "/bioimpedancia"
+      ],
+      "offer_status": "oferta_publicada_validacao_operacional_pendente"
+    },
+    {
+      "id": "checkup",
+      "name": "Check-up",
+      "pattern": "\\bcheck\\s*-?\\s*up\\b",
+      "core_paths": [
+        "/checkup"
+      ],
+      "offer_status": "oferta_publicada_validacao_operacional_pendente"
+    }
+  ],
+  "exceptions": [
+    {
+      "id": "mamografia",
+      "pattern": "\\bmamograf\\w*\\b",
+      "status": "oferta_pendente",
+      "reason": "Rota redireciona para ultrassonografia; não promover como disponível até confirmação."
+    },
+    {
+      "id": "ressonancia-eco-ergometrico",
+      "pattern": "\\b(ressonancia|ecocardiograma|ergometrico)\\b",
+      "status": "nao_promover_sem_confirmacao",
+      "reason": "Painel relata pedidos de exames não oferecidos; não inferir oferta a partir de especialidade."
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "method": "JavaScript do HTML executado em Node com controles simulados; não é inspeção visual.",
+  "checks": [
+    {
+      "filter": "panel",
+      "from": "2026-08-16",
+      "to": "2026-11-20",
+      "days": 97,
+      "conversations": 2422,
+      "scheduled": 318,
+      "passed": true
+    },
+    {
+      "filter": "panel",
+      "from": "2026-10-24",
+      "to": "2026-11-20",
+      "days": 28,
+      "conversations": 508,
+      "scheduled": 78,
+      "passed": true
+    },
+    {
+      "filter": "panel",
+      "from": "2026-11-14",
+      "to": "2026-11-20",
+      "days": 7,
+      "conversations": 52,
+      "scheduled": 11,
+      "passed": true
+    },
+    {
+      "filter": "panel",
+      "from": "2026-11-19",
+      "to": "2026-11-19",
+      "days": 1,
+      "conversations": 0,
+      "scheduled": 0,
+      "passed": true
+    },
+    {
+      "filter": "sheet",
+      "records": 551,
+      "days": 48,
+      "laboratorial": 96,
+      "passed": true
+    },
+    {
+      "filter": "sheet",
+      "from": "2026-10-24",
+      "to": "2026-10-29",
+      "records": 78,
+      "days": 6,
+      "passed": true
+    }
+  ],
+  "invalid_ranges_handled": true
+}

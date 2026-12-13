@@ -1,0 +1,695 @@
+{
+  "ok": true,
+  "siteUrl": "sc-domain:totalquality.med.br",
+  "startDate": "2026-11-12",
+  "endDate": "2026-12-09",
+  "dimensions": [
+    "query",
+    "page"
+  ],
+  "rowCount": 68,
+  "rows": [
+    {
+      "keys": [
+        "ultrassom caraguatatuba",
+        "https://totalquality.med.br/exames/ultrassonografia"
+      ],
+      "clicks": 6,
+      "impressions": 160,
+      "ctr": 0.0375,
+      "position": 3.8
+    },
+    {
+      "keys": [
+        "laboratório caraguatatuba",
+        "https://totalquality.med.br/"
+      ],
+      "clicks": 2,
+      "impressions": 172,
+      "ctr": 0.0116,
+      "position": 1.9
+    },
+    {
+      "keys": [
+        "eletrocardiograma",
+        "https://totalquality.med.br/blog/eletrocardiograma-o-que-e-como-e-feito"
+      ],
+      "clicks": 1,
+      "impressions": 2074,
+      "ctr": 0.0005,
+      "position": 12.2
+    },
+    {
+      "keys": [
+        "eletrocardiograma caraguatatuba",
+        "https://totalquality.med.br/exames/eletrocardiograma"
+      ],
+      "clicks": 1,
+      "impressions": 35,
+      "ctr": 0.0286,
+      "position": 3.3
+    },
+    {
+      "keys": [
+        "eletroencefalograma",
+        "https://totalquality.med.br/exames/eletroencefalograma"
+      ],
+      "clicks": 1,
+      "impressions": 482,
+      "ctr": 0.0021,
+      "position": 11
+    },
+    {
+      "keys": [
+        "eletrocardiograma",
+        "https://totalquality.med.br/exames/eletrocardiograma"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 6.5
+    },
+    {
+      "keys": [
+        "eletrocardiograma caraguatatuba",
+        "https://totalquality.med.br/"
+      ],
+      "clicks": 0,
+      "impressions": 21,
+      "ctr": 0,
+      "position": 4.8
+    },
+    {
+      "keys": [
+        "eletrocardiograma caraguatatuba",
+        "https://totalquality.med.br/bioimpedancia"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 96
+    },
+    {
+      "keys": [
+        "eletrocardiograma caraguatatuba",
+        "https://totalquality.med.br/checkup"
+      ],
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 91
+    },
+    {
+      "keys": [
+        "eletrocardiograma caraguatatuba",
+        "https://totalquality.med.br/convenios"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 98
+    },
+    {
+      "keys": [
+        "eletrocardiograma caraguatatuba",
+        "https://totalquality.med.br/especialidades"
+      ],
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 75.3
+    },
+    {
+      "keys": [
+        "eletrocardiograma caraguatatuba",
+        "https://totalquality.med.br/especialidades/cardiologista"
+      ],
+      "clicks": 0,
+      "impressions": 22,
+      "ctr": 0,
+      "position": 9.8
+    },
+    {
+      "keys": [
+        "eletrocardiograma caraguatatuba",
+        "https://totalquality.med.br/exames/eletroencefalograma"
+      ],
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 42.7
+    },
+    {
+      "keys": [
+        "eletrocardiograma caraguatatuba",
+        "https://totalquality.med.br/exames/holter"
+      ],
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 26
+    },
+    {
+      "keys": [
+        "eletrocardiograma caraguatatuba",
+        "https://totalquality.med.br/exames/mapa"
+      ],
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 85
+    },
+    {
+      "keys": [
+        "eletrocardiograma caraguatatuba",
+        "https://totalquality.med.br/exames/ultrassonografia"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 96
+    },
+    {
+      "keys": [
+        "eletrocardiograma caraguatatuba",
+        "https://totalquality.med.br/laboratorio-caraguatatuba"
+      ],
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 52
+    },
+    {
+      "keys": [
+        "eletroencefalograma",
+        "https://totalquality.med.br/"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "keys": [
+        "espirometria",
+        "https://totalquality.med.br/"
+      ],
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 4.2
+    },
+    {
+      "keys": [
+        "holter",
+        "https://totalquality.med.br/blog/mapa-ou-holter-diferenca"
+      ],
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 3.3
+    },
+    {
+      "keys": [
+        "holter",
+        "https://totalquality.med.br/exames/holter"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "keys": [
+        "laboratorio",
+        "https://totalquality.med.br/"
+      ],
+      "clicks": 0,
+      "impressions": 17,
+      "ctr": 0,
+      "position": 2.1
+    },
+    {
+      "keys": [
+        "laboratorio",
+        "https://totalquality.med.br/laboratorio-caraguatatuba"
+      ],
+      "clicks": 0,
+      "impressions": 13,
+      "ctr": 0,
+      "position": 7.3
+    },
+    {
+      "keys": [
+        "laboratorio caraguatatuba",
+        "https://totalquality.med.br/"
+      ],
+      "clicks": 0,
+      "impressions": 81,
+      "ctr": 0,
+      "position": 2.8
+    },
+    {
+      "keys": [
+        "laboratorio caraguatatuba",
+        "https://totalquality.med.br/checkup"
+      ],
+      "clicks": 0,
+      "impressions": 10,
+      "ctr": 0,
+      "position": 45.2
+    },
+    {
+      "keys": [
+        "laboratorio caraguatatuba",
+        "https://totalquality.med.br/convenios"
+      ],
+      "clicks": 0,
+      "impressions": 9,
+      "ctr": 0,
+      "position": 55
+    },
+    {
+      "keys": [
+        "laboratorio caraguatatuba",
+        "https://totalquality.med.br/especialidades"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 87
+    },
+    {
+      "keys": [
+        "laboratorio caraguatatuba",
+        "https://totalquality.med.br/exames/exames-de-sangue"
+      ],
+      "clicks": 0,
+      "impressions": 8,
+      "ctr": 0,
+      "position": 29.3
+    },
+    {
+      "keys": [
+        "laboratorio caraguatatuba",
+        "https://totalquality.med.br/laboratorio-caraguatatuba"
+      ],
+      "clicks": 0,
+      "impressions": 26,
+      "ctr": 0,
+      "position": 13.2
+    },
+    {
+      "keys": [
+        "laboratório",
+        "https://totalquality.med.br/"
+      ],
+      "clicks": 0,
+      "impressions": 65,
+      "ctr": 0,
+      "position": 2.6
+    },
+    {
+      "keys": [
+        "laboratório",
+        "https://totalquality.med.br/blog/hipoglicemia-sintomas-e-exames"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "keys": [
+        "laboratório",
+        "https://totalquality.med.br/exames/exames-de-sangue"
+      ],
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 63.3
+    },
+    {
+      "keys": [
+        "laboratório",
+        "https://totalquality.med.br/laboratorio-caraguatatuba"
+      ],
+      "clicks": 0,
+      "impressions": 49,
+      "ctr": 0,
+      "position": 9.3
+    },
+    {
+      "keys": [
+        "laboratório caraguatatuba",
+        "https://totalquality.med.br/checkup"
+      ],
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 83.3
+    },
+    {
+      "keys": [
+        "laboratório caraguatatuba",
+        "https://totalquality.med.br/convenios"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 42
+    },
+    {
+      "keys": [
+        "laboratório caraguatatuba",
+        "https://totalquality.med.br/exames/exames-de-sangue"
+      ],
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 37.3
+    },
+    {
+      "keys": [
+        "laboratório caraguatatuba",
+        "https://totalquality.med.br/laboratorio-caraguatatuba"
+      ],
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 13.5
+    },
+    {
+      "keys": [
+        "raio-x",
+        "https://totalquality.med.br/blog/como-escolher-laboratorio-analises-clinicas"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "keys": [
+        "raio-x",
+        "https://totalquality.med.br/blog/diferenca-raio-x-tomografia"
+      ],
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "keys": [
+        "raio-x",
+        "https://totalquality.med.br/blog/eletrocardiograma-o-que-e-como-e-feito"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "keys": [
+        "tomografia computadorizada",
+        "https://totalquality.med.br/"
+      ],
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 2.4
+    },
+    {
+      "keys": [
+        "tomografia computadorizada",
+        "https://totalquality.med.br/blog/tomografia-computadorizada-como-funciona"
+      ],
+      "clicks": 0,
+      "impressions": 36,
+      "ctr": 0,
+      "position": 51.2
+    },
+    {
+      "keys": [
+        "tomografia computadorizada caraguatatuba",
+        "https://totalquality.med.br/"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 1.5
+    },
+    {
+      "keys": [
+        "toxicológico",
+        "https://totalquality.med.br/"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "keys": [
+        "toxicológico",
+        "https://totalquality.med.br/blog/exame-toxicologico-cnh"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "keys": [
+        "toxicológico",
+        "https://totalquality.med.br/exames/exame-toxicologico"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "keys": [
+        "ultrassom",
+        "https://totalquality.med.br/"
+      ],
+      "clicks": 0,
+      "impressions": 68,
+      "ctr": 0,
+      "position": 2.6
+    },
+    {
+      "keys": [
+        "ultrassom",
+        "https://totalquality.med.br/blog/mamografia-ultrassom-mamas-diferencas"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "keys": [
+        "ultrassom",
+        "https://totalquality.med.br/exames/ultrassonografia"
+      ],
+      "clicks": 0,
+      "impressions": 165,
+      "ctr": 0,
+      "position": 6.2
+    },
+    {
+      "keys": [
+        "ultrassom caraguatatuba",
+        "https://totalquality.med.br/"
+      ],
+      "clicks": 0,
+      "impressions": 153,
+      "ctr": 0,
+      "position": 9.9
+    },
+    {
+      "keys": [
+        "ultrassom caraguatatuba",
+        "https://totalquality.med.br/checkup"
+      ],
+      "clicks": 0,
+      "impressions": 8,
+      "ctr": 0,
+      "position": 61.3
+    },
+    {
+      "keys": [
+        "ultrassom caraguatatuba",
+        "https://totalquality.med.br/especialidades"
+      ],
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 77.7
+    },
+    {
+      "keys": [
+        "ultrassom caraguatatuba",
+        "https://totalquality.med.br/exames/mamografia"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 85
+    },
+    {
+      "keys": [
+        "ultrassom caraguatatuba",
+        "https://totalquality.med.br/exames/raio-x"
+      ],
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 89.3
+    },
+    {
+      "keys": [
+        "ultrassom caraguatatuba",
+        "https://totalquality.med.br/exames/tomografia-computadorizada"
+      ],
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 67.4
+    },
+    {
+      "keys": [
+        "ultrassom caraguatatuba",
+        "https://totalquality.med.br/laboratorio-caraguatatuba"
+      ],
+      "clicks": 0,
+      "impressions": 8,
+      "ctr": 0,
+      "position": 49.5
+    },
+    {
+      "keys": [
+        "ultrassom caraguatatuba",
+        "https://totalquality.med.br/outubro-rosa"
+      ],
+      "clicks": 0,
+      "impressions": 12,
+      "ctr": 0,
+      "position": 42.2
+    },
+    {
+      "keys": [
+        "ultrassonografia",
+        "https://totalquality.med.br/"
+      ],
+      "clicks": 0,
+      "impressions": 12,
+      "ctr": 0,
+      "position": 1.5
+    },
+    {
+      "keys": [
+        "ultrassonografia",
+        "https://totalquality.med.br/exames/ultrassonografia"
+      ],
+      "clicks": 0,
+      "impressions": 17,
+      "ctr": 0,
+      "position": 2.9
+    },
+    {
+      "keys": [
+        "ultrassonografia caraguatatuba",
+        "https://totalquality.med.br/"
+      ],
+      "clicks": 0,
+      "impressions": 32,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "keys": [
+        "ultrassonografia caraguatatuba",
+        "https://totalquality.med.br/checkup"
+      ],
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 90.3
+    },
+    {
+      "keys": [
+        "ultrassonografia caraguatatuba",
+        "https://totalquality.med.br/especialidades"
+      ],
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 80
+    },
+    {
+      "keys": [
+        "ultrassonografia caraguatatuba",
+        "https://totalquality.med.br/exames/raio-x"
+      ],
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 86.5
+    },
+    {
+      "keys": [
+        "ultrassonografia caraguatatuba",
+        "https://totalquality.med.br/exames/tomografia-computadorizada"
+      ],
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 64
+    },
+    {
+      "keys": [
+        "ultrassonografia caraguatatuba",
+        "https://totalquality.med.br/exames/ultrassonografia"
+      ],
+      "clicks": 0,
+      "impressions": 21,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "keys": [
+        "ultrassonografia caraguatatuba",
+        "https://totalquality.med.br/laboratorio-caraguatatuba"
+      ],
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 42
+    },
+    {
+      "keys": [
+        "ultrassonografia caraguatatuba",
+        "https://totalquality.med.br/outubro-rosa"
+      ],
+      "clicks": 0,
+      "impressions": 8,
+      "ctr": 0,
+      "position": 52.1
+    },
+    {
+      "keys": [
+        "usg",
+        "https://totalquality.med.br/"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
+    }
+  ],
+  "hasMore": false,
+  "source_rows_total": 11539
+}

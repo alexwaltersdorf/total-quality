@@ -1,0 +1,51 @@
+{
+  "updated_at": "2026-10-12T02:47:49.246015-03:00",
+  "installed_path": "[caminho local]",
+  "files_synced": [
+    {
+      "file": "SKILL.md",
+      "sha256": "eaa87f95223c1c335077142c2d7e4d971c5044ea6e924cc29369c474bd156655"
+    },
+    {
+      "file": "README.md",
+      "sha256": "ff1c1cd9c49629eeb9981c81295f502feabe369192d1b9ad9e71d0115523017b"
+    },
+    {
+      "file": "assets/fontes-ml.json",
+      "sha256": "1ff7ad34f6de00ae119c88925e868d0b5f829967dc6f484afb981bdbe55b6d79"
+    },
+    {
+      "file": "references/machine-learning.md",
+      "sha256": "ca9b85a12184b7bd632db01f91000c9df2718a37b71b2cec4437c11e547e114a"
+    },
+    {
+      "file": "scripts/ml_analysis.py",
+      "sha256": "acd6e5a6efe872ccaf38d2e9af682b41dd92caaac28443d9570c6e2544e1e4c9"
+    },
+    {
+      "file": "scripts/requirements-ml.txt",
+      "sha256": "909fe730d90bd08bd26b84a30ce0333ea4639c3b586653674405a7c05a756a13"
+    },
+    {
+      "file": "tests/test_ml_analysis.py",
+      "sha256": "c17281b1d1588004cdc9232ec62cb189bc5632873869491b13fdad2a9c899b2a"
+    }
+  ],
+  "automation": {
+    "id": "an-lise-semanal-de-seo-total-quality",
+    "status": "ACTIVE",
+    "schedule": "domingo 00:00 · America/Sao_Paulo",
+    "next_scheduled": "2026-10-18T00:00:00-03:00",
+    "machine_learning_prompt_verified": true
+  },
+  "report": "[caminho local]",
+  "format": "html",
+  "validation": {
+    "unit_tests": 5,
+    "charts": 4,
+    "desktop_overflow": false,
+    "mobile_390_overflow": false,
+    "patient_records_saved": false,
+    "credential_saved": false
+  }
+}

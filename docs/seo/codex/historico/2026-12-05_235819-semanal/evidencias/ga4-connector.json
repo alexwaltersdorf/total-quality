@@ -1,0 +1,12 @@
+{
+  "status": "error",
+  "error": {
+    "code": "ga4_not_connected",
+    "message": "Google Analytics is not connected for this project.",
+    "retryAfterSeconds": null,
+    "actionUrl": "https://app.openseo.so/p/07b72cdb-4246-44ea-9f24-e825d49170e5/settings/integrations"
+  },
+  "meta": {
+    "projectId": "07b72cdb-4246-44ea-9f24-e825d49170e5"
+  }
+}

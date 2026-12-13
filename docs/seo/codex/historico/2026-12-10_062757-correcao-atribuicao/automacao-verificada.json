@@ -1,0 +1,10 @@
+{
+  "id": "an-lise-semanal-de-seo-total-quality",
+  "name": "Análise semanal de SEO — Total Quality",
+  "status": "ACTIVE",
+  "rrule": "FREQ=WEEKLY;BYDAY=SU;BYHOUR=0;BYMINUTE=0",
+  "verificado_em": "2026-12-10T06:33:01.814999-03:00",
+  "alterada": false,
+  "skill_referenciada": true,
+  "fuso_operacional": "America/Sao_Paulo"
+}

@@ -1,0 +1,6 @@
+interface:
+  display_name: "Total Quality SEO Local"
+  short_description: "SEO local e concorrência por exame em Caraguatatuba"
+  default_prompt: "Use $total-quality-seo-local para analisar o SEO da Total Quality e priorizar ações com evidências datadas."
+policy:
+  allow_implicit_invocation: true

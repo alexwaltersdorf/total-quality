@@ -1,0 +1,30 @@
+{
+  "propriedade_id": "294418772",
+  "nome": "totalqualitymedicina",
+  "conta_id": "213519452",
+  "fonte_url": "https://analytics.google.com/analytics/web/#/a213519452p294418772/reports/explorer",
+  "coletado_em_data": "2026-10-12",
+  "metodo": "Transcrição das células da interface autenticada; não exportação integral",
+  "relatorio": "Aquisição de tráfego: Origem / mídia da sessão",
+  "filtro_segmento": "Todos os usuários",
+  "periodos": {
+    "atual": [
+      "2026-09-12",
+      "2026-10-09"
+    ],
+    "anterior": [
+      "2026-08-15",
+      "2026-09-11"
+    ]
+  },
+  "completude_ui": "100% dos dados disponíveis",
+  "cobertura": "Total e cinco origens selecionadas; não contém todas as 17 linhas do relatório",
+  "fuso_propriedade": "não verificado; datas alinhadas no calendário das duas interfaces",
+  "evento_principal_filtrado": "whatsapp_click",
+  "eventos_no_seletor": [
+    "purchase",
+    "whatsapp_click"
+  ],
+  "definicao_verificada": "nome do evento e contagem na interface; implementação, deduplicação e equivalência a clique real ainda não auditadas",
+  "limitacao": "Cliques podem repetir por pessoa. Não representam conversa recebida, lead validado, agendamento ou exame realizado. Coluna de taxa permaneceu Todos os eventos; não foi renomeada como taxa WhatsApp. Zero de receita exibida não prova ausência de faturamento."
+}

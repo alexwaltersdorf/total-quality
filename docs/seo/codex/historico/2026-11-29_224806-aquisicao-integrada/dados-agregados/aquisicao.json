@@ -1,0 +1,731 @@
+{
+  "collected_at": "2026-11-29T22:48:06.832413-03:00",
+  "collection_date": "2026-11-29",
+  "currency": "BRL",
+  "periods": {
+    "current28": {
+      "start": "2026-11-01",
+      "end": "2026-11-28",
+      "timezone": "America/Sao_Paulo",
+      "google_ads": {
+        "spend": 4880.16,
+        "clicks": 2806,
+        "impressions": 57285,
+        "reported_conversions": 302.15,
+        "reported_calls": 218,
+        "currency": "BRL"
+      },
+      "database_google": {
+        "records": 159,
+        "linked": 92,
+        "distinct_contacts": 85,
+        "scheduled_flag": 15,
+        "with_click_id": 159,
+        "sent_timestamp": 0
+      },
+      "leads_cohort": {
+        "conversations": 499,
+        "scheduled_timestamp": 128,
+        "manual_status": 0,
+        "ai_status": 272,
+        "escalated": 6
+      }
+    },
+    "previous28": {
+      "start": "2026-10-04",
+      "end": "2026-10-31",
+      "timezone": "America/Sao_Paulo",
+      "google_ads": {
+        "spend": 4180.04,
+        "clicks": 2770,
+        "impressions": 62832,
+        "reported_conversions": 269.19,
+        "reported_calls": 155,
+        "currency": "BRL"
+      },
+      "database_google": {
+        "records": 13,
+        "linked": 13,
+        "distinct_contacts": 12,
+        "scheduled_flag": 2,
+        "with_click_id": 13,
+        "sent_timestamp": 0
+      },
+      "leads_cohort": {
+        "conversations": 776,
+        "scheduled_timestamp": 138,
+        "manual_status": 40,
+        "ai_status": 566,
+        "escalated": 40
+      }
+    },
+    "current7": {
+      "start": "2026-11-22",
+      "end": "2026-11-28",
+      "timezone": "America/Sao_Paulo",
+      "google_ads": {
+        "spend": 1453.5,
+        "clicks": 944,
+        "impressions": 19089,
+        "reported_conversions": 79,
+        "reported_calls": 52,
+        "currency": "BRL"
+      },
+      "database_google": {
+        "records": 3,
+        "linked": 0,
+        "distinct_contacts": 0,
+        "scheduled_flag": 0,
+        "with_click_id": 3,
+        "sent_timestamp": 0
+      },
+      "leads_cohort": {
+        "conversations": 95,
+        "scheduled_timestamp": 27,
+        "manual_status": 0,
+        "ai_status": 63,
+        "escalated": 0
+      }
+    },
+    "previous7": {
+      "start": "2026-11-15",
+      "end": "2026-11-21",
+      "timezone": "America/Sao_Paulo",
+      "google_ads": {
+        "spend": 991.57,
+        "clicks": 563,
+        "impressions": 10601,
+        "reported_conversions": 62,
+        "reported_calls": 37,
+        "currency": "BRL"
+      },
+      "database_google": {
+        "records": 57,
+        "linked": 16,
+        "distinct_contacts": 14,
+        "scheduled_flag": 6,
+        "with_click_id": 57,
+        "sent_timestamp": 0
+      },
+      "leads_cohort": {
+        "conversations": 67,
+        "scheduled_timestamp": 32,
+        "manual_status": 0,
+        "ai_status": 29,
+        "escalated": 1
+      }
+    }
+  },
+  "campaigns": [
+    {
+      "campaign": "Leads-Search-15[ PQ ] [ LABORATÓRIO ]",
+      "family": "Laboratorial",
+      "spend": 1275.96,
+      "clicks": 391,
+      "impressions": 3666,
+      "reported_conversions": 58.99,
+      "reported_calls": 80,
+      "previous_spend": 616.78,
+      "previous_clicks": 175,
+      "previous_conversions": 27
+    },
+    {
+      "campaign": "[TQ] Pesquisa | Ultrassom Modo B | Caraguá 40km",
+      "family": "Ultrassonografia",
+      "spend": 588.64,
+      "clicks": 135,
+      "impressions": 1699,
+      "reported_conversions": 18,
+      "reported_calls": 18,
+      "previous_spend": 852.52,
+      "previous_clicks": 185,
+      "previous_conversions": 41.5
+    },
+    {
+      "campaign": "[TQ] Pesquisa | Gastroenterologista | Caraguá 40km",
+      "family": "Gastroenterologia",
+      "spend": 452.98,
+      "clicks": 110,
+      "impressions": 1547,
+      "reported_conversions": 3,
+      "reported_calls": 8,
+      "previous_spend": 351.38,
+      "previous_clicks": 69,
+      "previous_conversions": 1
+    },
+    {
+      "campaign": "[TQ] Pesquisa | Sexagem Fetal | Litoral Norte",
+      "family": "Laboratorial",
+      "spend": 438.34,
+      "clicks": 88,
+      "impressions": 1132,
+      "reported_conversions": 1,
+      "reported_calls": 2,
+      "previous_spend": 93,
+      "previous_clicks": 25,
+      "previous_conversions": 0
+    },
+    {
+      "campaign": "[ PQ ] [ TOXICOLÓGICO ] - Caraguatatuba",
+      "family": "Toxicológico",
+      "spend": 435.17,
+      "clicks": 237,
+      "impressions": 4294,
+      "reported_conversions": 14,
+      "reported_calls": 7,
+      "previous_spend": 413.29,
+      "previous_clicks": 214,
+      "previous_conversions": 16
+    },
+    {
+      "campaign": "[ CARDIOLOGISTA ]",
+      "family": "Cardiologia",
+      "spend": 391.97,
+      "clicks": 523,
+      "impressions": 6268,
+      "reported_conversions": 47,
+      "reported_calls": 39,
+      "previous_spend": 477.3,
+      "previous_clicks": 635,
+      "previous_conversions": 77.82
+    },
+    {
+      "campaign": "[ PQ ] [HOLTER]",
+      "family": "Holter",
+      "spend": 342.59,
+      "clicks": 220,
+      "impressions": 6464,
+      "reported_conversions": 11,
+      "reported_calls": 10,
+      "previous_spend": 324.14,
+      "previous_clicks": 195,
+      "previous_conversions": 11
+    },
+    {
+      "campaign": "[ PQ ] [ TOMOGRAFIA ]",
+      "family": "Tomografia",
+      "spend": 304.6,
+      "clicks": 175,
+      "impressions": 3149,
+      "reported_conversions": 20,
+      "reported_calls": 21,
+      "previous_spend": 387.89,
+      "previous_clicks": 176,
+      "previous_conversions": 21.99
+    },
+    {
+      "campaign": "[ PQ ] [ ESPIROMETRIA ]",
+      "family": "Espirometria",
+      "spend": 194.93,
+      "clicks": 167,
+      "impressions": 8666,
+      "reported_conversions": 3,
+      "reported_calls": 2,
+      "previous_spend": 0,
+      "previous_clicks": 0,
+      "previous_conversions": 0
+    },
+    {
+      "campaign": "Visite o Nosso Laboratório",
+      "family": "Laboratorial",
+      "spend": 143.7,
+      "clicks": 244,
+      "impressions": 6252,
+      "reported_conversions": 113.16,
+      "reported_calls": 22,
+      "previous_spend": 89.49,
+      "previous_clicks": 116,
+      "previous_conversions": 53.88
+    },
+    {
+      "campaign": "YT-LAB-Caragua-40km | Exames de Sangue",
+      "family": "Laboratorial",
+      "spend": 103.77,
+      "clicks": 293,
+      "impressions": 8753,
+      "reported_conversions": 0,
+      "reported_calls": 0,
+      "previous_spend": 263.43,
+      "previous_clicks": 811,
+      "previous_conversions": 1
+    },
+    {
+      "campaign": "[TQ] Pesquisa | ASO | Litoral Norte",
+      "family": "Medicina ocupacional",
+      "spend": 77.75,
+      "clicks": 51,
+      "impressions": 813,
+      "reported_conversions": 3,
+      "reported_calls": 2,
+      "previous_spend": 0,
+      "previous_clicks": 0,
+      "previous_conversions": 0
+    },
+    {
+      "campaign": "[ PQ ] [ RAIO-X ]",
+      "family": "Raio-X",
+      "spend": 62.73,
+      "clicks": 67,
+      "impressions": 1532,
+      "reported_conversions": 9,
+      "reported_calls": 6,
+      "previous_spend": 129.43,
+      "previous_clicks": 73,
+      "previous_conversions": 6
+    },
+    {
+      "campaign": "[ PM ] [ PEDIATRA ] [ DRA. CYNTHIA ]",
+      "family": "Pediatria",
+      "spend": 40.03,
+      "clicks": 58,
+      "impressions": 1388,
+      "reported_conversions": 0,
+      "reported_calls": 0,
+      "previous_spend": 0,
+      "previous_clicks": 0,
+      "previous_conversions": 0
+    },
+    {
+      "campaign": "[ PQ ] [ MAPA ]",
+      "family": "MAPA",
+      "spend": 26.99,
+      "clicks": 47,
+      "impressions": 1662,
+      "reported_conversions": 1,
+      "reported_calls": 1,
+      "previous_spend": 20.78,
+      "previous_clicks": 30,
+      "previous_conversions": 0
+    }
+  ],
+  "database_daily": [
+    {
+      "date": "2026-10-30",
+      "records": 8,
+      "linked": 8,
+      "distinct_contacts": 8,
+      "scheduled_flag": 1
+    },
+    {
+      "date": "2026-10-31",
+      "records": 5,
+      "linked": 5,
+      "distinct_contacts": 4,
+      "scheduled_flag": 1
+    },
+    {
+      "date": "2026-11-01",
+      "records": 2,
+      "linked": 2,
+      "distinct_contacts": 2,
+      "scheduled_flag": 1
+    },
+    {
+      "date": "2026-11-02",
+      "records": 8,
+      "linked": 6,
+      "distinct_contacts": 6,
+      "scheduled_flag": 0
+    },
+    {
+      "date": "2026-11-03",
+      "records": 5,
+      "linked": 5,
+      "distinct_contacts": 5,
+      "scheduled_flag": 1
+    },
+    {
+      "date": "2026-11-04",
+      "records": 1,
+      "linked": 1,
+      "distinct_contacts": 1,
+      "scheduled_flag": 0
+    },
+    {
+      "date": "2026-11-05",
+      "records": 5,
+      "linked": 5,
+      "distinct_contacts": 5,
+      "scheduled_flag": 0
+    },
+    {
+      "date": "2026-11-06",
+      "records": 10,
+      "linked": 8,
+      "distinct_contacts": 7,
+      "scheduled_flag": 1
+    },
+    {
+      "date": "2026-11-07",
+      "records": 3,
+      "linked": 2,
+      "distinct_contacts": 2,
+      "scheduled_flag": 0
+    },
+    {
+      "date": "2026-11-08",
+      "records": 6,
+      "linked": 6,
+      "distinct_contacts": 5,
+      "scheduled_flag": 0
+    },
+    {
+      "date": "2026-11-09",
+      "records": 16,
+      "linked": 16,
+      "distinct_contacts": 14,
+      "scheduled_flag": 3
+    },
+    {
+      "date": "2026-11-10",
+      "records": 10,
+      "linked": 10,
+      "distinct_contacts": 10,
+      "scheduled_flag": 0
+    },
+    {
+      "date": "2026-11-11",
+      "records": 10,
+      "linked": 9,
+      "distinct_contacts": 9,
+      "scheduled_flag": 0
+    },
+    {
+      "date": "2026-11-12",
+      "records": 10,
+      "linked": 4,
+      "distinct_contacts": 4,
+      "scheduled_flag": 1
+    },
+    {
+      "date": "2026-11-13",
+      "records": 9,
+      "linked": 2,
+      "distinct_contacts": 2,
+      "scheduled_flag": 2
+    },
+    {
+      "date": "2026-11-14",
+      "records": 4,
+      "linked": 0,
+      "distinct_contacts": 0,
+      "scheduled_flag": 0
+    },
+    {
+      "date": "2026-11-15",
+      "records": 2,
+      "linked": 0,
+      "distinct_contacts": 0,
+      "scheduled_flag": 0
+    },
+    {
+      "date": "2026-11-17",
+      "records": 12,
+      "linked": 3,
+      "distinct_contacts": 3,
+      "scheduled_flag": 2
+    },
+    {
+      "date": "2026-11-18",
+      "records": 13,
+      "linked": 5,
+      "distinct_contacts": 5,
+      "scheduled_flag": 2
+    },
+    {
+      "date": "2026-11-19",
+      "records": 17,
+      "linked": 4,
+      "distinct_contacts": 3,
+      "scheduled_flag": 0
+    },
+    {
+      "date": "2026-11-20",
+      "records": 4,
+      "linked": 1,
+      "distinct_contacts": 1,
+      "scheduled_flag": 0
+    },
+    {
+      "date": "2026-11-21",
+      "records": 9,
+      "linked": 3,
+      "distinct_contacts": 2,
+      "scheduled_flag": 2
+    },
+    {
+      "date": "2026-11-22",
+      "records": 3,
+      "linked": 0,
+      "distinct_contacts": 0,
+      "scheduled_flag": 0
+    }
+  ],
+  "ingestion_verified": false,
+  "daily_spend_complete": false,
+  "confirmed_outcomes_validated": false,
+  "google_ads": {
+    "account": "Total Quality [ Caraguatatuba ]",
+    "ocid": "763247418",
+    "campaign_count": 35,
+    "campaigns_with_spend": 15,
+    "filters": [
+      "Status da campanha: Todas",
+      "Status do grupo de anúncios: ativados, pausados"
+    ],
+    "account_total_matches_view": true,
+    "previous_campaign_not_in_current_spend": {
+      "name": "[PQ] [LABORATÓRIO] [MAPS] - laboratório caraguatatuba",
+      "spend": 160.61,
+      "clicks": 66,
+      "reported_conversions": 12
+    },
+    "conversion_actions_observed": [
+      {
+        "name": "Contato via WhatsApp",
+        "origin": "Site",
+        "optimization": "Principal",
+        "counting": "Uma",
+        "click_window_days": 90,
+        "all_conversions": 53,
+        "value": 7957,
+        "status": "Ativa"
+      },
+      {
+        "name": "GA4 WhatsApp Click",
+        "origin": "GA4",
+        "optimization": "Secundário",
+        "counting": "Todas",
+        "click_window_days": 90,
+        "all_conversions": 186,
+        "value": 29179.97,
+        "status": "Ativa"
+      },
+      {
+        "name": "Exame agendado (WhatsApp)",
+        "origin": "Importar de cliques",
+        "optimization": "Principal",
+        "counting": "Uma",
+        "click_window_days": 30,
+        "all_conversions": 17,
+        "value": 2790,
+        "status": "Requer atenção"
+      },
+      {
+        "name": "Agendamento WhatsApp",
+        "origin": "Importar de cliques",
+        "optimization": "Principal",
+        "counting": "Uma",
+        "click_window_days": 90,
+        "all_conversions": 0,
+        "status": "Configuração incorreta"
+      },
+      {
+        "name": "Chamadas a partir de anúncios (8)",
+        "origin": "Chamadas a partir de anúncios",
+        "optimization": "Principal",
+        "counting": "Uma",
+        "click_window_days": 30,
+        "all_conversions": 49,
+        "status": "Ativa"
+      },
+      {
+        "name": "Inscrição",
+        "origin": "GA4",
+        "optimization": "Principal",
+        "counting": "Todas",
+        "click_window_days": 90,
+        "all_conversions": 0,
+        "status": "Configuração incorreta"
+      },
+      {
+        "name": "Store visits",
+        "origin": "Loja",
+        "optimization": "Principal",
+        "counting": "Todas",
+        "click_window_days": 7,
+        "all_conversions": 75.67,
+        "status": "Requer atenção"
+      }
+    ]
+  },
+  "ga4": {
+    "property": "294418772",
+    "start": "2026-11-01",
+    "end": "2026-11-28",
+    "all_sessions": 395,
+    "key_event_selection": "Todos os eventos",
+    "channels": [
+      {
+        "channel": "Organic Search",
+        "sessions": 136,
+        "engaged_sessions": 95,
+        "key_events": 52
+      },
+      {
+        "channel": "Paid Search",
+        "sessions": 77,
+        "engaged_sessions": 59,
+        "key_events": 84
+      },
+      {
+        "channel": "Display",
+        "sessions": 57,
+        "engaged_sessions": 43,
+        "key_events": 23
+      },
+      {
+        "channel": "Direct",
+        "sessions": 48,
+        "engaged_sessions": 26,
+        "key_events": 46
+      },
+      {
+        "channel": "Cross-network",
+        "sessions": 39,
+        "engaged_sessions": 33,
+        "key_events": 42
+      },
+      {
+        "channel": "Referral",
+        "sessions": 24,
+        "engaged_sessions": 16,
+        "key_events": 12
+      },
+      {
+        "channel": "AI Assistant",
+        "sessions": 7,
+        "engaged_sessions": 6,
+        "key_events": 5
+      },
+      {
+        "channel": "Organic Social",
+        "sessions": 6,
+        "engaged_sessions": 5,
+        "key_events": 0
+      },
+      {
+        "channel": "Unassigned",
+        "sessions": 1,
+        "engaged_sessions": 0,
+        "key_events": 2
+      }
+    ],
+    "connector": "ga4_not_connected; leitura UI realizada",
+    "timezone_revalidated": false
+  },
+  "meta": {
+    "account": "Total Quality",
+    "account_id": "427203942321758",
+    "business_id": "886296055385342",
+    "start": "2026-11-01",
+    "end": "2026-11-28",
+    "timezone": "America/Sao_Paulo",
+    "currency": "BRL",
+    "spend": 0,
+    "campaign_count": 19,
+    "attribution": "Clique 7 dias ou visualização 1 dia",
+    "results": "travessão, não zero inferido",
+    "previous_period": "nao_coletado",
+    "events_manager": "nao_auditado",
+    "other_accounts": "não incluídas sem vínculo de negócio validado"
+  },
+  "database": {
+    "host": "supabase.srv1554023.hstgr.cloud",
+    "source": "SQL UI somente SELECT; agregação na origem",
+    "timezone": "America/Sao_Paulo",
+    "google_first": "2026-10-30T13:05:20+00:00",
+    "google_last": "2026-11-23T01:59:51+00:00",
+    "google_total": 172,
+    "google_status_all": {
+      "aguardando": 169,
+      "substituida": 3
+    },
+    "google_status_current28": {
+      "aguardando": 156,
+      "substituida": 3
+    },
+    "meta_total": 2,
+    "meta_first": "2026-11-29T19:47:01.482331+00:00",
+    "meta_last": "2026-11-29T21:27:34.166030+00:00",
+    "meta_closed_period_records": 0,
+    "messages_total": 61046,
+    "messages_last": "2026-11-30T01:37:50.935892+00:00",
+    "leads_total": 2679,
+    "cache_generated_at": "2026-11-29T17:41:50.795342+00:00",
+    "ai_status_current28": {
+      "Agendou": 62,
+      "Não Agendou": 159,
+      "Não se aplica": 51,
+      "sem_status": 227
+    },
+    "manual_status_current28": 0,
+    "views_reviewed": [
+      "ana_ads_funil",
+      "ana_meta_funil"
+    ],
+    "view_caveats": [
+      "ana_ads_funil conta phone, não DISTINCT; não representa pessoas únicas.",
+      "As duas views agrupam date_trunc sem AT TIME ZONE explícito; a consulta desta coleta define America/Sao_Paulo.",
+      "ana_meta_funil cruza telefone já existente e exige agendado_em >= clicked_at; isso não prova causalidade da campanha."
+    ]
+  },
+  "gtm": {
+    "container": "GTM-WLR7JD57",
+    "account": "6349888156",
+    "internal_container": "249425182",
+    "published_version": 18,
+    "published_date": "2026-10-29",
+    "tags": 12,
+    "triggers": 11,
+    "variables": 29,
+    "workspace_pending_changes": 1,
+    "runtime_firing": "nao_validado",
+    "google_ads_tag": {
+      "name": "TQ v2 - Google Ads - Lead qualificado",
+      "conversion_id": "312778444",
+      "trigger": "whatsapp_click + event_label formulario_qualificacao",
+      "transaction_id": "DLV - event_id",
+      "value": "DLV - value_import_1",
+      "user_data": "UPD - user_data (hash do site)"
+    },
+    "meta_tag": {
+      "event_name": "JS - nome do evento no Meta",
+      "event_id": "DLV - event_id",
+      "required_consent": [
+        "ad_storage",
+        "ad_user_data",
+        "ad_personalization"
+      ],
+      "template_consent_granted": true,
+      "version_note": "lead_qualificado (Lead/Contact restritos pela Meta)",
+      "restriction_validation": "pendente; nome alternativo não prova conformidade nem resolução da restrição"
+    },
+    "legacy_tags": "cinco tags de eventos/conversão antigas observadas pausadas; não assumir duplicação ativa"
+  },
+  "hosting": {
+    "vps": "1554023",
+    "hostname": "srv1554023.hstgr.cloud",
+    "plan": "KVM 2",
+    "status": "Em Atividade",
+    "cpu_percent_24h": 19,
+    "memory_percent_24h": 37,
+    "disk_gb": 56,
+    "disk_capacity_gb": 100,
+    "supabase_containers": 11,
+    "supabase_status": "Em execução",
+    "n8n_status": "Em execução",
+    "evolution_status": "Em execução",
+    "chatwoot_status": "Em execução",
+    "mcp": "configurado e autenticado; ferramentas novas dependem de reinício do Codex; auditoria realizada via hPanel/Studio"
+  },
+  "n8n": {
+    "workflow": "META-02 · Envia agendamentos à Meta (API de Conversões)",
+    "id": "sQfR8plUbsFkp4qB",
+    "published": true,
+    "schedule": "A cada 30 min",
+    "code_observed": "ctwa_clid+waba → business_messaging/whatsapp; senão telefone com hash e action_source other; ambos usam event_id e valor configurado.",
+    "delivery_success": "não comprovado por publicar o workflow; nenhum fluxo foi executado nesta auditoria"
+  },
+  "scope": "Não houve leitura/exportação de texto de conversas, identificadores de pacientes, tokens ou senhas. Conversas analisadas por coortes e contagens. Nenhuma campanha/tag/fluxo/tabela operacional foi alterada."
+}

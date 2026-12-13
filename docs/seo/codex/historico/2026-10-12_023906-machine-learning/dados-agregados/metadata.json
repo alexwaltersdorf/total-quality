@@ -1,0 +1,122 @@
+{
+  "collected_at": "2026-10-12T02:39:06.511588-03:00",
+  "timezone": "America/Sao_Paulo",
+  "source_method": "Navegador autorizado; leitura de células selecionadas e indicadores agregados renderizados; sem API privada nem exportação de pacientes.",
+  "sheet_url": "https://docs.google.com/spreadsheets/d/1yaOEHb3mwIh7GFP8F0796HyA3CoYtVs1OHs5BUHgNnU/edit?gid=519840611#gid=519840611",
+  "sheet_title": "Total_Quality_Leads",
+  "sheet_tab": "Leads",
+  "sheet_filter_active": true,
+  "sheet_displayed_count": {
+    "visible": 264,
+    "total_in_filter": 334
+  },
+  "sheet_read_ranges": [
+    "A2:A335",
+    "E2:Q335"
+  ],
+  "sheet_retained_fields": [
+    "data agregada em dia",
+    "canal",
+    "origem de interface",
+    "caminho da página sem parâmetros"
+  ],
+  "sheet_excluded_fields": [
+    "nome",
+    "telefone",
+    "email",
+    "cidade",
+    "estado",
+    "CEP",
+    "endereço",
+    "referrer",
+    "parâmetros de URL",
+    "termos livres"
+  ],
+  "sheet_selection_note": "A seleção exibida expandiu E2:L335 para E2:Q335. Somente dimensões de aquisição foram retidas; não foram salvos registros individuais. O filtro foi mantido e 70 linhas não foram lidas.",
+  "sheet_dates": [
+    "2026-09-12",
+    "2026-10-11"
+  ],
+  "sheet_pages_dates": [
+    "2026-09-12",
+    "2026-10-09"
+  ],
+  "sheet_definition": "Registros de aquisição associados a CTAs do site; não comprovam pessoa única, conversa recebida ou agendamento. Definição de captura e deduplicação ainda não auditada.",
+  "panel_url": "[link interno removido]",
+  "panel_title": "Jornada do paciente no WhatsApp",
+  "panel_dates": [
+    "2026-08-16",
+    "2026-10-10"
+  ],
+  "panel_updated": "2026-10-11T00:03:00-03:00",
+  "panel_completeness_verified": false,
+  "panel_all_totals": {
+    "conversations": 1520,
+    "replied": 1401,
+    "exam": 809,
+    "date_discussed": 332,
+    "scheduled": 165
+  },
+  "panel_definition": "Conversas iniciadas no período e estágio alcançado até a data da leitura. Agendamento confirmado na Agenda do Google, conforme definição do painel. Todos os canais; sem ligação individual a SEO.",
+  "panel_30d": {
+    "start": "2026-09-11",
+    "end": "2026-10-10",
+    "conversations": 828,
+    "replied": 757,
+    "exam": 512,
+    "date_discussed": 216,
+    "scheduled": 108
+  },
+  "panel_response_30d": {
+    "measured_responses": 7029,
+    "median_seconds": 23,
+    "p90_seconds": 240,
+    "within_60_seconds": 5238,
+    "above_hour": 213
+  },
+  "panel_followup_30d": {
+    "sent": 137,
+    "responded_within_7d": 26,
+    "queue_current": 1102
+  },
+  "panel_demand_unavailable_30d": {
+    "Ressonância magnética": 27,
+    "Ecocardiograma": 10,
+    "Teste ergométrico": 8,
+    "Eletroneuromiografia": 5,
+    "Densitometria óssea": 5,
+    "Endoscopia": 4,
+    "Mamografia": 4,
+    "Colonoscopia": 2
+  },
+  "panel_current_blockers": {
+    "escalations_open": 76,
+    "unanswered_questions": 19,
+    "bot_paused": 3,
+    "opt_out": 9
+  },
+  "gsc_dates": [
+    "2026-09-12",
+    "2026-10-09"
+  ],
+  "gsc_previous_dates": [
+    "2026-08-15",
+    "2026-09-11"
+  ],
+  "gsc_total": {
+    "clicks": 298,
+    "impressions": 65610
+  },
+  "gsc_source_run": "2026-10-12_020305-inicial",
+  "ga4_context": {
+    "dates": [
+      "2026-09-12",
+      "2026-10-09"
+    ],
+    "google_organic_sessions": 130,
+    "google_organic_whatsapp_click": 108,
+    "note": "Contexto da coleta anterior; evento de clique, não conversa nem agendamento."
+  },
+  "join_rule": "Somente dia e caminho da página em níveis agregados. Sem chave de atribuição entre paciente, sessão, clique e conversa.",
+  "report_scope": "Complemento ML da coleta SEO inicial, preservada integralmente."
+}

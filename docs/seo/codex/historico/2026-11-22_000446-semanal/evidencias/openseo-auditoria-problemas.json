@@ -1,0 +1,44 @@
+{
+  "summary": [
+    {
+      "issueType": "rate-limited-page",
+      "title": "Rate limited (429)",
+      "severity": "warning",
+      "count": 1
+    },
+    {
+      "issueType": "javascript-rendering-suspected",
+      "title": "Content may require JavaScript",
+      "severity": "warning",
+      "count": 1
+    }
+  ],
+  "issues": [
+    {
+      "severity": "warning",
+      "issueType": "javascript-rendering-suspected",
+      "title": "Content may require JavaScript",
+      "url": "https://totalquality.med.br/cartao",
+      "details": {
+        "wordCount": 0
+      },
+      "howToFix": "If this audit did not render JavaScript, start a new audit with \"Render JavaScript\" enabled to check the loaded content. For reliable crawling, serve important content and navigation in the initial HTML using server-side rendering or prerendering. This warning does not prove that search engines cannot index the page."
+    },
+    {
+      "severity": "warning",
+      "issueType": "rate-limited-page",
+      "title": "Rate limited (429)",
+      "url": "https://totalquality.med.br/blog/saude-do-coracao-prevencao",
+      "details": {
+        "statusCode": 429
+      },
+      "howToFix": "Raise the rate limit for crawlers, or allowlist the \"OpenSEO-Audit\" user agent in your rate-limiting rules (on Cloudflare: a rate-limiting rule exception matching that user agent). Then re-run the audit. Re-running with fewer pages also helps if the limit is strict. On Shopify, if this audit did not render JavaScript, re-run it with Render JavaScript on. How to allow and verify the crawler: https://openseo.so/docs/crawler"
+    }
+  ],
+  "total": 2,
+  "page": 1,
+  "meta": {
+    "projectId": "07b72cdb-4246-44ea-9f24-e825d49170e5",
+    "url": "https://app.openseo.so/p/07b72cdb-4246-44ea-9f24-e825d49170e5/audit?auditId=b906b4f8-953d-4ab4-9855-4cc54443412a"
+  }
+}

@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="pt-BR">
+
+  <head>
+    <!-- Consent Mode v2 (LGPD): TEM de vir ANTES do GTM. Padrao NEGADO para
+         armazenamento de anuncios/analytics; o banner de cookies
+         (client/src/components/CookieConsent.tsx) atualiza para "granted"
+         quando o visitante aceita, e a escolha fica em localStorage. Com
+         consentimento negado o GA4 opera em modo cookieless (pings
+         modelados) — mede sem identificar. -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      (function () {
+        var stored = null;
+        try { stored = localStorage.getItem('tq-consent'); } catch (e) {}
+        // O padrao e SEMPRE negado; quem ja aceitou recebe um 'update' logo
+        // em seguida. Ate 29/10/2026 o padrao ja nascia "granted" para quem
+        // voltava ao site, e nesse caminho o GA4 e o Google Ads nao enviavam
+        // nada (pericia de rastreamento, 28/10/2026). Com padrao negado +
+        // update, quem volta faz o mesmo caminho da primeira visita, que mede.
+        gtag('consent', 'default', {
+          ad_storage: 'denied',
+          analytics_storage: 'denied',
+          ad_user_data: 'denied',
+          ad_personalization: 'denied',
+          functionality_storage: 'granted',
+          security_storage: 'granted',
+          wait_for_update: 500
+        });
+        if (stored === 'granted') {
+          gtag('consent', 'update', {
+            ad_storage: 'granted',
+            analytics_storage: 'granted',
+            ad_user_data: 'granted',
+            ad_personalization: 'granted'
+          });
+        }
+      })();
+    </script>
+
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;
+    /* Gateway da tag (first-party): serve o GTM por /metrics no nosso dominio
+       (proxy em server/_core/tag-gateway.ts). Se o loader falhar, tenta o
+       dominio do Google. O transporte dos hits continua sendo monitorado
+       separadamente, pois o fallback do loader nao o recupera. */
+    j.src='/metrics/?id='+i+dl;
+    j.onerror=function(){var k=d.createElement(s);k.async=true;
+    k.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
+    f.parentNode.insertBefore(k,f);};
+    f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-WLR7JD57');</script>
+    <!-- End Google Tag Manager -->
+
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0" />
+
+    <!-- SEO: Title -->
+    <title>Hemograma Completo: Quais Exames Inclui e o Que Avalia</title>
+
+    <!-- SEO: Meta Description com palavras-chave -->
+    <meta name="description" content="Hemograma completo inclui série vermelha, série branca e plaquetas. Veja o que cada parte mede, se precisa de jejum e se inclui exame de fezes e urina." />
+
+    <!-- SEO: Canonical URL -->
+    <link rel="canonical" href="https://totalquality.med.br/blog/hemograma-completo-o-que-avalia" />
+
+    <!-- SEO: Robots -->
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+
+    <!-- SEO: Sitemap -->
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+
+    <!-- SEO: Author -->
+    <meta name="author" content="Total Quality Medicina Diagnóstica" />
+
+    <!-- SEO: Open Graph (Facebook, WhatsApp, LinkedIn) -->
+    <meta property="og:type" content="article" />
+    <meta property="article:published_time" content="2026-09-12" />
+    <meta property="article:modified_time" content="2026-11-20" />
+    <meta property="og:title" content="Hemograma Completo: O Que Avalia e Quais Exames Inclui" />
+    <meta property="og:description" content="Hemograma completo inclui série vermelha, série branca e plaquetas. Veja o que cada parte mede, se precisa de jejum e se inclui exame de fezes e urina." />
+    <meta property="og:url" content="https://totalquality.med.br/blog/hemograma-completo-o-que-avalia" />
+    <meta property="og:site_name" content="Total Quality Medicina Diagnóstica" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:image" content="https://totalquality.med.br/images/blog/hemograma-completo-o-que-avalia.webp" />
+    <meta property="og:image:width" content="1024" />
+    <meta property="og:image:height" content="843" />
+    <meta property="og:image:alt" content="Hemograma Completo: O Que Avalia e Quais Exames Inclui" />
+
+    <!-- SEO: Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Hemograma Completo: O Que Avalia e Quais Exames Inclui" />
+    <meta name="twitter:description" content="Hemograma completo inclui série vermelha, série branca e plaquetas. Veja o que cada parte mede, se precisa de jejum e se inclui exame de fezes e urina." />
+    <meta name="twitter:image" content="https://totalquality.med.br/images/blog/hemograma-completo-o-que-avalia.webp" />
+
+    <!-- SEO: Geo Tags -->
+    <meta name="geo.region" content="BR-SP" />
+    <meta name="geo.placename" content="Caraguatatuba" />
+    <meta name="geo.position" content="-23.6225;-45.4132" />
+    <meta name="ICBM" content="-23.6225, -45.4132" />
+
+    <!-- SEO: Schema.org JSON-LD — LocalBusiness (Google Maps / Local Pack) -->
+
+    <!-- SEO: Schema.org JSON-LD — MedicalBusiness (Serviços Médicos)
+
+         medicalSpecialty espera valores da ENUMERACAO MedicalSpecialty do
+         schema.org, nao texto livre. Ate 06/09/2026 havia aqui "Diagnostic
+         Imaging", "Cardiology" e "Clinical Laboratory" — nenhum dos tres e
+         membro da enumeracao, e era o que fazia o Semrush marcar o bloco como
+         invalido em 12 paginas.
+
+         Cada especialidade abaixo corresponde a exame que a clinica REALMENTE
+         faz. Nao acrescentar especialidade sem servico correspondente: vale a
+         mesma regra do guard-rail de servico nao prestado. A "Mamografia
+         Digital" saiu do availableService em 31/10/2026: a clinica nao
+         realiza o exame no momento.
+
+         A explicacao fica AQUI, em comentario HTML, e nao dentro do JSON: JSON
+         nao tem comentario, e um campo inventado poluiria o dado estruturado
+         com propriedade que nao existe no schema. -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": ["MedicalBusiness", "DiagnosticLab", "MedicalClinic"],
+      "@id": "https://totalquality.med.br/#medicalbusiness",
+      "name": "Total Quality Laboratório e Medicina Diagnóstica Caraguatatuba",
+      "alternateName": ["Total Quality Medicina Diagnóstica", "Total Quality"],
+      "description": "Laboratório de análises clínicas e clínica de medicina diagnóstica em Caraguatatuba - SP. Exames de sangue (hemograma, glicemia, colesterol, triglicerídeos, TSH, T4 livre, PSA, vitamina D, ácido úrico, ureia, creatinina, TGO, TGP, hemoglobina glicada), tomografia, ultrassonografia, raio-X, eletrocardiograma, holter, MAPA, bioimpedância e check-up preventivo.",
+      "url": "https://totalquality.med.br/",
+      "logo": "https://totalquality.med.br/images/logo-414.webp",
+      "telephone": "+55-12-3887-3535",
+      "email": "[email removido]",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Rua Padre Anchieta, 1010",
+        "addressLocality": "Caraguatatuba",
+        "addressRegion": "SP",
+        "postalCode": "11660-010",
+        "addressCountry": "BR",
+        "addressNeighborhood": "Centro"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": -23.6225,
+        "longitude": -45.4132
+      },
+      "hasMap": "https://www.google.com/maps/search/?api=1&query=Total%20Quality%20Laborat%C3%B3rio%20Caraguatatuba&query_place_id=ChIJl9cmhfhjzZQRANUzZnnRLF8",
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "07:30",
+        "closes": "18:00"
+      },
+      "foundingDate": "2003-07-08",
+      "areaServed": [
+        {
+          "@type": "GeoCircle",
+          "geoMidpoint": {
+            "@type": "GeoCoordinates",
+            "latitude": -23.6225,
+            "longitude": -45.4132
+          },
+          "geoRadius": "50000"
+        },
+        { "@type": "City", "name": "Caraguatatuba" },
+        { "@type": "City", "name": "Ubatuba" },
+        { "@type": "City", "name": "São Sebastião" },
+        { "@type": "City", "name": "Ilhabela" }
+      ],
+      "isAcceptingNewPatients": true,
+      "priceRange": "$$",
+      "currenciesAccepted": "BRL",
+      "paymentAccepted": "Cash, Credit Card, Debit Card, PIX",
+      "medicalSpecialty": ["https://schema.org/Radiography", "https://schema.org/LaboratoryScience", "https://schema.org/Cardiovascular", "https://schema.org/Pulmonary", "https://schema.org/Neurologic", "https://schema.org/Toxicologic", "https://schema.org/Endocrine", "https://schema.org/Gastroenterologic", "https://schema.org/Pediatric"],
+      "availableService": [
+        {
+          "@type": "MedicalTest",
+          "name": "Tomografia Computadorizada Multislice"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Ultrassonografia Geral e Doppler"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Raio-X Digital"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Holter 24h"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "MAPA 24h"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Eletrocardiograma"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Espirometria"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Eletroencefalograma"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Bioimpedância"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Check-up Preventivo"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Exames Laboratoriais e Análises Clínicas"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Hemograma Completo"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Glicemia em Jejum"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Colesterol Total e Frações"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Triglicerídeos"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "TSH e T4 Livre"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "PSA Total e Livre"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Vitamina D"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Hemoglobina Glicada"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Ureia e Creatinina"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "TGO e TGP"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Ácido Úrico"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Exame de Urina"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Hormônios (Estradiol, Progesterona, Testosterona, LH, FSH)"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Marcadores Tumorais"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Coagulograma"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Exame de Fezes (Parasitológico)"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Exame Toxicológico"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "name": "Exames Ocupacionais (admissional, periódico e demissional)"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "name": "Coleta Domiciliar de Exames Laboratoriais"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "name": "PCMSO (Programa de Controle Médico de Saúde Ocupacional)"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "name": "Consulta com Endocrinologista"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "name": "Consulta com Gastroenterologista"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "name": "Consulta com Cardiologista"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "name": "Consulta com Pediatra"
+        }
+      ],
+      "image": ["https://totalquality.med.br/images/fachada-1024.webp", "https://totalquality.med.br/images/recepcao-1024.webp", "https://totalquality.med.br/images/laboratorio-1440.webp"],
+      "sameAs": ["https://www.instagram.com/totalqualitymedicina/"]
+    }
+    </script>
+
+
+    <!-- SEO: Schema.org JSON-LD — WebSite (Sitelinks Search Box) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Total Quality Medicina Diagnóstica",
+      "url": "https://totalquality.med.br/",
+      "inLanguage": "pt-BR",
+      "publisher": { "@id": "https://totalquality.med.br/#medicalbusiness" }
+    }
+    </script>
+
+    <!-- CSS critico. O bloco pre-renderizado (server/_core/seo-content.ts) e o
+         primeiro paint da pagina, e desde a P1.2 a folha principal nao bloqueia
+         mais a renderizacao (ver nonBlockingCss em vite.config.ts) — entao tudo
+         que esse bloco precisa para aparecer certo tem que estar aqui.
+         Nao ocultar o bloco: o conteudo precisa ser rastreavel. -->
+    <style>
+      /* Reset minimo: a preflight do Tailwind chega junto com a folha principal,
+         que agora e assincrona. Sem isto o body teria a margem de 8px do
+         navegador no primeiro paint e o texto saltaria quando o CSS chegasse. */
+      *, *::before, *::after { box-sizing: border-box; }
+      body { margin: 0; background: #fff; }
+      /* CLS: o fallback metrico tem que estar AQUI. Este bloco e o primeiro
+         paint; a folha principal e assincrona (nonBlockingCss), entao citar
+         "DM Sans Fallback" sem definir a @font-face aqui nao teria efeito —
+         o navegador pularia direto para system-ui e o texto saltaria quando
+         a DM Sans chegasse. Metricas iguais as de client/src/index.css. */
+      @font-face {
+        font-family: 'DM Sans Fallback';
+        src: local('Arial'), local('Helvetica');
+        size-adjust: 95%;
+        ascent-override: 95%;
+        descent-override: 25%;
+        line-gap-override: 0%;
+      }
+      @font-face {
+        font-family: 'Bebas Neue Fallback';
+        src: local('Arial Black'), local('Impact');
+        size-adjust: 86%;
+        ascent-override: 90%;
+        descent-override: 20%;
+        line-gap-override: 0%;
+      }
+      .seo-prerender h1, .seo-prerender h2, .seo-prerender h3 { font-weight: 600; }
+      .seo-prerender ul { list-style: disc; }
+      .seo-prerender a { text-decoration: none; }
+      .seo-prerender {
+        max-width: 68ch;
+        margin: 0 auto;
+        padding: 6rem 1.5rem 4rem;
+        font-family: "DM Sans", "DM Sans Fallback", system-ui, -apple-system, sans-serif;
+        color: #5a5a5a;
+        line-height: 1.7;
+      }
+      .seo-prerender h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; color: #1a1a1a; margin-bottom: 1rem; }
+      .seo-prerender h2 { font-size: 1.5rem; color: #1a1a1a; margin: 2.5rem 0 0.75rem; }
+      .seo-prerender h3 { font-size: 1.125rem; color: #1a1a1a; margin: 1.5rem 0 0.5rem; }
+      .seo-prerender p, .seo-prerender ul, .seo-prerender address { margin-bottom: 1rem; }
+      .seo-prerender ul { padding-left: 1.25rem; }
+      .seo-prerender a { color: #9b212b; }
+    </style>
+
+    <!-- LCP: o preload da foto da recepcao (LCP da home) entra SO na home,
+         no marcador abaixo (routes-metadata.ts, LCP_PRELOAD_HOME). Ate
+         15/11/2026 ele estava aqui para todas as rotas, e as paginas de exame
+         e o blog baixavam uma imagem que nao exibiam. -->
+    <!-- lcp-preload -->
+
+    <!-- Fontes self-hosted: @font-face em client/src/index.css, arquivos em
+         client/public/fonts. Sem preconnect e sem folha de estilo de terceiro.
+         Preload apenas do subset latin, o unico usado em toda pagina; o latin-ext
+         o navegador busca so quando algum caractere daquele intervalo aparece. -->
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/dm-sans-latin.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/bebas-neue-latin.woff2" crossorigin />
+
+    <!-- Favicon (SEO nov/2026, Fase 6): simbolo do logo (o "Q" com o coracao)
+         recortado do logo-414.webp, em formato quadrado. Antes o icone era o
+         logo inteiro 276x96 e /favicon.ico dava 404. -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#9B212B" />
+
+    <!-- Rastreamento: SOMENTE o container GTM-WLR7JD57 (decisao do Alex,
+         01/08/2026). O Meta Pixel direto, o gtag direto do Google Ads e o
+         widget Trysoro foram removidos daqui — pixels e conversoes devem ser
+         configurados DENTRO do container GTM. Os eventos do site chegam la
+         via dataLayer (client/src/lib/tracking.ts e useGoogleAdsConversion). -->
+
+    <!-- SEO nov/2026, Fase 2: os CTAs de WhatsApp sao links de verdade
+         (<a data-cta href="https://api.whatsapp.com/...">) e, nas paginas
+         renderizadas no servidor, aparecem antes de o JavaScript chegar. Um
+         clique nesse intervalo abriria a conversa sem o formulario de
+         qualificacao e sem o whatsapp_click. Este ouvinte segura o clique e
+         guarda o link; quando o componente hidrata, ele executa o clique com
+         o mesmo onClick de sempre (client/src/components/CtaWhatsApp.tsx).
+         Depois da hidratacao (data-hidratado) nao faz nada. Nao e pixel nem
+         tag: nao empurra nada no dataLayer. -->
+    <script>
+      (function () {
+        function segura(e) {
+          if (e.type === "auxclick" && e.button !== 1) return;
+          var a = e.target && e.target.closest ? e.target.closest("a[data-cta]") : null;
+          if (!a || a.hasAttribute("data-hidratado")) return;
+          e.preventDefault();
+          window.__tqCtaPendente = a;
+        }
+        document.addEventListener("click", segura, true);
+        document.addEventListener("auxclick", segura, true);
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-ByXYvkRK.js"></script>
+    <link rel="preload" as="style" crossorigin href="/assets/index-BkRs-1B-.css" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" crossorigin href="/assets/index-BkRs-1B-.css"></noscript>
+  <script type="application/ld+json" data-route-ld="">{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://totalquality.med.br/blog/hemograma-completo-o-que-avalia#article","headline":"Hemograma Completo: O Que Avalia e Quais Exames Inclui","description":"Hemograma completo inclui série vermelha, série branca e plaquetas. Veja o que cada parte mede, se precisa de jejum e se inclui exame de fezes e urina.","url":"https://totalquality.med.br/blog/hemograma-completo-o-que-avalia","inLanguage":"pt-BR","datePublished":"2026-09-12","dateModified":"2026-11-20","author":{"@id":"https://totalquality.med.br/#medicalbusiness"},"publisher":{"@id":"https://totalquality.med.br/#medicalbusiness"},"image":{"@type":"ImageObject","url":"https://totalquality.med.br/images/blog/hemograma-completo-o-que-avalia.webp"},"citation":[{"@type":"CreativeWork","name":"Complete Blood Count (CBC)","url":"https://medlineplus.gov/lab-tests/complete-blood-count-cbc/","publisher":{"@type":"Organization","name":"MedlinePlus (NIH)"}},{"@type":"CreativeWork","name":"Conteo sanguíneo completo (CSC)","url":"https://medlineplus.gov/spanish/ency/article/003642.htm","publisher":{"@type":"Organization","name":"MedlinePlus en español (NIH)"}},{"@type":"CreativeWork","name":"Blood tests","url":"https://www.nhs.uk/tests-and-treatments/blood-tests/","publisher":{"@type":"Organization","name":"NHS (Reino Unido)"}}],"mainEntityOfPage":{"@type":"MedicalWebPage","@id":"https://totalquality.med.br/blog/hemograma-completo-o-que-avalia#webpage","url":"https://totalquality.med.br/blog/hemograma-completo-o-que-avalia","reviewedBy":{"@type":"Person","@id":"https://totalquality.med.br/#responsavel-tecnico","name":"Alex Waltersdorf","jobTitle":"Responsável Técnico","worksFor":{"@id":"https://totalquality.med.br/#medicalbusiness"}},"lastReviewed":"2026-11-20","about":{"@type":"MedicalTest","name":"hemograma completo"}}}</script>
+<script type="application/ld+json" data-route-ld="">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://totalquality.med.br/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://totalquality.med.br/blog"},{"@type":"ListItem","position":3,"name":"Hemograma Completo: O Que Avalia e Quais Exames Inclui","item":"https://totalquality.med.br/blog/hemograma-completo-o-que-avalia"}]}</script>
+<script type="application/ld+json" data-route-ld="">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Hemograma completo: quais exames inclui?","acceptedAnswer":{"@type":"Answer","text":"É um exame só, com três partes: série vermelha (hemácias, hemoglobina, hematócrito e índices como VCM e RDW), série branca (leucócitos e seus tipos) e plaquetas. Glicemia, colesterol e outros exames do mesmo pedido são feitos à parte."}},{"@type":"Question","name":"Hemograma completo inclui exame de fezes e urina?","acceptedAnswer":{"@type":"Answer","text":"Não. O hemograma usa apenas uma amostra de sangue. Urina (EAS) e fezes são exames separados, cada um com a sua amostra e a sua coleta."}},{"@type":"Question","name":"Hemograma precisa de jejum?","acceptedAnswer":{"@type":"Answer","text":"Na maioria dos casos, não. Se o pedido incluir glicemia de jejum ou outro exame com preparo específico, vale a orientação desse exame; na dúvida, confirme pelo WhatsApp (12) 3887-3535."}},{"@type":"Question","name":"Quanto tempo o hemograma fica pronto?","acceptedAnswer":{"@type":"Answer","text":"Na Total Quality, em curto prazo, com acesso online. O prazo de cada exame do pedido é informado no momento do atendimento."}},{"@type":"Question","name":"Hemograma é exame de sangue?","acceptedAnswer":{"@type":"Answer","text":"Sim. É feito com uma amostra de sangue, geralmente colhida de uma veia do braço, em poucos minutos."}},{"@type":"Question","name":"Como ler o resultado do hemograma?","acceptedAnswer":{"@type":"Answer","text":"Compare cada valor com o intervalo de referência impresso ao lado no laudo. Um valor fora do intervalo não fecha diagnóstico sozinho: quem interpreta é o médico, considerando sintomas, histórico e outros exames."}},{"@type":"Question","name":"Onde fazer hemograma completo em Caraguatatuba?","acceptedAnswer":{"@type":"Answer","text":"Na Total Quality Medicina Diagnóstica, na Rua Padre Anchieta, 1010 – Centro, Caraguatatuba-SP. A coleta é sem agendamento, por ordem de chegada, ou com hora marcada pelo WhatsApp, de segunda a sexta, das 7h30 às 18h. Leve o pedido médico e um documento com foto. Dúvidas de preparo pelo WhatsApp (12) 3887-3535."}}]}</script>
+</head>
+
+  <body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WLR7JD57"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
+    <div id="root"><main class="seo-prerender">
+    <nav aria-label="Trilha de navegação"><a href="/">Início</a> › <a href="/blog">Blog</a> › Hemograma Completo: O Que Avalia e Quais Exames Inclui</nav>
+    <article>
+      <h1>Hemograma Completo: O Que Avalia e Quais Exames Inclui</h1>
+      <p><em>Série vermelha, série branca e plaquetas: quais exames o hemograma inclui, como vem o laudo e como ler o resultado</em></p>
+      <p>Equipe Total Quality · Total Quality Medicina Diagnóstica · 7 min de leitura</p>
+      <p>Revisado por Dr. Alex Waltersdorf - 267.339</p>
+      <p>Publicado em <time datetime="2026-09-12">12/09/2026</time> · Atualizado em <time datetime="2026-11-20">20/11/2026</time></p>
+      <nav aria-label="Sumário"><p>Neste artigo</p><ol><li><a href="#hemograma-completo-quais-exames-inclui">Hemograma completo: quais exames inclui?</a></li><li><a href="#hemograma-completo-inclui-fezes-e-urina">Hemograma completo inclui fezes e urina?</a></li><li><a href="#o-que-e-o-hemograma-completo">O que é o hemograma completo?</a></li><li><a href="#para-que-serve-o-hemograma">Para que serve o hemograma?</a></li><li><a href="#serie-vermelha-serie-branca-e-plaquetas-o-que-cada-uma-mostra">Série vermelha, série branca e plaquetas: o que cada uma mostra</a></li><li><a href="#como-vem-o-laudo-do-hemograma-exemplo">Como vem o laudo do hemograma (exemplo)</a></li><li><a href="#como-ler-o-resultado-do-hemograma">Como ler o resultado do hemograma</a></li><li><a href="#hemograma-alterado-significa-doenca">Hemograma alterado significa doença?</a></li><li><a href="#hemograma-precisa-de-jejum">Hemograma precisa de jejum?</a></li><li><a href="#como-e-feita-a-coleta-do-hemograma">Como é feita a coleta do hemograma?</a></li><li><a href="#quanto-tempo-o-hemograma-fica-pronto">Quanto tempo o hemograma fica pronto?</a></li><li><a href="#quando-o-medico-costuma-solicitar-um-hemograma">Quando o médico costuma solicitar um hemograma?</a></li><li><a href="#onde-fazer-hemograma-em-caraguatatuba">Onde fazer hemograma em Caraguatatuba?</a></li><li><a href="#perguntas-frequentes">Perguntas frequentes</a></li><li><a href="#referencias">Referências</a></li></ol></nav>
+      <p>O <strong><a href="/exames/hemograma">hemograma completo</a></strong> é um <a href="/exames/exames-de-sangue">exame de sangue</a> que conta e analisa as três famílias de células do sangue — glóbulos vermelhos, glóbulos brancos e plaquetas. Serve para uma avaliação geral dessas células e ajuda o médico a investigar anemias, infecções e alterações das plaquetas.</p><p>Este guia mostra quais medidas o exame inclui, como o laudo é organizado e como ler o resultado de forma geral. A interpretação do seu exame é sempre do médico que o pediu.</p><h2 id="hemograma-completo-quais-exames-inclui">Hemograma completo: quais exames inclui?</h2><p>O hemograma completo é um exame só, com três partes: o eritrograma (série vermelha), com hemácias, hemoglobina, hematócrito e os índices VCM, HCM, CHCM e RDW; o leucograma (série branca), com os leucócitos totais e seus tipos — neutrófilos, linfócitos, monócitos, eosinófilos e basófilos; e a contagem de plaquetas.</p><table><thead><tr><th>Parte do laudo</th><th>O que mede</th></tr></thead><tbody><tr><td><strong>Eritrograma (série vermelha)</strong></td><td>Hemácias, hemoglobina e hematócrito, ligados ao transporte de oxigênio; os índices VCM, HCM, CHCM e RDW descrevem o tamanho das hemácias e a hemoglobina dentro delas</td></tr><tr><td><strong>Leucograma (série branca)</strong></td><td>Leucócitos, ligados à defesa do organismo: a contagem total e a distribuição entre neutrófilos, linfócitos, monócitos, eosinófilos e basófilos</td></tr><tr><td><strong>Plaquetas</strong></td><td>Quantidade de plaquetas, ligadas à coagulação; alguns laudos trazem também o volume plaquetário médio (VPM)</td></tr></tbody></table><p>Exames que costumam vir no mesmo pedido, como glicemia, colesterol, ferritina ou TSH, não fazem parte do hemograma: são exames separados, cada um com seu próprio preparo. Para uma visão geral desses outros exames, veja o <a href="/blog/exames-de-sangue-guia-completo">guia completo de exames de sangue</a>.</p><h2 id="hemograma-completo-inclui-fezes-e-urina">Hemograma completo inclui fezes e urina?</h2><p>Não. O hemograma é feito apenas com uma amostra de sangue. O exame de urina (EAS, ou urina tipo 1) e o exame parasitológico de fezes são exames separados, cada um com a sua amostra e a sua coleta, e aparecem como itens próprios no pedido médico. O passo a passo da coleta de urina está no artigo sobre o <a href="/blog/exame-de-urina-eas-como-coletar">exame de urina EAS</a>.</p><h2 id="o-que-e-o-hemograma-completo">O que é o hemograma completo?</h2><p>É a análise das células que circulam no sangue. A partir de uma única amostra, o laboratório mede a quantidade, o tamanho e algumas características dos glóbulos vermelhos, dos glóbulos brancos e das plaquetas, gerando um retrato do sangue naquele momento.</p><h2 id="para-que-serve-o-hemograma">Para que serve o hemograma?</h2><p>O médico pede o hemograma para ter uma visão geral de como estão as células do sangue. Cada série dá pistas diferentes: a vermelha, na investigação de anemias; a branca, na de infecções e inflamações; as plaquetas, na de alterações da coagulação. Em check-ups, mesmo sem sintomas, o resultado também serve de referência para comparar com exames futuros.</p>
+    <aside>
+      <p><strong>Faça hemograma completo em Caraguatatuba</strong></p>
+      <p>Na unidade da Rua Padre Anchieta, 1010 – Centro, a coleta de exames laboratoriais é sem agendamento, por ordem de chegada, de segunda a sexta, das 7h30 às 18h. Traga o pedido médico e um documento com foto.</p>
+      <p>Também fazemos coleta domiciliar: área atendida, horário e valor são confirmados pelo WhatsApp (12) 3887-3535, que também tira dúvidas de preparo e convênio.</p>
+      <p>Convênios: Cartão de Todos, Solumedi e Leader. Fora deles, o atendimento é particular.</p>
+      <p><a href="https://api.whatsapp.com/send?phone=551238873535&amp;text=Ol%C3%A1!%20Vim%20pelo%20blog%20e%20tenho%20uma%20d%C3%BAvida%20sobre%20hemograma%20completo." target="_blank" rel="noopener noreferrer">Tirar dúvidas pelo WhatsApp</a> · <a href="/exames/hemograma">Hemograma completo em Caraguatatuba</a></p>
+    </aside><h2 id="serie-vermelha-serie-branca-e-plaquetas-o-que-cada-uma-mostra">Série vermelha, série branca e plaquetas: o que cada uma mostra</h2><p>Cada um dos três grupos fornece informações diferentes, relacionadas respectivamente ao transporte de oxigênio, à defesa do organismo e à coagulação do sangue.</p><h3>Série vermelha: hemácias, hemoglobina e hematócrito</h3><p>A série vermelha corresponde às <strong>hemácias</strong>, também chamadas de glóbulos vermelhos — as células mais numerosas do sangue. Elas carregam a hemoglobina, proteína responsável por levar oxigênio até os tecidos do corpo.</p><p>A <strong>hemoglobina</strong> indica a quantidade dessa proteína no sangue, e o <strong>hematócrito</strong>, a proporção de hemácias em relação ao volume total de sangue. Os dois valores costumam ser avaliados em conjunto. Os índices hematimétricos (VCM, HCM, CHCM e RDW) descrevem o tamanho das hemácias e a concentração de hemoglobina dentro delas, o que ajuda o médico a investigar diferentes tipos de anemia.</p><h3>Série branca: leucócitos</h3><p>A série branca reúne os <strong>leucócitos</strong>, ou glóbulos brancos, células ligadas à defesa do organismo contra infecções e outros agentes externos. Além da contagem total, o hemograma diferencia os tipos de leucócitos — como neutrófilos e linfócitos —, cada um com uma função distinta na resposta imunológica. Essa distribuição pode auxiliar na avaliação de infecções, inflamações e processos alérgicos.</p><h3>Plaquetas</h3><p>As <strong>plaquetas</strong> são fragmentos de células que iniciam o processo de coagulação sempre que há uma lesão nos vasos sanguíneos, ajudando a evitar sangramentos prolongados. O hemograma avalia a quantidade disponível, o que pode ser relevante na investigação de sangramentos, manchas roxas sem causa aparente ou alterações na cicatrização.</p><h2 id="como-vem-o-laudo-do-hemograma-exemplo">Como vem o laudo do hemograma (exemplo)</h2><p>O laudo segue as três partes do exame. Sem valores, a organização costuma ser esta:</p><ul><li><strong>Eritrograma:</strong> hemácias, hemoglobina e hematócrito, seguidos dos índices VCM, HCM, CHCM e RDW.</li><li><strong>Leucograma:</strong> leucócitos totais e, logo abaixo, cada tipo — neutrófilos, linfócitos, monócitos, eosinófilos e basófilos.</li><li><strong>Plaquetas:</strong> a contagem de plaquetas e, em alguns laudos, o VPM.</li></ul><p>Em cada linha aparecem o nome do parâmetro, o valor encontrado na sua amostra e o intervalo de referência do laboratório. Esses intervalos variam conforme o método e o laboratório: use sempre os que estão impressos no seu laudo, e não tabelas de outros lugares.</p><h2 id="como-ler-o-resultado-do-hemograma">Como ler o resultado do hemograma</h2><p>Leia linha por linha, comparando o valor encontrado com o intervalo de referência ao lado: ele mostra a faixa esperada para aquele método. Um valor fora do intervalo é um dado a ser interpretado, não um diagnóstico.</p><p>Quem interpreta é o médico, que olha as três partes do exame em conjunto e considera seus sintomas, seu histórico e os outros exames do pedido. Guardar os laudos anteriores ajuda: comparar o mesmo parâmetro ao longo do tempo costuma dizer mais do que um número isolado.</p><h2 id="hemograma-alterado-significa-doenca">Hemograma alterado significa doença?</h2><p>Não necessariamente. Uma infecção recente, o uso de determinados medicamentos ou variações naturais do organismo podem mudar temporariamente os valores do hemograma. Por isso, o médico avalia o resultado junto com o contexto clínico e, quando necessário, solicita exames complementares antes de qualquer conclusão. Este conteúdo tem caráter informativo e não substitui essa avaliação.</p><h2 id="hemograma-precisa-de-jejum">Hemograma precisa de jejum?</h2><p>Na maioria dos casos, não: o hemograma isolado em geral não exige jejum. Se o pedido tiver outros exames com preparo próprio, como a glicemia de jejum, vale a orientação deles — o preparo está na página do <a href="/exames/hemograma">hemograma completo em Caraguatatuba</a>. Para entender o que muda quando se come antes da coleta, veja <a href="/blog/alimentacao-e-exames-laboratoriais">como a alimentação influencia os exames laboratoriais</a>.</p><h2 id="como-e-feita-a-coleta-do-hemograma">Como é feita a coleta do hemograma?</h2><p>É uma retirada de sangue simples, geralmente de uma veia do braço, que leva poucos minutos. Na Total Quality, a coleta de <a href="/laboratorio-caraguatatuba">exames laboratoriais</a> é sem agendamento, por ordem de chegada, de segunda a sexta, das 7h30 às 18h: basta levar o pedido médico e um documento com foto. Também há coleta domiciliar, com área atendida, horário e valor confirmados pelo WhatsApp (12) 3887-3535.</p><h2 id="quanto-tempo-o-hemograma-fica-pronto">Quanto tempo o hemograma fica pronto?</h2><p>Na Total Quality, o resultado do hemograma sai em curto prazo, com acesso online; o prazo de cada exame do pedido é informado no atendimento. Veja os detalhes em <a href="/exames/hemograma">como fazer o hemograma na Total Quality</a>.</p><h2 id="quando-o-medico-costuma-solicitar-um-hemograma">Quando o médico costuma solicitar um hemograma?</h2><p>Em consultas de rotina e check-ups, no acompanhamento de tratamentos em curso e diante de sintomas como cansaço persistente, palidez, febre sem causa aparente ou sangramentos incomuns. Quando pedir o exame, e com que frequência repeti-lo, é decisão do médico responsável.</p><h2 id="onde-fazer-hemograma-em-caraguatatuba">Onde fazer hemograma em Caraguatatuba?</h2><p>A <strong>Total Quality</strong> realiza o hemograma no laboratório da Rua Padre Anchieta, 1010 – Centro, com coleta sem agendamento, por ordem de chegada. O exame também pode entrar em um <a href="/checkup">check-up preventivo</a>, que reúne diferentes avaliações laboratoriais em um único atendimento.</p><p>Os <a href="/convenios">convênios</a> atendidos são Cartão de Todos, Solumedi e Leader; fora deles, o atendimento é particular. Dúvidas de preparo e de convênio pelo WhatsApp (12) 3887-3535.</p><h2 id="perguntas-frequentes">Perguntas frequentes</h2><h3>Hemograma completo: quais exames inclui?</h3><p>É um exame só, com três partes: série vermelha (hemácias, hemoglobina, hematócrito e índices como VCM e RDW), série branca (leucócitos e seus tipos) e plaquetas. Glicemia, colesterol e outros exames do mesmo pedido são feitos à parte.</p><h3>Hemograma completo inclui exame de fezes e urina?</h3><p>Não. O hemograma usa apenas uma amostra de sangue. Urina (EAS) e fezes são exames separados, cada um com a sua amostra e a sua coleta.</p><h3>Hemograma precisa de jejum?</h3><p>Na maioria dos casos, não. Se o pedido incluir glicemia de jejum ou outro exame com preparo específico, vale a orientação desse exame; na dúvida, confirme pelo WhatsApp (12) 3887-3535.</p><h3>Quanto tempo o hemograma fica pronto?</h3><p>Na Total Quality, em curto prazo, com acesso online. O prazo de cada exame do pedido é informado no momento do atendimento.</p><h3>Hemograma é exame de sangue?</h3><p>Sim. É feito com uma amostra de sangue, geralmente colhida de uma veia do braço, em poucos minutos.</p><h3>Como ler o resultado do hemograma?</h3><p>Compare cada valor com o intervalo de referência impresso ao lado no laudo. Um valor fora do intervalo não fecha diagnóstico sozinho: quem interpreta é o médico, considerando sintomas, histórico e outros exames.</p><h3>Onde fazer hemograma completo em Caraguatatuba?</h3><p>Na Total Quality Medicina Diagnóstica, na Rua Padre Anchieta, 1010 – Centro, Caraguatatuba-SP. A coleta é sem agendamento, por ordem de chegada, ou com hora marcada pelo WhatsApp, de segunda a sexta, das 7h30 às 18h. Leve o pedido médico e um documento com foto. Dúvidas de preparo pelo WhatsApp (12) 3887-3535.</p><h2 id="referencias">Referências</h2><ul><li><a href="https://medlineplus.gov/lab-tests/complete-blood-count-cbc/" target="_blank" rel="noopener noreferrer">Complete Blood Count (CBC)</a> — MedlinePlus (NIH)</li><li><a href="https://medlineplus.gov/spanish/ency/article/003642.htm" target="_blank" rel="noopener noreferrer">Conteo sanguíneo completo (CSC)</a> — MedlinePlus en español (NIH)</li><li><a href="https://www.nhs.uk/tests-and-treatments/blood-tests/" target="_blank" rel="noopener noreferrer">Blood tests</a> — NHS (Reino Unido)</li></ul>
+      
+    <aside>
+      <p><strong>Faça hemograma completo em Caraguatatuba</strong></p>
+      <p>Na unidade da Rua Padre Anchieta, 1010 – Centro, a coleta de exames laboratoriais é sem agendamento, por ordem de chegada, de segunda a sexta, das 7h30 às 18h. Traga o pedido médico e um documento com foto.</p>
+      <p>Também fazemos coleta domiciliar: área atendida, horário e valor são confirmados pelo WhatsApp (12) 3887-3535, que também tira dúvidas de preparo e convênio.</p>
+      <p>Convênios: Cartão de Todos, Solumedi e Leader. Fora deles, o atendimento é particular.</p>
+      <p><a href="https://api.whatsapp.com/send?phone=551238873535&amp;text=Ol%C3%A1!%20Vim%20pelo%20blog%20e%20tenho%20uma%20d%C3%BAvida%20sobre%20hemograma%20completo." target="_blank" rel="noopener noreferrer">Tirar dúvidas pelo WhatsApp</a> · <a href="/exames/hemograma">Hemograma completo em Caraguatatuba</a></p>
+    </aside>
+      
+    <footer>
+      <p><strong>Este conteúdo é informativo e não substitui a consulta médica. A interpretação dos resultados deve ser feita pelo seu médico.</strong></p>
+      <p>Total Quality Medicina Diagnóstica — Registro 970616<br>Responsável Técnico: Alex Waltersdorf - 267.339<br>Rua Padre Anchieta, 1010 – Centro – Caraguatatuba-SP · (12) 3887-3535</p>
+      <p>Publicado em 12/09/2026 · Última atualização: 20/11/2026</p>
+      <p>Última revisão médica: 20/11/2026</p>
+    </footer>
+    </article>
+    <h2>Artigos relacionados</h2><ul><li><a href="/blog/hipoglicemia-sintomas-e-exames">Hipoglicemia: Sintomas, Causas e Quais Exames Fazer</a></li><li><a href="/blog/exames-de-sangue-guia-completo">Exames de Sangue: Tipos e Como Entender o Resultado</a></li><li><a href="/blog/alimentacao-e-exames-laboratoriais">Alimentação Antes do Exame: o Que Pode Alterar o Resultado</a></li></ul>
+    
+    <h2>Onde fazer em Caraguatatuba</h2>
+    <address>
+      <strong>Total Quality Laboratório e Medicina Diagnóstica</strong><br />
+      Rua Padre Anchieta, 1010 – Centro<br />
+      Caraguatatuba – SP, 11660-010<br />
+      Telefone: <a href="tel:+551238873535">(12) 3887-3535</a> ·
+      <a href="https://api.whatsapp.com/send?phone=551238873535">Agende pelo WhatsApp</a><br />
+      Horário de atendimento: Segunda a sexta, das 7h30 às 18h · Sábado e domingo fechado
+    </address>
+    <p>Coleta laboratorial sem agendamento, por ordem de chegada, e resultados online. Dúvidas de preparo e convênio pelo WhatsApp.</p>
+    
+    <p>
+      <strong>Total Quality Medicina Diagnóstica</strong> — Registro 970616 ·
+      Responsável Técnico: Alex Waltersdorf - 267.339
+    </p>
+    <h2>Outros exames na Total Quality</h2><ul><li><a href="/laboratorio-caraguatatuba">Análises clínicas</a></li><li><a href="/exames/exames-de-sangue">Exames de sangue</a></li><li><a href="/exames/tomografia-computadorizada">Tomografia computadorizada</a></li><li><a href="/exames/ultrassonografia">Ultrassonografia</a></li><li><a href="/exames/mapa">MAPA 24h</a></li><li><a href="/exames/holter">Holter 24h</a></li><li><a href="/exames/exame-toxicologico">Exame toxicológico</a></li><li><a href="/exames/espirometria">Espirometria</a></li><li><a href="/bioimpedancia">Bioimpedância</a></li><li><a href="/checkup">Check-up preventivo</a></li><li><a href="/exames/eletrocardiograma">Eletrocardiograma (ECG)</a></li><li><a href="/especialidades/endocrinologista">Consulta com endocrinologista</a></li><li><a href="/especialidades/gastroenterologista">Consulta com gastroenterologista</a></li><li><a href="/especialidades/medicina-do-trabalho">Medicina do trabalho (PCMSO e ASO)</a></li><li><a href="/especialidades/cardiologista">Consulta com cardiologista</a></li><li><a href="/especialidades/pediatra">Consulta com pediatra</a></li><li><a href="/especialidades">Todas as especialidades</a></li><li><a href="/exames/exame-admissional">Exame admissional e ASO</a></li><li><a href="/blog">Blog: saúde e diagnóstico</a></li></ul>
+    </main></div>
+  </body>
+
+</html>

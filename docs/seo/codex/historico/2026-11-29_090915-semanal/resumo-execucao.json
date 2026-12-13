@@ -1,0 +1,80 @@
+{
+  "gsc_28": {
+    "start": "2026-10-30",
+    "end": "2026-11-26",
+    "days": 28,
+    "clicks": 812,
+    "impressions": 303183,
+    "ctr": 0.0026782504296085203,
+    "position_approx": 6.90601583861892,
+    "position_note": "Reconstituição ponderada por impressões das posições diárias arredondadas pelo conector; aproximada, não ranking fixo local."
+  },
+  "gsc_previous28": {
+    "start": "2026-10-02",
+    "end": "2026-10-29",
+    "days": 28,
+    "clicks": 344,
+    "impressions": 101982,
+    "ctr": 0.003373144280363201,
+    "position_approx": 7.808756447216175,
+    "position_note": "Reconstituição ponderada por impressões das posições diárias arredondadas pelo conector; aproximada, não ranking fixo local."
+  },
+  "annual_clicks": 69,
+  "annual_impressions": 3117,
+  "panel_7": {
+    "start": "2026-11-22",
+    "end": "2026-11-28",
+    "days": 7,
+    "conversations": 76,
+    "replied": 61,
+    "exam": 3,
+    "date_discussed": 9,
+    "scheduled": 9,
+    "reported_empty": 1
+  },
+  "ml": {
+    "volume_ridge": {
+      "status": "piloto_sem_previsao_publicada",
+      "n": 105,
+      "k": null,
+      "silhouette": null,
+      "ari_seeds_mean": null,
+      "mae": {
+        "ridge": 14.528029195089516,
+        "last_week": 13.071428571428571,
+        "weekday_mean": 15.794265258550974
+      },
+      "relative_improvement": -0.11143392749318703,
+      "fold_wins": 2,
+      "publication_blockers": [
+        "Completude da ingestão do painel não verificada.",
+        "Não melhora o MAE em pelo menos 10% contra a melhor referência.",
+        "Não supera ambas as referências em pelo menos 3 dos 4 blocos."
+      ]
+    },
+    "joint_daily_kmeans": {
+      "status": "exploratorio",
+      "n": 48,
+      "k": 3,
+      "silhouette": 0.5300772066373945,
+      "ari_seeds_mean": 0.9006424329999778,
+      "mae": null,
+      "relative_improvement": null,
+      "fold_wins": null,
+      "publication_blockers": null
+    },
+    "gsc_kmeans": {
+      "status": "exploratorio",
+      "n": 865,
+      "k": 2,
+      "silhouette": 0.3071981678320218,
+      "ari_seeds_mean": 0.9834770402980176,
+      "mae": null,
+      "relative_improvement": null,
+      "fold_wins": null,
+      "publication_blockers": null
+    }
+  },
+  "core_indexed": 12,
+  "source_changed_blog": true
+}
