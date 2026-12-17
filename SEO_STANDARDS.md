@@ -1,6 +1,6 @@
 # Padrões de SEO — Total Quality Medicina Diagnóstica
 
-**Última atualização:** 15 de novembro de 2026 (SEO nov/2026, Fase 7 — `docs/seo-relatorio.md`).
+**Última atualização:** 7 de dezembro de 2026 (arquitetura conferida após PR #117; histórico em `docs/seo-relatorio.md`).
 A versão de 16/07/2026 recomendava `keywords`, og:image no CloudFront e listava rotas que
 não existem mais (mamografia, ecocardiograma, densitometria, teste de esforço, Outubro Rosa).
 
@@ -13,9 +13,9 @@ divergirem, vale o teste — e este arquivo deve ser corrigido.
 
 | Grupo de rotas | Corpo do `#root` | Arquivo |
 |---|---|---|
-| `/exames/:slug`, `/especialidades`, `/especialidades/:slug`, `/laboratorio-caraguatatuba`, `/checkup`, `/bioimpedancia`, `/sobre`, `/contato` | **SSR do próprio React** (`renderToString`) e `hydrateRoot` no navegador — o Google e o paciente leem o mesmo HTML | `client/src/entry-server.tsx` (`isSsrPath`), `server/_core/seo-content.ts` (`getSsrPage`), `client/src/main.tsx` |
-| home, `/exames`, `/blog`, `/blog/:slug`, `/convenios`, `/privacidade` | bloco pré-renderizado à mão; o React monta por cima | `server/_core/seo-content.ts` (`getSeoContentForPath`) |
-| `/cartao` | **sem conteúdo no HTML do servidor** (só o React) — pendência, ver `docs/seo-relatorio.md` | — |
+| `/exames`, `/exames/:slug`, `/especialidades`, `/especialidades/:slug`, `/laboratorio-caraguatatuba`, `/checkup`, `/bioimpedancia`, `/sobre`, `/contato` | **SSR do próprio React** (`renderToString`) e `hydrateRoot` no navegador — o Google e o paciente leem o mesmo HTML | `client/src/entry-server.tsx` (`isSsrPath`), `server/_core/seo-content.ts` (`getSsrPage`), `client/src/main.tsx` |
+| home, `/blog`, `/blog/:slug`, `/convenios`, `/privacidade` | bloco pré-renderizado à mão; o React monta por cima | `server/_core/seo-content.ts` (`getSeoContentForPath`) |
+| `/cartao` | bloco pré-renderizado com H1 e conteúdo inicial, introduzido pelo PR #117; não é rota de hidratação SSR | `server/_core/seo-content.ts` (`cartaoHtml`) |
 
 - **Meta tags** (title, description, canonical, og:*, robots): `server/_core/routes-metadata.ts`
   (`getRouteMetadata`, `injectMetaTags`), injetadas por `server/_core/vite.ts`.
@@ -128,8 +128,8 @@ por testes em `server/seo-content.test.ts`:
    metadata em `routes-metadata.ts` + conteúdo em `seo-content.ts` (o teste
    guard-rail falha se esquecer). *Desde nov/2026 (Fase 1)* as rotas de serviço,
    `/sobre`, `/contato` e `/especialidades` vêm do SSR do próprio React
-   (`entry-server.tsx`) com hidratação — o pré-render à mão ficou só para home,
-   `/exames`, blog, convênios e privacidade. Exceção conhecida: `/cartao`.
+   (`entry-server.tsx`) com hidratação; desde o PR #117, `/exames` também.
+   Home, blog, convênios, privacidade e `/cartao` usam pré-render manual.
 2. **Uma intenção de busca por página (sem canibalização).** Home = "laboratório
    em caraguatatuba" (e "laboratório"); `/laboratorio-caraguatatuba` = "análises
    clínicas"; cada `/exames/:slug` = o nome do exame. Não repetir o mesmo
