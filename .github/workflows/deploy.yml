@@ -1,7 +1,10 @@
 name: Deploy to Hostinger
 
+# (18/12/2026) A publicacao e da integracao Git da Hostinger; este workflow
+# constroi no runner e verifica o site. Veja o aviso mais abaixo.
+#
 # O build acontece AQUI, no runner do GitHub (RAM de sobra, ~40s), e o
-# servidor recebe apenas o dist/ pronto. Antes o `pnpm build` rodava por SSH
+# servidor recebia apenas o dist/ pronto. Antes o `pnpm build` rodava por SSH
 # dentro da Hostinger, cujo limite de 1 GB de heap derrubava o Vite com
 # "JavaScript heap out of memory" — 100% das execuções falharam entre
 # 04/06 e 19/08/2026 e NADA chegou a produção nesse período.
@@ -44,139 +47,22 @@ jobs:
       - name: Build (runner, sem limite de 1 GB)
         run: pnpm build
 
-      - name: Compactar artefato
-        run: tar -czf dist.tar.gz dist
-
-      # Nao derruba o deploy sozinho. Este envio e um atalho: ele faz a mudanca
-      # aparecer em segundos, mas a Hostinger tambem reconstroi do fonte por
-      # conta propria e serve o build dela. Em 21/10/2026 este passo falhou com
-      # "dial tcp: i/o timeout", o passo seguinte foi pulado, e mesmo assim a
-      # pagina nova estava no ar dois minutos depois — vinda do build da
-      # Hostinger. Derrubar o deploy ali foi alarme falso. Quem decide se o
-      # deploy prestou e a verificacao do fim, que olha o site.
-      - name: Enviar artefato para o servidor
-        continue-on-error: true
-        uses: appleboy/scp-action@v0.1.7
-        with:
-          host: ${{ secrets.HOSTINGER_HOST }}
-          username: ${{ secrets.HOSTINGER_USER }}
-          key: ${{ secrets.HOSTINGER_SSH_KEY }}
-          port: ${{ secrets.HOSTINGER_PORT }}
-          source: dist.tar.gz
-          target: ${{ secrets.HOSTINGER_PATH }}
-
-      - name: Ativar no servidor (fonte + deps + swap do dist + restart)
-        uses: appleboy/ssh-action@v1.0.3
-        with:
-          host: ${{ secrets.HOSTINGER_HOST }}
-          username: ${{ secrets.HOSTINGER_USER }}
-          key: ${{ secrets.HOSTINGER_SSH_KEY }}
-          port: ${{ secrets.HOSTINGER_PORT }}
-          command_timeout: 15m
-          script: |
-            set -e
-
-            NODE_BIN="/opt/alt/alt-nodejs22/root/usr/bin"
-            PNPM="/opt/alt/alt-nodejs22/root/usr/lib/node_modules/corepack/shims/pnpm"
-            export PATH="$NODE_BIN:$PATH"
-
-            if [ ! -x "$NODE_BIN/node" ]; then echo "ERRO: Node nao encontrado"; exit 1; fi
-            if [ ! -f "$PNPM" ]; then echo "ERRO: pnpm shim nao encontrado"; exit 1; fi
-
-            cd "${{ secrets.HOSTINGER_PATH }}"
-
-            echo "==> [1/5] Sincronizando fonte (blog, package.json) com origin/main"
-            git fetch origin main
-            git reset --hard origin/main
-
-            echo "==> [2/5] Instalando dependencias de runtime (sem build)"
-            "$PNPM" install --frozen-lockfile
-
-            echo "==> [3/5] Restaurando bit de execucao dos binarios (workaround CageFS)"
-            find node_modules -path "*/.bin/*" -type f -exec chmod +x {} \; 2>/dev/null || true
-
-            echo "==> [4/5] Ativando o build enviado pelo runner"
-            if [ -f dist.tar.gz ]; then
-              rm -rf dist
-              tar -xzf dist.tar.gz
-              rm -f dist.tar.gz
-              TEM_PACOTE=1
-            else
-              echo "    pacote nao chegou (o envio falhou); seguindo sem ele"
-              TEM_PACOTE=0
-            fi
-
-            echo "==> [4.5/5] Publicando no diretorio que o Passenger serve"
-            # DESCOBERTO EM 06/09/2026 pelo diagnostico deste workflow:
-            #
-            #   ../.builds/current -> .../totalquality.med.br/hbuilds/versions/<uuid>
-            #
-            # A Hostinger tem sistema de build proprio ("hbuilds"): ela
-            # reconstroi o app a partir do FONTE num diretorio versionado novo e
-            # repontta o symlink `current`. O Passenger serve DE LA, e a
-            # aplicacao fica em `<versao>/nodejs` (entry `dist/index.js`,
-            # conforme o .metadata.json que a propria Hostinger grava).
-            #
-            # Ate 20/10/2026 este passo so OBSERVAVA isso, na suposicao de que a
-            # Hostinger reconstruiria a cada push. Nesse dia ficou provado que
-            # ela nao reconstroi: a lista de ligacoes entrou na main as 11:26,
-            # CI e deploy verdes, e a URL devolveu 404. O diagnostico por SSH
-            # mostrou o build servido parado em 19/10 01:13, com o fonte de
-            # 246edd6 — duas publicacoes atras. Havia UMA unica versao em
-            # hbuilds/versions, nenhuma nova. Ou seja: desde 19/10 nada do que
-            # este workflow enviava chegava ao publico, e o deploy reportava
-            # sucesso assim mesmo.
-            #
-            # Agora o pacote construido e testado no runner e copiado para
-            # dentro do build servido. Isso conserta de uma vez o problema de
-            # fundo: o que vai ao ar passa a ser exatamente o artefato que
-            # passou nos testes, em vez de um build feito em outro lugar a
-            # partir do fonte.
-            #
-            # A copia e por cima (`cp -a dist/.`), sem apagar o diretorio antes:
-            # nao existe instante em que o site fica sem arquivos. O preco e que
-            # chunks antigos ficam para tras — o que ate ajuda quem carregou o
-            # index.html de um minuto atras — entao os assets com mais de 7 dias
-            # sao podados no fim.
-            CURRENT=$(readlink -f ../.builds/current 2>/dev/null || true)
-            APP="${CURRENT:+$CURRENT/nodejs}"
-            echo "    build servido: ${CURRENT:-nao encontrado}"
-            echo "    repontado em: $(stat -c %y ../.builds/current 2>/dev/null | cut -d. -f1 || true)"
-
-            PUBLICADO=0
-            if [ "$TEM_PACOTE" = "0" ]; then
-              echo "    nada a publicar: sem pacote. A Hostinger reconstroi do \
-              fonte e a verificacao do fim confere o resultado."
-            elif [ -n "$APP" ] && [ -d "$APP/dist" ] && [ -w "$APP/dist" ]; then
-              cp -a dist/. "$APP/dist/"
-              find "$APP/dist/public/assets" -type f -mtime +7 -delete 2>/dev/null || true
-              PUBLICADO=1
-              echo "    publicado em $APP/dist"
-              # Lido do index.html: o build gera mais de um assets/index-*.js, e
-              # um `ls` pega o primeiro em ordem alfabetica, que nem sempre e o
-              # bundle principal.
-              echo "    bundle agora servido: $(grep -oE 'assets/index-[A-Za-z0-9_-]+\.js' \
-                "$APP/dist/public/index.html" 2>/dev/null | head -1)"
-            else
-              echo "::warning::Nao foi possivel publicar em '$APP/dist' (inexistente \
-              ou sem permissao de escrita). O site seguira servindo o build anterior."
-            fi
-
-            echo "==> [5/5] Restart via Phusion Passenger"
-            # O Passenger observa tmp/restart.txt da RAIZ DA APLICACAO, que e o
-            # diretorio servido — nao este. Enquanto so o de ca era tocado, o
-            # restart nao acontecia.
-            if [ -n "$APP" ] && [ -w "$APP" ]; then
-              mkdir -p "$APP/tmp"
-              touch "$APP/tmp/restart.txt"
-              echo "    restart pedido em $APP/tmp/restart.txt"
-            fi
-            mkdir -p tmp
-            touch tmp/restart.txt
-
-            echo "==> Deploy OK em $(date '+%Y-%m-%d %H:%M:%S')"
-            echo "    Node:  $(node --version)"
-            echo "    Bundle: $(ls dist/public/assets/index-*.js 2>/dev/null | head -1)"
+      # PASSO DE SSH REMOVIDO EM 18/12/2026.
+      #
+      # Quem publica o site e a integracao Git da propria Hostinger: a cada push
+      # na main ela clona o repositorio, constroi (pnpm build), troca o symlink
+      # `current` e reinicia o Node. O build do merge do PR #127 (f2d1c97) saiu
+      # assim, em 31 segundos, sem nenhuma ajuda deste workflow.
+      #
+      # O envio por SSH/SCP que ficava aqui falhava em todo push desde 03/12 com
+      # "fatal: not a git repository": os segredos HOSTINGER_* apontam para a
+      # conta antiga (u666428935), e o site hoje vive na conta u820044768. Como
+      # `set -e` derrubava o passo, o workflow ficava vermelho mesmo com o site
+      # correto no ar, e a verificacao do fim era pulada.
+      #
+      # Este workflow agora so constroi e testa no runner e CONFERE o site de
+      # producao (passo abaixo). Se o build da Hostinger demorar, a conferencia
+      # tenta por ~2 minutos antes de reprovar.
 
       # Ate 05/09/2026 o workflow declarava sucesso assim que o SSH saia com 0,
       # sem olhar para o site. Em 05/09 dois deploys "success" seguidos levaram
