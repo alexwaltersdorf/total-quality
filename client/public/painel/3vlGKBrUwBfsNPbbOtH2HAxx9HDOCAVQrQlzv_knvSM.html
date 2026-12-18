@@ -68,6 +68,33 @@ p{margin:0 0 13px} p:last-child{margin-bottom:0}
 .barra{height:100%;background:var(--acento);border-radius:4px}
 .queda{font-size:12.5px;color:var(--alerta);margin:7px 0 13px;font-weight:600}
 .queda.leve{color:var(--tinta-fraca);font-weight:500}
+/* Grafico de linhas: uma cor por etapa, legenda clicavel, dica ao passar o mouse */
+:root{ --s1:#0d5247; --s2:#2a9d8f; --s3:#2f7fc1; --s4:#7b5ea7; --s5:#d9801a; }
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
+  --s1:#73d2bd; --s2:#4fc3d9; --s3:#7db1ee; --s4:#b79cf0; --s5:#f0b14d; } }
+:root[data-theme="dark"]{ --s1:#73d2bd; --s2:#4fc3d9; --s3:#7db1ee; --s4:#b79cf0; --s5:#f0b14d; }
+.graf{position:relative}
+.graf svg{display:block;width:100%;height:auto;overflow:visible;touch-action:pan-y}
+.graf .eixo text{font-family:var(--dados);font-size:11px;fill:var(--tinta-fraca);font-variant-numeric:tabular-nums}
+.graf .grade{stroke:var(--borda);stroke-width:1;stroke-dasharray:2 4}
+.graf .base{stroke:var(--borda-forte);stroke-width:1}
+.graf .linha{fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.graf .guia{stroke:var(--borda-forte);stroke-width:1}
+.graf .dica{position:absolute;pointer-events:none;background:var(--papel);border:1px solid var(--borda-forte);
+  border-radius:9px;padding:9px 11px;font-size:12.5px;box-shadow:0 4px 18px rgba(0,0,0,.12);min-width:210px;z-index:5}
+.graf .dica b{display:block;margin-bottom:5px;font-size:12px;color:var(--tinta-fraca);font-weight:600}
+.graf .dica div{display:flex;align-items:center;gap:7px;justify-content:space-between}
+.graf .dica span.n{font-family:var(--dados);font-variant-numeric:tabular-nums;font-weight:500}
+.leg{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;padding:0;list-style:none}
+.leg button{display:flex;align-items:center;gap:8px;border:1px solid var(--borda);background:var(--papel);
+  color:var(--tinta);border-radius:999px;padding:6px 12px 6px 10px;font:inherit;font-size:12.5px;cursor:pointer}
+.leg button[aria-pressed="true"]{background:var(--papel);color:var(--tinta);border-color:var(--borda)}
+.leg button[aria-pressed="true"]:hover{border-color:var(--borda-forte)}
+.leg button[aria-pressed="false"]{background:var(--papel);color:var(--tinta);opacity:.45;text-decoration:line-through}
+.leg .sw{width:12px;height:12px;border-radius:50%;flex:none}
+.leg .n{font-family:var(--dados);font-variant-numeric:tabular-nums;color:var(--tinta-fraca)}
+.leg .n b{color:var(--tinta);font-weight:500}
+.graf-nota{font-size:12px;color:var(--tinta-fraca);margin:10px 0 0}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:11px}
 .t{background:var(--papel);border:1px solid var(--borda);border-radius:11px;padding:14px 16px}
 .t .v{font-family:var(--dados);font-size:25px;font-weight:500;letter-spacing:-.02em;
@@ -270,7 +297,7 @@ select.estado option{background:var(--papel);color:var(--tinta);font-weight:500}
 <div class="heroi" id="heroi"><div class="big">—</div><div class="txt">Buscando o fechamento mais recente.</div></div>
 
 <h2>Onde as pessoas somem</h2>
-<div id="cxFunil"><div class="vazio">Carregando o funil…</div></div>
+<div id="cxFunil"><div class="vazio">Carregando o gráfico…</div></div>
 
 <h2>Pacientes e conversas</h2>
 <div id="cxLeads"><div class="vazio" id="lcarrega">Carregando os pacientes…</div></div>
@@ -351,6 +378,134 @@ const tile = (v, l, obs) =>
 const ROTULOS = ['Chamaram no WhatsApp', 'Trocaram mais de uma mensagem',
                  'Disseram qual exame queriam', 'Chegaram a falar de data', 'Agendaram'];
 
+
+// ---- Grafico de linhas: uma linha por etapa do funil, no tempo ----------------
+const CORES = ['var(--s1)', 'var(--s2)', 'var(--s3)', 'var(--s4)', 'var(--s5)'];
+const OCULTAS = new Set();                 // etapas desligadas na legenda
+
+function addDias(iso, n) {
+  const d = new Date(iso + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n);
+  return d.toISOString().slice(0, 10);
+}
+function segunda(iso) {                    // segunda-feira da semana de iso
+  const d = new Date(iso + 'T12:00:00Z');
+  return addDias(iso, -((d.getUTCDay() + 6) % 7));
+}
+// Curva suave que nao ultrapassa os pontos (sem "barriga" abaixo de zero)
+function curva(pts) {
+  const n = pts.length;
+  if (n < 2) return n ? 'M' + pts[0][0] + ',' + pts[0][1] : '';
+  const dx = [], m = [], t = [];
+  for (let i = 0; i < n - 1; i++) { dx[i] = pts[i + 1][0] - pts[i][0]; m[i] = (pts[i + 1][1] - pts[i][1]) / dx[i]; }
+  t[0] = m[0]; t[n - 1] = m[n - 2];
+  for (let i = 1; i < n - 1; i++) t[i] = m[i - 1] * m[i] <= 0 ? 0 : (m[i - 1] + m[i]) / 2;
+  for (let i = 0; i < n - 1; i++) {
+    if (m[i] === 0) { t[i] = 0; t[i + 1] = 0; continue; }
+    const a = t[i] / m[i], b = t[i + 1] / m[i], h = Math.hypot(a, b);
+    if (h > 3) { t[i] = 3 * a / h * m[i]; t[i + 1] = 3 * b / h * m[i]; }
+  }
+  let d = 'M' + pts[0][0].toFixed(1) + ',' + pts[0][1].toFixed(1);
+  for (let i = 0; i < n - 1; i++) {
+    const x0 = pts[i][0], y0 = pts[i][1], x1 = pts[i + 1][0], y1 = pts[i + 1][1], h = dx[i] / 3;
+    d += 'C' + (x0 + h).toFixed(1) + ',' + (y0 + t[i] * h).toFixed(1) + ' '
+        + (x1 - h).toFixed(1) + ',' + (y1 - t[i + 1] * h).toFixed(1) + ' ' + x1.toFixed(1) + ',' + y1.toFixed(1);
+  }
+  return d;
+}
+function desenharLinhas(a, b, f, topo) {
+  const caixa = el('cxFunil');
+  const dias = Math.round((new Date(b) - new Date(a)) / 864e5) + 1;
+  const semanal = dias > 45;               // periodo longo: soma por semana para nao virar serrilhado
+  // 1) valores por data (dias sem conversa entram como zero)
+  const porDia = {};
+  D.funil.forEach(r => { if (dentro(r[0], a, b)) porDia[r[0]] = r; });
+  const datas = [], vals = [[], [], [], [], []];
+  const passo = semanal ? 7 : 1;
+  let ini = semanal ? segunda(a) : a;
+  for (let d = ini; d <= b; d = addDias(d, passo)) {
+    const acc = [0, 0, 0, 0, 0];
+    for (let k = 0; k < passo; k++) {
+      const r = porDia[addDias(d, k)];
+      if (r) for (let i = 0; i < 5; i++) acc[i] += (r[i + 1] || 0);
+    }
+    datas.push(d);
+    for (let i = 0; i < 5; i++) vals[i].push(acc[i]);
+  }
+  const n = datas.length;
+  // 2) escala
+  const W = 860, H = 340, ml = 46, mr = 18, mt = 14, mb = 40;
+  const iw = W - ml - mr, ih = H - mt - mb;
+  const visiveis = [0, 1, 2, 3, 4].filter(i => !OCULTAS.has(i));
+  let max = 0;
+  visiveis.forEach(i => vals[i].forEach(v => { if (v > max) max = v; }));
+  if (max < 4) max = 4;
+  const bruto = max / 4, mag = Math.pow(10, Math.floor(Math.log10(bruto)));
+  const frac = bruto / mag, passoY = (frac <= 1 ? 1 : frac <= 2 ? 2 : frac <= 5 ? 5 : 10) * mag;
+  const topoY = Math.ceil(max / passoY) * passoY;
+  const X = i => ml + (n === 1 ? iw / 2 : i * iw / (n - 1));
+  const Y = v => mt + ih - v / topoY * ih;
+  // 3) SVG
+  let g = '';
+  for (let v = 0; v <= topoY + 1e-9; v += passoY) {
+    g += '<line class="' + (v === 0 ? 'base' : 'grade') + '" x1="' + ml + '" x2="' + (W - mr) + '" y1="' + Y(v).toFixed(1) + '" y2="' + Y(v).toFixed(1) + '"/>'
+      + '<text x="' + (ml - 8) + '" y="' + (Y(v) + 4).toFixed(1) + '" text-anchor="end">' + br(v) + '</text>';
+  }
+  const nLab = n <= 10 ? n : 8, idxLab = new Set();
+  for (let k = 0; k < nLab; k++) idxLab.add(nLab === 1 ? 0 : Math.round(k * (n - 1) / (nLab - 1)));
+  idxLab.forEach(i => {
+    g += '<text x="' + X(i).toFixed(1) + '" y="' + (H - mb + 20) + '" text-anchor="' + (i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle') + '">'
+      + datas[i].slice(8) + '/' + datas[i].slice(5, 7) + '</text>';
+  });
+  let linhas = '';
+  visiveis.forEach(i => {
+    const pts = vals[i].map((v, k) => [X(k), Y(v)]);
+    linhas += '<path class="linha" stroke="' + CORES[i] + '" d="' + curva(pts) + '"/>';
+    if (n <= 31) pts.forEach(p => { linhas += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="3.2" fill="' + CORES[i] + '" stroke="var(--papel)" stroke-width="1.5"/>'; });
+  });
+  const resumo = 'Gráfico de linhas por ' + (semanal ? 'semana' : 'dia') + ', de ' + dt(a) + ' a ' + dt(b) + '. '
+    + ROTULOS.map((r, i) => r + ': ' + br(f[i])).join('; ') + '.';
+  const svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(resumo) + '"><g class="eixo">' + g + '</g>'
+    + linhas + '<line class="guia" id="guia" y1="' + mt + '" y2="' + (mt + ih) + '" style="display:none"/><g id="pontos"></g>'
+    + '<rect id="capta" x="' + ml + '" y="' + mt + '" width="' + iw + '" height="' + ih + '" fill="transparent"/></svg>';
+  // 4) legenda (clicavel) com o total do periodo
+  const leg = '<ul class="leg">' + ROTULOS.map((r, i) =>
+    '<li><button type="button" data-i="' + i + '" aria-pressed="' + (OCULTAS.has(i) ? 'false' : 'true') + '">'
+    + '<span class="sw" style="background:' + CORES[i] + '"></span><span>' + esc(r) + '</span>'
+    + '<span class="n"><b>' + br(f[i]) + '</b> · ' + pct(f[i], topo) + '%</span></button></li>').join('') + '</ul>';
+  caixa.innerHTML = '<div class="funil">' + leg + '<div class="graf">' + svg + '<div class="dica" id="dica" hidden></div></div>'
+    + '<p class="graf-nota">Eixo horizontal: data' + (semanal ? ' (soma por semana, a partir da segunda-feira; a primeira e a última semana podem estar incompletas)' : '')
+    + '. Eixo vertical: número de pessoas em cada etapa. Toque numa etapa da legenda para ocultar ou mostrar a linha.</p></div>';
+  // 5) interacao
+  caixa.querySelectorAll('.leg button').forEach(bt => bt.addEventListener('click', () => {
+    const i = +bt.dataset.i;
+    if (OCULTAS.has(i)) OCULTAS.delete(i); else if (OCULTAS.size < 4) OCULTAS.add(i);
+    desenharLinhas(a, b, f, topo);
+  }));
+  const svgEl = caixa.querySelector('svg'), capta = el('capta'), guia = el('guia'), pontos = el('pontos'), dica = el('dica');
+  const sai = () => { guia.style.display = 'none'; pontos.innerHTML = ''; dica.hidden = true; };
+  const mover = ev => {
+    const bb = svgEl.getBoundingClientRect();
+    const px = (ev.clientX - bb.left) / bb.width * W;
+    const k = Math.max(0, Math.min(n - 1, n === 1 ? 0 : Math.round((px - ml) / iw * (n - 1))));
+    guia.setAttribute('x1', X(k)); guia.setAttribute('x2', X(k)); guia.style.display = '';
+    pontos.innerHTML = visiveis.map(i => '<circle cx="' + X(k).toFixed(1) + '" cy="' + Y(vals[i][k]).toFixed(1)
+      + '" r="4.6" fill="' + CORES[i] + '" stroke="var(--papel)" stroke-width="2"/>').join('');
+    const ate = semanal ? ' a ' + dt(addDias(datas[k], 6) > b ? b : addDias(datas[k], 6)) : '';
+    dica.innerHTML = '<b>' + (semanal ? 'Semana de ' : '') + dt(datas[k]) + ate + '</b>'
+      + ROTULOS.map((r, i) => OCULTAS.has(i) ? '' :
+          '<div><span><i class="sw" style="display:inline-block;width:9px;height:9px;border-radius:50%;background:' + CORES[i] + ';margin-right:6px"></i>'
+          + esc(r) + '</span><span class="n">' + br(vals[i][k]) + '</span></div>').join('');
+    dica.hidden = false;
+    const gb = svgEl.parentNode.getBoundingClientRect();
+    const esq = X(k) / W * bb.width + 14;
+    dica.style.left = (esq + dica.offsetWidth > gb.width ? esq - dica.offsetWidth - 28 : esq) + 'px';
+    dica.style.top = '8px';
+  };
+  capta.addEventListener('pointermove', mover);
+  capta.addEventListener('pointerdown', mover);
+  capta.addEventListener('pointerleave', sai);
+}
+
 function pintar() {
   if (!D) return;
   const a = el('de').value, b = el('ate').value;
@@ -408,18 +563,7 @@ function pintar() {
            + bruta.toFixed(1).replace('.', ',') + '%.</span>'
          : '')
       + '</div>';
-    el('cxFunil').innerHTML = '<div class="funil">' + f.slice(0, 5).map((n, i) => {
-      const p = pct(n, topo);
-      let s = '<div class="etapa" title="' + esc(ROTULOS[i]) + ': ' + br(n) + ' pessoas, ' + p + '%">'
-        + '<div class="top"><span class="rot">' + esc(ROTULOS[i]) + '</span>'
-        + '<span class="num"><b>' + br(n) + '</b> · ' + p + '%</span></div>'
-        + '<div class="barra-tr"><div class="barra" style="width:' + Math.max(p, 1) + '%"></div></div></div>';
-      if (i < 4) {
-        const perda = n - f[i + 1], pp = n ? Math.round(perda / n * 100) : 0;
-        s += '<p class="queda' + (pp < 15 ? ' leve' : '') + '">↓ saíram ' + br(perda) + ' aqui (' + pp + '%)</p>';
-      }
-      return s;
-    }).join('') + '</div>';
+    desenharLinhas(a, b, f, topo);
   }
 
   let secs = [];
