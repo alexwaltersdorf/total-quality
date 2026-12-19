@@ -104,7 +104,7 @@ describe("/exames: introducoes e tabela Preparo e jejum (SSR + hidratacao)", () 
     for (const l of linhasPreparo()) {
       const original = PAGINAS_EXAMES[l.slug].resumo.atendimento!;
       expect(original.toLowerCase()).toContain(HORARIO_ATENDIMENTO);
-      expect(l.agendamento).not.toMatch(/7h30|99774/);
+      expect(l.agendamento).not.toMatch(/7h30|0800 155 0000/);
     }
   });
 

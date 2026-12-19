@@ -89,7 +89,7 @@ export default function Convenios() {
                   className="text-primary underline"
                   onClick={() => { trackWhatsAppConversion("convenios_link", "convenios"); openWhatsApp("convenios_link", WHATSAPP_MESSAGE); }}
                 >
-                  (12) 99774-3535
+                  0800 155 0000
                 </CtaWhatsApp>{" "}
                 antes de agendar.
               </p>

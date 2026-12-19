@@ -55,7 +55,7 @@ export default function NotFound() {
             ))}
           </ul>
           <p className="text-sm text-text-muted">
-            Não encontrou? Fale com a nossa equipe pelo WhatsApp (12) 99774-3535, de segunda a sexta, das 7h30 às 18h.
+            Não encontrou? Fale com a nossa equipe pelo WhatsApp 0800 155 0000, de segunda a sexta, das 7h30 às 18h.
           </p>
         </div>
       </main>

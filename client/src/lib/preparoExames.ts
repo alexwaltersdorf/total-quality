@@ -29,7 +29,7 @@ export function agendamentoCurto(texto: string): string {
   return texto
     .replace(/^De segunda a sexta, das 7h30 às 18h; ([a-zà-ú])/, (_m, letra: string) => letra.toUpperCase())
     .replace(/,? de segunda a sexta, das 7h30 às 18h/, "")
-    .replace(/ \(12\) 99774-3535/, "")
+    .replace(/ 0800 155 0000/, "")
     .trim();
 }
 
