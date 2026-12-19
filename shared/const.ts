@@ -100,13 +100,14 @@ export const BIOIMPEDANCIA_DESCRIPTION = "Bioimpedância em Caraguatatuba - SP: 
 
 /**
  * Link de WhatsApp da clinica — formato unico do site (system prompt do blog,
- * 21/10/2026, regra 3): api.whatsapp.com com o celular (12) 99774-3535 desde 03/12/2026
- * (o fixo (12) 3887-3535 foi bloqueado no WhatsApp; continua só para ligações).
+ * 21/10/2026, regra 3): api.whatsapp.com com o 0800 155 0000 desde 19/12/2026
+ * (pedido do Alex). Antes: (12) 99774-3535 (03–19/12) e o fixo (12) 3887-3535,
+ * bloqueado no WhatsApp em 03/12 e que continua só para ligações.
  * Nunca wa.me. O evento de conversao nao depende do
  * formato do link (vem do dataLayer, whatsapp_click), entao trocar aqui nao
  * mexe no rastreamento.
  */
-export const WHATSAPP_PHONE = "5512997743535";
+export const WHATSAPP_PHONE = "558001550000";
 export function whatsappUrl(text?: string): string {
   const base = `https://api.whatsapp.com/send?phone=${WHATSAPP_PHONE}`;
   return text ? `${base}&text=${encodeURIComponent(text)}` : base;
@@ -131,4 +132,4 @@ export const CONTATO_TITLE = "Contato | Total Quality em Caraguatatuba";
 export const CONTATO_H1 = "Contato da Total Quality em Caraguatatuba";
 export const CONTATO_DESCRIPTION =
   // 159 caracteres (auditoria de 06/12/2026): com o WhatsApp novo passou de 160.
-  "Total Quality na Rua Padre Anchieta, 1010, Centro, Caraguatatuba - SP. Telefone (12) 3887-3535 e WhatsApp (12) 99774-3535, de segunda a sexta, das 7h30 às 18h.";
+  "Total Quality na Rua Padre Anchieta, 1010, Centro, Caraguatatuba - SP. Telefone (12) 3887-3535 e WhatsApp 0800 155 0000, de segunda a sexta, das 7h30 às 18h.";

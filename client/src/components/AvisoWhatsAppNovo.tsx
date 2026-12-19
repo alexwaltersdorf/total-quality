@@ -2,7 +2,7 @@
  * Aviso flutuante da troca do número de WhatsApp.
  *
  * O WhatsApp do fixo (12) 3887-3535 foi bloqueado pela plataforma; o novo é
- * (12) 99774-3535 (PR #112). Pedido do Alex:
+ * 0800 155 0000 (PR #112). Pedido do Alex:
  *  - 03/12/2026 (PR #113): aviso na página inicial;
  *  - 03/12/2026: aviso permanente, do mesmo tamanho, que só sai quando o
  *    paciente clica no "X" vermelho (cor da marca).
@@ -75,7 +75,7 @@ export default function AvisoWhatsAppNovo() {
           <p className="font-semibold text-gray-900">Novo número de WhatsApp</p>
           <p className="mt-1">
             Devido a problemas técnicos com a plataforma do WhatsApp, nosso número mudou para{" "}
-            <strong className="whitespace-nowrap text-brand">(12) 99774-3535</strong>.
+            <strong className="whitespace-nowrap text-brand">0800 155 0000</strong>.
           </p>
           <p className="mt-1 text-xs text-gray-500">O telefone (12) 3887-3535 continua para ligações.</p>
         </div>
