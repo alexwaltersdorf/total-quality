@@ -108,8 +108,11 @@ assim que um `fbq` sobreviveu escondido em `(window as any).fbq()` e que o
 
 ## Deploy
 
-Push na `main` dispara `.github/workflows/deploy.yml`, que faz SSH para a
-Hostinger, `git reset --hard origin/main`, build e restart do Passenger.
+Push na `main` dispara a integração Git da própria Hostinger, que clona, faz
+o build, troca o `current` e reinicia o Node (cerca de 30 s). O workflow
+`.github/workflows/deploy.yml` só constrói e testa no runner e **confere o
+site de produção**; o passo de SSH foi removido em 18/12/2026 porque os
+segredos `HOSTINGER_*` apontam para a conta antiga e falhava em todo push.
 **Mergear o PR é o deploy** — não existe pipeline separada.
 
 Nada medido em produção vale antes do deploy: até lá o contêiner não recebe
