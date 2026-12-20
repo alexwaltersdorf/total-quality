@@ -13,7 +13,7 @@ confirma o exame com o paciente na véspera.
 | `ANA-05-validacao-agenda-real.md` | Validação contra os 90 eventos reais da agenda. |
 | `ANA-02-followup-v2.json` | ANA-02 com as quatro correções + cache de prompt + prompt reduzido. |
 | `AUDITORIA-FLUXOS-ANA.md` | Auditoria conjunta dos cinco fluxos (31/08). |
-| `ANA-09-chatwoot-espelho-supabase.md` | Espelho das conversas do 0800 (Meta Cloud API + Chatwoot) em `ana_mensagens`: guia, workflow `.json` e auditoria `.sql`. |
+| `ANA-10-chatwoot-espelho-supabase.md` | Espelho das conversas do 0800 (Meta Cloud API + Chatwoot) em `ana_mensagens`: guia, workflow `.json` e auditoria `.sql`. |
 | `correcoes-31-08.sql` | Correções já aplicadas no banco em 31/08. |
 
 ## ANA-05 — sincronização (a cada 15 minutos)

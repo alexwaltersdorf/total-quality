@@ -1,4 +1,4 @@
--- ANA-09 — auditoria do canal 0800 (Meta Cloud API + Chatwoot). SOMENTE LEITURA.
+-- ANA-10 — auditoria do canal 0800 (Meta Cloud API + Chatwoot). SOMENTE LEITURA.
 -- Rodar no Studio do Supabase da VPS (o banco novo). Fuso: America/Sao_Paulo.
 
 -- 1) O espelho está vivo? Última mensagem gravada por origem e há quantos minutos.
