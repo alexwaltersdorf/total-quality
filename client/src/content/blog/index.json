@@ -534,9 +534,9 @@
       "exame de sangue",
       "Caraguatatuba"
     ],
-    "draft": true,
-    "reviewStatus": "revisao_medica_pendente",
-    "dateModified": "2026-10-17",
+    "draft": false,
+    "reviewStatus": "aprovado",
+    "dateModified": "2026-12-21",
     "examName": "hemoglobina glicada",
     "examType": "exames-de-sangue",
     "related": [
@@ -544,7 +544,11 @@
       "curva-glicemica-teste-tolerancia-glicose",
       "exames-de-sangue-guia-completo"
     ],
-    "metaTitle": "Hemoglobina Glicada (HbA1c): o que é e preparo"
+    "metaTitle": "Hemoglobina Glicada (HbA1c): o que é e preparo",
+    "examPages": [
+      "/exames/exames-de-sangue"
+    ],
+    "lastReviewed": "2026-12-21"
   },
   {
     "id": "26",

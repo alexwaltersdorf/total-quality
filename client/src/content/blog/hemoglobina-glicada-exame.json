@@ -19,9 +19,9 @@
     "exame de sangue",
     "Caraguatatuba"
   ],
-  "draft": true,
-  "reviewStatus": "revisao_medica_pendente",
-  "dateModified": "2026-10-17",
+  "draft": false,
+  "reviewStatus": "aprovado",
+  "dateModified": "2026-12-21",
   "examName": "hemoglobina glicada",
   "examType": "exames-de-sangue",
   "related": [
@@ -51,7 +51,7 @@
     "Para entender como a comida da véspera interfere em cada tipo de exame, leia o nosso artigo sobre [alimentação antes dos exames laboratoriais](/blog/alimentacao-e-exames-laboratoriais).",
     "[[cta]]",
     "## Valores de referência da hemoglobina glicada",
-    "As faixas abaixo são as faixas usuais de referência para adultos fora da gestação, conforme os critérios da [Diretriz da Sociedade Brasileira de Diabetes](https://diretriz.diabetes.org.br/):",
+    "As faixas abaixo são as faixas usuais de referência para adultos fora da gestação, conforme os critérios da [Diretriz da Sociedade Brasileira de Diabetes](https://diretriz.diabetes.org.br/diagnostico-de-diabetes-mellitus/):",
     "| Resultado da HbA1c | Como costuma ser classificado |\n| --- | --- |\n| Abaixo de 5,7% | Faixa considerada normal |\n| De 5,7% a 6,4% | Pré-diabetes ou risco aumentado para diabetes |\n| 6,5% ou mais | Compatível com diabetes, com confirmação conforme critério médico |",
     "Os valores de referência variam conforme o método e o laboratório. Consulte os valores impressos no seu laudo e leve o resultado ao seu médico.",
     "Um resultado fora da faixa usual pode indicar alteração no metabolismo da glicose, mas não fecha diagnóstico sozinho. Em geral, o médico confirma o achado com uma nova dosagem ou com outro exame, como a glicemia de jejum. Somente o médico interpreta o resultado no contexto clínico.",
@@ -62,8 +62,8 @@
     "## Diferença entre glicemia de jejum, curva glicêmica e hemoglobina glicada",
     "Os três exames avaliam a glicose, mas cada um olha para um aspecto diferente:",
     "| Exame | O que mostra | Preparo usual |\n| --- | --- | --- |\n| **Glicemia de jejum** | A glicose no sangue no momento da coleta | Jejum, geralmente de 8 horas |\n| **Curva glicêmica (TOTG)** | Como o organismo responde a uma dose de glicose ao longo de cerca de 2 horas | Jejum e permanência no laboratório durante as coletas |\n| **Hemoglobina glicada (HbA1c)** | A média da glicose dos últimos dois a três meses | Em geral, sem jejum |",
-    "A glicemia mostra o agora; a hemoglobina glicada mostra o período. Por isso, os dois exames se somam e costumam ser pedidos juntos. Saiba mais no artigo sobre o [exame de glicemia de jejum e seu preparo](/blog/glicemia-de-jejum-exame).",
-    "Já a curva glicêmica, ou teste oral de tolerância à glicose, avalia como o corpo lida com a glicose depois de uma sobrecarga. Ela é usada em situações específicas, como na gestação. O passo a passo está no nosso guia sobre a [curva glicêmica e o teste de tolerância à glicose](/blog/curva-glicemica-teste-tolerancia-glicose).",
+    "A glicemia mostra o agora; a hemoglobina glicada mostra o período. Por isso, os dois exames se somam e costumam ser pedidos juntos.",
+    "Já a curva glicêmica, ou teste oral de tolerância à glicose, avalia como o corpo lida com a glicose depois de uma sobrecarga. Ela é usada em situações específicas, como na gestação.",
     "## Com que frequência repetir o exame",
     "Não existe um intervalo único que sirva para todo mundo. A frequência é definida **conforme orientação médica**, levando em conta o objetivo do exame:",
     "- **Em exames de rotina**, sem alteração, o médico decide quando repetir, conforme a idade e os fatores de risco\n- **Em pessoas com pré-diabetes**, o médico costuma programar repetições para acompanhar a evolução\n- **Em pessoas com diabetes**, o intervalo depende do controle e de mudanças recentes no tratamento",
@@ -83,7 +83,13 @@
     "Uma refeição isolada não muda o resultado de forma relevante, porque o exame reflete semanas. Mas, se o pedido incluir glicemia de jejum ou colesterol, a refeição da véspera e o jejum continuam importando para esses outros exames.",
     "### Hemoglobina glicada e hemoglobina glicosilada são a mesma coisa?",
     "Sim. Os dois nomes, assim como a sigla HbA1c, se referem ao mesmo exame. A diferença está só na forma como cada médico ou laboratório escreve o pedido.",
-    "### Como recebo o resultado?",
-    "O resultado fica disponível online, e o prazo é informado no momento da coleta. Leve o laudo ao seu médico, que vai avaliar o valor junto com seu histórico e outros exames."
-  ]
+    "### Onde fazer hemoglobina glicada em Caraguatatuba?",
+    "Na Total Quality Medicina Diagnóstica, na Rua Padre Anchieta, 1010 – Centro, Caraguatatuba-SP. A coleta é sem agendamento, por ordem de chegada, de segunda a sexta, das 7h30 às 18h. Leve o pedido médico e um documento com foto. Dúvidas de preparo pelo WhatsApp 0800 155 0000.",
+    "## Referências",
+    "- [Diagnóstico de diabetes mellitus](https://diretriz.diabetes.org.br/diagnostico-de-diabetes-mellitus/) — Diretriz da Sociedade Brasileira de Diabetes (SBD)\n- [The A1C Test & Diabetes](https://www.niddk.nih.gov/health-information/diagnostic-tests/a1c-test) — National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK/NIH)\n- [Sickle Cell Trait & Other Hemoglobinopathies & Diabetes](https://www.niddk.nih.gov/health-information/professionals/clinical-tools-patient-management/diabetes/sickle-cell-trait-hemoglobinopathies-diabetes) — National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK/NIH)\n- [Hemoglobin A1C (HbA1c) Test](https://medlineplus.gov/lab-tests/hemoglobin-a1c-hba1c-test/) — MedlinePlus (NIH)"
+  ],
+  "examPages": [
+    "/exames/exames-de-sangue"
+  ],
+  "lastReviewed": "2026-12-21"
 }
