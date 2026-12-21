@@ -19,9 +19,9 @@
     "exame de sangue",
     "Caraguatatuba"
   ],
-  "draft": true,
-  "reviewStatus": "revisao_medica_pendente",
-  "dateModified": "2026-10-17",
+  "draft": false,
+  "reviewStatus": "aprovado",
+  "dateModified": "2026-12-21",
   "examName": "glicemia de jejum",
   "examType": "exames-de-sangue",
   "related": [
@@ -48,7 +48,7 @@
     "Quer entender como a alimentação dos dias anteriores pode interferir nos resultados? Veja o artigo sobre [alimentação antes dos exames laboratoriais](/blog/alimentacao-e-exames-laboratoriais).",
     "[[cta]]",
     "## Valores de referência da glicemia de jejum",
-    "As faixas abaixo são as faixas usuais de referência da glicemia de jejum para adultos fora da gestação, conforme os critérios da [Diretriz da Sociedade Brasileira de Diabetes](https://diretriz.diabetes.org.br/):",
+    "As faixas abaixo são as faixas usuais de referência da glicemia de jejum para adultos fora da gestação, conforme os critérios da [Diretriz da Sociedade Brasileira de Diabetes](https://diretriz.diabetes.org.br/diagnostico-de-diabetes-mellitus/):",
     "| Glicemia de jejum | Como costuma ser classificada |\n| --- | --- |\n| Abaixo de 100 mg/dL | Faixa considerada normal |\n| De 100 a 125 mg/dL | Pré-diabetes |\n| 126 mg/dL ou mais | Compatível com diabetes, com confirmação conforme critério médico |",
     "Os valores de referência variam conforme o método e o laboratório. Consulte os valores impressos no seu laudo e leve o resultado ao seu médico.",
     "Um valor fora da faixa usual pode indicar alteração no metabolismo da glicose, mas não fecha diagnóstico sozinho. A glicose varia com estresse, infecções, alguns medicamentos e noites mal dormidas. Por isso, o médico costuma confirmar o achado com uma nova coleta ou com outro exame. Somente o médico interpreta o resultado no contexto clínico.",
@@ -56,8 +56,8 @@
     "## Glicemia, hemoglobina glicada e curva glicêmica: qual a diferença",
     "Os três exames olham para a glicose, mas cada um responde a uma pergunta diferente:",
     "| Exame | O que mostra | Preparo usual | Como é a coleta |\n| --- | --- | --- | --- |\n| **Glicemia de jejum** | A glicose no sangue no momento da coleta | Jejum, geralmente de 8 horas | Uma coleta de sangue |\n| **Hemoglobina glicada (HbA1c)** | A média da glicose dos últimos dois a três meses | Em geral, sem jejum | Uma coleta de sangue |\n| **Curva glicêmica (TOTG)** | Como o corpo responde a uma dose de glicose | Jejum | Coletas antes e depois de beber uma solução de glicose, ao longo de cerca de 2 horas |",
-    "A glicemia de jejum é um retrato do momento. A hemoglobina glicada mostra o comportamento da glicose por um período maior e, em geral, não depende do jejum. Por isso, os dois costumam aparecer juntos no mesmo pedido. Entenda os detalhes no artigo sobre o [exame de hemoglobina glicada (HbA1c)](/blog/hemoglobina-glicada-exame).",
-    "A curva glicêmica, também chamada de teste oral de tolerância à glicose, avalia a resposta do organismo depois de uma sobrecarga de açúcar. Ela é usada em situações específicas, como no pré-natal, e exige que o paciente fique no laboratório durante as coletas. Veja como se preparar no guia da [curva glicêmica e do teste de tolerância à glicose](/blog/curva-glicemica-teste-tolerancia-glicose).",
+    "A glicemia de jejum é um retrato do momento. A hemoglobina glicada mostra o comportamento da glicose por um período maior e, em geral, não depende do jejum. Por isso, os dois costumam aparecer juntos no mesmo pedido.",
+    "A curva glicêmica, também chamada de teste oral de tolerância à glicose, avalia a resposta do organismo depois de uma sobrecarga de açúcar. Ela é usada em situações específicas, como no pré-natal, e exige que o paciente fique no laboratório durante as coletas.",
     "Qual exame fazer, e se vale combinar mais de um, é uma decisão do médico. Cada pessoa tem um histórico diferente, e a escolha depende do objetivo da avaliação.",
     "## Onde fazer o exame de glicemia em Caraguatatuba",
     "A Total Quality Medicina Diagnóstica realiza o exame de glicemia de jejum em Caraguatatuba, na Rua Padre Anchieta, 1010, no Centro. O atendimento é de segunda a sexta, das 7h30 às 18h.",
@@ -74,7 +74,13 @@
     "Não são a mesma medida. O glicosímetro é útil no acompanhamento do dia a dia, enquanto o diagnóstico usa a glicose dosada no sangue coletado em laboratório, conforme critério médico.",
     "### Jantei tarde. Ainda posso fazer o exame de manhã?",
     "Pode, desde que tenha completado o tempo de jejum indicado no pedido, em geral 8 horas. Se ainda não completou as horas, venha um pouco mais tarde, dentro do horário de atendimento, das 7h30 às 18h.",
-    "### Como recebo o resultado?",
-    "O resultado fica disponível online, e o prazo é informado no momento da coleta. Leve o laudo ao seu médico para a avaliação junto com seu histórico."
-  ]
+    "### Onde fazer o exame de glicemia de jejum em Caraguatatuba?",
+    "Na Total Quality Medicina Diagnóstica, na Rua Padre Anchieta, 1010 – Centro, Caraguatatuba-SP. A coleta é sem agendamento, por ordem de chegada, de segunda a sexta, das 7h30 às 18h. Leve o pedido médico e um documento com foto. Dúvidas de preparo pelo WhatsApp 0800 155 0000.",
+    "## Referências",
+    "- [Diagnóstico de diabetes mellitus](https://diretriz.diabetes.org.br/diagnostico-de-diabetes-mellitus/) — Diretriz da Sociedade Brasileira de Diabetes (SBD)\n- [Diabetes & Prediabetes Tests](https://www.niddk.nih.gov/health-information/professionals/clinical-tools-patient-management/diabetes/diabetes-prediabetes) — National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK/NIH)\n- [Diabetes](https://medlineplus.gov/ency/article/001214.htm) — MedlinePlus Medical Encyclopedia (NIH)"
+  ],
+  "examPages": [
+    "/exames/exames-de-sangue"
+  ],
+  "lastReviewed": "2026-12-21"
 }
