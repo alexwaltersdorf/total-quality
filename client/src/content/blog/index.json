@@ -600,9 +600,9 @@
       "exames laboratoriais",
       "Caraguatatuba"
     ],
-    "draft": true,
-    "reviewStatus": "revisao_medica_pendente",
-    "dateModified": "2026-10-17",
+    "draft": false,
+    "reviewStatus": "aprovado",
+    "dateModified": "2026-12-21",
     "examName": "TSH e T4 livre",
     "examType": "exames-de-sangue",
     "related": [
@@ -610,7 +610,11 @@
       "check-up-medico-quais-exames-fazer",
       "hemoglobina-glicada-exame"
     ],
-    "metaTitle": "Exame de TSH e T4 Livre: como avaliar a tireoide"
+    "metaTitle": "Exame de TSH e T4 Livre: como avaliar a tireoide",
+    "examPages": [
+      "/exames/exames-de-sangue"
+    ],
+    "lastReviewed": "2026-12-21"
   },
   {
     "id": "28",
