@@ -19,9 +19,9 @@
     "exames laboratoriais",
     "Caraguatatuba"
   ],
-  "draft": true,
-  "reviewStatus": "revisao_medica_pendente",
-  "dateModified": "2026-10-17",
+  "draft": false,
+  "reviewStatus": "aprovado",
+  "dateModified": "2026-12-21",
   "examName": "TSH e T4 livre",
   "examType": "exames-de-sangue",
   "related": [
@@ -68,7 +68,7 @@
     "## Onde fazer exame de tireoide em Caraguatatuba",
     "A Total Quality realiza a dosagem de TSH e T4 livre no laboratório de análises clínicas da Rua Padre Anchieta, 1010, no Centro de Caraguatatuba. O atendimento é de segunda a sexta, das 7h30 às 18h.",
     "A coleta é sem agendamento, por ordem de chegada: basta vir com o pedido médico e um documento com foto. Se o exame de tireoide estiver junto de outros, confira o preparo na página de [exames de sangue](/exames/exames-de-sangue) ou no [guia de exames de sangue](/blog/exames-de-sangue-guia-completo).",
-    "Para quem tem dificuldade de se deslocar, existe a [coleta domiciliar de exames](/blog/coleta-domiciliar-exames-caraguatatuba). Área atendida, horários e condições devem ser confirmados pelo WhatsApp 0800 155 0000.",
+    "Para quem tem dificuldade de se deslocar, existe a coleta domiciliar de exames. Área atendida, horários e condições devem ser confirmados pelo WhatsApp 0800 155 0000.",
     "Os convênios atendidos são Cartão de Todos, Solumedi e Leader. Fora deles, o atendimento é particular. Os detalhes estão na página de [convênios aceitos](/convenios). Os resultados ficam disponíveis online, e o prazo é informado no momento da coleta.",
     "## Perguntas frequentes",
     "### Precisa de jejum para o exame de TSH?",
@@ -81,7 +81,13 @@
     "Pode atrapalhar. A biotina, presente em alguns suplementos para cabelo, pele e unhas, interfere em certos métodos de dosagem. Avise o seu médico e o laboratório se você usa, e pergunte ao médico como proceder antes da coleta.",
     "### O exame de sangue substitui o ultrassom de tireoide?",
     "Não. Os dois se complementam. O exame de sangue mostra como a glândula está funcionando; o ultrassom mostra a forma, o tamanho e a presença de nódulos. O ultrassom tem hora marcada pelo WhatsApp 0800 155 0000.",
-    "### O T3 sempre vem junto com o TSH e o T4 livre?",
-    "Nem sempre. O T3 é pedido em situações específicas, a critério do médico. Muitas avaliações de rotina incluem apenas TSH e T4 livre."
-  ]
+    "### Onde fazer exame de TSH e T4 livre em Caraguatatuba?",
+    "Na Total Quality Medicina Diagnóstica, na Rua Padre Anchieta, 1010 – Centro, Caraguatatuba-SP. A coleta é sem agendamento, por ordem de chegada, de segunda a sexta, das 7h30 às 18h. Leve o pedido médico e um documento com foto. Dúvidas de preparo pelo WhatsApp 0800 155 0000.",
+    "## Referências",
+    "- [Thyroid Tests](https://www.niddk.nih.gov/health-information/diagnostic-tests/thyroid) — National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK/NIH)\n- [Thyroxine (T4) Test](https://medlineplus.gov/lab-tests/thyroxine-t4-test/) — MedlinePlus (NIH)\n- [Free T4 test](https://medlineplus.gov/ency/article/003517.htm) — MedlinePlus Medical Encyclopedia (NIH)"
+  ],
+  "examPages": [
+    "/exames/exames-de-sangue"
+  ],
+  "lastReviewed": "2026-12-21"
 }
