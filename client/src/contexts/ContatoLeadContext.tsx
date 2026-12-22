@@ -111,7 +111,11 @@ const canalQualificado = (canal: Canal) => CANAIS_QUALIFICADOS.includes(canal);
  * em opcional sem mexer em mais nada — os dois continuam sendo capturados e
  * enviados quando preenchidos.
  */
-const CAMPOS_OBRIGATORIOS = ["nome", "telefone", "email"] as const;
+// 22/12/2026, decisao do Alex (revisao do diagnostico GA4): o e-mail virou
+// opcional para cortar atrito antes do WhatsApp. O telefone FICA obrigatorio:
+// a planilha de agendamentos (TQ_Ads_Upload) casa o lead com o GCLID e o
+// telefone, e o cruzamento lead -> atendimento depende dele.
+const CAMPOS_OBRIGATORIOS = ["nome", "telefone"] as const;
 type Campo = "nome" | "telefone" | "email";
 
 const obrigatorio = (campo: Campo) =>
@@ -225,8 +229,21 @@ function abrirDiscador() {
 }
 
 /** (12) 98765-4321 — formata enquanto a pessoa digita, sem travar o apagar. */
+/**
+ * O preenchimento automatico do Chrome, do Edge e do Firefox costuma entregar
+ * o telefone salvo em formato internacional (+55 12 99999-9999) ou com o zero
+ * do DDD (012...). Sem tirar o 55/0 da frente, o corte em 11 digitos guardava
+ * "5512999..." e o numero ficava errado.
+ */
+function digitosNacionais(bruto: string): string {
+  let d = bruto.replace(/\D/g, "");
+  if ((d.length === 12 || d.length === 13) && d.startsWith("55")) d = d.slice(2);
+  if ((d.length === 11 || d.length === 12) && d.startsWith("0")) d = d.slice(1);
+  return d;
+}
+
 function mascaraTelefone(bruto: string): string {
-  const d = bruto.replace(/\D/g, "").slice(0, 11);
+  const d = digitosNacionais(bruto).slice(0, 11);
   if (d.length <= 2) return d;
   if (d.length <= 6) return `(${d.slice(0, 2)}) ${d.slice(2)}`;
   if (d.length <= 10) return `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`;
@@ -235,7 +252,7 @@ function mascaraTelefone(bruto: string): string {
 
 /** Fixo (10) ou celular (11) com DDD. */
 function telefoneValido(valor: string): boolean {
-  const d = valor.replace(/\D/g, "");
+  const d = digitosNacionais(valor);
   return d.length === 10 || d.length === 11;
 }
 
@@ -432,7 +449,7 @@ export function ContatoLeadProvider({ children }: { children: ReactNode }) {
             </div>
             <p className="text-sm text-text-light/80 mb-4">{copy.subtitulo}</p>
 
-            <form onSubmit={handleSubmit} noValidate>
+            <form onSubmit={handleSubmit} noValidate autoComplete="on">
               <div className="mb-3">
                 <label
                   htmlFor={`${idBase}-nome`}
@@ -443,7 +460,7 @@ export function ContatoLeadProvider({ children }: { children: ReactNode }) {
                 <input
                   autoFocus
                   id={`${idBase}-nome`}
-                  name="nome"
+                  name="name"
                   type="text"
                   autoComplete="name"
                   value={nome}
@@ -469,7 +486,7 @@ export function ContatoLeadProvider({ children }: { children: ReactNode }) {
                 </label>
                 <input
                   id={`${idBase}-telefone`}
-                  name="telefone"
+                  name="tel"
                   type="tel"
                   inputMode="tel"
                   autoComplete="tel"
@@ -492,7 +509,7 @@ export function ContatoLeadProvider({ children }: { children: ReactNode }) {
                   htmlFor={`${idBase}-email`}
                   className="block text-sm font-semibold text-text-light mb-1"
                 >
-                  E-mail{obrigatorio("email") && " *"}
+                  E-mail{obrigatorio("email") ? " *" : " (opcional)"}
                 </label>
                 <input
                   id={`${idBase}-email`}
