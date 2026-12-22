@@ -53,3 +53,8 @@ diagnóstica no Litoral Norte de SP**, com decisões medidas e um time de dados 
 | 2026-12-12 | Claude | PR #124 | FAQ e palavras-chave: ultrassom transvaginal e de abdome total, espirometria com prova broncodilatadora, "raio x" | S005 em `seo-otimizacao/historico.csv` |
 | 2026-12-12 | Codex | PR #123 | Captura de atribuição explícita no build | `server/ads-click-config.test.ts` |
 | 2026-12-13 | Claude | Este PR | `AGENTS.md`, hub de SEO, time de dados e IA e o system prompt do Codex (`PROMPT-CODEX.md`) | — |
+| 2026-12-13 | Codex | PR #126 | Histórico do Codex em `docs/seo/codex/` | — |
+| 2026-12-22 | Claude | PR #134 | Formulário: e-mail opcional, autopreenchimento, telefone normalizado | `whatsapp_redirect_requested` ÷ `whatsapp_modal_open` ≥ 75% |
+| 2026-12-22 | Claude | PR #136 | Atalho para a página do exame no topo dos 5 artigos mais lidos (TQ-SEM-001/005) | `cta_artigo_atalho_topo` e visitas às páginas de exame vindas do blog |
+| 2026-12-22 | Claude | Google Ads | YouTube de exames de sangue pausado (H025) | Gasto 0 sem queda nas conversões de laboratório |
+| 2026-12-22 | Alex | GA4 (painel) | Eventos principais: `whatsapp_redirect_requested` e `phone_click` | Ver `claude/2026-12-22-decisoes-conversao.md` |
