@@ -1,0 +1,291 @@
+[
+  {
+    "finalidade": "followup_d1",
+    "passo": 1,
+    "payload": {
+      "name": "tq_followup_d1",
+      "language": "pt_BR",
+      "category": "MARKETING",
+      "components": [
+        {
+          "type": "BODY",
+          "text": "Oi, {{1}}! Aqui é a Ana, assistente da Total Quality Medicina Diagnóstica. Passando para saber se ficou alguma dúvida sobre o orçamento de {{2}}. Se quiser seguir, é só responder por aqui que a nossa equipe confirma o melhor horário com você.",
+          "example": {
+            "body_text": [
+              [
+                "Maria",
+                "hemograma completo"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "FOOTER",
+          "text": "Total Quality Medicina Diagnóstica — Registro 970616"
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "QUICK_REPLY",
+              "text": "Quero agendar"
+            },
+            {
+              "type": "QUICK_REPLY",
+              "text": "Tenho uma dúvida"
+            },
+            {
+              "type": "QUICK_REPLY",
+              "text": "Parar mensagens"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "finalidade": "followup_d3",
+    "passo": 2,
+    "payload": {
+      "name": "tq_followup_d3",
+      "language": "pt_BR",
+      "category": "MARKETING",
+      "components": [
+        {
+          "type": "BODY",
+          "text": "Oi, {{1}}! Lembrei de você por aqui. Atendemos na Av. Anchieta, 1010, Centro, em Caraguatatuba, com pagamento no PIX ou cartão. Quer que eu veja um horário para {{2}}? É só responder por aqui.",
+          "example": {
+            "body_text": [
+              [
+                "Maria",
+                "hemograma completo"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "FOOTER",
+          "text": "Total Quality Medicina Diagnóstica — Registro 970616"
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "QUICK_REPLY",
+              "text": "Quero agendar"
+            },
+            {
+              "type": "QUICK_REPLY",
+              "text": "Parar mensagens"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "finalidade": "followup_d7",
+    "passo": 3,
+    "payload": {
+      "name": "tq_followup_d7",
+      "language": "pt_BR",
+      "category": "MARKETING",
+      "components": [
+        {
+          "type": "BODY",
+          "text": "Oi, {{1}}. Sei que a rotina nem sempre deixa espaço para resolver essas coisas. Se algo te fez segurar o agendamento de {{2}}, como valor, horário ou preparo, me conta que eu vejo como te ajudar.",
+          "example": {
+            "body_text": [
+              [
+                "Maria",
+                "hemograma completo"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "FOOTER",
+          "text": "Total Quality Medicina Diagnóstica — Registro 970616"
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "QUICK_REPLY",
+              "text": "Quero agendar"
+            },
+            {
+              "type": "QUICK_REPLY",
+              "text": "Tenho uma dúvida"
+            },
+            {
+              "type": "QUICK_REPLY",
+              "text": "Parar mensagens"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "finalidade": "followup_d14",
+    "passo": 4,
+    "payload": {
+      "name": "tq_followup_d14",
+      "language": "pt_BR",
+      "category": "MARKETING",
+      "components": [
+        {
+          "type": "BODY",
+          "text": "Oi, {{1}}! Um lembrete rápido: o pedido médico costuma ter prazo de validade, principalmente quando o exame é pelo convênio. Se você ainda pretende fazer {{2}}, me diga o melhor dia que eu encaminho para a nossa equipe.",
+          "example": {
+            "body_text": [
+              [
+                "Maria",
+                "hemograma completo"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "FOOTER",
+          "text": "Total Quality Medicina Diagnóstica — Registro 970616"
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "QUICK_REPLY",
+              "text": "Quero agendar"
+            },
+            {
+              "type": "QUICK_REPLY",
+              "text": "Parar mensagens"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "finalidade": "followup_d30",
+    "passo": 5,
+    "payload": {
+      "name": "tq_followup_d30",
+      "language": "pt_BR",
+      "category": "MARKETING",
+      "components": [
+        {
+          "type": "BODY",
+          "text": "Oi, {{1}}. Esta é a nossa última mensagem sobre {{2}}, para não incomodar. Você ainda quer agendar? Responda por um dos botões. Quando precisar, é só nos chamar por aqui.",
+          "example": {
+            "body_text": [
+              [
+                "Maria",
+                "hemograma completo"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "FOOTER",
+          "text": "Total Quality Medicina Diagnóstica — Registro 970616"
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "QUICK_REPLY",
+              "text": "Ainda quero agendar"
+            },
+            {
+              "type": "QUICK_REPLY",
+              "text": "Já resolvi, pode encerrar"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "finalidade": "retomada_confirmacao",
+    "passo": null,
+    "payload": {
+      "name": "tq_retomada_confirmacao",
+      "language": "pt_BR",
+      "category": "UTILITY",
+      "components": [
+        {
+          "type": "BODY",
+          "text": "Oi, {{1}}. A confirmação do horário de {{2}} ficou com a nossa equipe e não voltamos para você. Pedimos desculpas pela demora. Pode responder por aqui que damos sequência ainda hoje.",
+          "example": {
+            "body_text": [
+              [
+                "Maria",
+                "hemograma completo"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "FOOTER",
+          "text": "Total Quality Medicina Diagnóstica — Registro 970616"
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "QUICK_REPLY",
+              "text": "Quero confirmar"
+            },
+            {
+              "type": "QUICK_REPLY",
+              "text": "Parar mensagens"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "finalidade": "lembrete_vespera",
+    "passo": null,
+    "payload": {
+      "name": "tq_lembrete_vespera",
+      "language": "pt_BR",
+      "category": "UTILITY",
+      "components": [
+        {
+          "type": "BODY",
+          "text": "Oi, {{1}}. Lembrando do seu atendimento de {{2}} amanhã, às {{3}}, na Total Quality, Av. Anchieta, 1010, Centro. Se precisar remarcar, é só responder por aqui.",
+          "example": {
+            "body_text": [
+              [
+                "Maria",
+                "hemograma completo",
+                "08h30"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "FOOTER",
+          "text": "Total Quality Medicina Diagnóstica — Registro 970616"
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "QUICK_REPLY",
+              "text": "Confirmo"
+            },
+            {
+              "type": "QUICK_REPLY",
+              "text": "Preciso remarcar"
+            }
+          ]
+        }
+      ]
+    }
+  }
+]
