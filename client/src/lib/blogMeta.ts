@@ -129,6 +129,29 @@ export function rotuloPaginaExame(href: string): string {
   return href === "/cartao" ? rotulo : `${rotulo} em Caraguatatuba`;
 }
 
+/**
+ * Atalho para a pagina do exame no TOPO do artigo (decisao do Alex, 22/12/2026,
+ * revisao do diagnostico GA4). Vale para os 5 artigos com mais cliques no
+ * Search Console: o leitor que ja quer fazer o exame vai direto para a pagina
+ * de servico, sem passar pelo texto todo. E link para a pagina, nao WhatsApp:
+ * mede a passagem artigo -> servico (experimentos TQ-SEM-001 e 005 do Codex).
+ */
+export const ARTIGOS_ATALHO_TOPO: readonly string[] = [
+  "siglas-exames-laboratoriais",
+  "hemograma-completo-o-que-avalia",
+  "exame-de-urina-eas-como-coletar",
+  "exames-de-sangue-guia-completo",
+  "eletrocardiograma-o-que-e-como-e-feito",
+];
+
+export const TEXTO_ATALHO_TOPO = "Vai fazer o exame? Veja preparo, horário e como fazer na Total Quality:";
+
+/** Paginas do atalho do topo, ou lista vazia se o artigo nao tem atalho. */
+export function paginasAtalhoTopo(slug: string, examPages: string[] = []): string[] {
+  if (!ARTIGOS_ATALHO_TOPO.includes(slug)) return [];
+  return examPages.filter((href) => PAGINA_EXAME_LABEL[href]);
+}
+
 /** Fracao maxima do texto antes do primeiro quadro de contato (primeiro terco). */
 export const CTA_FRACAO_MAX = 1 / 3;
 
