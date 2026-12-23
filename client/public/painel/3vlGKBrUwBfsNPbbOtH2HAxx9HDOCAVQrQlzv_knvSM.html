@@ -366,6 +366,8 @@ function tempoCurto(s) {
   return (s / 3600).toFixed(1).replace('.', ',') + 'h';
 }
 const pct = (x, t) => t ? Math.round(x / t * 100) : 0;
+// Agendaram sobre quem disse qual exame queria, com duas casas (ex.: 84 de 268 = 31,34)
+const pctAg = (x, t) => t ? (x / t * 100).toFixed(2).replace('.', ',') : '0';
 function quantil(ord, q) {                  // ord ja vem ordenado
   if (!ord.length) return null;
   const i = (ord.length - 1) * q, lo = Math.floor(i), hi = Math.ceil(i);
@@ -471,10 +473,11 @@ function desenharLinhas(a, b, f, topo) {
   const leg = '<ul class="leg">' + ROTULOS.map((r, i) =>
     '<li><button type="button" data-i="' + i + '" aria-pressed="' + (OCULTAS.has(i) ? 'false' : 'true') + '">'
     + '<span class="sw" style="background:' + CORES[i] + '"></span><span>' + esc(r) + '</span>'
-    + '<span class="n"><b>' + br(f[i]) + '</b> · ' + pct(f[i], topo) + '%</span></button></li>').join('') + '</ul>';
+    + '<span class="n"' + (i === 4 ? ' title="' + br(f[4]) + ' de ' + br(f[2]) + ' que disseram qual exame queriam"' : '') + '><b>' + br(f[i]) + '</b> · '
+    + (i === 4 ? pctAg(f[4], f[2]) : pct(f[i], topo)) + '%</span></button></li>').join('') + '</ul>';
   caixa.innerHTML = '<div class="funil">' + leg + '<div class="graf">' + svg + '<div class="dica" id="dica" hidden></div></div>'
     + '<p class="graf-nota">Eixo horizontal: data' + (semanal ? ' (soma por semana, a partir da segunda-feira; a primeira e a última semana podem estar incompletas)' : '')
-    + '. Eixo vertical: número de pessoas em cada etapa. Toque numa etapa da legenda para ocultar ou mostrar a linha.</p></div>';
+    + '. Eixo vertical: número de pessoas em cada etapa. Em “Agendaram”, a porcentagem é sobre quem disse qual exame queria; nas outras etapas, sobre quem chamou no WhatsApp. Toque numa etapa da legenda para ocultar ou mostrar a linha.</p></div>';
   // 5) interacao
   caixa.querySelectorAll('.leg button').forEach(bt => bt.addEventListener('click', () => {
     const i = +bt.dataset.i;
