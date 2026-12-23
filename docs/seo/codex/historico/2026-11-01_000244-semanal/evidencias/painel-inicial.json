@@ -1,0 +1,42 @@
+{
+  "inputs": [
+    {
+      "id": "de",
+      "type": "date",
+      "value": "2026-10-02"
+    },
+    {
+      "id": "ate",
+      "type": "date",
+      "value": "2026-10-31"
+    },
+    {
+      "id": "senha",
+      "type": "password",
+      "value": ""
+    }
+  ],
+  "sections": [
+    {
+      "id": "heroi",
+      "tag": "DIV"
+    },
+    {
+      "id": "cxFunil",
+      "tag": "DIV"
+    },
+    {
+      "id": "cxLeads",
+      "tag": "DIV"
+    },
+    {
+      "id": "cxDemanda",
+      "tag": "DIV"
+    },
+    {
+      "id": "rodape",
+      "tag": "P"
+    }
+  ],
+  "text": "Jornada do paciente no WhatsApp\n\nTotal Quality Medicina Diagnóstica · 797 conversas iniciadas · 02/10/2026 a 31/10/2026 (30 dias)\n\nDE\nATÉ\nHoje\nOntem\n7 dias\n30 dias\n60 dias\nTudo\nAtualizar agora\n\nDe cada 100 pessoas que pedem um exame que a clínica faz, 37 saem com horário marcado. A maior perda está no meio, entre dizer qual exame quer e marcar um horário.\n\n36,5%\n111 agendamentos em 304 pessoas com pedido que a clínica atende. Para cada agendamento, 1,7 saíram sem marcar.\nFora da conta: 493 de 797 conversas — 12 pediram só exame que não fazemos e 481 nunca disseram o que queriam. Sobre todas as 797, a taxa seria 13,9%.\nONDE AS PESSOAS SOMEM\nChamaram no WhatsApp\n797 · 100%\n\n↓ saíram 131 aqui (16%)\n\nTrocaram mais de uma mensagem\n666 · 84%\n\n↓ saíram 419 aqui (63%)\n\nDisseram qual exame queriam\n247 · 31%\n\n↓ saíram 98 aqui (40%)\n\nChegaram a falar de data\n149 · 19%\n\n↓ saíram 38 aqui (26%)\n\nAgendaram\n111 · 14%\nPACIENTES E CONVERSAS pede senha — dado de paciente\n\nNome, telefone, exame procurado e a conversa inteira de cada paciente. É dado sensível de saúde pelo art. 11 da LGPD, então não vem junto com o resto do painel: a senha é conferida no servidor, e quem tem só o link desta página não abre esta seção.\n\nAbrir\nQUANTO A ANA DEMORA PARA RESPONDER\n25s\nRESPOSTA TÍPICA\nMediana de 6.025 respostas medidas.\n70%\nEM ATÉ 1 MINUTO\n4.227 das 6.025 respostas.\n5,8min\nPIOR CASO TÍPICO\n90% das respostas saem abaixo disso.\n198\nACIMA DE 1 HORA\n3% do total. Quase sempre conversa que passou para um humano.\nDEMANDA POR EXAME QUE A CLÍNICA NÃO FAZ\n\nExames registrados nas conversas iniciadas no período. Cada um é uma pessoa que procurou a Total Quality e foi embora porque o exame não existe aqui.\n\nRessonância magnética\n7\nEcocardiograma\n4\nMamografia\n4\nDensitometria óssea\n2\nColonoscopia\n1\nEndoscopia\n1\nFOLLOW-UP DISPARADO NO PERÍODO\n318\nTOQUES ENVIADOS\nMensagens da régua que saíram no período.\n19%\nGERARAM RESPOSTA\n62 de 318 responderam em até 7 dias.\n980\nNA FILA AGORA\nSituação de hoje. A 20 por dia útil, 49 dias para percorrer.\nO QUE ESTÁ TRAVADO situação de hoje — não muda com o filtro\nSITUAÇÃO\tCASOS\tPIOR CASO\tGRAVIDADE\nEscaladas abertas\nPaciente esperando alguém da equipe\t165\t76 dias\tcrítico\nPergunta sem resposta\nPaciente perguntou e ninguém respondeu\t19\t68 dias\tatenção\nBot pausado agora\nRecepção assumiu — 0 passaram da janela de devolução\t80\tdentro da janela\tnormal\nDespedidas sem resposta\n\"Ok\", \"obrigada\", emoji — não responder está certo\t217\t—\tnormal\nPediram para parar\nOpt-out respeitado\t10\t—\tnormal\n\nFontes: ana_leads, ana_mensagens e ana_envios_log, lidos em 31/10/2026 00:03. Dados disponíveis de 16/08/2026 a 31/10/2026. O funil conta conversas iniciadas no período e classifica cada uma pelo estágio que alcançou até hoje. \"Agendou\" é agendamento confirmado na Agenda do Google. A taxa de conversão não usa todas as conversas como base: usa quem pediu um exame que a clínica realiza, mais quem agendou sem ter nomeado o exame na conversa — quem só perguntou outra coisa, ou pediu exame que não fazemos, não é venda perdida. Tempo de resposta mede o intervalo entre a mensagem do paciente e a resposta seguinte da Ana, limitado a 2h no topo, o que não afeta mediana nem percentil 90. A demanda por exame indisponível sai dos exames registrados na conversa. A tabela do que está travado mostra a situação de hoje e não acompanha o filtro."
+}

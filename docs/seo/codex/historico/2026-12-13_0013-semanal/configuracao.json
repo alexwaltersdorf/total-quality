@@ -1,0 +1,29 @@
+{
+  "run_id": "2026-12-13_0013-semanal",
+  "date": "2026-12-13",
+  "timezone": "America/Sao_Paulo",
+  "site": "https://totalquality.med.br/",
+  "location": "Caraguatatuba",
+  "periods": {
+    "current28": [
+      "2026-11-12",
+      "2026-12-09"
+    ],
+    "previous28": [
+      "2026-10-15",
+      "2026-11-11"
+    ],
+    "current7": [
+      "2026-12-03",
+      "2026-12-09"
+    ],
+    "previous7": [
+      "2026-11-26",
+      "2026-12-02"
+    ]
+  },
+  "formats": [
+    "HTML offline principal",
+    "JSON/CSV agregados de evidência"
+  ]
+}

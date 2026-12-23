@@ -1,0 +1,17 @@
+{
+  "error": "Parameters failed connector schema validation: dimensions [minItems]: Array has 0 items but requires at least 1",
+  "error_code": "INVALID_ARGUMENT",
+  "error_data": {
+    "reason": "INVALID_PARAMETERS",
+    "clamp_errors": [
+      {
+        "path": [
+          "dimensions"
+        ],
+        "message": "Array has 0 items but requires at least 1",
+        "keyword": "minItems"
+      }
+    ],
+    "clamp_rewrites": []
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "status": "aprovado",
+  "html": [
+    {
+      "file": "relatorio-semanal.html",
+      "links": 108,
+      "offline": true,
+      "responsive_metadata": true
+    },
+    {
+      "file": "plano-90-dias.html",
+      "links": 6,
+      "offline": true,
+      "responsive_metadata": true
+    },
+    {
+      "file": "protocolo-auditoria.html",
+      "links": 3,
+      "offline": true,
+      "responsive_metadata": true
+    },
+    {
+      "file": "modelos\\relatorio-modelos.html",
+      "links": 9,
+      "offline": true,
+      "responsive_metadata": true
+    },
+    {
+      "file": "crescimento\\relatorio-crescimento.html",
+      "links": 134,
+      "offline": true,
+      "responsive_metadata": true
+    }
+  ],
+  "automated_tests": 21,
+  "reconciliations": [
+    "Google Ads campaigns 5024.12",
+    "Panel 2608 conversations / 111 days",
+    "GSC dates 184 unique continuous",
+    "Google DB periods/daily sums equal",
+    "25 keywords / 150 ranking observations validated"
+  ],
+  "visual_review": "Validação estrutural/offline e filtro local; sem visualização por navegador do arquivo local.",
+  "errors": [],
+  "date_filter": {
+    "status": "aprovado",
+    "cases": 5,
+    "method": "JavaScript do HTML executado em contexto local com controles simulados; testes de somas conhecidas e intervalos inválidos"
+  }
+}

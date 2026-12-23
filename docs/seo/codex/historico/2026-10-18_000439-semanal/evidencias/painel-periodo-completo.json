@@ -1,0 +1,14 @@
+{
+  "ate": "2026-10-17",
+  "counts": [
+    "Chamaram no WhatsApp: 1.736 pessoas, 100%",
+    "Trocaram mais de uma mensagem: 1.574 pessoas, 91%",
+    "Disseram qual exame queriam: 877 pessoas, 51%",
+    "Chegaram a falar de data: 377 pessoas, 22%",
+    "Agendaram: 197 pessoas, 11%"
+  ],
+  "de": "2026-08-16",
+  "footer": "Fontes: ana_leads, ana_mensagens e ana_envios_log, lidos em 18/10/2026 00:03. Dados disponíveis de 16/08/2026 a 17/10/2026. O funil conta conversas iniciadas no período e classifica cada uma pelo estágio que alcançou até hoje. \"Agendou\" é agendamento confirmado na Agenda do Google. Tempo de resposta mede o intervalo entre a mensagem do paciente e a resposta seguinte da Ana, limitado a 2h no topo, o que não afeta mediana nem percentil 90. A demanda por exame indisponível sai dos exames registrados na conversa. A tabela do que está travado mostra a situação de hoje e não acompanha o filtro.",
+  "heading": "Total Quality Medicina Diagnóstica · 1.736 conversas iniciadas · 16/08/2026 a 17/10/2026 (63 dias)",
+  "hero": "11,3%\n197 agendamentos em 1.736 conversas iniciadas. Para cada agendamento, 7,8 pessoas conversaram e saíram sem marcar."
+}

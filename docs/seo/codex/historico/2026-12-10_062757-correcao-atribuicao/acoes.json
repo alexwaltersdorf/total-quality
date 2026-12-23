@@ -1,0 +1,42 @@
+[
+  {
+    "prioridade": "P1",
+    "acao": "Revisar e homologar a captura",
+    "escopo": "Site / todos os botões WhatsApp",
+    "responsavel": "Engenharia + mensuração",
+    "evidencia": "Patch local com 35 testes; build sem configuração bloqueado",
+    "conclusao": "Configurar modo e destino no build autorizado; validar captura, persistência e vínculo com dados sintéticos em homologação. Produção pendente."
+  },
+  {
+    "prioridade": "P2",
+    "acao": "Conciliar a origem do banco",
+    "escopo": "ana_ads_clicks e ana_mensagens",
+    "responsavel": "Dados + n8n",
+    "evidencia": "Studio atualizado; alias n8n não comprova identidade física",
+    "conclusao": "Confirmar instância/esquema da conexão do ADS-01 e reconciliar a migração sem somar bases ou duplicar contatos."
+  },
+  {
+    "prioridade": "P3",
+    "acao": "Medir falhas de ingestão",
+    "escopo": "ADS-01 / recepção dos cliques",
+    "responsavel": "Automação",
+    "evidencia": "172 registros; último em 22/11; mensagens atuais",
+    "conclusao": "Contadores agregados de aceitos, rejeitados e persistidos; investigar falhas e ordem de chegada sem guardar dados individuais no relatório."
+  },
+  {
+    "prioridade": "P4",
+    "acao": "Reconciliar desfechos antes de otimizar",
+    "escopo": "Campanhas e serviços; sangue em Laboratorial",
+    "responsavel": "Mídia + recepção + dados",
+    "evidencia": "Vínculo de mensagem não comprova agendamento; não há receita validada",
+    "conclusao": "Separar clique, contato e agendamento confirmado em pelo menos 7 dias completos após restauração. ML pago/CAC/ROAS permanecem inelegíveis sem base adequada."
+  },
+  {
+    "prioridade": "P5",
+    "acao": "Revalidar na rotina semanal",
+    "escopo": "SEO e aquisição integrada",
+    "responsavel": "Rotina de domingo",
+    "evidencia": "Skill recebe o achado e o novo procedimento",
+    "conclusao": "Executar checagem pública e SELECT agregado; atualizar HTML, cinco prioridades e plano. Padrão desconhecido não vale como aprovação."
+  }
+]

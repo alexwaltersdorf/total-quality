@@ -1,0 +1,13 @@
+origem_midia_sessao,periodo,inicio,fim,sessoes,sessoes_engajadas,taxa_engajamento_pct,todos_eventos,whatsapp_click_eventos_principais,taxa_eventos_principais_sessao_todos_pct
+Total,atual,2026-09-12,2026-10-09,588,431,73.3,4874,436,42.18
+Total,anterior,2026-08-15,2026-09-11,349,249,71.35,2655,150,29.23
+google / organic,atual,2026-09-12,2026-10-09,130,105,80.77,1443,108,50.0
+google / organic,anterior,2026-08-15,2026-09-11,54,46,85.19,526,28,35.19
+bing / organic,atual,2026-09-12,2026-10-09,9,5,55.56,102,7,44.44
+bing / organic,anterior,2026-08-15,2026-09-11,0,0,0,0,0,0
+google / cpc,atual,2026-09-12,2026-10-09,385,275,71.43,2783,293,42.86
+google / cpc,anterior,2026-08-15,2026-09-11,204,166,81.37,1408,101,34.8
+(direct) / (none),atual,2026-09-12,2026-10-09,31,21,67.74,258,15,19.35
+(direct) / (none),anterior,2026-08-15,2026-09-11,67,19,28.36,494,4,4.48
+tagassistant.google.com / referral,atual,2026-09-12,2026-10-09,4,1,25.0,11,0,0
+tagassistant.google.com / referral,anterior,2026-08-15,2026-09-11,1,1,100,4,1,100

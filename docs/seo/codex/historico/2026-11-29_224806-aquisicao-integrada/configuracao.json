@@ -1,0 +1,11 @@
+{
+  "run_id": "2026-11-29_224806-aquisicao-integrada",
+  "generated_at": "2026-11-29T22:48:06.832413-03:00",
+  "type": "extensao_aquisicao_paga",
+  "timezone": "America/Sao_Paulo",
+  "source_method": "UI autorizada + consultas SELECT agregadas",
+  "report": "relatorio-aquisicao-integrada.html",
+  "historical_context": "2026-11-29_090915-semanal",
+  "semantic_extension": "2026-11-29_195034-autoridade-preditiva",
+  "metadata_only_sql_autosave": "Editor SQL salvou automaticamente um rascunho privado de consulta; nenhum dado operacional alterado."
+}

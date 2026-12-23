@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="pt-BR">
+
+  <head>
+    <!-- Consent Mode v2 (LGPD): TEM de vir ANTES do GTM. Padrao NEGADO para
+         armazenamento de anuncios/analytics; o banner de cookies
+         (client/src/components/CookieConsent.tsx) atualiza para "granted"
+         quando o visitante aceita, e a escolha fica em localStorage. Com
+         consentimento negado o GA4 opera em modo cookieless (pings
+         modelados) — mede sem identificar. -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      (function () {
+        var stored = null;
+        try { stored = localStorage.getItem('tq-consent'); } catch (e) {}
+        // O padrao e SEMPRE negado; quem ja aceitou recebe um 'update' logo
+        // em seguida. Ate 29/10/2026 o padrao ja nascia "granted" para quem
+        // voltava ao site, e nesse caminho o GA4 e o Google Ads nao enviavam
+        // nada (pericia de rastreamento, 28/10/2026). Com padrao negado +
+        // update, quem volta faz o mesmo caminho da primeira visita, que mede.
+        gtag('consent', 'default', {
+          ad_storage: 'denied',
+          analytics_storage: 'denied',
+          ad_user_data: 'denied',
+          ad_personalization: 'denied',
+          functionality_storage: 'granted',
+          security_storage: 'granted',
+          wait_for_update: 500
+        });
+        if (stored === 'granted') {
+          gtag('consent', 'update', {
+            ad_storage: 'granted',
+            analytics_storage: 'granted',
+            ad_user_data: 'granted',
+            ad_personalization: 'granted'
+          });
+        }
+      })();
+    </script>
+
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;
+    /* Gateway da tag (first-party): serve o GTM por /metrics no nosso dominio
+       (proxy em server/_core/tag-gateway.ts). Se o loader falhar, tenta o
+       dominio do Google. O transporte dos hits continua sendo monitorado
+       separadamente, pois o fallback do loader nao o recupera. */
+    j.src='/metrics/?id='+i+dl;
+    j.onerror=function(){var k=d.createElement(s);k.async=true;
+    k.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
+    f.parentNode.insertBefore(k,f);};
+    f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-WLR7JD57');</script>
+    <!-- End Google Tag Manager -->
+
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0" />
+
+    <!-- SEO: Title -->
+    <title>Alimentação e Exames: Jejum e o Que Evitar | Total Quality</title>
+
+    <!-- SEO: Meta Description com palavras-chave -->
+    <meta name="description" content="Veja como jejum, refeições gordurosas, álcool, café e suplementos como a biotina podem alterar exames laboratoriais e como se preparar para a coleta." />
+
+    <!-- SEO: Canonical URL -->
+    <link rel="canonical" href="https://totalquality.med.br/blog/alimentacao-e-exames-laboratoriais" />
+
+    <!-- SEO: Robots -->
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+
+    <!-- SEO: Sitemap -->
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+
+    <!-- SEO: Author -->
+    <meta name="author" content="Total Quality Medicina Diagnóstica" />
+
+    <!-- SEO: Open Graph (Facebook, WhatsApp, LinkedIn) -->
+    <meta property="og:type" content="article" />
+    <meta property="article:published_time" content="2026-03-20" />
+    <meta property="article:modified_time" content="2026-10-22" />
+    <meta property="og:title" content="Alimentação Antes do Exame: o Que Pode Alterar o Resultado" />
+    <meta property="og:description" content="Veja como jejum, refeições gordurosas, álcool, café e suplementos como a biotina podem alterar exames laboratoriais e como se preparar para a coleta." />
+    <meta property="og:url" content="https://totalquality.med.br/blog/alimentacao-e-exames-laboratoriais" />
+    <meta property="og:site_name" content="Total Quality Medicina Diagnóstica" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:image" content="https://totalquality.med.br/images/blog/alimentacao-e-exames-laboratoriais.webp" />
+    <meta property="og:image:width" content="1024" />
+    <meta property="og:image:height" content="843" />
+    <meta property="og:image:alt" content="Alimentação Antes do Exame: o Que Pode Alterar o Resultado" />
+
+    <!-- SEO: Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Alimentação Antes do Exame: o Que Pode Alterar o Resultado" />
+    <meta name="twitter:description" content="Veja como jejum, refeições gordurosas, álcool, café e suplementos como a biotina podem alterar exames laboratoriais e como se preparar para a coleta." />
+    <meta name="twitter:image" content="https://totalquality.med.br/images/blog/alimentacao-e-exames-laboratoriais.webp" />
+
+    <!-- SEO: Geo Tags -->
+    <meta name="geo.region" content="BR-SP" />
+    <meta name="geo.placename" content="Caraguatatuba" />
+    <meta name="geo.position" content="-23.6225;-45.4132" />
+    <meta name="ICBM" content="-23.6225, -45.4132" />
+
+    <!-- SEO: Schema.org JSON-LD — LocalBusiness (Google Maps / Local Pack) -->
+
+    <!-- SEO: Schema.org JSON-LD — MedicalBusiness (Serviços Médicos)
+
+         medicalSpecialty espera valores da ENUMERACAO MedicalSpecialty do
+         schema.org, nao texto livre. Ate 06/09/2026 havia aqui "Diagnostic
+         Imaging", "Cardiology" e "Clinical Laboratory" — nenhum dos tres e
+         membro da enumeracao, e era o que fazia o Semrush marcar o bloco como
+         invalido em 12 paginas.
+
+         Cada especialidade abaixo corresponde a exame que a clinica REALMENTE
+         faz. Nao acrescentar especialidade sem servico correspondente: vale a
+         mesma regra do guard-rail de servico nao prestado. A "Mamografia
+         Digital" saiu do availableService em 31/10/2026: a clinica nao
+         realiza o exame no momento.
+
+         A explicacao fica AQUI, em comentario HTML, e nao dentro do JSON: JSON
+         nao tem comentario, e um campo inventado poluiria o dado estruturado
+         com propriedade que nao existe no schema. -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": ["MedicalBusiness", "DiagnosticLab", "MedicalClinic"],
+      "@id": "https://totalquality.med.br/#medicalbusiness",
+      "name": "Total Quality Laboratório e Medicina Diagnóstica Caraguatatuba",
+      "alternateName": ["Total Quality Medicina Diagnóstica", "Total Quality"],
+      "description": "Laboratório de análises clínicas e clínica de medicina diagnóstica em Caraguatatuba - SP. Exames de sangue (hemograma, glicemia, colesterol, triglicerídeos, TSH, T4 livre, PSA, vitamina D, ácido úrico, ureia, creatinina, TGO, TGP, hemoglobina glicada), tomografia, ultrassonografia, raio-X, eletrocardiograma, holter, MAPA, bioimpedância e check-up preventivo.",
+      "url": "https://totalquality.med.br/",
+      "logo": "https://totalquality.med.br/images/logo-414.webp",
+      "telephone": "+55-12-3887-3535",
+      "email": "[email removido]",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Rua Padre Anchieta, 1010",
+        "addressLocality": "Caraguatatuba",
+        "addressRegion": "SP",
+        "postalCode": "11660-010",
+        "addressCountry": "BR",
+        "addressNeighborhood": "Centro"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": -23.6225,
+        "longitude": -45.4132
+      },
+      "hasMap": "https://www.google.com/maps/search/?api=1&query=Total%20Quality%20Laborat%C3%B3rio%20Caraguatatuba&query_place_id=ChIJl9cmhfhjzZQRANUzZnnRLF8",
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "07:30",
+        "closes": "18:00"
+      },
+      "foundingDate": "2003-07-08",
+      "areaServed": [
+        {
+          "@type": "GeoCircle",
+          "geoMidpoint": {
+            "@type": "GeoCoordinates",
+            "latitude": -23.6225,
+            "longitude": -45.4132
+          },
+          "geoRadius": "50000"
+        },
+        { "@type": "City", "name": "Caraguatatuba" },
+        { "@type": "City", "name": "Ubatuba" },
+        { "@type": "City", "name": "São Sebastião" },
+        { "@type": "City", "name": "Ilhabela" }
+      ],
+      "isAcceptingNewPatients": true,
+      "priceRange": "$$",
+      "currenciesAccepted": "BRL",
+      "paymentAccepted": "Cash, Credit Card, Debit Card, PIX",
+      "medicalSpecialty": ["https://schema.org/Radiography", "https://schema.org/LaboratoryScience", "https://schema.org/Cardiovascular", "https://schema.org/Pulmonary", "https://schema.org/Neurologic", "https://schema.org/Toxicologic", "https://schema.org/Endocrine", "https://schema.org/Gastroenterologic", "https://schema.org/Pediatric"],
+      "availableService": [
+        {
+          "@type": "MedicalTest",
+          "name": "Tomografia Computadorizada Multislice"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Ultrassonografia Geral e Doppler"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Raio-X Digital"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Holter 24h"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "MAPA 24h"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Eletrocardiograma"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Espirometria"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Eletroencefalograma"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Bioimpedância"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Check-up Preventivo"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Exames Laboratoriais e Análises Clínicas"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Hemograma Completo"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Glicemia em Jejum"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Colesterol Total e Frações"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Triglicerídeos"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "TSH e T4 Livre"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "PSA Total e Livre"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Vitamina D"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Hemoglobina Glicada"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Ureia e Creatinina"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "TGO e TGP"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Ácido Úrico"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Exame de Urina"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Hormônios (Estradiol, Progesterona, Testosterona, LH, FSH)"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Marcadores Tumorais"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Coagulograma"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Exame de Fezes (Parasitológico)"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Exame Toxicológico"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "name": "Exames Ocupacionais (admissional, periódico e demissional)"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "name": "Coleta Domiciliar de Exames Laboratoriais"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "name": "PCMSO (Programa de Controle Médico de Saúde Ocupacional)"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "name": "Consulta com Endocrinologista"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "name": "Consulta com Gastroenterologista"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "name": "Consulta com Cardiologista"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "name": "Consulta com Pediatra"
+        }
+      ],
+      "image": ["https://totalquality.med.br/images/fachada-1024.webp", "https://totalquality.med.br/images/recepcao-1024.webp", "https://totalquality.med.br/images/laboratorio-1440.webp"],
+      "sameAs": ["https://www.instagram.com/totalqualitymedicina/"]
+    }
+    </script>
+
+
+    <!-- SEO: Schema.org JSON-LD — WebSite (Sitelinks Search Box) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Total Quality Medicina Diagnóstica",
+      "url": "https://totalquality.med.br/",
+      "inLanguage": "pt-BR",
+      "publisher": { "@id": "https://totalquality.med.br/#medicalbusiness" }
+    }
+    </script>
+
+    <!-- CSS critico. O bloco pre-renderizado (server/_core/seo-content.ts) e o
+         primeiro paint da pagina, e desde a P1.2 a folha principal nao bloqueia
+         mais a renderizacao (ver nonBlockingCss em vite.config.ts) — entao tudo
+         que esse bloco precisa para aparecer certo tem que estar aqui.
+         Nao ocultar o bloco: o conteudo precisa ser rastreavel. -->
+    <style>
+      /* Reset minimo: a preflight do Tailwind chega junto com a folha principal,
+         que agora e assincrona. Sem isto o body teria a margem de 8px do
+         navegador no primeiro paint e o texto saltaria quando o CSS chegasse. */
+      *, *::before, *::after { box-sizing: border-box; }
+      body { margin: 0; background: #fff; }
+      /* CLS: o fallback metrico tem que estar AQUI. Este bloco e o primeiro
+         paint; a folha principal e assincrona (nonBlockingCss), entao citar
+         "DM Sans Fallback" sem definir a @font-face aqui nao teria efeito —
+         o navegador pularia direto para system-ui e o texto saltaria quando
+         a DM Sans chegasse. Metricas iguais as de client/src/index.css. */
+      @font-face {
+        font-family: 'DM Sans Fallback';
+        src: local('Arial'), local('Helvetica');
+        size-adjust: 95%;
+        ascent-override: 95%;
+        descent-override: 25%;
+        line-gap-override: 0%;
+      }
+      @font-face {
+        font-family: 'Bebas Neue Fallback';
+        src: local('Arial Black'), local('Impact');
+        size-adjust: 86%;
+        ascent-override: 90%;
+        descent-override: 20%;
+        line-gap-override: 0%;
+      }
+      .seo-prerender h1, .seo-prerender h2, .seo-prerender h3 { font-weight: 600; }
+      .seo-prerender ul { list-style: disc; }
+      .seo-prerender a { text-decoration: none; }
+      .seo-prerender {
+        max-width: 68ch;
+        margin: 0 auto;
+        padding: 6rem 1.5rem 4rem;
+        font-family: "DM Sans", "DM Sans Fallback", system-ui, -apple-system, sans-serif;
+        color: #5a5a5a;
+        line-height: 1.7;
+      }
+      .seo-prerender h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; color: #1a1a1a; margin-bottom: 1rem; }
+      .seo-prerender h2 { font-size: 1.5rem; color: #1a1a1a; margin: 2.5rem 0 0.75rem; }
+      .seo-prerender h3 { font-size: 1.125rem; color: #1a1a1a; margin: 1.5rem 0 0.5rem; }
+      .seo-prerender p, .seo-prerender ul, .seo-prerender address { margin-bottom: 1rem; }
+      .seo-prerender ul { padding-left: 1.25rem; }
+      .seo-prerender a { color: #9b212b; }
+    </style>
+
+    <!-- LCP: o preload da foto da recepcao (LCP da home) entra SO na home,
+         no marcador abaixo (routes-metadata.ts, LCP_PRELOAD_HOME). Ate
+         15/11/2026 ele estava aqui para todas as rotas, e as paginas de exame
+         e o blog baixavam uma imagem que nao exibiam. -->
+    <!-- lcp-preload -->
+
+    <!-- Fontes self-hosted: @font-face em client/src/index.css, arquivos em
+         client/public/fonts. Sem preconnect e sem folha de estilo de terceiro.
+         Preload apenas do subset latin, o unico usado em toda pagina; o latin-ext
+         o navegador busca so quando algum caractere daquele intervalo aparece. -->
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/dm-sans-latin.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/bebas-neue-latin.woff2" crossorigin />
+
+    <!-- Favicon (SEO nov/2026, Fase 6): simbolo do logo (o "Q" com o coracao)
+         recortado do logo-414.webp, em formato quadrado. Antes o icone era o
+         logo inteiro 276x96 e /favicon.ico dava 404. -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#9B212B" />
+
+    <!-- Rastreamento: SOMENTE o container GTM-WLR7JD57 (decisao do Alex,
+         01/08/2026). O Meta Pixel direto, o gtag direto do Google Ads e o
+         widget Trysoro foram removidos daqui — pixels e conversoes devem ser
+         configurados DENTRO do container GTM. Os eventos do site chegam la
+         via dataLayer (client/src/lib/tracking.ts e useGoogleAdsConversion). -->
+
+    <!-- SEO nov/2026, Fase 2: os CTAs de WhatsApp sao links de verdade
+         (<a data-cta href="https://api.whatsapp.com/...">) e, nas paginas
+         renderizadas no servidor, aparecem antes de o JavaScript chegar. Um
+         clique nesse intervalo abriria a conversa sem o formulario de
+         qualificacao e sem o whatsapp_click. Este ouvinte segura o clique e
+         guarda o link; quando o componente hidrata, ele executa o clique com
+         o mesmo onClick de sempre (client/src/components/CtaWhatsApp.tsx).
+         Depois da hidratacao (data-hidratado) nao faz nada. Nao e pixel nem
+         tag: nao empurra nada no dataLayer. -->
+    <script>
+      (function () {
+        function segura(e) {
+          if (e.type === "auxclick" && e.button !== 1) return;
+          var a = e.target && e.target.closest ? e.target.closest("a[data-cta]") : null;
+          if (!a || a.hasAttribute("data-hidratado")) return;
+          e.preventDefault();
+          window.__tqCtaPendente = a;
+        }
+        document.addEventListener("click", segura, true);
+        document.addEventListener("auxclick", segura, true);
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-Cl6pKMud.js"></script>
+    <link rel="preload" as="style" crossorigin href="/assets/index-K5kT7eWy.css" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" crossorigin href="/assets/index-K5kT7eWy.css"></noscript>
+  <script type="application/ld+json" data-route-ld="">{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://totalquality.med.br/blog/alimentacao-e-exames-laboratoriais#article","headline":"Alimentação Antes do Exame: o Que Pode Alterar o Resultado","description":"Veja como jejum, refeições gordurosas, álcool, café e suplementos como a biotina podem alterar exames laboratoriais e como se preparar para a coleta.","url":"https://totalquality.med.br/blog/alimentacao-e-exames-laboratoriais","inLanguage":"pt-BR","datePublished":"2026-03-20","dateModified":"2026-10-22","author":{"@id":"https://totalquality.med.br/#medicalbusiness"},"publisher":{"@id":"https://totalquality.med.br/#medicalbusiness"},"image":{"@type":"ImageObject","url":"https://totalquality.med.br/images/blog/alimentacao-e-exames-laboratoriais.webp"},"citation":[{"@type":"CreativeWork","name":"Consenso Brasileiro para a Normatização da Determinação Laboratorial do Perfil Lipídico (2016)","url":"https://www.sbac.org.br/wp-content/uploads/2017/09/ConsensoOficial_PerfilLipidico_2016_v13.pdf","publisher":{"@type":"Organization","name":"SBAC, SBEM, SBD, SBPC/ML e SBC"}},{"@type":"CreativeWork","name":"Fasting for a Blood Test","url":"https://medlineplus.gov/lab-tests/fasting-for-a-blood-test/","publisher":{"@type":"Organization","name":"MedlinePlus (NIH)"}},{"@type":"CreativeWork","name":"Diretriz Brasileira de Dislipidemias e Prevenção da Aterosclerose – 2025","url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC12674852/","publisher":{"@type":"Organization","name":"Sociedade Brasileira de Cardiologia"}},{"@type":"CreativeWork","name":"The influence of vitamin C on the urine dipstick tests in the clinical specimens: a multicenter study (J Clin Lab Anal 2016)","url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC6816989/","publisher":{"@type":"Organization","name":"PubMed Central (NIH)"}}],"mainEntityOfPage":{"@type":"MedicalWebPage","@id":"https://totalquality.med.br/blog/alimentacao-e-exames-laboratoriais#webpage","url":"https://totalquality.med.br/blog/alimentacao-e-exames-laboratoriais","reviewedBy":{"@type":"Person","@id":"https://totalquality.med.br/#responsavel-tecnico","name":"Alex Waltersdorf","jobTitle":"Responsável Técnico","worksFor":{"@id":"https://totalquality.med.br/#medicalbusiness"}},"lastReviewed":"2026-10-22","about":{"@type":"MedicalTest","name":"exames de sangue"}}}</script>
+<script type="application/ld+json" data-route-ld="">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://totalquality.med.br/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://totalquality.med.br/blog"},{"@type":"ListItem","position":3,"name":"Alimentação Antes do Exame: o Que Pode Alterar o Resultado","item":"https://totalquality.med.br/blog/alimentacao-e-exames-laboratoriais"}]}</script>
+<script type="application/ld+json" data-route-ld="">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Posso beber água durante o jejum?","acceptedAnswer":{"@type":"Answer","text":"Sim. A água pode ser tomada normalmente e até facilita a coleta. Café, chá, sucos e refrigerantes quebram o jejum."}},{"@type":"Question","name":"Café sem açúcar quebra o jejum?","acceptedAnswer":{"@type":"Answer","text":"Sim. Mesmo sem açúcar, o café pode interferir em alguns resultados. Durante o jejum, a orientação usual é tomar apenas água."}},{"@type":"Question","name":"Preciso de jejum para o exame de colesterol?","acceptedAnswer":{"@type":"Answer","text":"Na maioria dos casos, não. Mas siga o pedido: se ele pedir jejum ou trouxer também a glicemia de jejum, venha em jejum."}},{"@type":"Question","name":"Bebi no fim de semana. Posso fazer o exame no início da semana?","acceptedAnswer":{"@type":"Answer","text":"Depende dos exames do pedido. O álcool pode alterar triglicerídeos e enzimas do fígado por alguns dias, e a orientação usual é evitá-lo nos três dias anteriores; na dúvida, confirme pelo WhatsApp antes de vir."}},{"@type":"Question","name":"Devo parar de tomar biotina antes do exame?","acceptedAnswer":{"@type":"Answer","text":"Informe o uso ao médico e ao laboratório antes da coleta. A necessidade de pausa e o tempo dela dependem do exame e da dose, e quem orienta é o médico; não suspenda nada por conta própria."}},{"@type":"Question","name":"Chiclete quebra o jejum?","acceptedAnswer":{"@type":"Answer","text":"Sim. Chiclete e bala contêm açúcar ou adoçante e estimulam a digestão, por isso devem ser evitados durante o jejum."}},{"@type":"Question","name":"Onde fazer exames laboratoriais em Caraguatatuba?","acceptedAnswer":{"@type":"Answer","text":"Na Total Quality Medicina Diagnóstica, na Rua Padre Anchieta, 1010 – Centro, Caraguatatuba-SP. A coleta é sem agendamento, por ordem de chegada, ou com hora marcada pelo WhatsApp, de segunda a sexta, das 7h30 às 18h. Leve o pedido médico e um documento com foto. Dúvidas de preparo pelo WhatsApp (12) 99774-3535."}}]}</script>
+</head>
+
+  <body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WLR7JD57"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
+    <div id="root"><main class="seo-prerender">
+    <nav aria-label="Trilha de navegação"><a href="/">Início</a> › <a href="/blog">Blog</a> › Alimentação Antes do Exame: o Que Pode Alterar o Resultado</nav>
+    <article>
+      <h1>Alimentação Antes do Exame: o Que Pode Alterar o Resultado</h1>
+      <p><em>Jejum, gordura, álcool, café e suplementos: como o que você come e toma antes da coleta pode mudar os resultados</em></p>
+      <p>Equipe Total Quality · Total Quality Medicina Diagnóstica · 6 min de leitura</p>
+      <p>Revisado por Dr. Alex Waltersdorf - 267.339</p>
+      <p>Publicado em <time datetime="2026-03-20">20/03/2026</time> · Atualizado em <time datetime="2026-10-22">22/10/2026</time></p>
+      <nav aria-label="Sumário"><p>Neste artigo</p><ol><li><a href="#por-que-a-alimentacao-interfere-nos-exames">Por que a alimentação interfere nos exames</a></li><li><a href="#jejum-quando-e-preciso-e-por-quanto-tempo">Jejum: quando é preciso e por quanto tempo</a></li><li><a href="#alimentos-e-habitos-que-podem-alterar-os-resultados">Alimentos e hábitos que podem alterar os resultados</a></li><li><a href="#suplementos-e-vitaminas-tambem-contam">Suplementos e vitaminas também contam</a></li><li><a href="#outros-cuidados-antes-da-coleta">Outros cuidados antes da coleta</a></li><li><a href="#como-a-total-quality-orienta-o-preparo">Como a Total Quality orienta o preparo</a></li><li><a href="#perguntas-frequentes">Perguntas frequentes</a></li><li><a href="#referencias">Referências</a></li></ol></nav>
+      <p>Um exame de laboratório mede o que está no seu sangue ou na sua urina no momento da coleta. E boa parte do que circula ali muda com a última refeição, com a bebida da véspera e com os suplementos do dia a dia. Por isso o preparo faz diferença: um resultado alterado pela alimentação pode levar à repetição do exame ou a uma interpretação equivocada.</p><p>Para a maioria dos exames, o preparo é simples. Veja o que costuma interferir nos resultados e como se organizar antes da coleta.</p><h2 id="por-que-a-alimentacao-interfere-nos-exames">Por que a alimentação interfere nos exames</h2><p>Depois de comer, o corpo absorve açúcares e gorduras, que passam a circular no sangue por algumas horas. Isso muda diretamente a glicose e os triglicerídeos. Uma refeição muito gordurosa também pode deixar a amostra turva, o que atrapalha a análise de vários outros exames feitos no mesmo tubo.</p><p>Há também interferências indiretas. O álcool exige trabalho do fígado e eleva algumas enzimas. Certos suplementos atrapalham a reação química usada pelo laboratório, e o resultado sai diferente do real, mesmo sem nenhuma alteração no organismo.</p><h2 id="jejum-quando-e-preciso-e-por-quanto-tempo">Jejum: quando é preciso e por quanto tempo</h2><p>O jejum não é igual para todos os exames. A tabela mostra as orientações usuais para os pedidos mais comuns:</p><table><thead><tr><th>Exame</th><th>Jejum usual</th></tr></thead><tbody><tr><td>Glicemia de jejum</td><td>Em geral, 8 horas</td></tr><tr><td>Colesterol e triglicerídeos (lipidograma)</td><td>Na maioria dos casos, não obrigatório; o médico pode pedir</td></tr><tr><td><a href="/exames/hemograma">Hemograma</a></td><td>Em geral, não exige</td></tr><tr><td>Curva glicêmica</td><td>Exige jejum, com protocolo próprio informado no atendimento</td></tr><tr><td>Vitamina D, TSH e outros hormônios</td><td>Depende do exame e do pedido</td></tr></tbody></table><p>Desde 2016, um consenso brasileiro assinado pela Sociedade Brasileira de Patologia Clínica/Medicina Laboratorial (<a href="https://www.sbpc.org.br/" target="_blank" rel="noopener noreferrer">SBPC/ML</a>), pela Sociedade Brasileira de Cardiologia e por outras sociedades médicas considera o jejum não obrigatório para o perfil lipídico na maior parte das situações. Quando o pedido reúne vários exames, vale o preparo mais exigente: se houver glicemia de jejum, venha em jejum.</p><p>Durante o jejum, a água pode ser tomada normalmente. Café, chá, sucos, refrigerantes, balas e chicletes, por outro lado, quebram o jejum. Também não vale exagerar: ficar muito além do tempo indicado pode alterar alguns resultados e causar mal-estar.</p>
+    <aside>
+      <p><strong>Faça exames de sangue em Caraguatatuba</strong></p>
+      <p>Na unidade da Rua Padre Anchieta, 1010 – Centro, a coleta de exames laboratoriais é sem agendamento, por ordem de chegada, de segunda a sexta, das 7h30 às 18h. Traga o pedido médico e um documento com foto.</p>
+      <p>Também fazemos coleta domiciliar: área atendida, horário e valor são confirmados pelo WhatsApp (12) 99774-3535, que também tira dúvidas de preparo e convênio.</p>
+      <p>Convênios: Cartão de Todos, Solumedi e Leader. Fora deles, o atendimento é particular.</p>
+      <p><a href="https://api.whatsapp.com/send?phone=5512997743535&amp;text=Ol%C3%A1!%20Vim%20pelo%20blog%20e%20tenho%20uma%20d%C3%BAvida%20sobre%20exames%20de%20sangue." target="_blank" rel="noopener noreferrer">Tirar dúvidas pelo WhatsApp</a> · <a href="/exames/exames-de-sangue">Exames de sangue em Caraguatatuba</a></p>
+    </aside><h2 id="alimentos-e-habitos-que-podem-alterar-os-resultados">Alimentos e hábitos que podem alterar os resultados</h2><h3>Refeições gordurosas</h3><p>Uma refeição muito rica em gordura na véspera pode elevar os triglicerídeos e deixar a amostra turva. Na noite anterior, prefira uma refeição leve e no horário de costume.</p><h3>Álcool</h3><p>O álcool eleva os triglicerídeos e algumas enzimas do fígado, como a gama-GT. A orientação usual é evitar bebidas alcoólicas nos três dias anteriores à coleta, principalmente quando o pedido inclui colesterol, triglicerídeos ou exames do fígado.</p><h3>Café e bebidas com cafeína</h3><p>O café quebra o jejum, mesmo sem açúcar. A cafeína também pode influenciar alguns exames hormonais. Quando um exame tem preparo específico, a orientação sobre café e outras bebidas é informada no atendimento.</p><h3>Dietas de última hora</h3><p>Mudar a alimentação só nos dias que antecedem o exame, cortando açúcar ou gordura de repente, não mostra o seu padrão real. O médico precisa ver como o seu organismo funciona no dia a dia. Mantenha a alimentação habitual, a menos que o pedido traga outra orientação. Na curva glicêmica, por exemplo, a recomendação usual é não restringir carboidratos nos dias anteriores.</p><h3>Alimentos que mudam a cor da urina</h3><p>A beterraba e alguns corantes alimentares podem deixar a urina avermelhada. Isso assusta, mas não costuma indicar sangue, e a análise do laboratório diferencia uma coisa da outra. Para saber como coletar a amostra corretamente, veja o artigo sobre o <a href="/blog/exame-de-urina-eas-como-coletar">exame de urina EAS e como coletar</a>.</p><h3>Exames de fezes</h3><p>Alguns métodos de pesquisa de sangue oculto nas fezes pedem restrições na alimentação dos dias anteriores; outros não. Como depende do método usado, a orientação é informada no atendimento, junto com o frasco de coleta.</p><h2 id="suplementos-e-vitaminas-tambem-contam">Suplementos e vitaminas também contam</h2><p>Suplementos parecem inofensivos, mas alguns interferem nos exames:</p><ul><li><strong>Biotina (vitamina B7):</strong> comum em suplementos para cabelo, pele e unhas, pode alterar exames feitos por imunoensaio, como TSH e outros hormônios da tireoide, além de alguns marcadores cardíacos; o resultado pode sair falsamente alto ou falsamente baixo</li><li><strong>Vitamina C em doses altas:</strong> pode interferir nas tiras usadas no exame de urina, mascarando a presença de glicose ou de sangue</li><li><strong>Vitamina D, ferro e outros suplementos:</strong> mudam diretamente o valor dosado, e o médico precisa saber que você os usa para interpretar o resultado</li></ul><p>Não suspenda nenhum remédio ou suplemento por conta própria. Informe ao médico e ao laboratório tudo o que você usa; quando for o caso, o médico orienta se e por quanto tempo pausar antes da coleta.</p><h2 id="outros-cuidados-antes-da-coleta">Outros cuidados antes da coleta</h2><ul><li>Evite exercício físico intenso nas 24 horas anteriores, porque ele pode elevar enzimas musculares e alterar outros valores</li><li>Durma normalmente na noite anterior, sempre que possível</li><li>Confira se algum exame do pedido tem horário específico de coleta, como certas dosagens hormonais feitas pela manhã</li><li>Traga o pedido médico e um documento com foto</li></ul><p>Para conhecer os tipos de <a href="/exames/exames-de-sangue">exame de sangue</a> mais pedidos e aprender a ler o laudo, leia o guia de <a href="/blog/exames-de-sangue-guia-completo">exames de sangue: tipos e como entender o resultado</a>.</p><h2 id="como-a-total-quality-orienta-o-preparo">Como a Total Quality orienta o preparo</h2><p>Na Total Quality Medicina Diagnóstica, a equipe de atendimento informa o preparo de cada exame na recepção e pelo WhatsApp (12) 99774-3535. A coleta de <a href="/laboratorio-caraguatatuba">exames laboratoriais</a> é feita sem agendamento, por ordem de chegada, de segunda a sexta, das 7h30 às 18h, na Rua Padre Anchieta, 1010, no Centro de Caraguatatuba. A clínica também faz coleta domiciliar, com área, horário e valor confirmados pelo WhatsApp.</p><p>Veja a lista de <a href="/exames/exames-de-sangue">exames de sangue realizados na Total Quality</a>. O prazo de cada resultado é informado no atendimento, e a interpretação fica sempre com o seu médico.</p><h2 id="perguntas-frequentes">Perguntas frequentes</h2><h3>Posso beber água durante o jejum?</h3><p>Sim. A água pode ser tomada normalmente e até facilita a coleta. Café, chá, sucos e refrigerantes quebram o jejum.</p><h3>Café sem açúcar quebra o jejum?</h3><p>Sim. Mesmo sem açúcar, o café pode interferir em alguns resultados. Durante o jejum, a orientação usual é tomar apenas água.</p><h3>Preciso de jejum para o exame de colesterol?</h3><p>Na maioria dos casos, não. Mas siga o pedido: se ele pedir jejum ou trouxer também a glicemia de jejum, venha em jejum.</p><h3>Bebi no fim de semana. Posso fazer o exame no início da semana?</h3><p>Depende dos exames do pedido. O álcool pode alterar triglicerídeos e enzimas do fígado por alguns dias, e a orientação usual é evitá-lo nos três dias anteriores; na dúvida, confirme pelo WhatsApp antes de vir.</p><h3>Devo parar de tomar biotina antes do exame?</h3><p>Informe o uso ao médico e ao laboratório antes da coleta. A necessidade de pausa e o tempo dela dependem do exame e da dose, e quem orienta é o médico; não suspenda nada por conta própria.</p><h3>Chiclete quebra o jejum?</h3><p>Sim. Chiclete e bala contêm açúcar ou adoçante e estimulam a digestão, por isso devem ser evitados durante o jejum.</p><h3>Onde fazer exames laboratoriais em Caraguatatuba?</h3><p>Na Total Quality Medicina Diagnóstica, na Rua Padre Anchieta, 1010 – Centro, Caraguatatuba-SP. A coleta é sem agendamento, por ordem de chegada, ou com hora marcada pelo WhatsApp, de segunda a sexta, das 7h30 às 18h. Leve o pedido médico e um documento com foto. Dúvidas de preparo pelo WhatsApp (12) 99774-3535.</p><h2 id="referencias">Referências</h2><ul><li><a href="https://www.sbac.org.br/wp-content/uploads/2017/09/ConsensoOficial_PerfilLipidico_2016_v13.pdf" target="_blank" rel="noopener noreferrer">Consenso Brasileiro para a Normatização da Determinação Laboratorial do Perfil Lipídico (2016)</a> — SBAC, SBEM, SBD, SBPC/ML e SBC</li><li><a href="https://medlineplus.gov/lab-tests/fasting-for-a-blood-test/" target="_blank" rel="noopener noreferrer">Fasting for a Blood Test</a> — MedlinePlus (NIH)</li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12674852/" target="_blank" rel="noopener noreferrer">Diretriz Brasileira de Dislipidemias e Prevenção da Aterosclerose – 2025</a> — Sociedade Brasileira de Cardiologia</li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6816989/" target="_blank" rel="noopener noreferrer">The influence of vitamin C on the urine dipstick tests in the clinical specimens: a multicenter study (J Clin Lab Anal 2016)</a> — PubMed Central (NIH)</li></ul>
+      
+    <aside>
+      <p><strong>Faça exames de sangue em Caraguatatuba</strong></p>
+      <p>Na unidade da Rua Padre Anchieta, 1010 – Centro, a coleta de exames laboratoriais é sem agendamento, por ordem de chegada, de segunda a sexta, das 7h30 às 18h. Traga o pedido médico e um documento com foto.</p>
+      <p>Também fazemos coleta domiciliar: área atendida, horário e valor são confirmados pelo WhatsApp (12) 99774-3535, que também tira dúvidas de preparo e convênio.</p>
+      <p>Convênios: Cartão de Todos, Solumedi e Leader. Fora deles, o atendimento é particular.</p>
+      <p><a href="https://api.whatsapp.com/send?phone=5512997743535&amp;text=Ol%C3%A1!%20Vim%20pelo%20blog%20e%20tenho%20uma%20d%C3%BAvida%20sobre%20exames%20de%20sangue." target="_blank" rel="noopener noreferrer">Tirar dúvidas pelo WhatsApp</a> · <a href="/exames/exames-de-sangue">Exames de sangue em Caraguatatuba</a></p>
+    </aside>
+      
+    <footer>
+      <p><strong>Este conteúdo é informativo e não substitui a consulta médica. A interpretação dos resultados deve ser feita pelo seu médico.</strong></p>
+      <p>Total Quality Medicina Diagnóstica — Registro 970616<br>Responsável Técnico: Alex Waltersdorf - 267.339<br>Rua Padre Anchieta, 1010 – Centro – Caraguatatuba-SP · (12) 3887-3535</p>
+      <p>Publicado em 20/03/2026 · Última atualização: 22/10/2026</p>
+      
+    </footer>
+    </article>
+    <h2>Artigos relacionados</h2><ul><li><a href="/blog/hemograma-completo-o-que-avalia">Hemograma Completo: O Que Avalia e Quais Exames Inclui</a></li><li><a href="/blog/check-up-medico-quais-exames-fazer">Check-up Médico: Quais Exames Fazer e Com Que Frequência?</a></li><li><a href="/blog/siglas-exames-laboratoriais">Siglas de exames laboratoriais: o que significa cada uma no pedido médico</a></li></ul>
+    
+    <h2>Onde fazer em Caraguatatuba</h2>
+    <address>
+      <strong>Total Quality Laboratório e Medicina Diagnóstica</strong><br />
+      Rua Padre Anchieta, 1010 – Centro<br />
+      Caraguatatuba – SP, 11660-010<br />
+      Telefone: <a href="tel:+551238873535">(12) 3887-3535</a> ·
+      <a href="https://api.whatsapp.com/send?phone=5512997743535">Agende pelo WhatsApp</a><br />
+      Horário de atendimento: Segunda a sexta, das 7h30 às 18h · Sábado e domingo fechado
+    </address>
+    <p>Coleta laboratorial sem agendamento, por ordem de chegada, e resultados online. Dúvidas de preparo e convênio pelo WhatsApp.</p>
+    
+    <p>
+      <strong>Total Quality Medicina Diagnóstica</strong> — Registro 970616 ·
+      Responsável Técnico: Alex Waltersdorf - 267.339
+    </p>
+    <h2>Outros exames na Total Quality</h2><ul><li><a href="/laboratorio-caraguatatuba">Análises clínicas</a></li><li><a href="/exames/exames-de-sangue">Exames de sangue</a></li><li><a href="/exames/tomografia-computadorizada">Tomografia computadorizada</a></li><li><a href="/exames/ultrassonografia">Ultrassonografia</a></li><li><a href="/exames/mapa">MAPA 24h</a></li><li><a href="/exames/holter">Holter 24h</a></li><li><a href="/exames/exame-toxicologico">Exame toxicológico</a></li><li><a href="/exames/espirometria">Espirometria</a></li><li><a href="/bioimpedancia">Bioimpedância</a></li><li><a href="/checkup">Check-up preventivo</a></li><li><a href="/exames/eletrocardiograma">Eletrocardiograma (ECG)</a></li><li><a href="/especialidades/endocrinologista">Consulta com endocrinologista</a></li><li><a href="/especialidades/gastroenterologista">Consulta com gastroenterologista</a></li><li><a href="/especialidades/medicina-do-trabalho">Medicina do trabalho (PCMSO e ASO)</a></li><li><a href="/especialidades/cardiologista">Consulta com cardiologista</a></li><li><a href="/especialidades/pediatra">Consulta com pediatra</a></li><li><a href="/especialidades">Todas as especialidades</a></li><li><a href="/exames/exame-admissional">Exame admissional e ASO</a></li><li><a href="/blog">Blog: saúde e diagnóstico</a></li></ul>
+    </main></div>
+  </body>
+
+</html>

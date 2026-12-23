@@ -1,0 +1,67 @@
+{
+  "property": "294418772",
+  "property_name": "totalqualitymedicina",
+  "method": "Interface GA4; Aquisição de tráfego; Grupo de canais padrão da sessão; Todos os usuários; 100% dos dados disponíveis exibido",
+  "timezone": "Fuso configurado da propriedade não revalidado; períodos civis da própria interface",
+  "current28": {
+    "start": "2026-11-01",
+    "end": "2026-11-28",
+    "total_sessions": 395,
+    "total_whatsapp_click": 266,
+    "total_phone_click": 29,
+    "total_form_submit": 124,
+    "organic_sessions": 136,
+    "organic_engaged_sessions": 95,
+    "organic_engagement_rate": 0.6985,
+    "organic_whatsapp_click": 52,
+    "organic_phone_click": 4,
+    "organic_form_submit": 25,
+    "organic_key_events": 52
+  },
+  "previous28": {
+    "start": "2026-10-04",
+    "end": "2026-10-31",
+    "total_sessions": 440,
+    "total_whatsapp_click": 409,
+    "total_phone_click": 21,
+    "total_form_submit": 279,
+    "organic_sessions": 98,
+    "organic_engaged_sessions": 83,
+    "organic_engagement_rate": 0.8469,
+    "organic_whatsapp_click": 106,
+    "organic_phone_click": 3,
+    "organic_form_submit": 47,
+    "organic_key_events": 106
+  },
+  "current7": {
+    "start": "2026-11-22",
+    "end": "2026-11-28",
+    "total_sessions": 106,
+    "total_whatsapp_click": 55,
+    "total_phone_click": 2,
+    "organic_sessions": 43,
+    "organic_engaged_sessions": 24,
+    "organic_whatsapp_click": 10,
+    "organic_phone_click": 0
+  },
+  "previous7": {
+    "start": "2026-11-15",
+    "end": "2026-11-21",
+    "total_sessions": 108,
+    "total_whatsapp_click": 53,
+    "total_phone_click": 9,
+    "organic_sessions": 47,
+    "organic_engaged_sessions": 35,
+    "organic_whatsapp_click": 13,
+    "organic_phone_click": 3
+  },
+  "event_definitions": {
+    "whatsapp_click": "Evento de clique; não prova mensagem recebida. Disparo e deduplicação não revalidados.",
+    "phone_click": "Clique no telefone; não prova chamada completada.",
+    "form_submit": "Submissão detectada; recebimento válido e deduplicação não comprovados.",
+    "confirmed_seo_contacts": null,
+    "confirmed_seo_appointments": null,
+    "revenue_proven": null
+  },
+  "connector": "GA4 sem vínculo no OpenSEO; navegador autenticado recuperou leitura; nenhuma conexão alterada"
+}

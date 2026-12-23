@@ -1,0 +1,1844 @@
+{
+  "rows": [
+    {
+      "date": "2026-09-12",
+      "page": "/blog/check-up-preventivo-quando-fazer",
+      "records": 1,
+      "organic": 1,
+      "ads": 0,
+      "other": 0
+    },
+    {
+      "date": "2026-09-13",
+      "page": "/exames/holter",
+      "records": 2,
+      "organic": 0,
+      "ads": 0,
+      "other": 2
+    },
+    {
+      "date": "2026-09-13",
+      "page": "/exames/exames-de-sangue",
+      "records": 1,
+      "organic": 0,
+      "ads": 0,
+      "other": 1
+    },
+    {
+      "date": "2026-09-13",
+      "page": "/",
+      "records": 1,
+      "organic": 0,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-09-14",
+      "page": "/",
+      "records": 7,
+      "organic": 4,
+      "ads": 3,
+      "other": 0
+    },
+    {
+      "date": "2026-09-14",
+      "page": "/exames/raio-x",
+      "records": 3,
+      "organic": 1,
+      "ads": 2,
+      "other": 0
+    },
+    {
+      "date": "2026-09-15",
+      "page": "/exames/ultrassonografia",
+      "records": 4,
+      "organic": 1,
+      "ads": 3,
+      "other": 0
+    },
+    {
+      "date": "2026-09-15",
+      "page": "/exames/mapa",
+      "records": 1,
+      "organic": 0,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-09-15",
+      "page": "/",
+      "records": 6,
+      "organic": 3,
+      "ads": 2,
+      "other": 1
+    },
+    {
+      "date": "2026-09-15",
+      "page": "/exames/eletroencefalograma",
+      "records": 1,
+      "organic": 1,
+      "ads": 0,
+      "other": 0
+    },
+    {
+      "date": "2026-09-15",
+      "page": "/exames/raio-x",
+      "records": 1,
+      "organic": 0,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-09-15",
+      "page": "/exames/exames-de-sangue",
+      "records": 2,
+      "organic": 0,
+      "ads": 2,
+      "other": 0
+    },
+    {
+      "date": "2026-09-16",
+      "page": "/exames/holter",
+      "records": 1,
+      "organic": 0,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-09-16",
+      "page": "/exames/exames-de-sangue",
+      "records": 3,
+      "organic": 0,
+      "ads": 3,
+      "other": 0
+    },
+    {
+      "date": "2026-09-16",
+      "page": "/exames/exame-toxicologico",
+      "records": 1,
+      "organic": 0,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-09-16",
+      "page": "/",
+      "records": 3,
+      "organic": 2,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-09-16",
+      "page": "/exames/raio-x",
+      "records": 2,
+      "organic": 1,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-09-16",
+      "page": "/laboratorio-caraguatatuba",
+      "records": 1,
+      "organic": 0,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-09-16",
+      "page": "/checkup",
+      "records": 1,
+      "organic": 0,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-09-17",
+      "page": "/exames/raio-x",
+      "records": 2,
+      "organic": 0,
+      "ads": 2,
+      "other": 0
+    },
+    {
+      "date": "2026-09-17",
+      "page": "/exames/tomografia-computadorizada",
+      "records": 2,
+      "organic": 0,
+      "ads": 2,
+      "other": 0
+    },
+    {
+      "date": "2026-09-17",
+      "page": "/",
+      "records": 7,
+      "organic": 6,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-09-17",
+      "page": "/exames/exames-de-sangue",
+      "records": 2,
+      "organic": 0,
+      "ads": 2,
+      "other": 0
+    },
+    {
+      "date": "2026-09-17",
+      "page": "/exames/ultrassonografia",
+      "records": 1,
+      "organic": 0,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-09-17",
+      "page": "/exames/exame-toxicologico",
+      "records": 1,
+      "organic": 1,
+      "ads": 0,
+      "other": 0
+    },
+    {
+      "date": "2026-09-18",
+      "page": "/exames/exames-de-sangue",
+      "records": 2,
+      "organic": 0,
+      "ads": 2,
+      "other": 0
+    },
+    {
+      "date": "2026-09-18",
+      "page": "/",
+      "records": 5,
+      "organic": 2,
+      "ads": 2,
+      "other": 1
+    },
+    {
+      "date": "2026-09-18",
+      "page": "/exames/mamografia",
+      "records": 1,
+      "organic": 0,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-09-18",
+      "page": "/exames/raio-x",
+      "records": 1,
+      "organic": 0,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-09-19",
+      "page": "/exames/exame-toxicologico",
+      "records": 2,
+      "organic": 0,
+      "ads": 2,
+      "other": 0
+    },
+    {
+      "date": "2026-09-19",
+      "page": "/blog/ultrassonografia-caraguatatuba",
+      "records": 1,
+      "organic": 0,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-09-19",
+      "page": "/exames/holter",
+      "records": 2,
+      "organic": 0,
+      "ads": 2,
+      "other": 0
+    },
+    {
+      "date": "2026-09-19",
+      "page": "/",
+      "records": 2,
+      "organic": 2,
+      "ads": 0,
+      "other": 0
+    },
+    {
+      "date": "2026-09-19",
+      "page": "/checkup",
+      "records": 1,
+      "organic": 0,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-09-19",
+      "page": "/exames/ultrassonografia",
+      "records": 2,
+      "organic": 0,
+      "ads": 2,
+      "other": 0
+    },
+    {
+      "date": "2026-09-20",
+      "page": "/exames/exames-de-sangue",
+      "records": 1,
+      "organic": 0,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-09-20",
+      "page": "/exames/ultrassonografia",
+      "records": 2,
+      "organic": 0,
+      "ads": 2,
+      "other": 0
+    },
+    {
+      "date": "2026-09-20",
+      "page": "/exames/exame-toxicologico",
+      "records": 1,
+      "organic": 0,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-09-20",
+      "page": "/",
+      "records": 12,
+      "organic": 8,
+      "ads": 1,
+      "other": 3
+    },
+    {
+      "date": "2026-09-20",
+      "page": "/convenios",
+      "records": 1,
+      "organic": 1,
+      "ads": 0,
+      "other": 0
+    },
+    {
+      "date": "2026-09-21",
+      "page": "/exames/exame-toxicologico",
+      "records": 3,
+      "organic": 0,
+      "ads": 3,
+      "other": 0
+    },
+    {
+      "date": "2026-09-21",
+      "page": "/",
+      "records": 9,
+      "organic": 3,
+      "ads": 3,
+      "other": 3
+    },
+    {
+      "date": "2026-09-21",
+      "page": "/exames/ultrassonografia",
+      "records": 2,
+      "organic": 0,
+      "ads": 2,
+      "other": 0
+    },
+    {
+      "date": "2026-09-21",
+      "page": "/exames/exames-de-sangue",
+      "records": 3,
+      "organic": 1,
+      "ads": 2,
+      "other": 0
+    },
+    {
+      "date": "2026-09-22",
+      "page": "/exames/exames-de-sangue",
+      "records": 5,
+      "organic": 0,
+      "ads": 5,
+      "other": 0
+    },
+    {
+      "date": "2026-09-22",
+      "page": "/",
+      "records": 5,
+      "organic": 2,
+      "ads": 3,
+      "other": 0
+    },
+    {
+      "date": "2026-09-22",
+      "page": "/laboratorio-caraguatatuba",
+      "records": 3,
+      "organic": 0,
+      "ads": 3,
+      "other": 0
+    },
+    {
+      "date": "2026-09-22",
+      "page": "/exames/ultrassonografia",
+      "records": 4,
+      "organic": 0,
+      "ads": 4,
+      "other": 0
+    },
+    {
+      "date": "2026-09-22",
+      "page": "/exames/exame-toxicologico",
+      "records": 3,
+      "organic": 0,
+      "ads": 3,
+      "other": 0
+    },
+    {
+      "date": "2026-09-22",
+      "page": "/exames/tomografia-computadorizada",
+      "records": 1,
+      "organic": 0,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-09-22",
+      "page": "/exames/mapa",
+      "records": 1,
+      "organic": 0,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-09-23",
+      "page": "/exames/ultrassonografia",
+      "records": 10,
+      "organic": 1,
+      "ads": 9,
+      "other": 0
+    },
+    {
+      "date": "2026-09-23",
+      "page": "/exames/exames-de-sangue",
+      "records": 4,
+      "organic": 0,
+      "ads": 4,
+      "other": 0
+    },
+    {
+      "date": "2026-09-23",
+      "page": "/",
+      "records": 6,
+      "organic": 2,
+      "ads": 4,
+      "other": 0
+    },
+    {
+      "date": "2026-09-23",
+      "page": "/exames/exame-admissional",
+      "records": 1,
+      "organic": 1,
+      "ads": 0,
+      "other": 0
+    },
+    {
+      "date": "2026-09-24",
+      "page": "/exames/ultrassonografia",
+      "records": 7,
+      "organic": 0,
+      "ads": 7,
+      "other": 0
+    },
+    {
+      "date": "2026-09-24",
+      "page": "/exames/tomografia-computadorizada",
+      "records": 1,
+      "organic": 0,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-09-24",
+      "page": "/",
+      "records": 8,
+      "organic": 4,
+      "ads": 4,
+      "other": 0
+    },
+    {
+      "date": "2026-09-24",
+      "page": "/exames/exames-de-sangue",
+      "records": 4,
+      "organic": 0,
+      "ads": 4,
+      "other": 0
+    },
+    {
+      "date": "2026-09-24",
+      "page": "/exames/exame-toxicologico",
+      "records": 1,
+      "organic": 0,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-09-24",
+      "page": "/exames/raio-x",
+      "records": 1,
+      "organic": 0,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-09-25",
+      "page": "/exames/raio-x",
+      "records": 1,
+      "organic": 0,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-09-25",
+      "page": "/",
+      "records": 2,
+      "organic": 1,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-09-25",
+      "page": "/exames/ultrassonografia",
+      "records": 2,
+      "organic": 1,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-09-25",
+      "page": "/exames/exame-toxicologico",
+      "records": 1,
+      "organic": 0,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-09-25",
+      "page": "/blog/ultrassonografia-caraguatatuba",
+      "records": 1,
+      "organic": 1,
+      "ads": 0,
+      "other": 0
+    },
+    {
+      "date": "2026-09-25",
+      "page": "/convenios",
+      "records": 1,
+      "organic": 0,
+      "ads": 0,
+      "other": 1
+    },
+    {
+      "date": "2026-09-26",
+      "page": "/exames/eletroencefalograma",
+      "records": 1,
+      "organic": 1,
+      "ads": 0,
+      "other": 0
+    },
+    {
+      "date": "2026-09-27",
+      "page": "/",
+      "records": 1,
+      "organic": 1,
+      "ads": 0,
+      "other": 0
+    },
+    {
+      "date": "2026-09-28",
+      "page": "/",
+      "records": 5,
+      "organic": 4,
+      "ads": 0,
+      "other": 1
+    },
+    {
+      "date": "2026-09-29",
+      "page": "/exames/ultrassonografia",
+      "records": 8,
+      "organic": 1,
+      "ads": 7,
+      "other": 0
+    },
+    {
+      "date": "2026-09-29",
+      "page": "/exames/raio-x",
+      "records": 1,
+      "organic": 0,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-09-29",
+      "page": "/",
+      "records": 7,
+      "organic": 1,
+      "ads": 6,
+      "other": 0
+    },
+    {
+      "date": "2026-09-29",
+      "page": "/exames/exame-toxicologico",
+      "records": 1,
+      "organic": 0,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-09-29",
+      "page": "/laboratorio-caraguatatuba",
+      "records": 1,
+      "organic": 1,
+      "ads": 0,
+      "other": 0
+    },
+    {
+      "date": "2026-09-29",
+      "page": "/exames/espirometria",
+      "records": 2,
+      "organic": 1,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-09-29",
+      "page": "/exames/exames-de-sangue",
+      "records": 3,
+      "organic": 0,
+      "ads": 3,
+      "other": 0
+    },
+    {
+      "date": "2026-09-29",
+      "page": "/exames/tomografia-computadorizada",
+      "records": 1,
+      "organic": 0,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-09-30",
+      "page": "/exames/ultrassonografia",
+      "records": 6,
+      "organic": 0,
+      "ads": 6,
+      "other": 0
+    },
+    {
+      "date": "2026-09-30",
+      "page": "/exames/exame-toxicologico",
+      "records": 3,
+      "organic": 0,
+      "ads": 3,
+      "other": 0
+    },
+    {
+      "date": "2026-09-30",
+      "page": "/",
+      "records": 6,
+      "organic": 4,
+      "ads": 2,
+      "other": 0
+    },
+    {
+      "date": "2026-09-30",
+      "page": "/exames/exames-de-sangue",
+      "records": 1,
+      "organic": 0,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-09-30",
+      "page": "/blog/check-up-preventivo-quando-fazer",
+      "records": 1,
+      "organic": 0,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-09-30",
+      "page": "/laboratorio-caraguatatuba",
+      "records": 1,
+      "organic": 0,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-10-01",
+      "page": "/exames/mamografia",
+      "records": 1,
+      "organic": 0,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-10-01",
+      "page": "/",
+      "records": 8,
+      "organic": 1,
+      "ads": 6,
+      "other": 1
+    },
+    {
+      "date": "2026-10-01",
+      "page": "/exames/exame-toxicologico",
+      "records": 3,
+      "organic": 0,
+      "ads": 3,
+      "other": 0
+    },
+    {
+      "date": "2026-10-01",
+      "page": "/exames/ultrassonografia",
+      "records": 2,
+      "organic": 0,
+      "ads": 2,
+      "other": 0
+    },
+    {
+      "date": "2026-10-01",
+      "page": "/exames/exames-de-sangue",
+      "records": 2,
+      "organic": 0,
+      "ads": 2,
+      "other": 0
+    },
+    {
+      "date": "2026-10-01",
+      "page": "/exames/raio-x",
+      "records": 1,
+      "organic": 0,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-10-02",
+      "page": "/",
+      "records": 6,
+      "organic": 3,
+      "ads": 3,
+      "other": 0
+    },
+    {
+      "date": "2026-10-02",
+      "page": "/exames/exames-de-sangue",
+      "records": 6,
+      "organic": 0,
+      "ads": 6,
+      "other": 0
+    },
+    {
+      "date": "2026-10-02",
+      "page": "/exames/tomografia-computadorizada",
+      "records": 1,
+      "organic": 0,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-10-02",
+      "page": "/exames/mamografia",
+      "records": 1,
+      "organic": 1,
+      "ads": 0,
+      "other": 0
+    },
+    {
+      "date": "2026-10-02",
+      "page": "/exames/ultrassonografia",
+      "records": 3,
+      "organic": 0,
+      "ads": 3,
+      "other": 0
+    },
+    {
+      "date": "2026-10-02",
+      "page": "/laboratorio-caraguatatuba",
+      "records": 1,
+      "organic": 0,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-10-02",
+      "page": "/exames/holter",
+      "records": 2,
+      "organic": 2,
+      "ads": 0,
+      "other": 0
+    },
+    {
+      "date": "2026-10-03",
+      "page": "/exames/ultrassonografia",
+      "records": 2,
+      "organic": 0,
+      "ads": 2,
+      "other": 0
+    },
+    {
+      "date": "2026-10-03",
+      "page": "/exames/holter",
+      "records": 1,
+      "organic": 0,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-10-03",
+      "page": "/exames/exames-de-sangue",
+      "records": 1,
+      "organic": 0,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-10-03",
+      "page": "/exames/raio-x",
+      "records": 1,
+      "organic": 0,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-10-04",
+      "page": "/",
+      "records": 1,
+      "organic": 0,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-10-04",
+      "page": "/exames/exame-toxicologico",
+      "records": 1,
+      "organic": 0,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-10-05",
+      "page": "/blog/convenios-laboratorio-caraguatatuba",
+      "records": 1,
+      "organic": 1,
+      "ads": 0,
+      "other": 0
+    },
+    {
+      "date": "2026-10-05",
+      "page": "/",
+      "records": 3,
+      "organic": 2,
+      "ads": 0,
+      "other": 1
+    },
+    {
+      "date": "2026-10-05",
+      "page": "/exames/ultrassonografia",
+      "records": 1,
+      "organic": 0,
+      "ads": 0,
+      "other": 1
+    },
+    {
+      "date": "2026-10-06",
+      "page": "/",
+      "records": 3,
+      "organic": 1,
+      "ads": 2,
+      "other": 0
+    },
+    {
+      "date": "2026-10-06",
+      "page": "/exames/holter",
+      "records": 1,
+      "organic": 1,
+      "ads": 0,
+      "other": 0
+    },
+    {
+      "date": "2026-10-06",
+      "page": "/exames/ultrassonografia",
+      "records": 1,
+      "organic": 0,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-10-06",
+      "page": "/exames/exames-de-sangue",
+      "records": 1,
+      "organic": 0,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-10-07",
+      "page": "/exames/exame-toxicologico",
+      "records": 1,
+      "organic": 0,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-10-07",
+      "page": "/exames/espirometria",
+      "records": 1,
+      "organic": 0,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-10-07",
+      "page": "/exames/tomografia-computadorizada",
+      "records": 2,
+      "organic": 0,
+      "ads": 2,
+      "other": 0
+    },
+    {
+      "date": "2026-10-07",
+      "page": "/",
+      "records": 6,
+      "organic": 4,
+      "ads": 2,
+      "other": 0
+    },
+    {
+      "date": "2026-10-07",
+      "page": "/exames/exames-de-sangue",
+      "records": 1,
+      "organic": 0,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-10-07",
+      "page": "/laboratorio-caraguatatuba",
+      "records": 1,
+      "organic": 0,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-10-08",
+      "page": "/blog/convenios-laboratorio-caraguatatuba",
+      "records": 1,
+      "organic": 1,
+      "ads": 0,
+      "other": 0
+    },
+    {
+      "date": "2026-10-08",
+      "page": "/blog/ultrassonografia-caraguatatuba",
+      "records": 1,
+      "organic": 0,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-10-08",
+      "page": "/exames/espirometria",
+      "records": 1,
+      "organic": 0,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-10-08",
+      "page": "/laboratorio-caraguatatuba",
+      "records": 2,
+      "organic": 1,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-10-08",
+      "page": "/exames/ultrassonografia",
+      "records": 5,
+      "organic": 0,
+      "ads": 5,
+      "other": 0
+    },
+    {
+      "date": "2026-10-08",
+      "page": "/",
+      "records": 2,
+      "organic": 1,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-10-08",
+      "page": "/exames/tomografia-computadorizada",
+      "records": 1,
+      "organic": 0,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-10-08",
+      "page": "/exames/exames-de-sangue",
+      "records": 4,
+      "organic": 0,
+      "ads": 4,
+      "other": 0
+    },
+    {
+      "date": "2026-10-09",
+      "page": "/exames/exames-de-sangue",
+      "records": 1,
+      "organic": 0,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-10-09",
+      "page": "/exames/ultrassonografia",
+      "records": 3,
+      "organic": 0,
+      "ads": 3,
+      "other": 0
+    },
+    {
+      "date": "2026-10-09",
+      "page": "/exames/holter",
+      "records": 1,
+      "organic": 0,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-10-09",
+      "page": "/blog/ultrassonografia-caraguatatuba",
+      "records": 1,
+      "organic": 0,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-10-09",
+      "page": "/exames/espirometria",
+      "records": 1,
+      "organic": 0,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-10-09",
+      "page": "/laboratorio-caraguatatuba",
+      "records": 1,
+      "organic": 0,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-10-10",
+      "page": "/exames/tomografia-computadorizada",
+      "records": 1,
+      "organic": 0,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-10-10",
+      "page": "/exames/exame-toxicologico",
+      "records": 4,
+      "organic": 0,
+      "ads": 4,
+      "other": 0
+    },
+    {
+      "date": "2026-10-10",
+      "page": "/blog/ultrassonografia-caraguatatuba",
+      "records": 1,
+      "organic": 0,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-10-10",
+      "page": "/",
+      "records": 1,
+      "organic": 0,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-10-11",
+      "page": "/exames/tomografia-computadorizada",
+      "records": 1,
+      "organic": 0,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-10-11",
+      "page": "/checkup",
+      "records": 2,
+      "organic": 1,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-10-12",
+      "page": "/exames/exames-de-sangue",
+      "records": 1,
+      "organic": 0,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-10-12",
+      "page": "/exames/tomografia-computadorizada",
+      "records": 1,
+      "organic": 0,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-10-12",
+      "page": "/exames/ultrassonografia",
+      "records": 2,
+      "organic": 0,
+      "ads": 2,
+      "other": 0
+    },
+    {
+      "date": "2026-10-12",
+      "page": "/exames/exame-toxicologico",
+      "records": 1,
+      "organic": 0,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-10-12",
+      "page": "/bioimpedancia",
+      "records": 1,
+      "organic": 0,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-10-13",
+      "page": "/exames/eletroencefalograma",
+      "records": 1,
+      "organic": 0,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-10-13",
+      "page": "/exames/ultrassonografia",
+      "records": 6,
+      "organic": 0,
+      "ads": 6,
+      "other": 0
+    },
+    {
+      "date": "2026-10-13",
+      "page": "/exames/exames-de-sangue",
+      "records": 7,
+      "organic": 0,
+      "ads": 7,
+      "other": 0
+    },
+    {
+      "date": "2026-10-13",
+      "page": "/",
+      "records": 11,
+      "organic": 3,
+      "ads": 7,
+      "other": 1
+    },
+    {
+      "date": "2026-10-13",
+      "page": "/exames/exame-toxicologico",
+      "records": 2,
+      "organic": 0,
+      "ads": 2,
+      "other": 0
+    },
+    {
+      "date": "2026-10-13",
+      "page": "/exames/holter",
+      "records": 1,
+      "organic": 1,
+      "ads": 0,
+      "other": 0
+    },
+    {
+      "date": "2026-10-13",
+      "page": "/exames/espirometria",
+      "records": 1,
+      "organic": 1,
+      "ads": 0,
+      "other": 0
+    },
+    {
+      "date": "2026-10-13",
+      "page": "/exames/tomografia-computadorizada",
+      "records": 2,
+      "organic": 0,
+      "ads": 2,
+      "other": 0
+    },
+    {
+      "date": "2026-10-14",
+      "page": "/exames/ultrassonografia",
+      "records": 4,
+      "organic": 0,
+      "ads": 4,
+      "other": 0
+    },
+    {
+      "date": "2026-10-14",
+      "page": "/",
+      "records": 11,
+      "organic": 1,
+      "ads": 8,
+      "other": 2
+    },
+    {
+      "date": "2026-10-14",
+      "page": "/exames/exame-toxicologico",
+      "records": 3,
+      "organic": 0,
+      "ads": 3,
+      "other": 0
+    },
+    {
+      "date": "2026-10-14",
+      "page": "/blog/ultrassonografia-caraguatatuba",
+      "records": 3,
+      "organic": 2,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-10-14",
+      "page": "/laboratorio-caraguatatuba",
+      "records": 2,
+      "organic": 0,
+      "ads": 2,
+      "other": 0
+    },
+    {
+      "date": "2026-10-14",
+      "page": "/exames/exames-de-sangue",
+      "records": 1,
+      "organic": 0,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-10-15",
+      "page": "/exames/exame-toxicologico",
+      "records": 1,
+      "organic": 0,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-10-15",
+      "page": "/",
+      "records": 5,
+      "organic": 0,
+      "ads": 3,
+      "other": 2
+    },
+    {
+      "date": "2026-10-15",
+      "page": "/exames/eletroencefalograma",
+      "records": 1,
+      "organic": 1,
+      "ads": 0,
+      "other": 0
+    },
+    {
+      "date": "2026-10-15",
+      "page": "/exames/ultrassonografia",
+      "records": 1,
+      "organic": 1,
+      "ads": 0,
+      "other": 0
+    },
+    {
+      "date": "2026-10-16",
+      "page": "/",
+      "records": 6,
+      "organic": 4,
+      "ads": 0,
+      "other": 2
+    },
+    {
+      "date": "2026-10-16",
+      "page": "/laboratorio-caraguatatuba",
+      "records": 2,
+      "organic": 2,
+      "ads": 0,
+      "other": 0
+    },
+    {
+      "date": "2026-10-16",
+      "page": "/exames/holter",
+      "records": 2,
+      "organic": 2,
+      "ads": 0,
+      "other": 0
+    },
+    {
+      "date": "2026-10-16",
+      "page": "/exames/eletroencefalograma",
+      "records": 1,
+      "organic": 1,
+      "ads": 0,
+      "other": 0
+    },
+    {
+      "date": "2026-10-17",
+      "page": "/exames/eletroencefalograma",
+      "records": 1,
+      "organic": 1,
+      "ads": 0,
+      "other": 0
+    },
+    {
+      "date": "2026-10-18",
+      "page": "/",
+      "records": 1,
+      "organic": 1,
+      "ads": 0,
+      "other": 0
+    },
+    {
+      "date": "2026-10-19",
+      "page": "/laboratorio-caraguatatuba",
+      "records": 2,
+      "organic": 0,
+      "ads": 0,
+      "other": 2
+    },
+    {
+      "date": "2026-10-19",
+      "page": "/exames/espirometria",
+      "records": 1,
+      "organic": 1,
+      "ads": 0,
+      "other": 0
+    },
+    {
+      "date": "2026-10-19",
+      "page": "/checkup",
+      "records": 1,
+      "organic": 1,
+      "ads": 0,
+      "other": 0
+    },
+    {
+      "date": "2026-10-19",
+      "page": "/",
+      "records": 4,
+      "organic": 3,
+      "ads": 0,
+      "other": 1
+    },
+    {
+      "date": "2026-10-19",
+      "page": "/exames/ultrassonografia",
+      "records": 1,
+      "organic": 1,
+      "ads": 0,
+      "other": 0
+    },
+    {
+      "date": "2026-10-20",
+      "page": "/exames/mamografia",
+      "records": 2,
+      "organic": 2,
+      "ads": 0,
+      "other": 0
+    },
+    {
+      "date": "2026-10-20",
+      "page": "/",
+      "records": 9,
+      "organic": 8,
+      "ads": 0,
+      "other": 1
+    },
+    {
+      "date": "2026-10-21",
+      "page": "/",
+      "records": 3,
+      "organic": 1,
+      "ads": 0,
+      "other": 2
+    },
+    {
+      "date": "2026-10-21",
+      "page": "/exames/tomografia-computadorizada",
+      "records": 1,
+      "organic": 1,
+      "ads": 0,
+      "other": 0
+    },
+    {
+      "date": "2026-10-22",
+      "page": "/exames/tomografia-computadorizada",
+      "records": 2,
+      "organic": 1,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-10-22",
+      "page": "/",
+      "records": 6,
+      "organic": 2,
+      "ads": 4,
+      "other": 0
+    },
+    {
+      "date": "2026-10-22",
+      "page": "/exames/exames-de-sangue",
+      "records": 2,
+      "organic": 1,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-10-22",
+      "page": "/exames/raio-x",
+      "records": 2,
+      "organic": 0,
+      "ads": 2,
+      "other": 0
+    },
+    {
+      "date": "2026-10-22",
+      "page": "/exames/hemograma",
+      "records": 1,
+      "organic": 1,
+      "ads": 0,
+      "other": 0
+    },
+    {
+      "date": "2026-10-22",
+      "page": "/exames/ultrassonografia",
+      "records": 2,
+      "organic": 0,
+      "ads": 1,
+      "other": 1
+    },
+    {
+      "date": "2026-10-22",
+      "page": "/exames/exame-toxicologico",
+      "records": 1,
+      "organic": 0,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-10-23",
+      "page": "/exames/exames-de-sangue",
+      "records": 4,
+      "organic": 0,
+      "ads": 4,
+      "other": 0
+    },
+    {
+      "date": "2026-10-23",
+      "page": "/exames/exame-toxicologico",
+      "records": 2,
+      "organic": 0,
+      "ads": 2,
+      "other": 0
+    },
+    {
+      "date": "2026-10-23",
+      "page": "/laboratorio-caraguatatuba",
+      "records": 1,
+      "organic": 0,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-10-23",
+      "page": "/exames/tomografia-computadorizada",
+      "records": 1,
+      "organic": 0,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-10-23",
+      "page": "/",
+      "records": 2,
+      "organic": 1,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-10-23",
+      "page": "/exames/raio-x",
+      "records": 2,
+      "organic": 0,
+      "ads": 2,
+      "other": 0
+    },
+    {
+      "date": "2026-10-23",
+      "page": "/exames/ultrassonografia",
+      "records": 3,
+      "organic": 2,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-10-23",
+      "page": "/exames/mapa",
+      "records": 1,
+      "organic": 1,
+      "ads": 0,
+      "other": 0
+    },
+    {
+      "date": "2026-10-23",
+      "page": "/checkup",
+      "records": 1,
+      "organic": 1,
+      "ads": 0,
+      "other": 0
+    },
+    {
+      "date": "2026-10-24",
+      "page": "/",
+      "records": 1,
+      "organic": 1,
+      "ads": 0,
+      "other": 0
+    },
+    {
+      "date": "2026-10-24",
+      "page": "/exames/ultrassonografia",
+      "records": 3,
+      "organic": 0,
+      "ads": 3,
+      "other": 0
+    },
+    {
+      "date": "2026-10-24",
+      "page": "/exames/tomografia-computadorizada",
+      "records": 1,
+      "organic": 0,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-10-25",
+      "page": "/",
+      "records": 1,
+      "organic": 0,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-10-25",
+      "page": "/exames/tomografia-computadorizada",
+      "records": 1,
+      "organic": 0,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-10-26",
+      "page": "/exames/exame-toxicologico",
+      "records": 2,
+      "organic": 0,
+      "ads": 2,
+      "other": 0
+    },
+    {
+      "date": "2026-10-26",
+      "page": "/",
+      "records": 4,
+      "organic": 1,
+      "ads": 2,
+      "other": 1
+    },
+    {
+      "date": "2026-10-26",
+      "page": "/exames/raio-x",
+      "records": 1,
+      "organic": 0,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-10-26",
+      "page": "/exames/sexagem-fetal",
+      "records": 2,
+      "organic": 0,
+      "ads": 2,
+      "other": 0
+    },
+    {
+      "date": "2026-10-26",
+      "page": "/exames/ultrassonografia",
+      "records": 1,
+      "organic": 0,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-10-26",
+      "page": "/especialidades/endocrinologista",
+      "records": 1,
+      "organic": 1,
+      "ads": 0,
+      "other": 0
+    },
+    {
+      "date": "2026-10-26",
+      "page": "/exames/holter",
+      "records": 1,
+      "organic": 0,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-10-26",
+      "page": "/exames/espirometria",
+      "records": 1,
+      "organic": 0,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-10-26",
+      "page": "/exames/exame-admissional",
+      "records": 1,
+      "organic": 1,
+      "ads": 0,
+      "other": 0
+    },
+    {
+      "date": "2026-10-27",
+      "page": "/exames/sexagem-fetal",
+      "records": 2,
+      "organic": 0,
+      "ads": 2,
+      "other": 0
+    },
+    {
+      "date": "2026-10-27",
+      "page": "/exames/exames-de-sangue",
+      "records": 5,
+      "organic": 0,
+      "ads": 5,
+      "other": 0
+    },
+    {
+      "date": "2026-10-27",
+      "page": "/",
+      "records": 4,
+      "organic": 3,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-10-27",
+      "page": "/exames/raio-x",
+      "records": 1,
+      "organic": 0,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-10-27",
+      "page": "/exames/exame-admissional",
+      "records": 1,
+      "organic": 0,
+      "ads": 0,
+      "other": 1
+    },
+    {
+      "date": "2026-10-27",
+      "page": "/exames/exame-toxicologico",
+      "records": 1,
+      "organic": 0,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-10-27",
+      "page": "/exames/ultrassonografia",
+      "records": 2,
+      "organic": 1,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-10-27",
+      "page": "/exames/holter",
+      "records": 2,
+      "organic": 0,
+      "ads": 2,
+      "other": 0
+    },
+    {
+      "date": "2026-10-28",
+      "page": "/exames/exames-de-sangue",
+      "records": 3,
+      "organic": 0,
+      "ads": 2,
+      "other": 1
+    },
+    {
+      "date": "2026-10-28",
+      "page": "/",
+      "records": 5,
+      "organic": 1,
+      "ads": 1,
+      "other": 3
+    },
+    {
+      "date": "2026-10-28",
+      "page": "/exames/sexagem-fetal",
+      "records": 1,
+      "organic": 0,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-10-28",
+      "page": "/exames/eletrocardiograma",
+      "records": 1,
+      "organic": 1,
+      "ads": 0,
+      "other": 0
+    },
+    {
+      "date": "2026-10-28",
+      "page": "/exames/ultrassonografia",
+      "records": 3,
+      "organic": 1,
+      "ads": 1,
+      "other": 1
+    },
+    {
+      "date": "2026-10-28",
+      "page": "/cartao",
+      "records": 1,
+      "organic": 0,
+      "ads": 0,
+      "other": 1
+    },
+    {
+      "date": "2026-10-28",
+      "page": "/blog/tomografia-computadorizada-como-funciona",
+      "records": 1,
+      "organic": 1,
+      "ads": 0,
+      "other": 0
+    },
+    {
+      "date": "2026-10-29",
+      "page": "/exames/raio-x",
+      "records": 1,
+      "organic": 0,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-10-29",
+      "page": "/",
+      "records": 5,
+      "organic": 3,
+      "ads": 2,
+      "other": 0
+    },
+    {
+      "date": "2026-10-29",
+      "page": "/exames/exame-toxicologico",
+      "records": 3,
+      "organic": 0,
+      "ads": 3,
+      "other": 0
+    },
+    {
+      "date": "2026-10-29",
+      "page": "/exames/sexagem-fetal",
+      "records": 1,
+      "organic": 1,
+      "ads": 0,
+      "other": 0
+    },
+    {
+      "date": "2026-10-29",
+      "page": "/exames/ultrassonografia",
+      "records": 2,
+      "organic": 0,
+      "ads": 2,
+      "other": 0
+    },
+    {
+      "date": "2026-10-29",
+      "page": "/exames/holter",
+      "records": 7,
+      "organic": 1,
+      "ads": 1,
+      "other": 5
+    },
+    {
+      "date": "2026-10-29",
+      "page": "/convenios",
+      "records": 1,
+      "organic": 1,
+      "ads": 0,
+      "other": 0
+    },
+    {
+      "date": "2026-10-29",
+      "page": "/exames/exames-de-sangue",
+      "records": 1,
+      "organic": 0,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-10-29",
+      "page": "/blog/siglas-exames-laboratoriais",
+      "records": 1,
+      "organic": 0,
+      "ads": 0,
+      "other": 1
+    },
+    {
+      "date": "2026-10-29",
+      "page": "/exames/tomografia-computadorizada",
+      "records": 1,
+      "organic": 0,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "date": "2026-10-29",
+      "page": "/bioimpedancia",
+      "records": 1,
+      "organic": 0,
+      "ads": 1,
+      "other": 0
+    }
+  ]
+}

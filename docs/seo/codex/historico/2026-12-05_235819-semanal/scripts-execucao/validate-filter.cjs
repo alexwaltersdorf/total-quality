@@ -1,0 +1,15 @@
+const fs=require('node:fs');
+const vm=require('node:vm');
+const assert=require('node:assert/strict');
+const run=fs.readFileSync('work/seo-weekly-20261206/run.txt','utf8').trim();
+const html=fs.readFileSync(run+'/relatorio-semanal.html','utf8');
+const script=html.match(/<script>([\s\S]*?)<\/script>/)[1];
+const nodes={desde:{value:'2026-11-07'},ate:{value:'2026-12-04'},'saida-filtro':{textContent:''},filtrar:{addEventListener:(event,fn)=>{nodes.filtrar.click=fn;}}};
+const ctx=vm.createContext({document:{getElementById:id=>nodes[id]}});
+vm.runInContext(script,ctx);
+nodes.filtrar.click();assert.match(nodes['saida-filtro'].textContent,/28 dias observados: 367 conversas/);assert.match(nodes['saida-filtro'].textContent,/47 agendamentos/);
+nodes.desde.value='2026-11-28';nodes.filtrar.click();assert.match(nodes['saida-filtro'].textContent,/7 dias observados: 120 conversas/);assert.match(nodes['saida-filtro'].textContent,/11 agendamentos/);
+nodes.desde.value='2026-08-16';nodes.filtrar.click();assert.match(nodes['saida-filtro'].textContent,/111 dias observados: 2608 conversas/);
+nodes.desde.value='2026-12-05';nodes.filtrar.click();assert.match(nodes['saida-filtro'].textContent,/intervalo válido/);
+nodes.ate.value='2026-12-05';nodes.filtrar.click();assert.match(nodes['saida-filtro'].textContent,/Sem datas coletadas/);
+console.log(JSON.stringify({date_filter:'passed',cases:5,external_network_used:false}));

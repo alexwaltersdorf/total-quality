@@ -1,0 +1,66 @@
+{
+  "data_utc": "2026-11-29T12:28:29.256285+00:00",
+  "checks": [
+    {
+      "verificacao": "HTML completo em português e CSS incorporado",
+      "ok": true,
+      "detalhe": null
+    },
+    {
+      "verificacao": "Sem recursos externos necessários",
+      "ok": true,
+      "detalhe": null
+    },
+    {
+      "verificacao": "Identificadores HTML únicos",
+      "ok": true,
+      "detalhe": null
+    },
+    {
+      "verificacao": "Sem marcadores de template pendentes",
+      "ok": true,
+      "detalhe": null
+    },
+    {
+      "verificacao": "Links locais e âncoras válidos",
+      "ok": true,
+      "detalhe": []
+    },
+    {
+      "verificacao": "Home liga às onze rotas auditadas",
+      "ok": true,
+      "detalhe": null
+    },
+    {
+      "verificacao": "Doze páginas HTTP200 e canonical próprio",
+      "ok": true,
+      "detalhe": null
+    },
+    {
+      "verificacao": "105 dias únicos e soma reconciliada",
+      "ok": true,
+      "detalhe": null
+    },
+    {
+      "verificacao": "GSC 28 dias com totais reconciliados",
+      "ok": true,
+      "detalhe": null
+    },
+    {
+      "verificacao": "Nenhuma previsão futura publicada",
+      "ok": true,
+      "detalhe": null
+    },
+    {
+      "verificacao": "Filtros e categorias JavaScript",
+      "ok": true,
+      "detalhe": "{\"ok\":true,\"metodo\":\"Lógica JavaScript com DOM simulado; não substitui conferência visual\",\"casos\":11}"
+    }
+  ],
+  "visual": "Não realizada: o navegador bloqueou o protocolo file: por política. Não foi tentado contorno. HTML e lógica foram conferidos por análise local.",
+  "observacoes_csv": {
+    "validado": true,
+    "linhas": 100
+  },
+  "privacidade": "Somente dados agregados da operação; sem nomes, telefones ou mensagens de pacientes."
+}

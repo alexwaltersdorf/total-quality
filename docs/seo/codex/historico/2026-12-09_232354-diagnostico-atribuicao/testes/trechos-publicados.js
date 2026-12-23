@@ -1,0 +1,4 @@
+const Up="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",VO=/^TQ-[A-HJ-NP-Z2-9]{5}$/;function XO(){const a=new Uint8Array(5);crypto.getRandomValues(a);let i="";for(let u=0;u<a.length;u++)i+=Up.charAt(a[u]%Up.length);return`TQ-${i}`}function KO(){return null}function ZO(a,i){try{const u=KO();if(!u||!VO.test(a)||typeof navigator>"u"||!navigator.sendBeacon)return!1;const s=JSON.stringify({codigo:a,source:i,...QO(),page_url:window.location.href,referrer:document.referrer||null});return navigator.sendBeacon(u,new Blob([s],{type:"text/plain"}))}catch{return!1}}
+function iE(a,i){const u=XO();return ZO(u,i)?`${a}
+
+[${u}]`:a}

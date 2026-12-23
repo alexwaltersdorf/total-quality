@@ -1,0 +1,18 @@
+id,name,queries,clicks,impressions,local_impressions,commercial_impressions,brand_impressions,info_impressions,unreviewed_impressions,core_paths,ctr
+laboratorial,Laboratorial,4,2,361,277,0,0,0,84,"['/laboratorio-caraguatatuba', '/exames/exames-de-sangue', '/exames/hemograma', '/exames/sexagem-fetal']",0.00554016620498615
+ultrassom,Ultrassonografia,5,6,466,242,0,0,0,224,['/exames/ultrassonografia'],0.012875536480686695
+ecg,Eletrocardiograma,2,2,2114,38,0,0,0,2076,['/exames/eletrocardiograma'],0.000946073793755913
+tomografia,Tomografia,2,0,45,2,0,0,0,43,['/exames/tomografia-computadorizada'],0.0
+raio-x,Raio-X,1,0,5,0,0,0,0,5,['/exames/raio-x'],0.0
+eeg,Eletroencefalograma,1,1,484,0,0,0,0,484,['/exames/eletroencefalograma'],0.002066115702479339
+espirometria,Espirometria,1,0,5,0,0,0,0,5,['/exames/espirometria'],0.0
+mapa,MAPA,0,0,0,0,0,0,0,0,['/exames/mapa'],
+holter,Holter,1,0,4,0,0,0,0,4,['/exames/holter'],0.0
+toxicologico,Toxicológico,1,0,3,0,0,0,0,3,['/exames/exame-toxicologico'],0.0
+endocrinologia,Endocrinologia,0,0,0,0,0,0,0,0,['/especialidades/endocrinologista'],
+gastroenterologia,Gastroenterologia,0,0,0,0,0,0,0,0,['/especialidades/gastroenterologista'],
+cardiologia,Cardiologia,0,0,0,0,0,0,0,0,['/especialidades/cardiologista'],
+pediatria,Pediatria,0,0,0,0,0,0,0,0,['/especialidades/pediatra'],
+ocupacional,Medicina do trabalho,0,0,0,0,0,0,0,0,"['/especialidades/medicina-do-trabalho', '/exames/exame-admissional']",
+bioimpedancia,Bioimpedância,0,0,0,0,0,0,0,0,['/bioimpedancia'],
+checkup,Check-up,0,0,0,0,0,0,0,0,['/checkup'],

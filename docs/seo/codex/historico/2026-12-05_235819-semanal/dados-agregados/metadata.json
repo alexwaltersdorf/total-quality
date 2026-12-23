@@ -1,0 +1,29 @@
+{
+  "collected_at": "2026-12-06",
+  "panel_cache_at": "2026-12-05T03:03:00.027867+00:00",
+  "panel_complete_calendar_end": "2026-12-04",
+  "panel_completeness_verified": false,
+  "panel_all_totals": {
+    "conversations": 2608,
+    "replied": 2240,
+    "exam": 1000,
+    "date_discussed": 525,
+    "scheduled": 344
+  },
+  "panel_method": "111 filtros diários pela interface; total reconciliado. Zero reportado não confirma ingestão. Coortes por início, estágios até cache.",
+  "sheet_filter_active": "preservado; API leu faixas subjacentes sem editar filtro",
+  "sheet_displayed_count": null,
+  "sheet_timezone": "America/Los_Angeles",
+  "sheet_first": "2026-09-12",
+  "sheet_last": "2026-10-29",
+  "sheet_rows": 551,
+  "sheet_ranges": [
+    "Leads!A2:A994",
+    "Leads!E2:G994"
+  ],
+  "sheet_header_range": "Leads!A1:Y1",
+  "sheet_current_coverage": "nenhum registro nos períodos de novembro/dezembro; migração para v2 não validada",
+  "joint_note": "Agrupamento conjunto é retrospectivo em 48 dias de setembro/outubro; não representa aquisição da semana atual.",
+  "gsc_note": "Somente consultas presentes nas duas janelas para clustering; ausentes não imputadas como zero.",
+  "attribution": "Sem vínculo validado de agendamentos com SEO ou mídia paga."
+}

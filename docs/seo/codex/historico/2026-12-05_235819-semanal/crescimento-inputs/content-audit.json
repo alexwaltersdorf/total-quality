@@ -1,0 +1,641 @@
+[
+  {
+    "url": "https://totalquality.med.br/",
+    "path": "/",
+    "status": 200,
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "Laboratório em Caraguatatuba: análises clínicas e medicina diagnóstica"
+      }
+    ],
+    "observed_at": "2026-12-06T03:01:32.343302+00:00",
+    "method": "HTTP GET público; HTML recebido sem JavaScript"
+  },
+  {
+    "url": "https://totalquality.med.br/laboratorio-caraguatatuba",
+    "path": "/laboratorio-caraguatatuba",
+    "status": 200,
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "Análises"
+      },
+      {
+        "tag": "h1",
+        "text": ""
+      },
+      {
+        "tag": "h1",
+        "text": "clínicas"
+      },
+      {
+        "tag": "h1",
+        "text": ""
+      },
+      {
+        "tag": "h1",
+        "text": "em Caraguatatuba"
+      }
+    ],
+    "observed_at": "2026-12-06T03:01:32.344300+00:00",
+    "method": "HTTP GET público; HTML recebido sem JavaScript"
+  },
+  {
+    "url": "https://totalquality.med.br/exames/tomografia-computadorizada",
+    "path": "/exames/tomografia-computadorizada",
+    "status": 200,
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "Tomografia"
+      },
+      {
+        "tag": "h1",
+        "text": ""
+      },
+      {
+        "tag": "h1",
+        "text": "Computadorizada"
+      },
+      {
+        "tag": "h1",
+        "text": ""
+      },
+      {
+        "tag": "h1",
+        "text": "em Caraguatatuba"
+      }
+    ],
+    "observed_at": "2026-12-06T03:01:32.345301+00:00",
+    "method": "HTTP GET público; HTML recebido sem JavaScript"
+  },
+  {
+    "url": "https://totalquality.med.br/exames/raio-x",
+    "path": "/exames/raio-x",
+    "status": 200,
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "Raio-X"
+      },
+      {
+        "tag": "h1",
+        "text": ""
+      },
+      {
+        "tag": "h1",
+        "text": "em Caraguatatuba"
+      }
+    ],
+    "observed_at": "2026-12-06T03:01:32.345301+00:00",
+    "method": "HTTP GET público; HTML recebido sem JavaScript"
+  },
+  {
+    "url": "https://totalquality.med.br/exames/ultrassonografia",
+    "path": "/exames/ultrassonografia",
+    "status": 200,
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "Ultrassonografia"
+      },
+      {
+        "tag": "h1",
+        "text": ""
+      },
+      {
+        "tag": "h1",
+        "text": "em Caraguatatuba"
+      }
+    ],
+    "observed_at": "2026-12-06T03:01:32.595301+00:00",
+    "method": "HTTP GET público; HTML recebido sem JavaScript"
+  },
+  {
+    "url": "https://totalquality.med.br/exames/exame-toxicologico",
+    "path": "/exames/exame-toxicologico",
+    "status": 200,
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "Exame"
+      },
+      {
+        "tag": "h1",
+        "text": ""
+      },
+      {
+        "tag": "h1",
+        "text": "Toxicológico"
+      },
+      {
+        "tag": "h1",
+        "text": ""
+      },
+      {
+        "tag": "h1",
+        "text": "em Caraguatatuba"
+      }
+    ],
+    "observed_at": "2026-12-06T03:01:32.613300+00:00",
+    "method": "HTTP GET público; HTML recebido sem JavaScript"
+  },
+  {
+    "url": "https://totalquality.med.br/exames/mapa",
+    "path": "/exames/mapa",
+    "status": 200,
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "MAPA"
+      },
+      {
+        "tag": "h1",
+        "text": ""
+      },
+      {
+        "tag": "h1",
+        "text": "24h"
+      },
+      {
+        "tag": "h1",
+        "text": ""
+      },
+      {
+        "tag": "h1",
+        "text": "em Caraguatatuba"
+      }
+    ],
+    "observed_at": "2026-12-06T03:01:32.689300+00:00",
+    "method": "HTTP GET público; HTML recebido sem JavaScript"
+  },
+  {
+    "url": "https://totalquality.med.br/exames/holter",
+    "path": "/exames/holter",
+    "status": 200,
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "Holter"
+      },
+      {
+        "tag": "h1",
+        "text": ""
+      },
+      {
+        "tag": "h1",
+        "text": "24h"
+      },
+      {
+        "tag": "h1",
+        "text": ""
+      },
+      {
+        "tag": "h1",
+        "text": "em Caraguatatuba"
+      }
+    ],
+    "observed_at": "2026-12-06T03:01:32.697300+00:00",
+    "method": "HTTP GET público; HTML recebido sem JavaScript"
+  },
+  {
+    "url": "https://totalquality.med.br/exames/espirometria",
+    "path": "/exames/espirometria",
+    "status": 200,
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "Espirometria"
+      },
+      {
+        "tag": "h1",
+        "text": ""
+      },
+      {
+        "tag": "h1",
+        "text": "em Caraguatatuba"
+      }
+    ],
+    "observed_at": "2026-12-06T03:01:32.763301+00:00",
+    "method": "HTTP GET público; HTML recebido sem JavaScript"
+  },
+  {
+    "url": "https://totalquality.med.br/exames/eletroencefalograma",
+    "path": "/exames/eletroencefalograma",
+    "status": 200,
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "Eletroencefalograma"
+      },
+      {
+        "tag": "h1",
+        "text": ""
+      },
+      {
+        "tag": "h1",
+        "text": "(EEG)"
+      },
+      {
+        "tag": "h1",
+        "text": ""
+      },
+      {
+        "tag": "h1",
+        "text": "em Caraguatatuba"
+      }
+    ],
+    "observed_at": "2026-12-06T03:01:32.777300+00:00",
+    "method": "HTTP GET público; HTML recebido sem JavaScript"
+  },
+  {
+    "url": "https://totalquality.med.br/exames/eletrocardiograma",
+    "path": "/exames/eletrocardiograma",
+    "status": 200,
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "Eletrocardiograma"
+      },
+      {
+        "tag": "h1",
+        "text": ""
+      },
+      {
+        "tag": "h1",
+        "text": "(ECG)"
+      },
+      {
+        "tag": "h1",
+        "text": ""
+      },
+      {
+        "tag": "h1",
+        "text": "em Caraguatatuba"
+      }
+    ],
+    "observed_at": "2026-12-06T03:01:32.849303+00:00",
+    "method": "HTTP GET público; HTML recebido sem JavaScript"
+  },
+  {
+    "url": "https://totalquality.med.br/exames/exames-de-sangue",
+    "path": "/exames/exames-de-sangue",
+    "status": 200,
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "Exames"
+      },
+      {
+        "tag": "h1",
+        "text": ""
+      },
+      {
+        "tag": "h1",
+        "text": "de Sangue"
+      },
+      {
+        "tag": "h1",
+        "text": ""
+      },
+      {
+        "tag": "h1",
+        "text": "em Caraguatatuba"
+      }
+    ],
+    "observed_at": "2026-12-06T03:01:32.931301+00:00",
+    "method": "HTTP GET público; HTML recebido sem JavaScript"
+  },
+  {
+    "url": "https://totalquality.med.br/exames/mamografia",
+    "path": "/exames/mamografia",
+    "status": 200,
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "Ultrassonografia"
+      },
+      {
+        "tag": "h1",
+        "text": ""
+      },
+      {
+        "tag": "h1",
+        "text": "em Caraguatatuba"
+      }
+    ],
+    "observed_at": "2026-12-06T03:01:33.236301+00:00",
+    "method": "HTTP GET público; HTML recebido sem JavaScript"
+  },
+  {
+    "url": "https://totalquality.med.br/blog/siglas-exames-laboratoriais",
+    "path": "/blog/siglas-exames-laboratoriais",
+    "status": 200,
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "Siglas de exames laboratoriais: o que significa cada uma no pedido médico"
+      }
+    ],
+    "observed_at": "2026-12-06T03:01:33.244301+00:00",
+    "method": "HTTP GET público; HTML recebido sem JavaScript"
+  },
+  {
+    "url": "https://totalquality.med.br/blog",
+    "path": "/blog",
+    "status": 200,
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "Blog Total Quality — Saúde e Diagnóstico"
+      }
+    ],
+    "observed_at": "2026-12-06T03:01:33.377302+00:00",
+    "method": "HTTP GET público; HTML recebido sem JavaScript"
+  },
+  {
+    "url": "https://totalquality.med.br/cartao",
+    "path": "/cartao",
+    "status": 200,
+    "headings": [],
+    "observed_at": "2026-12-06T03:01:33.441301+00:00",
+    "method": "HTTP GET público; HTML recebido sem JavaScript"
+  },
+  {
+    "url": "https://totalquality.med.br/blog/saude-do-coracao-prevencao",
+    "path": "/blog/saude-do-coracao-prevencao",
+    "status": 200,
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "Saúde do Coração: 7 Hábitos e os Exames de Acompanhamento"
+      }
+    ],
+    "observed_at": "2026-12-06T03:01:33.443302+00:00",
+    "method": "HTTP GET público; HTML recebido sem JavaScript"
+  },
+  {
+    "url": "https://totalquality.med.br/exames/hemograma",
+    "path": "/exames/hemograma",
+    "status": 200,
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "Hemograma"
+      },
+      {
+        "tag": "h1",
+        "text": ""
+      },
+      {
+        "tag": "h1",
+        "text": "Completo"
+      },
+      {
+        "tag": "h1",
+        "text": ""
+      },
+      {
+        "tag": "h1",
+        "text": "em Caraguatatuba"
+      }
+    ],
+    "observed_at": "2026-12-06T03:15:54.231289+00:00",
+    "method": "HTTP GET público; HTML recebido sem JavaScript"
+  },
+  {
+    "url": "https://totalquality.med.br/exames/sexagem-fetal",
+    "path": "/exames/sexagem-fetal",
+    "status": 200,
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "Sexagem"
+      },
+      {
+        "tag": "h1",
+        "text": ""
+      },
+      {
+        "tag": "h1",
+        "text": "Fetal"
+      },
+      {
+        "tag": "h1",
+        "text": ""
+      },
+      {
+        "tag": "h1",
+        "text": "em Caraguatatuba"
+      }
+    ],
+    "observed_at": "2026-12-06T03:15:54.233295+00:00",
+    "method": "HTTP GET público; HTML recebido sem JavaScript"
+  },
+  {
+    "url": "https://totalquality.med.br/especialidades/endocrinologista",
+    "path": "/especialidades/endocrinologista",
+    "status": 200,
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "Endocrinologista"
+      },
+      {
+        "tag": "h1",
+        "text": ""
+      },
+      {
+        "tag": "h1",
+        "text": "em Caraguatatuba"
+      }
+    ],
+    "observed_at": "2026-12-06T03:15:54.234292+00:00",
+    "method": "HTTP GET público; HTML recebido sem JavaScript"
+  },
+  {
+    "url": "https://totalquality.med.br/especialidades/gastroenterologista",
+    "path": "/especialidades/gastroenterologista",
+    "status": 200,
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "Gastroenterologista"
+      },
+      {
+        "tag": "h1",
+        "text": ""
+      },
+      {
+        "tag": "h1",
+        "text": "em Caraguatatuba"
+      }
+    ],
+    "observed_at": "2026-12-06T03:15:54.235290+00:00",
+    "method": "HTTP GET público; HTML recebido sem JavaScript"
+  },
+  {
+    "url": "https://totalquality.med.br/especialidades/cardiologista",
+    "path": "/especialidades/cardiologista",
+    "status": 200,
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "Cardiologista"
+      },
+      {
+        "tag": "h1",
+        "text": ""
+      },
+      {
+        "tag": "h1",
+        "text": "em Caraguatatuba"
+      }
+    ],
+    "observed_at": "2026-12-06T03:15:54.575288+00:00",
+    "method": "HTTP GET público; HTML recebido sem JavaScript"
+  },
+  {
+    "url": "https://totalquality.med.br/especialidades/pediatra",
+    "path": "/especialidades/pediatra",
+    "status": 200,
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "Pediatra"
+      },
+      {
+        "tag": "h1",
+        "text": ""
+      },
+      {
+        "tag": "h1",
+        "text": "em Caraguatatuba"
+      }
+    ],
+    "observed_at": "2026-12-06T03:15:54.585288+00:00",
+    "method": "HTTP GET público; HTML recebido sem JavaScript"
+  },
+  {
+    "url": "https://totalquality.med.br/especialidades/medicina-do-trabalho",
+    "path": "/especialidades/medicina-do-trabalho",
+    "status": 200,
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "Medicina"
+      },
+      {
+        "tag": "h1",
+        "text": ""
+      },
+      {
+        "tag": "h1",
+        "text": "do Trabalho"
+      },
+      {
+        "tag": "h1",
+        "text": ""
+      },
+      {
+        "tag": "h1",
+        "text": "em Caraguatatuba"
+      }
+    ],
+    "observed_at": "2026-12-06T03:15:54.593288+00:00",
+    "method": "HTTP GET público; HTML recebido sem JavaScript"
+  },
+  {
+    "url": "https://totalquality.med.br/exames/exame-admissional",
+    "path": "/exames/exame-admissional",
+    "status": 200,
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "Exame"
+      },
+      {
+        "tag": "h1",
+        "text": ""
+      },
+      {
+        "tag": "h1",
+        "text": "Admissional e ASO"
+      },
+      {
+        "tag": "h1",
+        "text": ""
+      },
+      {
+        "tag": "h1",
+        "text": "em Caraguatatuba"
+      }
+    ],
+    "observed_at": "2026-12-06T03:15:54.677289+00:00",
+    "method": "HTTP GET público; HTML recebido sem JavaScript"
+  },
+  {
+    "url": "https://totalquality.med.br/bioimpedancia",
+    "path": "/bioimpedancia",
+    "status": 200,
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "Bioimpedância"
+      },
+      {
+        "tag": "h1",
+        "text": ""
+      },
+      {
+        "tag": "h1",
+        "text": "em Caraguatatuba"
+      }
+    ],
+    "observed_at": "2026-12-06T03:15:54.703290+00:00",
+    "method": "HTTP GET público; HTML recebido sem JavaScript"
+  },
+  {
+    "url": "https://totalquality.med.br/checkup",
+    "path": "/checkup",
+    "status": 200,
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "Check-up"
+      },
+      {
+        "tag": "h1",
+        "text": ""
+      },
+      {
+        "tag": "h1",
+        "text": "Preventivo"
+      },
+      {
+        "tag": "h1",
+        "text": ""
+      },
+      {
+        "tag": "h1",
+        "text": "em Caraguatatuba"
+      }
+    ],
+    "observed_at": "2026-12-06T03:15:54.712292+00:00",
+    "method": "HTTP GET público; HTML recebido sem JavaScript"
+  },
+  {
+    "url": "https://totalquality.med.br/blog/alimentacao-e-exames-laboratoriais",
+    "path": "/blog/alimentacao-e-exames-laboratoriais",
+    "status": 200,
+    "headings": [
+      {
+        "tag": "h1",
+        "text": "Alimentação Antes do Exame: o Que Pode Alterar o Resultado"
+      }
+    ],
+    "observed_at": "2026-12-06T03:15:54.782290+00:00",
+    "method": "HTTP GET público; HTML recebido sem JavaScript"
+  }
+]

@@ -1,0 +1,43 @@
+{
+  "validado_em": "2026-12-10T06:15:43.685890-03:00",
+  "html": [
+    {
+      "arquivo": "[caminho local]",
+      "html_offline_responsivo": true,
+      "links_quebrados": []
+    },
+    {
+      "arquivo": "[caminho local]",
+      "html_offline_responsivo": true,
+      "links_quebrados": []
+    },
+    {
+      "arquivo": "[caminho local]",
+      "html_offline_responsivo": true,
+      "links_quebrados": []
+    },
+    {
+      "arquivo": "[caminho local]",
+      "html_offline_responsivo": true,
+      "links_quebrados": []
+    },
+    {
+      "arquivo": "[caminho local]",
+      "html_offline_responsivo": true,
+      "links_quebrados": []
+    },
+    {
+      "arquivo": "[caminho local]",
+      "html_offline_responsivo": true,
+      "links_quebrados": []
+    }
+  ],
+  "unidade": 7,
+  "reproducao_isolada": 7,
+  "checagem_instalada_com_coleta_publica": "pass",
+  "hash_bundle_equivalente": true,
+  "ponteiro_html": "pass",
+  "historico_semanal_preservado": true,
+  "teste_visual_navegador_local": "nao_realizado",
+  "alteracoes_producao": false
+}

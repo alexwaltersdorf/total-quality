@@ -1,0 +1,57 @@
+[
+  {
+    "id": "P1",
+    "priority": 1,
+    "action": "Corrigir e homologar a captura do site",
+    "status": "bloqueada para produção; homologação pendente",
+    "evidence": "Auditoria estática pública desta revisão confirmou o caminho endpoint_nulo_beacon: função KO retorna null e o fluxo verificado retorna false antes de navigator.sendBeacon. PR #123 constava em rascunho com CI aprovado na revisão de 12/12; não foi revalidado no GitHub nesta coleta.",
+    "owner": "Engenharia + mensuração",
+    "dependency": "Nenhuma; desbloqueia P4.",
+    "scope": "Site, consentimento e ADS-01",
+    "criterion": "Revisar PR, destino e modo de captura; homologar com evento sintético e validar persistência ponta a ponta antes de liberação."
+  },
+  {
+    "id": "P2",
+    "priority": 2,
+    "action": "Conciliar a origem de dados do banco, painel e n8n",
+    "status": "parcial; confirmação direta do Studio indisponível",
+    "evidence": "A revisão anterior encontrou credencial PostgreSQL compartilhada; nesta coleta há totais agregados no painel, mas não houve reconciliação de séries diárias nem confirmação direta da conexão do Supabase Studio.",
+    "owner": "Dados + n8n",
+    "dependency": "Acesso read-only ao Studio e mesma janela temporal das fontes.",
+    "scope": "ana_ads_clicks, ana_mensagens e cache da jornada",
+    "criterion": "Confirmar a conexão e reconciliar agregados por data/fonte, sem unir pessoas de canais diferentes nem exportar conteúdo individual."
+  },
+  {
+    "id": "P3",
+    "priority": 3,
+    "action": "Criar observabilidade agregada de ingestão",
+    "status": "pendente",
+    "evidence": "A última inspeção do ADS-01 (12/12) registrou descarte de entradas inválidas e duplicatas ignoradas sem contadores por resultado; não houve revalidação/implantação nesta execução.",
+    "owner": "Automação + dados",
+    "dependency": "Desenho agregado após P2; homologação separada antes de ativar.",
+    "scope": "ADS-01 e contadores agregados por dia",
+    "criterion": "Exibir aceitos, rejeitados, duplicados, persistidos e erros em cópia inativa, sem payload, telefone ou mensagem, e homologar antes de ativar."
+  },
+  {
+    "id": "P4",
+    "priority": 4,
+    "action": "Reconciliar contato recebido e agendamento confirmado",
+    "status": "aguardando restauração validada e sete dias completos",
+    "evidence": "Painel mostra coortes e totais agregados, porém a etapa de 195 solicitações elegíveis não reconcilia pela definição com 171 exames nomeados; não há vínculo validado a origem SEO/Google/Meta nem sete dias pós-restauração.",
+    "owner": "Mídia + recepção + dados",
+    "dependency": "P1 homologada/restaurada, P2 reconciliada e contadores P3 validados.",
+    "scope": "Google Ads, Meta Ads, GTM, WhatsApp e Supabase",
+    "criterion": "Depois da restauração, reconciliar clique, contato recebido e agendamento confirmado por sete dias completos; só então avaliar CAC/ROAS."
+  },
+  {
+    "id": "P5",
+    "priority": 5,
+    "action": "Executar revisão semanal integrada e atualizar o plano de 90 dias",
+    "status": "ativa; esta revisão concluída",
+    "evidence": "Esta execução produziu HTML, preservou a cobertura e atualizou o plano de 13/12/2026 a 13/03/2027. Os alertas SEO priorizados incluem CTR em queda nos 28 dias e baixa taxa de clique em páginas informacionais de alta impressão.",
+    "owner": "Rotina semanal / Alex",
+    "dependency": "Acesso às fontes; fontes ausentes são registradas, sem suspender os demais módulos.",
+    "scope": "SEO, aquisição, jornada, evidências e plano",
+    "criterion": "A cada domingo, atualizar os marcos, anexar evidência, preservar o histórico e não marcar planejado como concluído."
+  }
+]

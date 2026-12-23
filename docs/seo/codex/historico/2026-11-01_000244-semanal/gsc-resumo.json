@@ -1,0 +1,30 @@
+{
+  "28": {
+    "atual": {
+      "clicks": 344,
+      "impressions": 101982,
+      "ctr_pct": 0.3373144280363201,
+      "position_approx": 7.816649604832224
+    },
+    "anterior": {
+      "clicks": 296,
+      "impressions": 55832,
+      "ctr_pct": 0.5301619143143717,
+      "position_approx": 7.773999856712996
+    }
+  },
+  "7": {
+    "atual": {
+      "clicks": 124,
+      "impressions": 43635,
+      "ctr_pct": 0.2841755471525152,
+      "position_approx": 7.5665527672739765
+    },
+    "anterior": {
+      "clicks": 107,
+      "impressions": 33125,
+      "ctr_pct": 0.3230188679245283,
+      "position_approx": 8.040295849056603
+    }
+  }
+}

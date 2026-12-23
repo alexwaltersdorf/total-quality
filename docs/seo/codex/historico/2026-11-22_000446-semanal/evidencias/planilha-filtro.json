@@ -1,0 +1,12 @@
+{
+  "collected_at": "2026-11-22T03:08:46.767Z",
+  "filter": {
+    "checked": null,
+    "label": "Remover filtro"
+  },
+  "visible_rows": 481,
+  "underlying_rows": 551,
+  "preserved": true,
+  "method": "Somente leitura; API leu colunas A e E:G no intervalo delimitado, incluindo linhas ocultas pelo filtro.",
+  "selection_preserved": "A1"
+}

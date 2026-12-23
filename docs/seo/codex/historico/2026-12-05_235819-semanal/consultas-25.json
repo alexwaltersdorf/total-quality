@@ -1,0 +1,1344 @@
+[
+  {
+    "keyword_id": "K01",
+    "keyword_original": "Laboratorio",
+    "keyword_normalizada": "laboratorio",
+    "cluster_servico": "laboratorio",
+    "origem": "original_alex",
+    "prioridade_proposta": "P1",
+    "base_prioridade": "Hipótese editorial; validar mix comercial, sem volume comprovado",
+    "concorrentes_oferta_local": "C01;C02;C03;C04;C05;C06;C09",
+    "concorrentes_local_a_validar": "",
+    "concorrentes_rede_a_validar": "",
+    "candidatos_pendentes": "",
+    "url_alvo": "https://totalquality.med.br/laboratorio-caraguatatuba",
+    "ressalva": "MAPA/Holter: confirmar duração; C08: unidade a validar; C04: rede não confirma local; ausência de confirmação não é ausência de oferta",
+    "gsc_query_observed": "laboratorio",
+    "gsc_current_clicks": 0,
+    "gsc_current_impressions": 18,
+    "gsc_current_position": 2.6,
+    "gsc_previous_clicks": 0,
+    "gsc_previous_impressions": 21,
+    "case_matching": "Apenas caixa ignorada; acentos, grafia e espaços preservados.",
+    "2076_desktop": {
+      "status": "nao_medido",
+      "position": null,
+      "date": "",
+      "old": null
+    },
+    "2076_mobile": {
+      "status": "nao_medido",
+      "position": null,
+      "date": "",
+      "old": null
+    },
+    "1031546_desktop": {
+      "status": "nao_medido",
+      "position": null,
+      "date": "",
+      "old": null
+    },
+    "1031546_mobile": {
+      "status": "nao_medido",
+      "position": null,
+      "date": "",
+      "old": null
+    }
+  },
+  {
+    "keyword_id": "K02",
+    "keyword_original": "Laboratório",
+    "keyword_normalizada": "laboratorio",
+    "cluster_servico": "laboratorio",
+    "origem": "original_alex",
+    "prioridade_proposta": "P1",
+    "base_prioridade": "Hipótese editorial; validar mix comercial, sem volume comprovado",
+    "concorrentes_oferta_local": "C01;C02;C03;C04;C05;C06;C09",
+    "concorrentes_local_a_validar": "",
+    "concorrentes_rede_a_validar": "",
+    "candidatos_pendentes": "",
+    "url_alvo": "https://totalquality.med.br/laboratorio-caraguatatuba",
+    "ressalva": "MAPA/Holter: confirmar duração; C08: unidade a validar; C04: rede não confirma local; ausência de confirmação não é ausência de oferta",
+    "gsc_query_observed": "laboratório",
+    "gsc_current_clicks": 0,
+    "gsc_current_impressions": 64,
+    "gsc_current_position": 4.7,
+    "gsc_previous_clicks": 0,
+    "gsc_previous_impressions": 46,
+    "case_matching": "Apenas caixa ignorada; acentos, grafia e espaços preservados.",
+    "2076_desktop": {
+      "status": "nao_medido",
+      "position": null,
+      "date": "",
+      "old": null
+    },
+    "2076_mobile": {
+      "status": "nao_medido",
+      "position": null,
+      "date": "",
+      "old": null
+    },
+    "1031546_desktop": {
+      "status": "encontrado",
+      "position": 2,
+      "date": "2026-11-30",
+      "old": {
+        "position": 51,
+        "date": "2026-11-09",
+        "url": "https://totalquality.med.br/exames/exames-de-sangue",
+        "pixel_y": null,
+        "above_fold": null
+      }
+    },
+    "1031546_mobile": {
+      "status": "encontrado",
+      "position": 1,
+      "date": "2026-11-30",
+      "old": {
+        "position": 3,
+        "date": "2026-11-09",
+        "url": "https://totalquality.med.br/",
+        "pixel_y": null,
+        "above_fold": null
+      }
+    }
+  },
+  {
+    "keyword_id": "K03",
+    "keyword_original": "Laboratorio Caraguatatuba",
+    "keyword_normalizada": "laboratorio caraguatatuba",
+    "cluster_servico": "laboratorio",
+    "origem": "original_alex",
+    "prioridade_proposta": "P1",
+    "base_prioridade": "Hipótese editorial; validar mix comercial, sem volume comprovado",
+    "concorrentes_oferta_local": "C01;C02;C03;C04;C05;C06;C09",
+    "concorrentes_local_a_validar": "",
+    "concorrentes_rede_a_validar": "",
+    "candidatos_pendentes": "",
+    "url_alvo": "https://totalquality.med.br/laboratorio-caraguatatuba",
+    "ressalva": "MAPA/Holter: confirmar duração; C08: unidade a validar; C04: rede não confirma local; ausência de confirmação não é ausência de oferta",
+    "gsc_query_observed": "laboratorio caraguatatuba",
+    "gsc_current_clicks": 2,
+    "gsc_current_impressions": 95,
+    "gsc_current_position": 4.9,
+    "gsc_previous_clicks": 0,
+    "gsc_previous_impressions": 84,
+    "case_matching": "Apenas caixa ignorada; acentos, grafia e espaços preservados.",
+    "2076_desktop": {
+      "status": "encontrado",
+      "position": 1,
+      "date": "2026-11-30",
+      "old": {
+        "position": 3,
+        "date": "2026-11-09",
+        "url": "https://totalquality.med.br/checkup",
+        "pixel_y": null,
+        "above_fold": null
+      }
+    },
+    "2076_mobile": {
+      "status": "encontrado",
+      "position": 1,
+      "date": "2026-11-30",
+      "old": {
+        "position": null,
+        "date": "2026-11-09",
+        "url": null,
+        "pixel_y": null,
+        "above_fold": null
+      }
+    },
+    "1031546_desktop": {
+      "status": "nao_medido",
+      "position": null,
+      "date": "",
+      "old": null
+    },
+    "1031546_mobile": {
+      "status": "nao_medido",
+      "position": null,
+      "date": "",
+      "old": null
+    }
+  },
+  {
+    "keyword_id": "K04",
+    "keyword_original": "Laboratório Caraguatatuba",
+    "keyword_normalizada": "laboratorio caraguatatuba",
+    "cluster_servico": "laboratorio",
+    "origem": "original_alex",
+    "prioridade_proposta": "P1",
+    "base_prioridade": "Hipótese editorial; validar mix comercial, sem volume comprovado",
+    "concorrentes_oferta_local": "C01;C02;C03;C04;C05;C06;C09",
+    "concorrentes_local_a_validar": "",
+    "concorrentes_rede_a_validar": "",
+    "candidatos_pendentes": "",
+    "url_alvo": "https://totalquality.med.br/laboratorio-caraguatatuba",
+    "ressalva": "MAPA/Holter: confirmar duração; C08: unidade a validar; C04: rede não confirma local; ausência de confirmação não é ausência de oferta",
+    "gsc_query_observed": "laboratório caraguatatuba",
+    "gsc_current_clicks": 2,
+    "gsc_current_impressions": 190,
+    "gsc_current_position": 1.8,
+    "gsc_previous_clicks": 2,
+    "gsc_previous_impressions": 187,
+    "case_matching": "Apenas caixa ignorada; acentos, grafia e espaços preservados.",
+    "2076_desktop": {
+      "status": "nao_medido",
+      "position": null,
+      "date": "",
+      "old": null
+    },
+    "2076_mobile": {
+      "status": "nao_medido",
+      "position": null,
+      "date": "",
+      "old": null
+    },
+    "1031546_desktop": {
+      "status": "nao_medido",
+      "position": null,
+      "date": "",
+      "old": null
+    },
+    "1031546_mobile": {
+      "status": "nao_medido",
+      "position": null,
+      "date": "",
+      "old": null
+    }
+  },
+  {
+    "keyword_id": "K05",
+    "keyword_original": "Tomografia Computadorizada",
+    "keyword_normalizada": "tomografia computadorizada",
+    "cluster_servico": "tomografia",
+    "origem": "original_alex",
+    "prioridade_proposta": "P1",
+    "base_prioridade": "Hipótese editorial; validar mix comercial, sem volume comprovado",
+    "concorrentes_oferta_local": "C07",
+    "concorrentes_local_a_validar": "",
+    "concorrentes_rede_a_validar": "",
+    "candidatos_pendentes": "C08",
+    "url_alvo": "https://totalquality.med.br/exames/tomografia-computadorizada",
+    "ressalva": "MAPA/Holter: confirmar duração; C08: unidade a validar; C04: rede não confirma local; ausência de confirmação não é ausência de oferta",
+    "gsc_query_observed": "tomografia computadorizada",
+    "gsc_current_clicks": 0,
+    "gsc_current_impressions": 41,
+    "gsc_current_position": 40.6,
+    "gsc_previous_clicks": 0,
+    "gsc_previous_impressions": 9,
+    "case_matching": "Apenas caixa ignorada; acentos, grafia e espaços preservados.",
+    "2076_desktop": {
+      "status": "nao_medido",
+      "position": null,
+      "date": "",
+      "old": null
+    },
+    "2076_mobile": {
+      "status": "nao_medido",
+      "position": null,
+      "date": "",
+      "old": null
+    },
+    "1031546_desktop": {
+      "status": "nao_medido",
+      "position": null,
+      "date": "",
+      "old": null
+    },
+    "1031546_mobile": {
+      "status": "nao_medido",
+      "position": null,
+      "date": "",
+      "old": null
+    }
+  },
+  {
+    "keyword_id": "K06",
+    "keyword_original": "Raio-x",
+    "keyword_normalizada": "raio-x",
+    "cluster_servico": "raio_x",
+    "origem": "original_alex",
+    "prioridade_proposta": "P2",
+    "base_prioridade": "Hipótese editorial; validar mix comercial, sem volume comprovado",
+    "concorrentes_oferta_local": "C07",
+    "concorrentes_local_a_validar": "C08",
+    "concorrentes_rede_a_validar": "",
+    "candidatos_pendentes": "",
+    "url_alvo": "https://totalquality.med.br/exames/raio-x",
+    "ressalva": "MAPA/Holter: confirmar duração; C08: unidade a validar; C04: rede não confirma local; ausência de confirmação não é ausência de oferta",
+    "gsc_query_observed": "raio-x",
+    "gsc_current_clicks": 0,
+    "gsc_current_impressions": 4,
+    "gsc_current_position": 2.5,
+    "gsc_previous_clicks": null,
+    "gsc_previous_impressions": null,
+    "case_matching": "Apenas caixa ignorada; acentos, grafia e espaços preservados.",
+    "2076_desktop": {
+      "status": "nao_medido",
+      "position": null,
+      "date": "",
+      "old": null
+    },
+    "2076_mobile": {
+      "status": "nao_medido",
+      "position": null,
+      "date": "",
+      "old": null
+    },
+    "1031546_desktop": {
+      "status": "nao_medido",
+      "position": null,
+      "date": "",
+      "old": null
+    },
+    "1031546_mobile": {
+      "status": "nao_medido",
+      "position": null,
+      "date": "",
+      "old": null
+    }
+  },
+  {
+    "keyword_id": "K07",
+    "keyword_original": "Ultrassom",
+    "keyword_normalizada": "ultrassom",
+    "cluster_servico": "ultrassonografia",
+    "origem": "original_alex",
+    "prioridade_proposta": "P1",
+    "base_prioridade": "Hipótese editorial; validar mix comercial, sem volume comprovado",
+    "concorrentes_oferta_local": "C07;C09",
+    "concorrentes_local_a_validar": "C08",
+    "concorrentes_rede_a_validar": "",
+    "candidatos_pendentes": "C10",
+    "url_alvo": "https://totalquality.med.br/exames/ultrassonografia",
+    "ressalva": "MAPA/Holter: confirmar duração; C08: unidade a validar; C04: rede não confirma local; ausência de confirmação não é ausência de oferta",
+    "gsc_query_observed": "ultrassom",
+    "gsc_current_clicks": 0,
+    "gsc_current_impressions": 154,
+    "gsc_current_position": 5.1,
+    "gsc_previous_clicks": 0,
+    "gsc_previous_impressions": 117,
+    "case_matching": "Apenas caixa ignorada; acentos, grafia e espaços preservados.",
+    "2076_desktop": {
+      "status": "nao_medido",
+      "position": null,
+      "date": "",
+      "old": null
+    },
+    "2076_mobile": {
+      "status": "nao_medido",
+      "position": null,
+      "date": "",
+      "old": null
+    },
+    "1031546_desktop": {
+      "status": "encontrado",
+      "position": 1,
+      "date": "2026-11-30",
+      "old": {
+        "position": 2,
+        "date": "2026-11-09",
+        "url": "https://totalquality.med.br/exames/ultrassonografia",
+        "pixel_y": null,
+        "above_fold": null
+      }
+    },
+    "1031546_mobile": {
+      "status": "encontrado",
+      "position": 1,
+      "date": "2026-11-30",
+      "old": {
+        "position": 1,
+        "date": "2026-11-09",
+        "url": "https://totalquality.med.br/exames/ultrassonografia",
+        "pixel_y": null,
+        "above_fold": null
+      }
+    }
+  },
+  {
+    "keyword_id": "K08",
+    "keyword_original": "Ultrassonografia",
+    "keyword_normalizada": "ultrassonografia",
+    "cluster_servico": "ultrassonografia",
+    "origem": "original_alex",
+    "prioridade_proposta": "P1",
+    "base_prioridade": "Hipótese editorial; validar mix comercial, sem volume comprovado",
+    "concorrentes_oferta_local": "C07;C09",
+    "concorrentes_local_a_validar": "C08",
+    "concorrentes_rede_a_validar": "",
+    "candidatos_pendentes": "C10",
+    "url_alvo": "https://totalquality.med.br/exames/ultrassonografia",
+    "ressalva": "MAPA/Holter: confirmar duração; C08: unidade a validar; C04: rede não confirma local; ausência de confirmação não é ausência de oferta",
+    "gsc_query_observed": "ultrassonografia",
+    "gsc_current_clicks": 0,
+    "gsc_current_impressions": 28,
+    "gsc_current_position": 2.4,
+    "gsc_previous_clicks": 0,
+    "gsc_previous_impressions": 18,
+    "case_matching": "Apenas caixa ignorada; acentos, grafia e espaços preservados.",
+    "2076_desktop": {
+      "status": "nao_medido",
+      "position": null,
+      "date": "",
+      "old": null
+    },
+    "2076_mobile": {
+      "status": "nao_medido",
+      "position": null,
+      "date": "",
+      "old": null
+    },
+    "1031546_desktop": {
+      "status": "encontrado",
+      "position": 1,
+      "date": "2026-11-30",
+      "old": {
+        "position": 1,
+        "date": "2026-11-09",
+        "url": "https://totalquality.med.br/exames/ultrassonografia",
+        "pixel_y": null,
+        "above_fold": null
+      }
+    },
+    "1031546_mobile": {
+      "status": "encontrado",
+      "position": 1,
+      "date": "2026-11-30",
+      "old": {
+        "position": 1,
+        "date": "2026-11-09",
+        "url": "https://totalquality.med.br/exames/ultrassonografia",
+        "pixel_y": null,
+        "above_fold": null
+      }
+    }
+  },
+  {
+    "keyword_id": "K09",
+    "keyword_original": "USG",
+    "keyword_normalizada": "usg",
+    "cluster_servico": "ultrassonografia",
+    "origem": "original_alex",
+    "prioridade_proposta": "P1",
+    "base_prioridade": "Hipótese editorial; validar mix comercial, sem volume comprovado",
+    "concorrentes_oferta_local": "C07;C09",
+    "concorrentes_local_a_validar": "C08",
+    "concorrentes_rede_a_validar": "",
+    "candidatos_pendentes": "C10",
+    "url_alvo": "https://totalquality.med.br/exames/ultrassonografia",
+    "ressalva": "MAPA/Holter: confirmar duração; C08: unidade a validar; C04: rede não confirma local; ausência de confirmação não é ausência de oferta",
+    "gsc_query_observed": "usg",
+    "gsc_current_clicks": 0,
+    "gsc_current_impressions": 2,
+    "gsc_current_position": 2,
+    "gsc_previous_clicks": 0,
+    "gsc_previous_impressions": 4,
+    "case_matching": "Apenas caixa ignorada; acentos, grafia e espaços preservados.",
+    "2076_desktop": {
+      "status": "nao_medido",
+      "position": null,
+      "date": "",
+      "old": null
+    },
+    "2076_mobile": {
+      "status": "nao_medido",
+      "position": null,
+      "date": "",
+      "old": null
+    },
+    "1031546_desktop": {
+      "status": "nao_medido",
+      "position": null,
+      "date": "",
+      "old": null
+    },
+    "1031546_mobile": {
+      "status": "nao_medido",
+      "position": null,
+      "date": "",
+      "old": null
+    }
+  },
+  {
+    "keyword_id": "K10",
+    "keyword_original": "Toxicológico",
+    "keyword_normalizada": "toxicologico",
+    "cluster_servico": "toxicologico",
+    "origem": "original_alex",
+    "prioridade_proposta": "P2",
+    "base_prioridade": "Hipótese editorial; validar mix comercial, sem volume comprovado",
+    "concorrentes_oferta_local": "C05",
+    "concorrentes_local_a_validar": "",
+    "concorrentes_rede_a_validar": "",
+    "candidatos_pendentes": "C01;C02;C03;C04;C06;C09",
+    "url_alvo": "https://totalquality.med.br/exames/exame-toxicologico",
+    "ressalva": "MAPA/Holter: confirmar duração; C08: unidade a validar; C04: rede não confirma local; ausência de confirmação não é ausência de oferta",
+    "gsc_query_observed": null,
+    "gsc_current_clicks": null,
+    "gsc_current_impressions": null,
+    "gsc_current_position": null,
+    "gsc_previous_clicks": 0,
+    "gsc_previous_impressions": 2,
+    "case_matching": "Apenas caixa ignorada; acentos, grafia e espaços preservados.",
+    "2076_desktop": {
+      "status": "nao_medido",
+      "position": null,
+      "date": "",
+      "old": null
+    },
+    "2076_mobile": {
+      "status": "nao_medido",
+      "position": null,
+      "date": "",
+      "old": null
+    },
+    "1031546_desktop": {
+      "status": "nao_medido",
+      "position": null,
+      "date": "",
+      "old": null
+    },
+    "1031546_mobile": {
+      "status": "nao_medido",
+      "position": null,
+      "date": "",
+      "old": null
+    }
+  },
+  {
+    "keyword_id": "K11",
+    "keyword_original": "MAPA 24 horas",
+    "keyword_normalizada": "mapa 24 horas",
+    "cluster_servico": "mapa",
+    "origem": "original_alex",
+    "prioridade_proposta": "P2",
+    "base_prioridade": "Hipótese editorial; validar mix comercial, sem volume comprovado",
+    "concorrentes_oferta_local": "C09",
+    "concorrentes_local_a_validar": "",
+    "concorrentes_rede_a_validar": "",
+    "candidatos_pendentes": "C10",
+    "url_alvo": "https://totalquality.med.br/exames/mapa",
+    "ressalva": "MAPA/Holter: confirmar duração; C08: unidade a validar; C04: rede não confirma local; ausência de confirmação não é ausência de oferta",
+    "gsc_query_observed": null,
+    "gsc_current_clicks": null,
+    "gsc_current_impressions": null,
+    "gsc_current_position": null,
+    "gsc_previous_clicks": null,
+    "gsc_previous_impressions": null,
+    "case_matching": "Apenas caixa ignorada; acentos, grafia e espaços preservados.",
+    "2076_desktop": {
+      "status": "nao_medido",
+      "position": null,
+      "date": "",
+      "old": null
+    },
+    "2076_mobile": {
+      "status": "nao_medido",
+      "position": null,
+      "date": "",
+      "old": null
+    },
+    "1031546_desktop": {
+      "status": "nao_encontrado_ate_limite",
+      "position": null,
+      "date": "2026-11-30",
+      "old": {
+        "position": null,
+        "date": "2026-11-09",
+        "url": null,
+        "pixel_y": null,
+        "above_fold": null
+      }
+    },
+    "1031546_mobile": {
+      "status": "nao_encontrado_ate_limite",
+      "position": null,
+      "date": "2026-11-30",
+      "old": {
+        "position": null,
+        "date": "2026-11-09",
+        "url": null,
+        "pixel_y": null,
+        "above_fold": null
+      }
+    }
+  },
+  {
+    "keyword_id": "K12",
+    "keyword_original": "Holter",
+    "keyword_normalizada": "holter",
+    "cluster_servico": "holter",
+    "origem": "original_alex",
+    "prioridade_proposta": "P2",
+    "base_prioridade": "Hipótese editorial; validar mix comercial, sem volume comprovado",
+    "concorrentes_oferta_local": "C09",
+    "concorrentes_local_a_validar": "",
+    "concorrentes_rede_a_validar": "",
+    "candidatos_pendentes": "C10",
+    "url_alvo": "https://totalquality.med.br/exames/holter",
+    "ressalva": "MAPA/Holter: confirmar duração; C08: unidade a validar; C04: rede não confirma local; ausência de confirmação não é ausência de oferta",
+    "gsc_query_observed": "holter",
+    "gsc_current_clicks": 0,
+    "gsc_current_impressions": 4,
+    "gsc_current_position": 5.3,
+    "gsc_previous_clicks": null,
+    "gsc_previous_impressions": null,
+    "case_matching": "Apenas caixa ignorada; acentos, grafia e espaços preservados.",
+    "2076_desktop": {
+      "status": "nao_medido",
+      "position": null,
+      "date": "",
+      "old": null
+    },
+    "2076_mobile": {
+      "status": "nao_medido",
+      "position": null,
+      "date": "",
+      "old": null
+    },
+    "1031546_desktop": {
+      "status": "nao_medido",
+      "position": null,
+      "date": "",
+      "old": null
+    },
+    "1031546_mobile": {
+      "status": "nao_medido",
+      "position": null,
+      "date": "",
+      "old": null
+    }
+  },
+  {
+    "keyword_id": "K13",
+    "keyword_original": "Espirometria",
+    "keyword_normalizada": "espirometria",
+    "cluster_servico": "espirometria",
+    "origem": "original_alex",
+    "prioridade_proposta": "P2",
+    "base_prioridade": "Hipótese editorial; validar mix comercial, sem volume comprovado",
+    "concorrentes_oferta_local": "",
+    "concorrentes_local_a_validar": "",
+    "concorrentes_rede_a_validar": "C04",
+    "candidatos_pendentes": "",
+    "url_alvo": "https://totalquality.med.br/exames/espirometria",
+    "ressalva": "MAPA/Holter: confirmar duração; C08: unidade a validar; C04: rede não confirma local; ausência de confirmação não é ausência de oferta",
+    "gsc_query_observed": "espirometria",
+    "gsc_current_clicks": 0,
+    "gsc_current_impressions": 6,
+    "gsc_current_position": 4.3,
+    "gsc_previous_clicks": 0,
+    "gsc_previous_impressions": 3,
+    "case_matching": "Apenas caixa ignorada; acentos, grafia e espaços preservados.",
+    "2076_desktop": {
+      "status": "nao_medido",
+      "position": null,
+      "date": "",
+      "old": null
+    },
+    "2076_mobile": {
+      "status": "nao_medido",
+      "position": null,
+      "date": "",
+      "old": null
+    },
+    "1031546_desktop": {
+      "status": "nao_encontrado_ate_limite",
+      "position": null,
+      "date": "2026-11-30",
+      "old": {
+        "position": null,
+        "date": "2026-11-09",
+        "url": null,
+        "pixel_y": null,
+        "above_fold": null
+      }
+    },
+    "1031546_mobile": {
+      "status": "nao_encontrado_ate_limite",
+      "position": null,
+      "date": "2026-11-30",
+      "old": {
+        "position": null,
+        "date": "2026-11-09",
+        "url": null,
+        "pixel_y": null,
+        "above_fold": null
+      }
+    }
+  },
+  {
+    "keyword_id": "K14",
+    "keyword_original": "Eletroencefalograma",
+    "keyword_normalizada": "eletroencefalograma",
+    "cluster_servico": "eletroencefalograma",
+    "origem": "original_alex",
+    "prioridade_proposta": "P2",
+    "base_prioridade": "Hipótese editorial; validar mix comercial, sem volume comprovado",
+    "concorrentes_oferta_local": "",
+    "concorrentes_local_a_validar": "",
+    "concorrentes_rede_a_validar": "C04",
+    "candidatos_pendentes": "",
+    "url_alvo": "https://totalquality.med.br/exames/eletroencefalograma",
+    "ressalva": "MAPA/Holter: confirmar duração; C08: unidade a validar; C04: rede não confirma local; ausência de confirmação não é ausência de oferta",
+    "gsc_query_observed": "eletroencefalograma",
+    "gsc_current_clicks": 1,
+    "gsc_current_impressions": 464,
+    "gsc_current_position": 10.9,
+    "gsc_previous_clicks": 0,
+    "gsc_previous_impressions": 3,
+    "case_matching": "Apenas caixa ignorada; acentos, grafia e espaços preservados.",
+    "2076_desktop": {
+      "status": "nao_medido",
+      "position": null,
+      "date": "",
+      "old": null
+    },
+    "2076_mobile": {
+      "status": "nao_medido",
+      "position": null,
+      "date": "",
+      "old": null
+    },
+    "1031546_desktop": {
+      "status": "nao_encontrado_ate_limite",
+      "position": null,
+      "date": "2026-11-30",
+      "old": {
+        "position": null,
+        "date": "2026-11-09",
+        "url": null,
+        "pixel_y": null,
+        "above_fold": null
+      }
+    },
+    "1031546_mobile": {
+      "status": "nao_encontrado_ate_limite",
+      "position": null,
+      "date": "2026-11-30",
+      "old": {
+        "position": null,
+        "date": "2026-11-09",
+        "url": null,
+        "pixel_y": null,
+        "above_fold": null
+      }
+    }
+  },
+  {
+    "keyword_id": "K15",
+    "keyword_original": "Eletrocardiograma",
+    "keyword_normalizada": "eletrocardiograma",
+    "cluster_servico": "eletrocardiograma",
+    "origem": "original_alex",
+    "prioridade_proposta": "P2",
+    "base_prioridade": "Hipótese editorial; validar mix comercial, sem volume comprovado",
+    "concorrentes_oferta_local": "C09",
+    "concorrentes_local_a_validar": "",
+    "concorrentes_rede_a_validar": "C04",
+    "candidatos_pendentes": "C10",
+    "url_alvo": "https://totalquality.med.br/exames/eletrocardiograma",
+    "ressalva": "MAPA/Holter: confirmar duração; C08: unidade a validar; C04: rede não confirma local; ausência de confirmação não é ausência de oferta",
+    "gsc_query_observed": "eletrocardiograma",
+    "gsc_current_clicks": 0,
+    "gsc_current_impressions": 1488,
+    "gsc_current_position": 14,
+    "gsc_previous_clicks": 0,
+    "gsc_previous_impressions": 119,
+    "case_matching": "Apenas caixa ignorada; acentos, grafia e espaços preservados.",
+    "2076_desktop": {
+      "status": "nao_medido",
+      "position": null,
+      "date": "",
+      "old": null
+    },
+    "2076_mobile": {
+      "status": "nao_medido",
+      "position": null,
+      "date": "",
+      "old": null
+    },
+    "1031546_desktop": {
+      "status": "encontrado",
+      "position": 17,
+      "date": "2026-11-30",
+      "old": {
+        "position": 51,
+        "date": "2026-11-09",
+        "url": "https://totalquality.med.br/blog/eletrocardiograma-o-que-e-como-e-feito",
+        "pixel_y": null,
+        "above_fold": null
+      }
+    },
+    "1031546_mobile": {
+      "status": "encontrado",
+      "position": 17,
+      "date": "2026-11-30",
+      "old": {
+        "position": 68,
+        "date": "2026-11-09",
+        "url": "https://totalquality.med.br/blog/eletrocardiograma-o-que-e-como-e-feito",
+        "pixel_y": null,
+        "above_fold": null
+      }
+    }
+  },
+  {
+    "keyword_id": "K16",
+    "keyword_original": "Tomografia Computadorizada Caraguatatuba",
+    "keyword_normalizada": "tomografia computadorizada caraguatatuba",
+    "cluster_servico": "tomografia",
+    "origem": "extensao_proposta",
+    "prioridade_proposta": "P1",
+    "base_prioridade": "Hipótese editorial; validar mix comercial, sem volume comprovado",
+    "concorrentes_oferta_local": "C07",
+    "concorrentes_local_a_validar": "",
+    "concorrentes_rede_a_validar": "",
+    "candidatos_pendentes": "C08",
+    "url_alvo": "https://totalquality.med.br/exames/tomografia-computadorizada",
+    "ressalva": "MAPA/Holter: confirmar duração; C08: unidade a validar; C04: rede não confirma local; ausência de confirmação não é ausência de oferta",
+    "gsc_query_observed": "tomografia computadorizada caraguatatuba",
+    "gsc_current_clicks": 0,
+    "gsc_current_impressions": 4,
+    "gsc_current_position": 1.3,
+    "gsc_previous_clicks": 0,
+    "gsc_previous_impressions": 2,
+    "case_matching": "Apenas caixa ignorada; acentos, grafia e espaços preservados.",
+    "2076_desktop": {
+      "status": "encontrado",
+      "position": 3,
+      "date": "2026-11-30",
+      "old": {
+        "position": 4,
+        "date": "2026-11-09",
+        "url": "https://totalquality.med.br/outubro-rosa",
+        "pixel_y": null,
+        "above_fold": null
+      }
+    },
+    "2076_mobile": {
+      "status": "encontrado",
+      "position": 3,
+      "date": "2026-11-30",
+      "old": {
+        "position": 4,
+        "date": "2026-11-09",
+        "url": "https://totalquality.med.br/outubro-rosa",
+        "pixel_y": null,
+        "above_fold": null
+      }
+    },
+    "1031546_desktop": {
+      "status": "nao_medido",
+      "position": null,
+      "date": "",
+      "old": null
+    },
+    "1031546_mobile": {
+      "status": "nao_medido",
+      "position": null,
+      "date": "",
+      "old": null
+    }
+  },
+  {
+    "keyword_id": "K17",
+    "keyword_original": "Raio-x Caraguatatuba",
+    "keyword_normalizada": "raio-x caraguatatuba",
+    "cluster_servico": "raio_x",
+    "origem": "extensao_proposta",
+    "prioridade_proposta": "P2",
+    "base_prioridade": "Hipótese editorial; validar mix comercial, sem volume comprovado",
+    "concorrentes_oferta_local": "C07",
+    "concorrentes_local_a_validar": "C08",
+    "concorrentes_rede_a_validar": "",
+    "candidatos_pendentes": "",
+    "url_alvo": "https://totalquality.med.br/exames/raio-x",
+    "ressalva": "MAPA/Holter: confirmar duração; C08: unidade a validar; C04: rede não confirma local; ausência de confirmação não é ausência de oferta",
+    "gsc_query_observed": null,
+    "gsc_current_clicks": null,
+    "gsc_current_impressions": null,
+    "gsc_current_position": null,
+    "gsc_previous_clicks": null,
+    "gsc_previous_impressions": null,
+    "case_matching": "Apenas caixa ignorada; acentos, grafia e espaços preservados.",
+    "2076_desktop": {
+      "status": "nao_medido",
+      "position": null,
+      "date": "",
+      "old": null
+    },
+    "2076_mobile": {
+      "status": "nao_medido",
+      "position": null,
+      "date": "",
+      "old": null
+    },
+    "1031546_desktop": {
+      "status": "nao_medido",
+      "position": null,
+      "date": "",
+      "old": null
+    },
+    "1031546_mobile": {
+      "status": "nao_medido",
+      "position": null,
+      "date": "",
+      "old": null
+    }
+  },
+  {
+    "keyword_id": "K18",
+    "keyword_original": "Ultrassom Caraguatatuba",
+    "keyword_normalizada": "ultrassom caraguatatuba",
+    "cluster_servico": "ultrassonografia",
+    "origem": "extensao_proposta",
+    "prioridade_proposta": "P1",
+    "base_prioridade": "Hipótese editorial; validar mix comercial, sem volume comprovado",
+    "concorrentes_oferta_local": "C07;C09",
+    "concorrentes_local_a_validar": "C08",
+    "concorrentes_rede_a_validar": "",
+    "candidatos_pendentes": "C10",
+    "url_alvo": "https://totalquality.med.br/exames/ultrassonografia",
+    "ressalva": "MAPA/Holter: confirmar duração; C08: unidade a validar; C04: rede não confirma local; ausência de confirmação não é ausência de oferta",
+    "gsc_query_observed": "ultrassom caraguatatuba",
+    "gsc_current_clicks": 6,
+    "gsc_current_impressions": 188,
+    "gsc_current_position": 6.1,
+    "gsc_previous_clicks": 7,
+    "gsc_previous_impressions": 196,
+    "case_matching": "Apenas caixa ignorada; acentos, grafia e espaços preservados.",
+    "2076_desktop": {
+      "status": "encontrado",
+      "position": 2,
+      "date": "2026-11-30",
+      "old": {
+        "position": 2,
+        "date": "2026-11-09",
+        "url": "https://totalquality.med.br/checkup",
+        "pixel_y": null,
+        "above_fold": null
+      }
+    },
+    "2076_mobile": {
+      "status": "encontrado",
+      "position": 2,
+      "date": "2026-11-30",
+      "old": {
+        "position": 1,
+        "date": "2026-11-09",
+        "url": "https://totalquality.med.br/exames/ultrassonografia",
+        "pixel_y": null,
+        "above_fold": null
+      }
+    },
+    "1031546_desktop": {
+      "status": "nao_medido",
+      "position": null,
+      "date": "",
+      "old": null
+    },
+    "1031546_mobile": {
+      "status": "nao_medido",
+      "position": null,
+      "date": "",
+      "old": null
+    }
+  },
+  {
+    "keyword_id": "K19",
+    "keyword_original": "Ultrassonografia Caraguatatuba",
+    "keyword_normalizada": "ultrassonografia caraguatatuba",
+    "cluster_servico": "ultrassonografia",
+    "origem": "extensao_proposta",
+    "prioridade_proposta": "P1",
+    "base_prioridade": "Hipótese editorial; validar mix comercial, sem volume comprovado",
+    "concorrentes_oferta_local": "C07;C09",
+    "concorrentes_local_a_validar": "C08",
+    "concorrentes_rede_a_validar": "",
+    "candidatos_pendentes": "C10",
+    "url_alvo": "https://totalquality.med.br/exames/ultrassonografia",
+    "ressalva": "MAPA/Holter: confirmar duração; C08: unidade a validar; C04: rede não confirma local; ausência de confirmação não é ausência de oferta",
+    "gsc_query_observed": "ultrassonografia caraguatatuba",
+    "gsc_current_clicks": 0,
+    "gsc_current_impressions": 35,
+    "gsc_current_position": 4.1,
+    "gsc_previous_clicks": 1,
+    "gsc_previous_impressions": 27,
+    "case_matching": "Apenas caixa ignorada; acentos, grafia e espaços preservados.",
+    "2076_desktop": {
+      "status": "encontrado",
+      "position": 1,
+      "date": "2026-11-30",
+      "old": {
+        "position": 1,
+        "date": "2026-11-09",
+        "url": "https://totalquality.med.br/exames/ultrassonografia",
+        "pixel_y": null,
+        "above_fold": null
+      }
+    },
+    "2076_mobile": {
+      "status": "encontrado",
+      "position": 1,
+      "date": "2026-11-30",
+      "old": {
+        "position": null,
+        "date": "2026-11-09",
+        "url": null,
+        "pixel_y": null,
+        "above_fold": null
+      }
+    },
+    "1031546_desktop": {
+      "status": "nao_medido",
+      "position": null,
+      "date": "",
+      "old": null
+    },
+    "1031546_mobile": {
+      "status": "nao_medido",
+      "position": null,
+      "date": "",
+      "old": null
+    }
+  },
+  {
+    "keyword_id": "K20",
+    "keyword_original": "Toxicológico Caraguatatuba",
+    "keyword_normalizada": "toxicologico caraguatatuba",
+    "cluster_servico": "toxicologico",
+    "origem": "extensao_proposta",
+    "prioridade_proposta": "P2",
+    "base_prioridade": "Hipótese editorial; validar mix comercial, sem volume comprovado",
+    "concorrentes_oferta_local": "C05",
+    "concorrentes_local_a_validar": "",
+    "concorrentes_rede_a_validar": "",
+    "candidatos_pendentes": "C01;C02;C03;C04;C06;C09",
+    "url_alvo": "https://totalquality.med.br/exames/exame-toxicologico",
+    "ressalva": "MAPA/Holter: confirmar duração; C08: unidade a validar; C04: rede não confirma local; ausência de confirmação não é ausência de oferta",
+    "gsc_query_observed": null,
+    "gsc_current_clicks": null,
+    "gsc_current_impressions": null,
+    "gsc_current_position": null,
+    "gsc_previous_clicks": null,
+    "gsc_previous_impressions": null,
+    "case_matching": "Apenas caixa ignorada; acentos, grafia e espaços preservados.",
+    "2076_desktop": {
+      "status": "nao_medido",
+      "position": null,
+      "date": "",
+      "old": null
+    },
+    "2076_mobile": {
+      "status": "nao_medido",
+      "position": null,
+      "date": "",
+      "old": null
+    },
+    "1031546_desktop": {
+      "status": "nao_medido",
+      "position": null,
+      "date": "",
+      "old": null
+    },
+    "1031546_mobile": {
+      "status": "nao_medido",
+      "position": null,
+      "date": "",
+      "old": null
+    }
+  },
+  {
+    "keyword_id": "K21",
+    "keyword_original": "MAPA 24 horas Caraguatatuba",
+    "keyword_normalizada": "mapa 24 horas caraguatatuba",
+    "cluster_servico": "mapa",
+    "origem": "extensao_proposta",
+    "prioridade_proposta": "P2",
+    "base_prioridade": "Hipótese editorial; validar mix comercial, sem volume comprovado",
+    "concorrentes_oferta_local": "C09",
+    "concorrentes_local_a_validar": "",
+    "concorrentes_rede_a_validar": "",
+    "candidatos_pendentes": "C10",
+    "url_alvo": "https://totalquality.med.br/exames/mapa",
+    "ressalva": "MAPA/Holter: confirmar duração; C08: unidade a validar; C04: rede não confirma local; ausência de confirmação não é ausência de oferta",
+    "gsc_query_observed": null,
+    "gsc_current_clicks": null,
+    "gsc_current_impressions": null,
+    "gsc_current_position": null,
+    "gsc_previous_clicks": null,
+    "gsc_previous_impressions": null,
+    "case_matching": "Apenas caixa ignorada; acentos, grafia e espaços preservados.",
+    "2076_desktop": {
+      "status": "encontrado",
+      "position": 1,
+      "date": "2026-11-30",
+      "old": {
+        "position": null,
+        "date": "2026-11-09",
+        "url": null,
+        "pixel_y": null,
+        "above_fold": null
+      }
+    },
+    "2076_mobile": {
+      "status": "encontrado",
+      "position": 1,
+      "date": "2026-11-30",
+      "old": {
+        "position": 1,
+        "date": "2026-11-09",
+        "url": "https://totalquality.med.br/exames/mapa",
+        "pixel_y": null,
+        "above_fold": null
+      }
+    },
+    "1031546_desktop": {
+      "status": "nao_medido",
+      "position": null,
+      "date": "",
+      "old": null
+    },
+    "1031546_mobile": {
+      "status": "nao_medido",
+      "position": null,
+      "date": "",
+      "old": null
+    }
+  },
+  {
+    "keyword_id": "K22",
+    "keyword_original": "Holter Caraguatatuba",
+    "keyword_normalizada": "holter caraguatatuba",
+    "cluster_servico": "holter",
+    "origem": "extensao_proposta",
+    "prioridade_proposta": "P2",
+    "base_prioridade": "Hipótese editorial; validar mix comercial, sem volume comprovado",
+    "concorrentes_oferta_local": "C09",
+    "concorrentes_local_a_validar": "",
+    "concorrentes_rede_a_validar": "",
+    "candidatos_pendentes": "C10",
+    "url_alvo": "https://totalquality.med.br/exames/holter",
+    "ressalva": "MAPA/Holter: confirmar duração; C08: unidade a validar; C04: rede não confirma local; ausência de confirmação não é ausência de oferta",
+    "gsc_query_observed": null,
+    "gsc_current_clicks": null,
+    "gsc_current_impressions": null,
+    "gsc_current_position": null,
+    "gsc_previous_clicks": null,
+    "gsc_previous_impressions": null,
+    "case_matching": "Apenas caixa ignorada; acentos, grafia e espaços preservados.",
+    "2076_desktop": {
+      "status": "encontrado",
+      "position": 2,
+      "date": "2026-11-30",
+      "old": {
+        "position": 7,
+        "date": "2026-11-16",
+        "url": "https://totalquality.med.br/outubro-rosa",
+        "pixel_y": null,
+        "above_fold": null
+      }
+    },
+    "2076_mobile": {
+      "status": "encontrado",
+      "position": 2,
+      "date": "2026-11-30",
+      "old": {
+        "position": 26,
+        "date": "2026-11-09",
+        "url": "https://totalquality.med.br/exames/mapa",
+        "pixel_y": null,
+        "above_fold": null
+      }
+    },
+    "1031546_desktop": {
+      "status": "nao_medido",
+      "position": null,
+      "date": "",
+      "old": null
+    },
+    "1031546_mobile": {
+      "status": "nao_medido",
+      "position": null,
+      "date": "",
+      "old": null
+    }
+  },
+  {
+    "keyword_id": "K23",
+    "keyword_original": "Espirometria Caraguatatuba",
+    "keyword_normalizada": "espirometria caraguatatuba",
+    "cluster_servico": "espirometria",
+    "origem": "extensao_proposta",
+    "prioridade_proposta": "P2",
+    "base_prioridade": "Hipótese editorial; validar mix comercial, sem volume comprovado",
+    "concorrentes_oferta_local": "",
+    "concorrentes_local_a_validar": "",
+    "concorrentes_rede_a_validar": "C04",
+    "candidatos_pendentes": "",
+    "url_alvo": "https://totalquality.med.br/exames/espirometria",
+    "ressalva": "MAPA/Holter: confirmar duração; C08: unidade a validar; C04: rede não confirma local; ausência de confirmação não é ausência de oferta",
+    "gsc_query_observed": null,
+    "gsc_current_clicks": null,
+    "gsc_current_impressions": null,
+    "gsc_current_position": null,
+    "gsc_previous_clicks": null,
+    "gsc_previous_impressions": null,
+    "case_matching": "Apenas caixa ignorada; acentos, grafia e espaços preservados.",
+    "2076_desktop": {
+      "status": "encontrado",
+      "position": 1,
+      "date": "2026-11-30",
+      "old": {
+        "position": 1,
+        "date": "2026-11-09",
+        "url": "https://totalquality.med.br/exames/espirometria",
+        "pixel_y": null,
+        "above_fold": null
+      }
+    },
+    "2076_mobile": {
+      "status": "encontrado",
+      "position": 1,
+      "date": "2026-11-30",
+      "old": {
+        "position": null,
+        "date": "2026-11-09",
+        "url": null,
+        "pixel_y": null,
+        "above_fold": null
+      }
+    },
+    "1031546_desktop": {
+      "status": "nao_medido",
+      "position": null,
+      "date": "",
+      "old": null
+    },
+    "1031546_mobile": {
+      "status": "nao_medido",
+      "position": null,
+      "date": "",
+      "old": null
+    }
+  },
+  {
+    "keyword_id": "K24",
+    "keyword_original": "Eletroencefalograma Caraguatatuba",
+    "keyword_normalizada": "eletroencefalograma caraguatatuba",
+    "cluster_servico": "eletroencefalograma",
+    "origem": "extensao_proposta",
+    "prioridade_proposta": "P2",
+    "base_prioridade": "Hipótese editorial; validar mix comercial, sem volume comprovado",
+    "concorrentes_oferta_local": "",
+    "concorrentes_local_a_validar": "",
+    "concorrentes_rede_a_validar": "C04",
+    "candidatos_pendentes": "",
+    "url_alvo": "https://totalquality.med.br/exames/eletroencefalograma",
+    "ressalva": "MAPA/Holter: confirmar duração; C08: unidade a validar; C04: rede não confirma local; ausência de confirmação não é ausência de oferta",
+    "gsc_query_observed": null,
+    "gsc_current_clicks": null,
+    "gsc_current_impressions": null,
+    "gsc_current_position": null,
+    "gsc_previous_clicks": null,
+    "gsc_previous_impressions": null,
+    "case_matching": "Apenas caixa ignorada; acentos, grafia e espaços preservados.",
+    "2076_desktop": {
+      "status": "encontrado",
+      "position": 1,
+      "date": "2026-11-30",
+      "old": {
+        "position": 1,
+        "date": "2026-11-23",
+        "url": "https://totalquality.med.br/exames/eletroencefalograma",
+        "pixel_y": null,
+        "above_fold": null
+      }
+    },
+    "2076_mobile": {
+      "status": "encontrado",
+      "position": 1,
+      "date": "2026-11-30",
+      "old": {
+        "position": 1,
+        "date": "2026-11-09",
+        "url": "https://totalquality.med.br/exames/eletroencefalograma",
+        "pixel_y": null,
+        "above_fold": null
+      }
+    },
+    "1031546_desktop": {
+      "status": "nao_medido",
+      "position": null,
+      "date": "",
+      "old": null
+    },
+    "1031546_mobile": {
+      "status": "nao_medido",
+      "position": null,
+      "date": "",
+      "old": null
+    }
+  },
+  {
+    "keyword_id": "K25",
+    "keyword_original": "Eletrocardiograma Caraguatatuba",
+    "keyword_normalizada": "eletrocardiograma caraguatatuba",
+    "cluster_servico": "eletrocardiograma",
+    "origem": "extensao_proposta",
+    "prioridade_proposta": "P2",
+    "base_prioridade": "Hipótese editorial; validar mix comercial, sem volume comprovado",
+    "concorrentes_oferta_local": "C09",
+    "concorrentes_local_a_validar": "",
+    "concorrentes_rede_a_validar": "C04",
+    "candidatos_pendentes": "C10",
+    "url_alvo": "https://totalquality.med.br/exames/eletrocardiograma",
+    "ressalva": "MAPA/Holter: confirmar duração; C08: unidade a validar; C04: rede não confirma local; ausência de confirmação não é ausência de oferta",
+    "gsc_query_observed": "eletrocardiograma caraguatatuba",
+    "gsc_current_clicks": 1,
+    "gsc_current_impressions": 31,
+    "gsc_current_position": 4.6,
+    "gsc_previous_clicks": 1,
+    "gsc_previous_impressions": 32,
+    "case_matching": "Apenas caixa ignorada; acentos, grafia e espaços preservados.",
+    "2076_desktop": {
+      "status": "encontrado",
+      "position": 1,
+      "date": "2026-11-30",
+      "old": {
+        "position": 1,
+        "date": "2026-11-30",
+        "url": "https://totalquality.med.br/",
+        "pixel_y": null,
+        "above_fold": null
+      }
+    },
+    "2076_mobile": {
+      "status": "encontrado",
+      "position": 1,
+      "date": "2026-11-30",
+      "old": {
+        "position": null,
+        "date": "2026-11-09",
+        "url": null,
+        "pixel_y": null,
+        "above_fold": null
+      }
+    },
+    "1031546_desktop": {
+      "status": "nao_medido",
+      "position": null,
+      "date": "",
+      "old": null
+    },
+    "1031546_mobile": {
+      "status": "nao_medido",
+      "position": null,
+      "date": "",
+      "old": null
+    }
+  }
+]

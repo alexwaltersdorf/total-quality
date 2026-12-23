@@ -1,0 +1,12 @@
+{
+  "id": "an-lise-semanal-de-seo-total-quality",
+  "status": "ACTIVE",
+  "rrule": "FREQ=WEEKLY;BYDAY=SU;BYHOUR=0;BYMINUTE=0",
+  "timezone_instruction": "America/Sao_Paulo",
+  "prompt_sha256": "2c68299434ecefc3a65cc973e8f1de5f679521eb95f1c2342d3a49780af37df1",
+  "prompt_chars": 8301,
+  "name": "Análise semanal de SEO — Total Quality",
+  "same_thread": true,
+  "next_expected": "2026-12-06T00:00:00-03:00",
+  "checked_at": "2026-11-29"
+}

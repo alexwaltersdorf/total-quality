@@ -1,0 +1,27 @@
+{
+  "run_id": "2026-12-12_171622-aplicacao-prioridades",
+  "consolidado_em": "2026-12-12T17:20:56-03:00",
+  "ci": {
+    "status": "success",
+    "workflow_run": 49020373863,
+    "componentes": [
+      "Testes",
+      "Tipos",
+      "Build"
+    ]
+  },
+  "ads_01": {
+    "normalizacao": "Código inválido é descartado com continue",
+    "persistencia": "INSERT com ON CONFLICT (codigo) DO NOTHING",
+    "historico_execucoes": "nenhuma execução encontrada na aba de execuções"
+  },
+  "n8n_geral": {
+    "falhas_producao": 327,
+    "observacao": "Agregado da instância; não atribuível ao ADS-01"
+  },
+  "banco": {
+    "reconciliacao": "alta confiança por credencial compartilhada, host de serviço correspondente e tabela/cache do diagnóstico",
+    "studio": "não autenticou nesta sessão"
+  },
+  "sem_alteracao_publicada": true
+}

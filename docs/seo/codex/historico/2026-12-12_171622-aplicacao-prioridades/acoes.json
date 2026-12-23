@@ -1,0 +1,57 @@
+[
+  {
+    "id": "P1",
+    "prioridade": 1,
+    "acao": "Corrigir e homologar a captura do site",
+    "estado": "correcao_em_pr_ci_aprovado_homologacao_pendente",
+    "evidencia": "PR #123 em rascunho, commit 34740beacf320b79b68463ddb952e602e48702df; CI de testes, tipos e build concluído com sucesso.",
+    "escopo": "Site, build Vite, consentimento e webhook ADS-01",
+    "responsavel_sugerido": "Engenharia + mensuração",
+    "criterio_conclusao": "Revisar o PR, definir URL real e modo de captura, homologar com payload sintético sem expor dados pessoais e validar persistência ponta a ponta antes de liberar produção.",
+    "concluida": false
+  },
+  {
+    "id": "P2",
+    "prioridade": 2,
+    "acao": "Conciliar a origem do banco do n8n e do painel",
+    "estado": "reconciliada_com_ressalva_validacao_studio_indisponivel",
+    "evidencia": "ADS-01 e o painel referenciam a mesma credencial PostgreSQL no n8n; serviço de banco e domínio Supabase resolvem ao mesmo host; diagnóstico read-only encontrou 2 funções de jornada, 4 tabelas/views, cache gerado em 00:03 BRT, 2.792 linhas agregadas da planilha e cron ativo.",
+    "escopo": "ana_ads_clicks, ana_mensagens e cache da jornada",
+    "responsavel_sugerido": "Dados + n8n",
+    "criterio_conclusao": "Confirmar a identidade de conexão no Studio quando a sessão estiver disponível e reconciliar por chaves e períodos, sem unir bases duplicadas nem identificar pacientes.",
+    "concluida": false
+  },
+  {
+    "id": "P3",
+    "prioridade": 3,
+    "acao": "Medir aceitos, rejeitados, persistidos e falhas de ingestão",
+    "estado": "causa_confirmada_instrumentacao_pendente",
+    "evidencia": "O Code node descarta código inválido com continue; o INSERT ignora duplicatas com ON CONFLICT DO NOTHING; o ADS-01 não tem execuções salvas visíveis. O n8n mostra 327 falhas globais, não atribuíveis a este fluxo.",
+    "escopo": "ADS-01 e agregados diários de ingestão",
+    "responsavel_sugerido": "Automação + dados",
+    "criterio_conclusao": "Desenhar tabela agregada por dia e resultado (aceito, rejeitado, duplicado, persistido, erro), sem payload, telefone ou mensagem; homologar em cópia inativa antes de ativar.",
+    "concluida": false
+  },
+  {
+    "id": "P4",
+    "prioridade": 4,
+    "acao": "Reconciliar contato e agendamento antes de otimizar campanhas",
+    "estado": "aguardando_restauracao_e_7_dias_completos",
+    "evidencia": "A correção não foi mesclada nem implantada; o snapshot agregado anterior mostrou 172 registros e 105 vínculos por código até 23/11, mas não prova agendamentos nem receita. Não há sete dias comparáveis após restauração.",
+    "escopo": "Google Ads, Meta Ads, GTM, WhatsApp e Supabase",
+    "responsavel_sugerido": "Mídia + recepção + dados",
+    "criterio_conclusao": "Após restauração homologada, registrar sete dias completos e reconciliar separadamente clique, contato recebido e agendamento confirmado; só então avaliar CAC/ROAS.",
+    "concluida": false
+  },
+  {
+    "id": "P5",
+    "prioridade": 5,
+    "acao": "Manter a revalidação semanal integrada",
+    "estado": "rotina_ativa_proxima_execucao_2026_12_13",
+    "evidencia": "Automação verificada em 10/12 como ativa para domingos às 00:00, America/Sao_Paulo; próxima execução prevista em 13/12/2026.",
+    "escopo": "SEO, aquisição, jornada e plano de 90 dias",
+    "responsavel_sugerido": "Rotina semanal / Alex",
+    "criterio_conclusao": "Comparar períodos equivalentes, reportar cobertura e limites, atualizar HTML/índice/plano e manter apenas métricas agregadas.",
+    "concluida": true
+  }
+]

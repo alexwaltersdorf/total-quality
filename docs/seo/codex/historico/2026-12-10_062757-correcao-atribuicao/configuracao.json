@@ -1,0 +1,12 @@
+{
+  "tipo": "correcao_local_atribuicao",
+  "coleta": "2026-12-10",
+  "fuso": "America/Sao_Paulo",
+  "consolidado_em": "2026-12-10T06:33:01.814999-03:00",
+  "base_commit": "5903ebfa52f2b4647021b2acc74a220a05f1283e",
+  "publicado": false,
+  "sem_eventos_reais": true,
+  "somente_agregados": true,
+  "escopo": "Site, fonte e Supabase; sem nova coleta das contas de anuncios",
+  "modelos": "nao_treinados_nesta_etapa"
+}

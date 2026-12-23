@@ -1,0 +1,61 @@
+{
+  "coleta": "2026-12-09",
+  "modo": "sessão autorizada Chrome; leitura de configuração; um SELECT agregado existente executado sem alterações",
+  "ads01": {
+    "url": "https://n8n-edqm.srv1554023.hstgr.cloud/workflow/g8Fgxc7Kqt2SQgws",
+    "nome": "ADS-01 - Captura de clique WhatsApp (site → código)",
+    "estado": "Published",
+    "endpoint_documentado": "POST /webhook/ads-whatsapp-click",
+    "conexao_alias": "Postgres account 2",
+    "destino_sql": "ana_ads_clicks",
+    "validacao_codigo": "^TQ-[A-HJ-NP-Z2-9]{5}$",
+    "codigo_invalido": "continue sem item de saída",
+    "insercao": "ON CONFLICT (codigo) DO NOTHING; parâmetros SQL",
+    "execucoes": "No executions found",
+    "save_success": "Default - Save",
+    "save_failed": "Default - Save",
+    "retencao_global": "nao_verificada",
+    "error_workflow": "- No Workflow -",
+    "ordem": "v1 (recommended)",
+    "timezone": "Default - America/Sao Paulo"
+  },
+  "painel": {
+    "url": "https://n8n-edqm.srv1554023.hstgr.cloud/workflow/88wAoFlfaEkB0rm3",
+    "nome": "PAINEL — API da jornada (banco novo)",
+    "criado_em_ui": "6 December",
+    "estado": "Published",
+    "consulta_lida": "SELECT payload FROM ana_jornada_cache LIMIT 1",
+    "consulta_executada": false,
+    "conexao_alias": "Postgres account 2"
+  },
+  "diagnostico": {
+    "url": "https://n8n-edqm.srv1554023.hstgr.cloud/workflow/saUOU9Q7aDKCqa1n",
+    "nome": "DIAG - banco do n8n (leitura)",
+    "observado_em": "2026-12-09T23:27:34-03:00",
+    "conexao_alias": "Postgres account 2",
+    "executado": true,
+    "consulta_revisada_antes": "SELECT de metadados e contagens, sem funções de recálculo, sem DML e sem valores de configuração",
+    "funcoes_jornada": 2,
+    "tabelas_views": [
+      "ana_followup_resultado",
+      "ana_jornada_cache",
+      "ana_leads_planilha",
+      "ana_msgs_contagem"
+    ],
+    "cache_gerado_em": "2026-12-09T03:03:00.029Z",
+    "linhas_view_ana_leads_planilha": 2708,
+    "cron_jornada": 1
+  },
+  "supabase_studio": {
+    "url": "https://supabase.srv1554023.hstgr.cloud/",
+    "estado": "acesso_indisponivel",
+    "motivo": "credenciais de autenticação não aceitas nesta sessão; nenhum segredo solicitado ou obtido"
+  },
+  "limites": [
+    "contagem atual de ana_ads_clicks não coletada",
+    "identidade física da conexão Postgres account 2 não reconciliada com a base histórica",
+    "nenhuma execução com mensagens/pacientes aberta",
+    "nenhum webhook de captura acionado",
+    "nenhuma configuração salva/publicada"
+  ]
+}

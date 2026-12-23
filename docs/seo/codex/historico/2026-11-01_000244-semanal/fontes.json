@@ -1,0 +1,58 @@
+[
+  {
+    "fonte": "Search Console",
+    "estado": "coletado",
+    "cobertura": "28 e 7 dias comparados; 1.502 consultas; 81 páginas; indexação e sitemaps",
+    "limite": "Consultas visíveis cobrem apenas 83/344 cliques e 40.854/101.982 impressões. Sem atribuição municipal.",
+    "arquivo": "gsc-resumo.json"
+  },
+  {
+    "fonte": "GA4",
+    "estado": "coletado",
+    "cobertura": "Organic Search e whatsapp_click; 28 e 7 dias; 100% dos dados disponíveis segundo a interface",
+    "limite": "Acionamento de eventos, fuso administrativo e ligação a contato/agendamento ainda não validados; 10/11 linhas mensais de canais visíveis.",
+    "arquivo": "ga4-resumo.json"
+  },
+  {
+    "fonte": "Site público",
+    "estado": "coletado",
+    "cobertura": "12 rotas principais, robots, sitemap, versões de domínio; 14 exemplos soft 404; mamografia e siglas",
+    "limite": "HTML recebido; não é auditoria completa de JavaScript, Core Web Vitals nem inspeção individual de todas as URLs.",
+    "arquivo": "auditoria-http.json"
+  },
+  {
+    "fonte": "Ubersuggest",
+    "estado": "coletado_com_pendencias",
+    "cobertura": "Plano, 47 palavras, 5 concorrentes, exportação de 5 páginas",
+    "limite": "Atualização 26/10; 40 pendências; alerta do fornecedor; resultados numéricos observados são nacionais.",
+    "arquivo": "evidencias/ubersuggest-rastreio.json"
+  },
+  {
+    "fonte": "Jornada do Paciente",
+    "estado": "coletado_agregado",
+    "cobertura": "76 dias: 16/08–30/10; 2.092 conversas; total diário conciliado",
+    "limite": "Fonte lida em 31/10 00:03; ingestão não verificada; etapas não encadeadas e maturação desigual; sem atribuição SEO.",
+    "arquivo": "dados-agregados/metadata.json"
+  },
+  {
+    "fonte": "Total_Quality_Leads / Leads",
+    "estado": "estrutura_verificada_serie_indisponivel",
+    "cobertura": "Cabeçalhos A:H e filtro confirmados; 481/551 linhas exibidas",
+    "limite": "Conector indisponível e cópia de cabeçalhos vazia; não exportados registros pessoais. Linhas não equivalem a leads válidos.",
+    "arquivo": "evidencias/planilha-cobertura.json"
+  },
+  {
+    "fonte": "Concorrentes",
+    "estado": "cadastro_revisado",
+    "cobertura": "10 empresas preservadas; 10 homes tentadas e 3 detalhes adicionais",
+    "limite": "HOC: DNS; Uroproct exames: 406; oferta de rede/unidade pendente explicitada. Nenhum ranking inferido.",
+    "arquivo": "concorrentes-cadastro.json"
+  },
+  {
+    "fonte": "Maps / pacote local / Perfil da Empresa",
+    "estado": "nao_medido",
+    "cobertura": "Nenhuma medição localizada válida",
+    "limite": "Não há posição nem comparação de avaliações/Perfil da Empresa nesta coleta.",
+    "arquivo": "observacoes.csv"
+  }
+]

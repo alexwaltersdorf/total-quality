@@ -1,0 +1,16 @@
+{
+  "results": [
+    {
+      "id": 2076,
+      "parent_id": null,
+      "is_country": 1,
+      "name": "Brazil"
+    },
+    {
+      "id": 1031546,
+      "parent_id": 2076,
+      "is_country": 0,
+      "name": "Caraguatatuba, Estado de São Paulo, Brasil"
+    }
+  ]
+}

@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="pt-BR">
+
+  <head>
+    <!-- Consent Mode v2 (LGPD): TEM de vir ANTES do GTM. Padrao NEGADO para
+         armazenamento de anuncios/analytics; o banner de cookies
+         (client/src/components/CookieConsent.tsx) atualiza para "granted"
+         quando o visitante aceita, e a escolha fica em localStorage. Com
+         consentimento negado o GA4 opera em modo cookieless (pings
+         modelados) — mede sem identificar. -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      (function () {
+        var stored = null;
+        try { stored = localStorage.getItem('tq-consent'); } catch (e) {}
+        // O padrao e SEMPRE negado; quem ja aceitou recebe um 'update' logo
+        // em seguida. Ate 29/10/2026 o padrao ja nascia "granted" para quem
+        // voltava ao site, e nesse caminho o GA4 e o Google Ads nao enviavam
+        // nada (pericia de rastreamento, 28/10/2026). Com padrao negado +
+        // update, quem volta faz o mesmo caminho da primeira visita, que mede.
+        gtag('consent', 'default', {
+          ad_storage: 'denied',
+          analytics_storage: 'denied',
+          ad_user_data: 'denied',
+          ad_personalization: 'denied',
+          functionality_storage: 'granted',
+          security_storage: 'granted',
+          wait_for_update: 500
+        });
+        if (stored === 'granted') {
+          gtag('consent', 'update', {
+            ad_storage: 'granted',
+            analytics_storage: 'granted',
+            ad_user_data: 'granted',
+            ad_personalization: 'granted'
+          });
+        }
+      })();
+    </script>
+
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;
+    /* Gateway da tag (first-party): serve o GTM por /metrics no nosso dominio
+       (proxy em server/_core/tag-gateway.ts). Se o loader falhar, tenta o
+       dominio do Google. O transporte dos hits continua sendo monitorado
+       separadamente, pois o fallback do loader nao o recupera. */
+    j.src='/metrics/?id='+i+dl;
+    j.onerror=function(){var k=d.createElement(s);k.async=true;
+    k.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
+    f.parentNode.insertBefore(k,f);};
+    f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-WLR7JD57');</script>
+    <!-- End Google Tag Manager -->
+
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0" />
+
+    <!-- SEO: Title -->
+    <title>Pediatra em Caraguatatuba | Total Quality</title>
+
+    <!-- SEO: Meta Description com palavras-chave -->
+    <meta name="description" content="Consulta com pediatra em Caraguatatuba, com hora marcada pelo WhatsApp (12) 99774-3535. Total Quality, Rua Padre Anchieta, 1010, Centro." />
+
+    <!-- SEO: Canonical URL -->
+    <link rel="canonical" href="https://totalquality.med.br/especialidades/pediatra" />
+
+    <!-- SEO: Robots -->
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+
+    <!-- SEO: Sitemap -->
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+
+    <!-- SEO: Author -->
+    <meta name="author" content="Total Quality Medicina Diagnóstica" />
+
+    <!-- SEO: Open Graph (Facebook, WhatsApp, LinkedIn) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Pediatra em Caraguatatuba | Total Quality" />
+    <meta property="og:description" content="Consulta com pediatra em Caraguatatuba, com hora marcada pelo WhatsApp (12) 99774-3535. Total Quality, Rua Padre Anchieta, 1010, Centro." />
+    <meta property="og:url" content="https://totalquality.med.br/especialidades/pediatra" />
+    <meta property="og:site_name" content="Total Quality Medicina Diagnóstica" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:image" content="https://totalquality.med.br/images/recepcao-1024.webp" />
+    <meta property="og:image:width" content="1024" />
+    <meta property="og:image:height" content="576" />
+    <meta property="og:image:alt" content="Recepção da Total Quality em Caraguatatuba, onde os pacientes das consultas são recebidos" />
+
+    <!-- SEO: Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Pediatra em Caraguatatuba | Total Quality" />
+    <meta name="twitter:description" content="Consulta com pediatra em Caraguatatuba, com hora marcada pelo WhatsApp (12) 99774-3535. Total Quality, Rua Padre Anchieta, 1010, Centro." />
+    <meta name="twitter:image" content="https://totalquality.med.br/images/recepcao-1024.webp" />
+
+    <!-- SEO: Geo Tags -->
+    <meta name="geo.region" content="BR-SP" />
+    <meta name="geo.placename" content="Caraguatatuba" />
+    <meta name="geo.position" content="-23.6225;-45.4132" />
+    <meta name="ICBM" content="-23.6225, -45.4132" />
+
+    <!-- SEO: Schema.org JSON-LD — LocalBusiness (Google Maps / Local Pack) -->
+
+    <!-- SEO: Schema.org JSON-LD — MedicalBusiness (Serviços Médicos)
+
+         medicalSpecialty espera valores da ENUMERACAO MedicalSpecialty do
+         schema.org, nao texto livre. Ate 06/09/2026 havia aqui "Diagnostic
+         Imaging", "Cardiology" e "Clinical Laboratory" — nenhum dos tres e
+         membro da enumeracao, e era o que fazia o Semrush marcar o bloco como
+         invalido em 12 paginas.
+
+         Cada especialidade abaixo corresponde a exame que a clinica REALMENTE
+         faz. Nao acrescentar especialidade sem servico correspondente: vale a
+         mesma regra do guard-rail de servico nao prestado. A "Mamografia
+         Digital" saiu do availableService em 31/10/2026: a clinica nao
+         realiza o exame no momento.
+
+         A explicacao fica AQUI, em comentario HTML, e nao dentro do JSON: JSON
+         nao tem comentario, e um campo inventado poluiria o dado estruturado
+         com propriedade que nao existe no schema. -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": ["MedicalBusiness", "DiagnosticLab", "MedicalClinic"],
+      "@id": "https://totalquality.med.br/#medicalbusiness",
+      "name": "Total Quality Laboratório e Medicina Diagnóstica Caraguatatuba",
+      "alternateName": ["Total Quality Medicina Diagnóstica", "Total Quality"],
+      "description": "Laboratório de análises clínicas e clínica de medicina diagnóstica em Caraguatatuba - SP. Exames de sangue (hemograma, glicemia, colesterol, triglicerídeos, TSH, T4 livre, PSA, vitamina D, ácido úrico, ureia, creatinina, TGO, TGP, hemoglobina glicada), tomografia, ultrassonografia, raio-X, eletrocardiograma, holter, MAPA, bioimpedância e check-up preventivo.",
+      "url": "https://totalquality.med.br/",
+      "logo": "https://totalquality.med.br/images/logo-414.webp",
+      "telephone": "+55-12-3887-3535",
+      "email": "[email removido]",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Rua Padre Anchieta, 1010",
+        "addressLocality": "Caraguatatuba",
+        "addressRegion": "SP",
+        "postalCode": "11660-010",
+        "addressCountry": "BR",
+        "addressNeighborhood": "Centro"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": -23.6225,
+        "longitude": -45.4132
+      },
+      "hasMap": "https://www.google.com/maps/search/?api=1&query=Total%20Quality%20Laborat%C3%B3rio%20Caraguatatuba&query_place_id=ChIJl9cmhfhjzZQRANUzZnnRLF8",
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "07:30",
+        "closes": "18:00"
+      },
+      "foundingDate": "2003-07-08",
+      "areaServed": [
+        {
+          "@type": "GeoCircle",
+          "geoMidpoint": {
+            "@type": "GeoCoordinates",
+            "latitude": -23.6225,
+            "longitude": -45.4132
+          },
+          "geoRadius": "50000"
+        },
+        { "@type": "City", "name": "Caraguatatuba" },
+        { "@type": "City", "name": "Ubatuba" },
+        { "@type": "City", "name": "São Sebastião" },
+        { "@type": "City", "name": "Ilhabela" }
+      ],
+      "isAcceptingNewPatients": true,
+      "priceRange": "$$",
+      "currenciesAccepted": "BRL",
+      "paymentAccepted": "Cash, Credit Card, Debit Card, PIX",
+      "medicalSpecialty": ["https://schema.org/Radiography", "https://schema.org/LaboratoryScience", "https://schema.org/Cardiovascular", "https://schema.org/Pulmonary", "https://schema.org/Neurologic", "https://schema.org/Toxicologic", "https://schema.org/Endocrine", "https://schema.org/Gastroenterologic", "https://schema.org/Pediatric"],
+      "availableService": [
+        {
+          "@type": "MedicalTest",
+          "name": "Tomografia Computadorizada Multislice"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Ultrassonografia Geral e Doppler"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Raio-X Digital"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Holter 24h"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "MAPA 24h"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Eletrocardiograma"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Espirometria"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Eletroencefalograma"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Bioimpedância"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Check-up Preventivo"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Exames Laboratoriais e Análises Clínicas"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Hemograma Completo"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Glicemia em Jejum"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Colesterol Total e Frações"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Triglicerídeos"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "TSH e T4 Livre"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "PSA Total e Livre"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Vitamina D"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Hemoglobina Glicada"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Ureia e Creatinina"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "TGO e TGP"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Ácido Úrico"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Exame de Urina"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Hormônios (Estradiol, Progesterona, Testosterona, LH, FSH)"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Marcadores Tumorais"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Coagulograma"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Exame de Fezes (Parasitológico)"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Exame Toxicológico"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "name": "Exames Ocupacionais (admissional, periódico e demissional)"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "name": "Coleta Domiciliar de Exames Laboratoriais"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "name": "PCMSO (Programa de Controle Médico de Saúde Ocupacional)"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "name": "Consulta com Endocrinologista"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "name": "Consulta com Gastroenterologista"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "name": "Consulta com Cardiologista"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "name": "Consulta com Pediatra"
+        }
+      ],
+      "image": ["https://totalquality.med.br/images/fachada-1024.webp", "https://totalquality.med.br/images/recepcao-1024.webp", "https://totalquality.med.br/images/laboratorio-1440.webp"],
+      "sameAs": ["https://www.instagram.com/totalqualitymedicina/"]
+    }
+    </script>
+
+
+    <!-- SEO: Schema.org JSON-LD — WebSite (Sitelinks Search Box) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Total Quality Medicina Diagnóstica",
+      "url": "https://totalquality.med.br/",
+      "inLanguage": "pt-BR",
+      "publisher": { "@id": "https://totalquality.med.br/#medicalbusiness" }
+    }
+    </script>
+
+    <!-- CSS critico. O bloco pre-renderizado (server/_core/seo-content.ts) e o
+         primeiro paint da pagina, e desde a P1.2 a folha principal nao bloqueia
+         mais a renderizacao (ver nonBlockingCss em vite.config.ts) — entao tudo
+         que esse bloco precisa para aparecer certo tem que estar aqui.
+         Nao ocultar o bloco: o conteudo precisa ser rastreavel. -->
+    <style>
+      /* Reset minimo: a preflight do Tailwind chega junto com a folha principal,
+         que agora e assincrona. Sem isto o body teria a margem de 8px do
+         navegador no primeiro paint e o texto saltaria quando o CSS chegasse. */
+      *, *::before, *::after { box-sizing: border-box; }
+      body { margin: 0; background: #fff; }
+      /* CLS: o fallback metrico tem que estar AQUI. Este bloco e o primeiro
+         paint; a folha principal e assincrona (nonBlockingCss), entao citar
+         "DM Sans Fallback" sem definir a @font-face aqui nao teria efeito —
+         o navegador pularia direto para system-ui e o texto saltaria quando
+         a DM Sans chegasse. Metricas iguais as de client/src/index.css. */
+      @font-face {
+        font-family: 'DM Sans Fallback';
+        src: local('Arial'), local('Helvetica');
+        size-adjust: 95%;
+        ascent-override: 95%;
+        descent-override: 25%;
+        line-gap-override: 0%;
+      }
+      @font-face {
+        font-family: 'Bebas Neue Fallback';
+        src: local('Arial Black'), local('Impact');
+        size-adjust: 86%;
+        ascent-override: 90%;
+        descent-override: 20%;
+        line-gap-override: 0%;
+      }
+      .seo-prerender h1, .seo-prerender h2, .seo-prerender h3 { font-weight: 600; }
+      .seo-prerender ul { list-style: disc; }
+      .seo-prerender a { text-decoration: none; }
+      .seo-prerender {
+        max-width: 68ch;
+        margin: 0 auto;
+        padding: 6rem 1.5rem 4rem;
+        font-family: "DM Sans", "DM Sans Fallback", system-ui, -apple-system, sans-serif;
+        color: #5a5a5a;
+        line-height: 1.7;
+      }
+      .seo-prerender h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; color: #1a1a1a; margin-bottom: 1rem; }
+      .seo-prerender h2 { font-size: 1.5rem; color: #1a1a1a; margin: 2.5rem 0 0.75rem; }
+      .seo-prerender h3 { font-size: 1.125rem; color: #1a1a1a; margin: 1.5rem 0 0.5rem; }
+      .seo-prerender p, .seo-prerender ul, .seo-prerender address { margin-bottom: 1rem; }
+      .seo-prerender ul { padding-left: 1.25rem; }
+      .seo-prerender a { color: #9b212b; }
+    </style>
+
+    <!-- LCP: o preload da foto da recepcao (LCP da home) entra SO na home,
+         no marcador abaixo (routes-metadata.ts, LCP_PRELOAD_HOME). Ate
+         15/11/2026 ele estava aqui para todas as rotas, e as paginas de exame
+         e o blog baixavam uma imagem que nao exibiam. -->
+    <!-- lcp-preload -->
+
+    <!-- Fontes self-hosted: @font-face em client/src/index.css, arquivos em
+         client/public/fonts. Sem preconnect e sem folha de estilo de terceiro.
+         Preload apenas do subset latin, o unico usado em toda pagina; o latin-ext
+         o navegador busca so quando algum caractere daquele intervalo aparece. -->
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/dm-sans-latin.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/bebas-neue-latin.woff2" crossorigin />
+
+    <!-- Favicon (SEO nov/2026, Fase 6): simbolo do logo (o "Q" com o coracao)
+         recortado do logo-414.webp, em formato quadrado. Antes o icone era o
+         logo inteiro 276x96 e /favicon.ico dava 404. -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#9B212B" />
+
+    <!-- Rastreamento: SOMENTE o container GTM-WLR7JD57 (decisao do Alex,
+         01/08/2026). O Meta Pixel direto, o gtag direto do Google Ads e o
+         widget Trysoro foram removidos daqui — pixels e conversoes devem ser
+         configurados DENTRO do container GTM. Os eventos do site chegam la
+         via dataLayer (client/src/lib/tracking.ts e useGoogleAdsConversion). -->
+
+    <!-- SEO nov/2026, Fase 2: os CTAs de WhatsApp sao links de verdade
+         (<a data-cta href="https://api.whatsapp.com/...">) e, nas paginas
+         renderizadas no servidor, aparecem antes de o JavaScript chegar. Um
+         clique nesse intervalo abriria a conversa sem o formulario de
+         qualificacao e sem o whatsapp_click. Este ouvinte segura o clique e
+         guarda o link; quando o componente hidrata, ele executa o clique com
+         o mesmo onClick de sempre (client/src/components/CtaWhatsApp.tsx).
+         Depois da hidratacao (data-hidratado) nao faz nada. Nao e pixel nem
+         tag: nao empurra nada no dataLayer. -->
+    <script>
+      (function () {
+        function segura(e) {
+          if (e.type === "auxclick" && e.button !== 1) return;
+          var a = e.target && e.target.closest ? e.target.closest("a[data-cta]") : null;
+          if (!a || a.hasAttribute("data-hidratado")) return;
+          e.preventDefault();
+          window.__tqCtaPendente = a;
+        }
+        document.addEventListener("click", segura, true);
+        document.addEventListener("auxclick", segura, true);
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-Cl6pKMud.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-K5kT7eWy.css">
+  
+<script type="application/ld+json" data-route-ld="">{"@context":"https://schema.org","@type":"MedicalWebPage","@id":"https://totalquality.med.br/especialidades/pediatra#webpage","url":"https://totalquality.med.br/especialidades/pediatra","name":"Pediatra em Caraguatatuba | Total Quality","headline":"Pediatra em Caraguatatuba","description":"Consulta com pediatra em Caraguatatuba, com hora marcada pelo WhatsApp (12) 99774-3535. Total Quality, Rua Padre Anchieta, 1010, Centro.","about":{"@type":"Physician","@id":"https://totalquality.med.br/especialidades/pediatra#medico","name":"Pediatra — Total Quality Medicina Diagnóstica","description":"O pediatra é o médico que acompanha a saúde de bebês, crianças e adolescentes. Na Total Quality, a consulta é com hora marcada pelo WhatsApp.","medicalSpecialty":"https://schema.org/Pediatric","parentOrganization":{"@id":"https://totalquality.med.br/#medicalbusiness"}},"specialty":"https://schema.org/Pediatric","lastReviewed":"2026-11-15","reviewedBy":{"@type":"Person","@id":"https://totalquality.med.br/#responsavel-tecnico","name":"Alex Waltersdorf","jobTitle":"Responsável Técnico","worksFor":{"@id":"https://totalquality.med.br/#medicalbusiness"}},"provider":{"@id":"https://totalquality.med.br/#medicalbusiness"}}</script>
+<script type="application/ld+json" data-route-ld="">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://totalquality.med.br/"},{"@type":"ListItem","position":2,"name":"Especialidades","item":"https://totalquality.med.br/especialidades"},{"@type":"ListItem","position":3,"name":"Pediatra","item":"https://totalquality.med.br/especialidades/pediatra"}]}</script>
+<script type="application/ld+json" data-route-ld="">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Como agendar a consulta com pediatra?","acceptedAnswer":{"@type":"Answer","text":"Pelo WhatsApp (12) 99774-3535 ou pelo telefone. Dias e horários do pediatra são confirmados no atendimento; a clínica funciona de segunda a sexta, das 7h30 às 18h."}},{"@type":"Question","name":"A consulta é coberta por convênio?","acceptedAnswer":{"@type":"Answer","text":"Os convênios atendidos na Total Quality são Cartão de Todos, Solumedi e Leader; fora deles, o atendimento é particular. A cobertura da consulta com pediatra é confirmada pelo WhatsApp (12) 99774-3535."}},{"@type":"Question","name":"Criança pode fazer espirometria?","acceptedAnswer":{"@type":"Answer","text":"Sim, em geral a partir dos 6 anos, quando a criança já consegue colaborar com as manobras respiratórias. A espirometria é feita na Total Quality."}},{"@type":"Question","name":"Quando procurar atendimento de urgência?","acceptedAnswer":{"@type":"Answer","text":"A clínica não é serviço de urgência. Febre alta que não cede, falta de ar ou dor forte pedem a UPA; em situação grave, ligue para o SAMU 192."}},{"@type":"Question","name":"Onde fazer consulta com pediatra em Caraguatatuba?","acceptedAnswer":{"@type":"Answer","text":"Na Total Quality Medicina Diagnóstica, na Rua Padre Anchieta, 1010 – Centro, Caraguatatuba-SP, com hora marcada pelo WhatsApp (12) 99774-3535. A clínica atende de segunda a sexta, das 7h30 às 18h."}}]}</script>
+</head>
+
+  <body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WLR7JD57"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
+    <div id="root" data-ssr=""><!--$--><div class="min-h-screen bg-white"><nav class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 bg-transparent"><div class="container flex items-center justify-between py-5"><a aria-label="Total Quality — página inicial" href="/" class="flex items-center gap-3 group"><picture><source type="image/avif" srcSet="/images/logo-276.avif 276w, /images/logo-414.avif 414w" sizes="138px"/><source type="image/webp" srcSet="/images/logo-276.webp 276w, /images/logo-414.webp 414w" sizes="138px"/><img src="/images/logo-276.webp" alt="Total Quality Medicina Diagnóstica" class="h-10 md:h-12 w-auto object-contain" width="276" height="96" fetchPriority="high" decoding="sync"/></picture></a><div class="hidden lg:flex items-center gap-8"><a href="/" class="relative py-2 text-xs font-semibold uppercase tracking-[0.15em] transition-colors duration-200 text-text-light hover:text-text">Início</a><a href="/sobre" class="relative py-2 text-xs font-semibold uppercase tracking-[0.15em] transition-colors duration-200 text-text-light hover:text-text">Sobre</a><a href="/contato" class="relative py-2 text-xs font-semibold uppercase tracking-[0.15em] transition-colors duration-200 text-text-light hover:text-text">Contato</a><div class="relative"><button type="button" class="flex items-center gap-1 relative py-2 text-xs font-semibold uppercase tracking-[0.15em] transition-colors duration-200 text-text-light hover:text-text" aria-expanded="false">Nossos Exames<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down w-3.5 h-3.5 transition-transform duration-200 "><path d="m6 9 6 6 6-6"></path></svg></button><div class="absolute top-full left-1/2 -translate-x-1/2 mt-4 w-64 bg-white rounded-xl shadow-xl border border-black/10 overflow-hidden transition-all duration-200 opacity-0 -translate-y-2 pointer-events-none"><div class="py-2"><a href="/exames/exames-de-sangue" class="block px-5 py-2.5 text-sm text-text-light hover:text-brand hover:bg-brand/5 transition-colors">Exames de Sangue</a><a href="/exames/tomografia-computadorizada" class="block px-5 py-2.5 text-sm text-text-light hover:text-brand hover:bg-brand/5 transition-colors">Tomografia Computadorizada</a><a href="/exames/raio-x" class="block px-5 py-2.5 text-sm text-text-light hover:text-brand hover:bg-brand/5 transition-colors">Raio-X</a><a href="/exames/ultrassonografia" class="block px-5 py-2.5 text-sm text-text-light hover:text-brand hover:bg-brand/5 transition-colors">Ultrassonografia</a><a href="/exames/mapa" class="block px-5 py-2.5 text-sm text-text-light hover:text-brand hover:bg-brand/5 transition-colors">MAPA</a><a href="/exames/holter" class="block px-5 py-2.5 text-sm text-text-light hover:text-brand hover:bg-brand/5 transition-colors">Holter</a><a href="/exames/espirometria" class="block px-5 py-2.5 text-sm text-text-light hover:text-brand hover:bg-brand/5 transition-colors">Espirometria</a><a href="/exames/eletrocardiograma" class="block px-5 py-2.5 text-sm text-text-light hover:text-brand hover:bg-brand/5 transition-colors">Eletrocardiograma</a><a href="/exames/eletroencefalograma" class="block px-5 py-2.5 text-sm text-text-light hover:text-brand hover:bg-brand/5 transition-colors">Eletroencefalograma</a><a href="/exames/exame-toxicologico" class="block px-5 py-2.5 text-sm text-text-light hover:text-brand hover:bg-brand/5 transition-colors">Exame Toxicológico</a></div><div class="border-t border-black/10 py-2"><a href="/checkup" class="block px-5 py-2.5 text-sm font-semibold text-text hover:text-brand hover:bg-brand/5 transition-colors">Check-up</a><a href="/bioimpedancia" class="block px-5 py-2.5 text-sm font-semibold text-text hover:text-brand hover:bg-brand/5 transition-colors">Bioimpedância</a><a href="/especialidades" class="block px-5 py-2.5 text-sm font-semibold text-text hover:text-brand hover:bg-brand/5 transition-colors">Especialidades</a><a href="/especialidades/cardiologista" class="block px-5 py-2.5 text-sm font-semibold text-text hover:text-brand hover:bg-brand/5 transition-colors">Cardiologista</a><a href="/especialidades/endocrinologista" class="block px-5 py-2.5 text-sm font-semibold text-text hover:text-brand hover:bg-brand/5 transition-colors">Endocrinologista</a><a href="/especialidades/gastroenterologista" class="block px-5 py-2.5 text-sm font-semibold text-text hover:text-brand hover:bg-brand/5 transition-colors">Gastroenterologista</a><a href="/especialidades/pediatra" class="block px-5 py-2.5 text-sm font-semibold text-text hover:text-brand hover:bg-brand/5 transition-colors">Pediatra</a><a href="/especialidades/medicina-do-trabalho" class="block px-5 py-2.5 text-sm font-semibold text-text hover:text-brand hover:bg-brand/5 transition-colors">Medicina do Trabalho</a><a href="/cartao" class="block px-5 py-2.5 text-sm font-semibold text-text hover:text-brand hover:bg-brand/5 transition-colors">Cartão Total Quality</a></div></div></div><a href="/blog" class="relative py-2 text-xs font-semibold uppercase tracking-[0.15em] transition-colors duration-200 text-text-light hover:text-text">Blog</a><a href="https://unipacslaudos.avantix.com.br/" target="_blank" rel="noopener noreferrer" class="relative py-2 text-xs font-semibold uppercase tracking-[0.15em] transition-colors duration-200 text-text-light hover:text-text">Resultados</a></div><div class="hidden lg:flex items-center"><a class="btn-pill" href="https://api.whatsapp.com/send?phone=5512997743535&amp;text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20quero%20informa%C3%A7%C3%B5es%20sobre%20consulta%20com%20pediatra" target="_blank" rel="noopener noreferrer" data-cta="whatsapp">Agendar<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right w-3.5 h-3.5"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div><button class="lg:hidden p-2 text-text" aria-label="Abrir menu de navegação" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu w-6 h-6"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button></div><div class="lg:hidden fixed inset-0 top-0 bg-white z-40 transition-all duration-500 overflow-y-auto opacity-0 pointer-events-none"><div class="container pt-24 pb-8"><div class="space-y-1"><a href="/" class="block w-full text-left py-4 border-b border-black/10"><span class="heading-display text-4xl text-text">INÍCIO</span></a><a href="/sobre" class="block w-full text-left py-4 border-b border-black/10"><span class="heading-display text-4xl text-text">Sobre</span></a><a href="/contato" class="block w-full text-left py-4 border-b border-black/10"><span class="heading-display text-4xl text-text">Contato</span></a><div class="border-b border-black/10"><button type="button" class="flex items-center justify-between w-full text-left py-4" aria-expanded="false"><span class="heading-display text-4xl text-text">NOSSOS EXAMES</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down w-6 h-6 text-text transition-transform duration-200 "><path d="m6 9 6 6 6-6"></path></svg></button><div class="overflow-hidden transition-all duration-300 max-h-0"><div class="pl-4 space-y-1"><a href="/exames/exames-de-sangue" class="block py-2.5 text-lg text-text-light hover:text-brand transition-colors">Exames de Sangue</a><a href="/exames/tomografia-computadorizada" class="block py-2.5 text-lg text-text-light hover:text-brand transition-colors">Tomografia Computadorizada</a><a href="/exames/raio-x" class="block py-2.5 text-lg text-text-light hover:text-brand transition-colors">Raio-X</a><a href="/exames/ultrassonografia" class="block py-2.5 text-lg text-text-light hover:text-brand transition-colors">Ultrassonografia</a><a href="/exames/mapa" class="block py-2.5 text-lg text-text-light hover:text-brand transition-colors">MAPA</a><a href="/exames/holter" class="block py-2.5 text-lg text-text-light hover:text-brand transition-colors">Holter</a><a href="/exames/espirometria" class="block py-2.5 text-lg text-text-light hover:text-brand transition-colors">Espirometria</a><a href="/exames/eletrocardiograma" class="block py-2.5 text-lg text-text-light hover:text-brand transition-colors">Eletrocardiograma</a><a href="/exames/eletroencefalograma" class="block py-2.5 text-lg text-text-light hover:text-brand transition-colors">Eletroencefalograma</a><a href="/exames/exame-toxicologico" class="block py-2.5 text-lg text-text-light hover:text-brand transition-colors">Exame Toxicológico</a><a href="/checkup" class="block py-2.5 text-lg font-semibold text-text">Check-up</a><a href="/bioimpedancia" class="block py-2.5 text-lg font-semibold text-text">Bioimpedância</a><a href="/especialidades" class="block py-2.5 text-lg font-semibold text-text">Especialidades</a><a href="/especialidades/cardiologista" class="block py-2.5 text-lg font-semibold text-text">Cardiologista</a><a href="/especialidades/endocrinologista" class="block py-2.5 text-lg font-semibold text-text">Endocrinologista</a><a href="/especialidades/gastroenterologista" class="block py-2.5 text-lg font-semibold text-text">Gastroenterologista</a><a href="/especialidades/pediatra" class="block py-2.5 text-lg font-semibold text-text">Pediatra</a><a href="/especialidades/medicina-do-trabalho" class="block py-2.5 text-lg font-semibold text-text">Medicina do Trabalho</a><a href="/cartao" class="block py-2.5 text-lg font-semibold text-text">Cartão Total Quality</a></div></div></div><a href="/blog" class="block w-full text-left py-4 border-b border-black/10"><span class="heading-display text-4xl text-text">BLOG</span></a></div><div class="mt-10 space-y-4"><a class="btn-pill w-full" href="https://api.whatsapp.com/send?phone=5512997743535&amp;text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20quero%20informa%C3%A7%C3%B5es%20sobre%20consulta%20com%20pediatra" target="_blank" rel="noopener noreferrer" data-cta="whatsapp">Agendar<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right w-3.5 h-3.5"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><a href="https://unipacslaudos.avantix.com.br/" target="_blank" rel="noopener noreferrer" class="btn-pill-outline w-full">Resultados Online</a></div><div class="mt-10 text-xs text-text-muted space-y-1"><p>R. Padre Anchieta, 1010 - Centro, Caraguatatuba - SP</p><p>Seg-Sex: 07h30 às 18h</p><button type="button" class="block text-left hover:text-brand py-3">(12) 3887-3535</button></div></div></div></nav><main><section class="pt-24 lg:pt-28 bg-surface-light"><div class="container"><div class="pt-8 lg:pt-16 pb-12 lg:pb-16 max-w-4xl"><nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs text-text-muted mb-4"><a href="/" class="py-3 hover:text-brand transition-colors">Início</a><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right w-3 h-3"><path d="m9 18 6-6-6-6"></path></svg><span class="text-brand">Pediatra</span></nav><span class="section-label mb-6 block">Consulta com especialista</span><h1 class="heading-display leading-[0.9] mb-8"><span class="block text-[clamp(2.25rem,7vw,5.5rem)]"><span class="text-text">Pediatra</span></span> <span class="block font-sans text-base lg:text-lg text-text-light font-light tracking-wide mt-4 normal-case leading-normal">em Caraguatatuba</span></h1><p class="text-text-light text-lg lg:text-xl leading-relaxed max-w-3xl mb-10">O pediatra é o médico que acompanha a saúde de bebês, crianças e adolescentes. Na Total Quality, a consulta com pediatra é com hora marcada pelo WhatsApp, no Centro de Caraguatatuba, de segunda a sexta. Dias e horários do especialista são confirmados no atendimento.</p><div class="flex flex-wrap gap-4"><a class="btn-pill" href="https://api.whatsapp.com/send?phone=5512997743535&amp;text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20quero%20informa%C3%A7%C3%B5es%20sobre%20consulta%20com%20pediatra" target="_blank" rel="noopener noreferrer" data-cta="whatsapp">Agendar pelo WhatsApp<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right w-3.5 h-3.5"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><button type="button" class="btn-pill-outline">Ligar: (12) 3887-3535</button></div></div></div></section><section class="py-12 lg:py-16"><div class="container grid lg:grid-cols-12 gap-10"><div id="resumo-rapido" class="lg:col-span-7 scroll-mt-28"><h2 class="heading-display text-3xl lg:text-4xl text-text mb-6">Resumo rápido</h2><table class="w-full text-left border-collapse"><tbody><tr class="border-b border-black/10 align-top"><th scope="row" class="py-3 pr-6 font-semibold text-text whitespace-nowrap">Agendamento</th><td class="py-3 text-text-light leading-relaxed">Consulta com hora marcada pelo WhatsApp (12) 99774-3535; dias e horários do especialista são confirmados no atendimento</td></tr><tr class="border-b border-black/10 align-top"><th scope="row" class="py-3 pr-6 font-semibold text-text whitespace-nowrap">Convênios</th><td class="py-3 text-text-light leading-relaxed">Convênios atendidos na clínica: Cartão de Todos, Solumedi e Leader; fora deles, particular. A cobertura da consulta é confirmada pelo WhatsApp</td></tr></tbody></table></div><nav aria-labelledby="nesta-pagina" class="lg:col-span-5"><p id="nesta-pagina" class="font-semibold text-text uppercase tracking-[0.15em] text-xs mb-4">Nesta página</p><ol class="space-y-2 border-l border-black/10 pl-5"><li><a href="#resumo-rapido" class="text-text-light hover:text-brand transition-colors">Resumo rápido</a></li><li><a href="#como-agendar" class="text-text-light hover:text-brand transition-colors">Como agendar a consulta com pediatra?</a></li><li><a href="#exames" class="text-text-light hover:text-brand transition-colors">Os exames pedidos pelo pediatra podem ser feitos na clínica?</a></li><li><a href="#urgencia" class="text-text-light hover:text-brand transition-colors">Quando é urgência?</a></li><li><a href="#onde-fazer" class="text-text-light hover:text-brand transition-colors">Onde fazer consulta com pediatra em Caraguatatuba</a></li><li><a href="#perguntas-frequentes" class="text-text-light hover:text-brand transition-colors">Perguntas frequentes</a></li><li><a href="#saiba-mais" class="text-text-light hover:text-brand transition-colors">Saiba mais</a></li></ol></nav></div></section><figure class="container pb-4"><picture><source type="image/avif" srcSet="/images/recepcao-480.avif 480w, /images/recepcao-768.avif 768w, /images/recepcao-1024.avif 1024w" sizes="(max-width: 1024px) 100vw, 1024px"/><source type="image/webp" srcSet="/images/recepcao-480.webp 480w, /images/recepcao-768.webp 768w, /images/recepcao-1024.webp 1024w" sizes="(max-width: 1024px) 100vw, 1024px"/><img src="/images/recepcao-1024.webp" alt="Recepção da Total Quality em Caraguatatuba, onde os pacientes das consultas são recebidos" width="1024" height="576" class="w-full h-auto max-h-[520px] object-cover rounded-2xl" loading="lazy" fetchPriority="auto" decoding="async"/></picture></figure><section id="como-agendar" class="py-12 lg:py-16 scroll-mt-28 "><div class="container max-w-4xl"><h2 class="reveal heading-display text-3xl lg:text-4xl text-text mb-6">Como agendar a consulta com pediatra?</h2><div class="space-y-4 text-text-light text-lg leading-relaxed"><p>Pelo WhatsApp (12) 99774-3535 ou pelo telefone. A clínica funciona de segunda a sexta, das 7h30 às 18h, e fecha aos sábados e domingos. Leve exames anteriores da criança e a lista dos remédios em uso, se houver.</p></div></div></section><section id="exames" class="py-12 lg:py-16 scroll-mt-28 bg-surface"><div class="container max-w-4xl"><h2 class="reveal heading-display text-3xl lg:text-4xl text-text mb-6">Os exames pedidos pelo pediatra podem ser feitos na clínica?</h2><div class="space-y-4 text-text-light text-lg leading-relaxed"><p>Confirme pelo WhatsApp quais exames do pedido são feitos na Total Quality e o preparo de cada um. A espirometria, por exemplo, pode ser feita por crianças em geral a partir dos 6 anos, quando já conseguem colaborar com as manobras respiratórias.</p></div></div></section><section id="urgencia" class="py-12 lg:py-16 scroll-mt-28 "><div class="container max-w-4xl"><h2 class="reveal heading-display text-3xl lg:text-4xl text-text mb-6">Quando é urgência?</h2><div class="space-y-4 text-text-light text-lg leading-relaxed"><p>A clínica não é serviço de urgência. Febre alta que não cede, falta de ar ou dor forte pedem a UPA; em situação grave, ligue para o SAMU 192.</p></div></div></section><section id="onde-fazer" class="py-16 lg:py-24 "><div class="container max-w-4xl"><h2 class="heading-display text-3xl lg:text-4xl text-text mb-8">Onde fazer consulta com pediatra em Caraguatatuba</h2><div class="grid md:grid-cols-2 gap-8"><address class="not-italic space-y-4 text-text-light"><p class="font-semibold text-text">Total Quality Laboratório e Medicina Diagnóstica</p><p class="flex items-start gap-3"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin w-5 h-5 text-brand shrink-0 mt-0.5"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg><span>Rua Padre Anchieta, 1010 – Centro<br/>Caraguatatuba – SP, 11660-010</span></p><p class="flex items-start gap-3"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-phone w-5 h-5 text-brand shrink-0 mt-0.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg><span>Telefone e WhatsApp: <!-- -->(12) 3887-3535</span></p><p class="flex items-start gap-3"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clock w-5 h-5 text-brand shrink-0 mt-0.5"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg><span>Horário de atendimento: <!-- -->Segunda a sexta, das 7h30 às 18h · Sábado e domingo fechado</span></p></address><div class="space-y-4"><p class="text-text-light leading-relaxed">Agende a consulta com pediatra pelo WhatsApp ou telefone: dias e horários são confirmados no atendimento.</p><p class="text-text-light leading-relaxed">A clínica fica no Centro de Caraguatatuba, a poucos minutos da Praça Cândido Mota, com acesso de carro, ônibus ou a pé e estacionamento próximo.</p><p class="text-text-light leading-relaxed">Atendemos pacientes de Caraguatatuba, Ubatuba, São Sebastião e Ilhabela.</p><a href="https://www.google.com/maps/dir//Total+Quality+Medicina+Diagn%C3%B3stica,+Rua+Padre+Anchieta,+1010+-+Centro,+Caraguatatuba+-+SP,+11660-010" target="_blank" rel="noopener noreferrer" class="btn-pill-outline inline-flex"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin w-3.5 h-3.5"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>Como chegar<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right w-3.5 h-3.5"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div></div><picture><source type="image/avif" srcSet="/images/fachada-480.avif 480w, /images/fachada-768.avif 768w, /images/fachada-1024.avif 1024w" sizes="(max-width: 1024px) 100vw, 896px"/><source type="image/webp" srcSet="/images/fachada-480.webp 480w, /images/fachada-768.webp 768w, /images/fachada-1024.webp 1024w" sizes="(max-width: 1024px) 100vw, 896px"/><img src="/images/fachada-1024.webp" alt="Fachada da Total Quality Medicina Diagnóstica na Rua Padre Anchieta, 1010, no Centro de Caraguatatuba - SP" width="1024" height="843" class="mt-10 w-full h-auto rounded-2xl" loading="lazy" fetchPriority="auto" decoding="async"/></picture><iframe title="Localização da Total Quality Medicina Diagnóstica em Caraguatatuba - SP" src="https://www.google.com/maps?q=R.+Padre+Anchieta,+1010+-+Centro,+Caraguatatuba+-+SP,+11660-010&amp;z=16&amp;output=embed" class="mt-10 w-full h-[320px] lg:h-[400px] border-0 rounded-2xl" width="1200" height="400" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen=""></iframe></div></section><section id="perguntas-frequentes" class="py-12 lg:py-16 bg-surface scroll-mt-28"><div class="container max-w-4xl"><h2 class="reveal heading-display text-3xl lg:text-4xl text-text mb-8">Perguntas <span class="text-brand">frequentes</span></h2><div class="space-y-4"><details class="group bg-white rounded-xl border border-black/5 overflow-hidden"><summary class="flex items-center justify-between p-6 cursor-pointer list-none"><span class="font-semibold text-text pr-4">Como agendar a consulta com pediatra?</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right w-5 h-5 text-text-muted shrink-0 transition-transform group-open:rotate-90"><path d="m9 18 6-6-6-6"></path></svg></summary><div class="px-6 pb-6 text-text-light leading-relaxed">Pelo WhatsApp (12) 99774-3535 ou pelo telefone. Dias e horários do pediatra são confirmados no atendimento; a clínica funciona de segunda a sexta, das 7h30 às 18h.</div></details><details class="group bg-white rounded-xl border border-black/5 overflow-hidden"><summary class="flex items-center justify-between p-6 cursor-pointer list-none"><span class="font-semibold text-text pr-4">A consulta é coberta por convênio?</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right w-5 h-5 text-text-muted shrink-0 transition-transform group-open:rotate-90"><path d="m9 18 6-6-6-6"></path></svg></summary><div class="px-6 pb-6 text-text-light leading-relaxed">Os convênios atendidos na Total Quality são Cartão de Todos, Solumedi e Leader; fora deles, o atendimento é particular. A cobertura da consulta com pediatra é confirmada pelo WhatsApp (12) 99774-3535.</div></details><details class="group bg-white rounded-xl border border-black/5 overflow-hidden"><summary class="flex items-center justify-between p-6 cursor-pointer list-none"><span class="font-semibold text-text pr-4">Criança pode fazer espirometria?</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right w-5 h-5 text-text-muted shrink-0 transition-transform group-open:rotate-90"><path d="m9 18 6-6-6-6"></path></svg></summary><div class="px-6 pb-6 text-text-light leading-relaxed">Sim, em geral a partir dos 6 anos, quando a criança já consegue colaborar com as manobras respiratórias. A espirometria é feita na Total Quality.</div></details><details class="group bg-white rounded-xl border border-black/5 overflow-hidden"><summary class="flex items-center justify-between p-6 cursor-pointer list-none"><span class="font-semibold text-text pr-4">Quando procurar atendimento de urgência?</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right w-5 h-5 text-text-muted shrink-0 transition-transform group-open:rotate-90"><path d="m9 18 6-6-6-6"></path></svg></summary><div class="px-6 pb-6 text-text-light leading-relaxed">A clínica não é serviço de urgência. Febre alta que não cede, falta de ar ou dor forte pedem a UPA; em situação grave, ligue para o SAMU 192.</div></details><details class="group bg-white rounded-xl border border-black/5 overflow-hidden"><summary class="flex items-center justify-between p-6 cursor-pointer list-none"><span class="font-semibold text-text pr-4">Onde fazer consulta com pediatra em Caraguatatuba?</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right w-5 h-5 text-text-muted shrink-0 transition-transform group-open:rotate-90"><path d="m9 18 6-6-6-6"></path></svg></summary><div class="px-6 pb-6 text-text-light leading-relaxed">Na Total Quality Medicina Diagnóstica, na Rua Padre Anchieta, 1010 – Centro, Caraguatatuba-SP, com hora marcada pelo WhatsApp (12) 99774-3535. A clínica atende de segunda a sexta, das 7h30 às 18h.</div></details></div></div></section><section id="saiba-mais" class="py-12 lg:py-16 scroll-mt-28"><div class="container"><h2 class="heading-display text-3xl lg:text-4xl text-text mb-8">Exames <span class="text-brand">relacionados</span></h2><div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"><a href="/exames/espirometria" class="group p-6 bg-surface rounded-xl border border-black/5 hover:border-brand/30 transition-all duration-300"><span class="text-xs font-semibold uppercase tracking-[0.15em] text-brand">Prova de Função Pulmonar</span><h3 class="heading-display text-xl text-text mt-2 mb-3 group-hover:text-brand transition-colors">Espirometria</h3><p class="text-text-muted text-sm leading-relaxed">Avaliação completa da capacidade respiratória e função pulmonar.</p><span class="inline-flex items-center gap-1 text-brand text-sm font-medium mt-4">Saiba mais <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right w-3.5 h-3.5"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></span></a><a href="/exames/exames-de-sangue" class="group p-6 bg-surface rounded-xl border border-black/5 hover:border-brand/30 transition-all duration-300"><span class="text-xs font-semibold uppercase tracking-[0.15em] text-brand">Laboratório de Análises Clínicas</span><h3 class="heading-display text-xl text-text mt-2 mb-3 group-hover:text-brand transition-colors">Exames de Sangue</h3><p class="text-text-muted text-sm leading-relaxed">Mais de 3.000 tipos de exames laboratoriais.</p><span class="inline-flex items-center gap-1 text-brand text-sm font-medium mt-4">Saiba mais <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right w-3.5 h-3.5"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></span></a><a href="/especialidades/endocrinologista" class="group p-6 bg-surface rounded-xl border border-black/5 hover:border-brand/30 transition-all duration-300"><span class="text-xs font-semibold uppercase tracking-[0.15em] text-brand">Consulta com especialista</span><h3 class="heading-display text-xl text-text mt-2 mb-3 group-hover:text-brand transition-colors">Endocrinologista</h3><p class="text-text-muted text-sm leading-relaxed">Consulta com médico endocrinologista para diabetes, tireoide, obesidade e alterações hormonais.</p><span class="inline-flex items-center gap-1 text-brand text-sm font-medium mt-4">Saiba mais <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right w-3.5 h-3.5"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></span></a><a href="/especialidades" class="group p-6 bg-surface rounded-xl border border-black/5 hover:border-brand/30 transition-all duration-300"><span class="text-xs font-semibold uppercase tracking-[0.15em] text-brand">Consultas</span><h3 class="heading-display text-xl text-text mt-2 mb-3 group-hover:text-brand transition-colors">Especialidades</h3><p class="text-text-muted text-sm leading-relaxed">Consultas com especialistas e medicina do trabalho para empresas.</p><span class="inline-flex items-center gap-1 text-brand text-sm font-medium mt-4">Saiba mais <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right w-3.5 h-3.5"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></span></a></div></div></section><div class="container pb-12"><p class="text-sm text-text-muted border-t border-black/10 pt-6">Revisado por <!-- -->Dr. Alex Waltersdorf - 267.339<!-- --> · Atualizado em<!-- --> <time dateTime="2026-11-15">15/11/2026</time></p></div><section class="py-16 lg:py-24 bg-surface-dark"><div class="container text-center"><h2 class="reveal heading-display text-4xl sm:text-5xl text-text mb-6">Agende com a <span class="text-brand">Total Quality</span></h2><p class="reveal text-text-muted text-lg mb-10 max-w-2xl mx-auto">Agende pelo WhatsApp: dias e horários são confirmados no atendimento. A clínica funciona de segunda a sexta, das 7h30 às 18h.</p><div class="reveal flex flex-wrap gap-4 justify-center"><a class="btn-pill" href="https://api.whatsapp.com/send?phone=5512997743535&amp;text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20quero%20informa%C3%A7%C3%B5es%20sobre%20consulta%20com%20pediatra" target="_blank" rel="noopener noreferrer" data-cta="whatsapp">Agendar pelo WhatsApp<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right w-3.5 h-3.5"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><button type="button" class="btn-pill-outline">Ligar: (12) 3887-3535</button></div></div></section></main><footer class="bg-surface-dark text-text" role="contentinfo" aria-label="Rodapé Total Quality Medicina Diagnóstica Caraguatatuba"><div class="border-b border-black/10"><div class="container py-16 lg:py-20 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8"><h2 class="heading-display text-4xl sm:text-5xl lg:text-6xl text-text">AGENDE SEU<!-- --> <br/><span class="text-brand">EXAME AGORA</span></h2><a class="btn-pill" href="https://api.whatsapp.com/send?phone=5512997743535&amp;text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20quero%20informa%C3%A7%C3%B5es%20sobre%20consulta%20com%20pediatra" target="_blank" rel="noopener noreferrer" data-cta="whatsapp">Agendar pelo WhatsApp<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right w-3.5 h-3.5"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div></div><div class="container py-16"><div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-10"><div class="lg:col-span-1"><span class="heading-display text-3xl text-text block mb-4">TOTAL QUALITY</span><p class="text-text-muted text-sm leading-relaxed">Laboratório de análises clínicas e medicina diagnóstica em Caraguatatuba - SP. Desde 2003 no Centro de Caraguatatuba.</p></div><div><h3 class="text-xs font-semibold uppercase tracking-[0.15em] text-text-muted mb-6">Navegação</h3><ul class="space-y-3"><li><a href="/" class="text-text-light hover:text-brand text-sm transition-colors">Início</a></li><li><a href="/#diferenciais" class="text-text-light hover:text-brand text-sm transition-colors">Diferenciais</a></li><li><a href="/sobre" class="text-text-light hover:text-brand text-sm transition-colors">Sobre</a></li><li><a href="/contato" class="text-text-light hover:text-brand text-sm transition-colors">Contato</a></li><li><a href="/blog" class="text-text-light hover:text-brand text-sm transition-colors">Blog</a></li><li><a href="/checkup" class="text-text-light hover:text-brand text-sm transition-colors">Check-Up Preventivo</a></li><li><a href="/bioimpedancia" class="text-text-light hover:text-brand text-sm transition-colors">Bioimpedância</a></li></ul></div><div class="lg:col-span-1"><h3 class="text-xs font-semibold uppercase tracking-[0.15em] text-text-muted mb-6">Nossos Exames</h3><ul class="space-y-3"><li><a href="/exames/exames-de-sangue" class="text-text-light hover:text-brand text-sm transition-colors">Exames de Sangue</a></li><li><a href="/exames/tomografia-computadorizada" class="text-text-light hover:text-brand text-sm transition-colors">Tomografia Computadorizada</a></li><li><a href="/exames/raio-x" class="text-text-light hover:text-brand text-sm transition-colors">Raio-X</a></li><li><a href="/exames/ultrassonografia" class="text-text-light hover:text-brand text-sm transition-colors">Ultrassonografia</a></li><li><a href="/exames/mapa" class="text-text-light hover:text-brand text-sm transition-colors">MAPA</a></li><li><a href="/exames/holter" class="text-text-light hover:text-brand text-sm transition-colors">Holter</a></li><li><a href="/exames/espirometria" class="text-text-light hover:text-brand text-sm transition-colors">Espirometria</a></li><li><a href="/exames/eletrocardiograma" class="text-text-light hover:text-brand text-sm transition-colors">Eletrocardiograma</a></li><li><a href="/exames/eletroencefalograma" class="text-text-light hover:text-brand text-sm transition-colors">Eletroencefalograma</a></li><li><a href="/exames/exame-toxicologico" class="text-text-light hover:text-brand text-sm transition-colors">Exame Toxicológico</a></li><li><a href="/especialidades" class="text-text-light hover:text-brand text-sm transition-colors">Especialidades</a></li><li><a href="/especialidades/cardiologista" class="text-text-light hover:text-brand text-sm transition-colors">Cardiologista</a></li><li><a href="/especialidades/endocrinologista" class="text-text-light hover:text-brand text-sm transition-colors">Endocrinologista</a></li><li><a href="/especialidades/gastroenterologista" class="text-text-light hover:text-brand text-sm transition-colors">Gastroenterologista</a></li><li><a href="/especialidades/pediatra" class="text-text-light hover:text-brand text-sm transition-colors">Pediatra</a></li><li><a href="/especialidades/medicina-do-trabalho" class="text-text-light hover:text-brand text-sm transition-colors">Medicina do Trabalho</a></li></ul></div><div><h3 class="text-xs font-semibold uppercase tracking-[0.15em] text-text-muted mb-6">Contato</h3><div class="space-y-4"><div class="flex items-start gap-3"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin w-4 h-4 text-brand mt-0.5 shrink-0"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg><p class="text-text-light text-sm">R. Padre Anchieta, 1010<br/>Centro, Caraguatatuba - SP<br/>CEP 11660-010</p></div><button type="button" class="flex items-center gap-3 text-text-light hover:text-brand text-sm transition-colors"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-phone w-4 h-4 text-brand"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>(12) 3887-3535</button><a class="flex items-center gap-3 text-text-light hover:text-brand text-sm transition-colors" href="https://api.whatsapp.com/send?phone=5512997743535&amp;text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20quero%20informa%C3%A7%C3%B5es%20sobre%20consulta%20com%20pediatra" target="_blank" rel="noopener noreferrer" data-cta="whatsapp"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-message-circle w-4 h-4 text-brand"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg>(12) 99774-3535</a></div></div><div><h3 class="text-xs font-semibold uppercase tracking-[0.15em] text-text-muted mb-6">Horário</h3><p class="text-text-light text-sm mb-1">Segunda a Sexta</p><p class="text-text font-medium text-sm mb-8">07h30 às 18h</p><h3 class="text-xs font-semibold uppercase tracking-[0.15em] text-text-muted mb-4">Social</h3><a href="https://www.instagram.com/totalqualitymedicina" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 text-text-light hover:text-brand text-sm transition-colors"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-instagram w-5 h-5"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>@totalqualitymedicina</a></div></div></div><div class="border-t border-black/10"><div class="container py-5 text-center"><p class="text-text-muted text-xs leading-relaxed"><span class="text-text-light">Total Quality Medicina Diagnóstica</span> — Registro 970616<span class="hidden sm:inline"> · </span><br class="sm:hidden"/>Responsável Técnico: Alex Waltersdorf - 267.339</p></div></div><div class="border-t border-black/10"><div class="container py-6 flex flex-col sm:flex-row items-center justify-between gap-3"><p class="text-text-muted text-xs">© <!-- -->2026<!-- --> Total Quality Medicina Diagnóstica. Todos os direitos reservados.</p><p class="text-text-muted text-xs text-center">Exames de Sangue • Tomografia • Raio-X • Ultrassonografia • Eletrocardiograma • Caraguatatuba - SP</p></div></div></footer><div class="fixed bottom-6 right-6 z-50 transition-all duration-500 translate-y-20 opacity-0"><div class="absolute bottom-full right-0 mb-3 transition-all duration-300 opacity-0 translate-y-2 pointer-events-none"><div class="bg-white shadow-xl p-5 w-64 border border-black/10 rounded-2xl"><p class="font-semibold text-text text-sm mb-1">Precisa de ajuda?</p><p class="text-text-muted text-xs mb-3">Tire dúvidas de preparo, convênio e horários pelo WhatsApp.</p><a class="btn-pill w-full" tabindex="-1" href="https://api.whatsapp.com/send?phone=5512997743535&amp;text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20quero%20informa%C3%A7%C3%B5es%20sobre%20consulta%20com%20pediatra" target="_blank" rel="noopener noreferrer" data-cta="whatsapp">Iniciar Conversa</a></div></div><button aria-label="Agendar exame pelo WhatsApp" class="w-14 h-14 rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-colors duration-200 bg-brand hover:bg-brand-dark"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-message-circle w-6 h-6 text-white"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg></button></div></div><!--/$--></div>
+  </body>
+
+</html>

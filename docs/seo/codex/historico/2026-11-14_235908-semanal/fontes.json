@@ -1,0 +1,58 @@
+[
+  {
+    "fonte": "GSC · desempenho",
+    "estado": "coletado",
+    "cobertura": "28×28 e 7×7 dias; Web, todos os países/dispositivos, sem filtro de consulta/página",
+    "limite": "1.644 consultas visíveis cobrem 25,3% dos cliques e 38,7% das impressões; posição média não é ranking local.",
+    "arquivo": "gsc-resumo.json"
+  },
+  {
+    "fonte": "GA4 · aquisição",
+    "estado": "coletado",
+    "cobertura": "Propriedade 294418772; datas equivalentes; interface informa 100% dos dados",
+    "limite": "Fuso administrativo e acionamento ponta a ponta não auditados; clique não é contato recebido.",
+    "arquivo": "ga4-resumo.json"
+  },
+  {
+    "fonte": "GSC · indexação e sitemaps",
+    "estado": "coletado",
+    "cobertura": "Indexação atualizada em 08/11; sitemaps lidos até 14/11",
+    "limite": "10 de 11 exemplos de soft 404 capturados; CWV sem dados de uso suficientes nos dois dispositivos.",
+    "arquivo": "evidencias/gsc-indexacao.json"
+  },
+  {
+    "fonte": "Site e concorrentes",
+    "estado": "coletado",
+    "cobertura": "34 URLs públicas, home + 11 rotas principais e 10 empresas",
+    "limite": "HTTP e HTML estático; não certifica renderização, disponibilidade clínica ou posição no Google.",
+    "arquivo": "auditoria-http.json"
+  },
+  {
+    "fonte": "Jornada do Paciente",
+    "estado": "coletado_com_ressalvas",
+    "cobertura": "90 dias de coortes, 16/08–13/11, reconciliados com o período completo",
+    "limite": "Fonte lida em 14/11 às 00:03; ingestão não verificada, maturação desigual, etapas não sequenciais.",
+    "arquivo": "dados-agregados/panel-daily.csv"
+  },
+  {
+    "fonte": "Total_Quality_Leads · Leads",
+    "estado": "estrutura_verificada_serie_indisponivel",
+    "cobertura": "8 cabeçalhos; filtro compartilhado preservado; 481 de 551 linhas mostradas",
+    "limite": "Conector indisponível e leitura agregada não obtida; contagem de linhas não representa leads válidos. Sem exportar pacientes.",
+    "arquivo": "evidencias/planilha-cobertura.json"
+  },
+  {
+    "fonte": "Ubersuggest",
+    "estado": "bloqueio_autenticacao",
+    "cobertura": "Tela desconectada observada; nenhum projeto alterado",
+    "limite": "Plano, limites, local, dispositivo, datas, consultas e concorrentes atuais não verificados; dados de 01/11 são históricos.",
+    "arquivo": "evidencias/ubersuggest-acesso.json"
+  },
+  {
+    "fonte": "Orgânico local / pacote local / Maps",
+    "estado": "nao_medido",
+    "cobertura": "75 registros de cobertura: 25 consultas × 3 canais",
+    "limite": "Sem ranking localizado válido; não confundir bloqueio de acesso, ausência válida e erro de coleta.",
+    "arquivo": "observacoes.csv"
+  }
+]

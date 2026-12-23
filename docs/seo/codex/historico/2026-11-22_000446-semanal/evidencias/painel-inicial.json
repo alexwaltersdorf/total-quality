@@ -1,0 +1,99 @@
+{
+  "ids": [
+    {
+      "id": "_goober",
+      "tag": "STYLE"
+    },
+    {
+      "id": "sub",
+      "tag": "SPAN"
+    },
+    {
+      "id": "de",
+      "tag": "INPUT"
+    },
+    {
+      "id": "ate",
+      "tag": "INPUT"
+    },
+    {
+      "id": "refrescar",
+      "tag": "BUTTON"
+    },
+    {
+      "id": "falha",
+      "tag": "DIV"
+    },
+    {
+      "id": "lead",
+      "tag": "P"
+    },
+    {
+      "id": "heroi",
+      "tag": "DIV"
+    },
+    {
+      "id": "cxFunil",
+      "tag": "DIV"
+    },
+    {
+      "id": "cxLeads",
+      "tag": "DIV"
+    },
+    {
+      "id": "trava",
+      "tag": "DIV"
+    },
+    {
+      "id": "formSenha",
+      "tag": "FORM"
+    },
+    {
+      "id": "senha",
+      "tag": "INPUT"
+    },
+    {
+      "id": "recadoSenha",
+      "tag": "SPAN"
+    },
+    {
+      "id": "tempos",
+      "tag": "DIV"
+    },
+    {
+      "id": "cxDemanda",
+      "tag": "DIV"
+    },
+    {
+      "id": "fup",
+      "tag": "DIV"
+    },
+    {
+      "id": "travas",
+      "tag": "TBODY"
+    },
+    {
+      "id": "rodape",
+      "tag": "P"
+    },
+    {
+      "id": "codex-agent-overlay-root",
+      "tag": "DIV"
+    }
+  ],
+  "inputs": [
+    {
+      "id": "de",
+      "max": "2026-11-22",
+      "min": "2026-08-16",
+      "value": "2026-10-22"
+    },
+    {
+      "id": "ate",
+      "max": "2026-11-22",
+      "min": "2026-08-16",
+      "value": "2026-11-20"
+    }
+  ],
+  "text": "Jornada do paciente no WhatsApp\n\nTotal Quality Medicina Diagnóstica · 585 conversas iniciadas · 22/10/2026 a 20/11/2026 (30 dias)\n\nDE\nATÉ\nHoje\nOntem\n7 dias\n30 dias\n60 dias\nTudo\nAtualizar agora\n\nDe cada 100 pessoas que pedem um exame que a clínica faz, 70 saem com horário marcado. A maior perda está logo no começo da conversa.\n\n70,3%\n90 agendamentos em 128 pessoas com pedido que a clínica atende. Para cada agendamento, 0,4 saíram sem marcar.\nFora da conta: 457 de 585 conversas — 3 pediram só exame que não fazemos e 454 nunca disseram o que queriam. Sobre todas as 585, a taxa seria 15,4%.\nONDE AS PESSOAS SOMEM\nChamaram no WhatsApp\n585 · 100%\n\n↓ saíram 162 aqui (28%)\n\nTrocaram mais de uma mensagem\n423 · 72%\n\n↓ saíram 364 aqui (86%)\n\nDisseram qual exame queriam\n59 · 10%\n\n↓ saíram -32 aqui (-54%)\n\nChegaram a falar de data\n91 · 16%\n\n↓ saíram 1 aqui (1%)\n\nAgendaram\n90 · 15%\nPACIENTES E CONVERSAS pede senha — dado de paciente\n\nNome, telefone, exame procurado e a conversa inteira de cada paciente. É dado sensível de saúde pelo art. 11 da LGPD, então não vem junto com o resto do painel: a senha é conferida no servidor, e quem tem só o link desta página não abre esta seção.\n\nAbrir\nQUANTO A ANA DEMORA PARA RESPONDER\n24s\nRESPOSTA TÍPICA\nMediana de 3.698 respostas medidas.\n71%\nEM ATÉ 1 MINUTO\n2.613 das 3.698 respostas.\n6,2min\nPIOR CASO TÍPICO\n90% das respostas saem abaixo disso.\n131\nACIMA DE 1 HORA\n4% do total. Quase sempre conversa que passou para um humano.\nDEMANDA POR EXAME QUE A CLÍNICA NÃO FAZ\n\nExames registrados nas conversas iniciadas no período. Cada um é uma pessoa que procurou a Total Quality e foi embora porque o exame não existe aqui.\n\nEcocardiograma\n3\nRessonância magnética\n2\nTeste ergométrico\n2\nFOLLOW-UP DISPARADO NO PERÍODO\n361\nTOQUES ENVIADOS\nMensagens da régua que saíram no período.\n14%\nGERARAM RESPOSTA\n50 de 361 responderam em até 7 dias.\n784\nNA FILA AGORA\nSituação de hoje. A 20 por dia útil, 40 dias para percorrer.\nO QUE ESTÁ TRAVADO situação de hoje — não muda com o filtro\nSITUAÇÃO\tCASOS\tPIOR CASO\tGRAVIDADE\nEscaladas abertas\nPaciente esperando alguém da equipe\t181\t98 dias\tcrítico\nPergunta sem resposta\nPaciente perguntou e ninguém respondeu\t20\t90 dias\tatenção\nBot pausado agora\nRecepção assumiu — 0 passaram da janela de devolução\t1\tdentro da janela\tnormal\nDespedidas sem resposta\n\"Ok\", \"obrigada\", emoji — não responder está certo\t232\t—\tnormal\nPediram para parar\nOpt-out respeitado\t10\t—\tnormal\n\nFontes: ana_leads, ana_mensagens e ana_envios_log, lidos em 22/11/2026 00:03. Dados disponíveis de 16/08/2026 a 20/11/2026. O funil conta conversas iniciadas no período e classifica cada uma pelo estágio que alcançou até hoje. \"Agendou\" é agendamento confirmado na Agenda do Google. A taxa de conversão não usa todas as conversas como base: usa quem pediu um exame que a clínica realiza, mais quem agendou sem ter nomeado o exame na conversa — quem só perguntou outra coisa, ou pediu exame que não fazemos, não é venda perdida. Tempo de resposta mede o intervalo entre a mensagem do paciente e a resposta seguinte da Ana, limitado a 2h no topo, o que não afeta mediana nem percentil 90. A demanda por exame indisponível sai dos exames registrados na conversa. A tabela do que está travado mostra a situação de hoje e não acompanha o filtro."
+}

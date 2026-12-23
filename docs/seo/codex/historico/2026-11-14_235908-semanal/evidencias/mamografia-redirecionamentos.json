@@ -1,0 +1,12 @@
+{
+  "collected_at": "2026-11-15T03:10:09.568760+00:00",
+  "chain": [
+    {
+      "from": "https://totalquality.med.br/exames/mamografia",
+      "status": 301,
+      "to": "https://totalquality.med.br/exames/ultrassonografia"
+    }
+  ],
+  "final": "https://totalquality.med.br/exames/ultrassonografia",
+  "status": 200
+}

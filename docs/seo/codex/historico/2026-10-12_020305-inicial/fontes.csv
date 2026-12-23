@@ -1,0 +1,9 @@
+id,data,fonte,arquivo,metodo,limitacao
+F1,12/10/2026; dados 12/09–09/10 vs 15/08–11/09,Search Console Web,evidencias/gsc-28-dias-original.zip,"Exportação oficial e interface; 1.619 consultas, 42 páginas, 116 países, três dispositivos",Sem granularidade de cidade; consultas podem omitir dados privados; médias não são posições locais
+F2,12/10/2026; seletor últimos 7 dias vs anteriores,Search Console Web,gsc-resumo.json,Transcrição da interface,Impressões e CTR arredondados; datas estimadas; exportação bloqueada
+F3,12/10/2026; mesmas datas de calendário de F1,Google Analytics 4,ga4-aquisicao-transcrita.csv,Interface autenticada; seis linhas/grupos selecionados,"Fuso da propriedade, implementação e deduplicação dos eventos não verificados"
+F4,12/10/2026; atualização exibida 11/10 23:44,Ubersuggest,ubersuggest-cobertura.csv,Interface autenticada do projeto existente,Brasil/Desktop; Sem dados; concorrentes não confirmados
+F5,"12/10/2026; referência 08/10 indexação, 09/10 CWV, 02/10 sitemap",Search Console técnico,gsc-tecnico-transcrito.json,Transcrição de relatórios,Exemplos antigos; 10 de 14 soft 404 detalhados; CWV sem dados
+F6,12/10/2026; timestamps por URL,Site público Total Quality,auditoria-http.json,"16 requisições públicas incluindo 12 páginas, robots, sitemap e aliases","HTML sem renderização JS; não é crawler completo, validação de schema ou teste de velocidade"
+F7,12/10/2026; timestamps por URL,Site público Total Quality,auditoria-seguimento.json,12 requisições: 10 exemplos soft 404 e dois artigos,Status final e destino; cadeia e status intermediários não capturados
+F8,"Base 11/10/2026, sem nova revalidação nesta coleta",Cadastro de concorrentes,concorrentes-cadastro-herdado.json,Cadastro herdado com origem e ressalvas preservadas,"Não representa ranking, atualização completa dos dez nem confirmação de serviços pendentes"

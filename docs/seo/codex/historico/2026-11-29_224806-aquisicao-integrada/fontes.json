@@ -1,0 +1,65 @@
+[
+  {
+    "fonte": "Google Ads",
+    "estado": "Leitura atual, 29/11",
+    "cobertura": "Conta Total Quality [ Caraguatatuba ]; 35 campanhas, 15 com gasto; totais 28×28 e 7×7; conversões e estados.",
+    "limitacao": "Fuso GMT-03, BRL. Termos, segmentação geográfica/dispositivo e destinos individuais não extraídos nesta execução.",
+    "url": "https://ads.google.com/"
+  },
+  {
+    "fonte": "Meta Ads",
+    "estado": "Leitura atual, 29/11",
+    "cobertura": "Total Quality, conta 427203942321758, negócio 886296055385342; 01–28/11, 19 campanhas.",
+    "limitacao": "R$ 0,00 observado nesta conta. Comparação anterior/7×7 e Events Manager não coletados; outras contas excluídas sem vínculo validado.",
+    "url": "https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=427203942321758"
+  },
+  {
+    "fonte": "GTM",
+    "estado": "Leitura atual, 29/11",
+    "cobertura": "GTM-WLR7JD57, versão publicada 18 de 29/10; 12 tags, 11 acionadores, 29 variáveis.",
+    "limitacao": "Configuração publicada; disparo em tempo real, ordem do consentimento e entrega não comprovados. Uma alteração pendente foi preservada.",
+    "url": "https://tagmanager.google.com/"
+  },
+  {
+    "fonte": "GA4",
+    "estado": "Leitura atual, 29/11",
+    "cobertura": "Propriedade 294418772; aquisição de tráfego 01–28/11.",
+    "limitacao": "Somente período atual; fuso não revalidado. Eventos principais: Todos os eventos. Conector retornou ga4_not_connected; sessão do navegador permitiu leitura.",
+    "url": "https://analytics.google.com/"
+  },
+  {
+    "fonte": "Search Console",
+    "estado": "Coleta semanal anterior no mesmo dia",
+    "cobertura": "Propriedade sc-domain:totalquality.med.br; dias finais 30/10–26/11 versus 02–29/10.",
+    "limitacao": "Não relido nesta etapa noturna. Defasagem de dois dias frente a Ads; não inclui mídia paga.",
+    "url": "https://search.google.com/search-console"
+  },
+  {
+    "fonte": "Supabase / WhatsApp",
+    "estado": "Leitura SQL agregada atual",
+    "cobertura": "Tabelas e views verificadas; coortes por criação, atribuição de cliques, estados e atualidade.",
+    "limitacao": "Nenhum texto de conversa ou identificador de paciente exportado. Confirmações, procura por serviço e tempo de resposta não inferidos de contagens.",
+    "url": "https://supabase.srv1554023.hstgr.cloud/"
+  },
+  {
+    "fonte": "Hostinger",
+    "estado": "Leitura atual, 29/11",
+    "cobertura": "VPS 1554023 em atividade; projetos Supabase, n8n, Evolution e Chatwoot em execução.",
+    "limitacao": "MCP autenticado, mas ferramentas novas dependem de reinício do Codex. Leitura realizada no hPanel/Studio; não foi auditoria de segurança do servidor.",
+    "url": "https://hpanel.hostinger.com/"
+  },
+  {
+    "fonte": "n8n",
+    "estado": "Leitura atual, 29/11",
+    "cobertura": "META-02 · Envia agendamentos à Meta, publicado, recorrência de 30 minutos; código de montagem de evento inspecionado.",
+    "limitacao": "Workflow publicado não prova entrega nem correspondência aos 17 registros do Google. Nenhuma execução iniciada.",
+    "url": "https://n8n-edqm.srv1554023.hstgr.cloud/workflow/sQfR8plUbsFkp4qB"
+  },
+  {
+    "fonte": "Planilha de leads",
+    "estado": "Contexto histórico",
+    "cobertura": "Fonte anterior cobre 12/09–29/10, 551 linhas na coleta histórica.",
+    "limitacao": "Não relida nem utilizada como prova de novembro; filtro compartilhado preservado.",
+    "url": "https://docs.google.com/spreadsheets/d/1yaOEHb3mwIh7GFP8F0796HyA3CoYtVs1OHs5BUHgNnU/edit?gid=519840611"
+  }
+]

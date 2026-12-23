@@ -1,0 +1,33 @@
+{
+  "revisao": "2026-11-29",
+  "horizonte": [
+    "2026-11-01",
+    "2027-01-29"
+  ],
+  "fases": [
+    {
+      "fase": "29/11–06/12",
+      "foco": "A1, A2, A3",
+      "entrega": "Fechar definições de eventos, fonte comercial vigente, maturação/fila e disponibilidade de mamografia.",
+      "aceite": "Dicionário validado e evidências agregadas reconciliadas; decisão editorial aprovada."
+    },
+    {
+      "fase": "07–13/12",
+      "foco": "A4, A5",
+      "entrega": "Revisar próximos passos dos conteúdos com procura e conferir consolidação do blog/sitemaps.",
+      "aceite": "CTAs e destinos coerentes, instrumentação testada, redirecionamentos e submissões documentados."
+    },
+    {
+      "fase": "14–30/12",
+      "foco": "Monitoramento equivalente",
+      "entrega": "Repetir 28×28 e 7×7; revalidar unidades/serviços dos dez concorrentes e lacunas das 25 consultas.",
+      "aceite": "Cobertura por canal e dispositivo, sem confundir posições médias, ranking local e Maps."
+    },
+    {
+      "fase": "31/12–29/01",
+      "foco": "Impacto e validação de modelos",
+      "entrega": "Avaliar ações com dados atuais e coortes maduras; retestar modelos sem duplicar datas.",
+      "aceite": "Projeção somente com ingestão validada, ≥84 dias, MAE ≥10% melhor e vitória em ≥3/4 blocos."
+    }
+  ]
+}

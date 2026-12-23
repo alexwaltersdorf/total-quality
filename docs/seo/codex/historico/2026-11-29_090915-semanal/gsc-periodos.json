@@ -1,0 +1,42 @@
+{
+  "current28": {
+    "start": "2026-10-30",
+    "end": "2026-11-26",
+    "days": 28,
+    "clicks": 812,
+    "impressions": 303183,
+    "ctr": 0.0026782504296085203,
+    "position_approx": 6.90601583861892,
+    "position_note": "Reconstituição ponderada por impressões das posições diárias arredondadas pelo conector; aproximada, não ranking fixo local."
+  },
+  "previous28": {
+    "start": "2026-10-02",
+    "end": "2026-10-29",
+    "days": 28,
+    "clicks": 344,
+    "impressions": 101982,
+    "ctr": 0.003373144280363201,
+    "position_approx": 7.808756447216175,
+    "position_note": "Reconstituição ponderada por impressões das posições diárias arredondadas pelo conector; aproximada, não ranking fixo local."
+  },
+  "current7": {
+    "start": "2026-11-20",
+    "end": "2026-11-26",
+    "days": 7,
+    "clicks": 245,
+    "impressions": 118278,
+    "ctr": 0.0020713911293731716,
+    "position_approx": 7.08794112176398,
+    "position_note": "Reconstituição ponderada por impressões das posições diárias arredondadas pelo conector; aproximada, não ranking fixo local."
+  },
+  "previous7": {
+    "start": "2026-11-13",
+    "end": "2026-11-19",
+    "days": 7,
+    "clicks": 233,
+    "impressions": 83507,
+    "ctr": 0.0027901852539308084,
+    "position_approx": 6.828646700276624,
+    "position_note": "Reconstituição ponderada por impressões das posições diárias arredondadas pelo conector; aproximada, não ranking fixo local."
+  }
+}

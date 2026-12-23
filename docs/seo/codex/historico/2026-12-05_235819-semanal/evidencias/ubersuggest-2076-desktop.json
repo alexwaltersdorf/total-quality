@@ -1,0 +1,758 @@
+{
+  "summary": {
+    "up": 9,
+    "down": 1,
+    "unchanged": 13
+  },
+  "binned": {
+    "top_3": {
+      "old": 14,
+      "new": 20
+    },
+    "top_10": {
+      "old": 3,
+      "new": 1
+    },
+    "top_100": {
+      "old": 2,
+      "new": 1
+    },
+    "not_ranking": {
+      "old": 4,
+      "new": 1
+    }
+  },
+  "keywords": [
+    {
+      "keyword": "clínica caraguatatuba",
+      "language": "pt",
+      "loc_id": 2076,
+      "sd": 12,
+      "competition": 0.81,
+      "volume": 260,
+      "si": [
+        2
+      ],
+      "updated_at": 1791773389,
+      "old_position": {
+        "position": 1,
+        "date": "2026-11-30",
+        "url": "https://totalquality.med.br/",
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "new_position": {
+        "position": 1,
+        "date": "2026-11-30",
+        "url": "https://totalquality.med.br/",
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "status": "ok",
+      "marked_unstable": false,
+      "pixel_status": null,
+      "last_checked_on": "2026-11-30"
+    },
+    {
+      "keyword": "eletrocardiograma caraguatatuba",
+      "language": "pt",
+      "loc_id": 2076,
+      "sd": 40,
+      "competition": 0.7,
+      "volume": 30,
+      "si": [
+        2
+      ],
+      "updated_at": 1780455661,
+      "old_position": {
+        "position": 1,
+        "date": "2026-11-30",
+        "url": "https://totalquality.med.br/",
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "new_position": {
+        "position": 1,
+        "date": "2026-11-30",
+        "url": "https://totalquality.med.br/",
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "status": "ok",
+      "marked_unstable": false,
+      "pixel_status": null,
+      "last_checked_on": "2026-11-30"
+    },
+    {
+      "keyword": "eletroencefalograma caraguatatuba",
+      "language": "pt",
+      "loc_id": 2076,
+      "sd": 17,
+      "competition": 0,
+      "volume": 0,
+      "si": [
+        2
+      ],
+      "updated_at": 1780455661,
+      "old_position": {
+        "position": 1,
+        "date": "2026-11-23",
+        "url": "https://totalquality.med.br/exames/eletroencefalograma",
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "new_position": {
+        "position": 1,
+        "date": "2026-11-30",
+        "url": "https://totalquality.med.br/exames/eletroencefalograma",
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "status": "ok",
+      "marked_unstable": false,
+      "pixel_status": null,
+      "last_checked_on": "2026-11-30"
+    },
+    {
+      "keyword": "espirometria caraguatatuba",
+      "language": "pt",
+      "loc_id": 2076,
+      "sd": 17,
+      "competition": 0,
+      "volume": 0,
+      "si": [
+        3,
+        2,
+        1
+      ],
+      "updated_at": 1780455661,
+      "old_position": {
+        "position": 1,
+        "date": "2026-11-09",
+        "url": "https://totalquality.med.br/exames/espirometria",
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "new_position": {
+        "position": 1,
+        "date": "2026-11-30",
+        "url": "https://totalquality.med.br/exames/espirometria",
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "status": "ok",
+      "marked_unstable": false,
+      "pixel_status": null,
+      "last_checked_on": "2026-11-30"
+    },
+    {
+      "keyword": "exame de dna caraguatatuba",
+      "language": "pt",
+      "loc_id": 2076,
+      "sd": 4,
+      "competition": 0,
+      "volume": 0,
+      "si": [
+        2
+      ],
+      "updated_at": 1780455661,
+      "old_position": {
+        "position": null,
+        "date": "2026-11-09",
+        "url": null,
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "new_position": {
+        "position": 18,
+        "date": "2026-11-30",
+        "url": "https://totalquality.med.br/",
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "status": "ok",
+      "marked_unstable": false,
+      "pixel_status": null,
+      "last_checked_on": "2026-11-30"
+    },
+    {
+      "keyword": "exame de sangue caraguatatuba",
+      "language": "pt",
+      "loc_id": 2076,
+      "sd": 21,
+      "competition": 0.5,
+      "volume": 40,
+      "si": [
+        2
+      ],
+      "updated_at": 1780455661,
+      "old_position": {
+        "position": null,
+        "date": "2026-11-09",
+        "url": null,
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "new_position": {
+        "position": 1,
+        "date": "2026-11-30",
+        "url": "https://totalquality.med.br/",
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "status": "ok",
+      "marked_unstable": false,
+      "pixel_status": null,
+      "last_checked_on": "2026-11-30"
+    },
+    {
+      "keyword": "exame toxicológico caraguatatuba",
+      "language": "pt",
+      "loc_id": 2076,
+      "sd": 27,
+      "competition": 0.46,
+      "volume": 70,
+      "si": [
+        2
+      ],
+      "updated_at": 1780455661,
+      "old_position": {
+        "position": 3,
+        "date": "2026-11-23",
+        "url": "https://totalquality.med.br/exames/exame-toxicologico",
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "new_position": {
+        "position": 4,
+        "date": "2026-11-30",
+        "url": "https://totalquality.med.br/exames/exame-toxicologico",
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "status": "ok",
+      "marked_unstable": false,
+      "pixel_status": null,
+      "last_checked_on": "2026-11-30"
+    },
+    {
+      "keyword": "exames laboratoriais",
+      "language": "pt",
+      "loc_id": 2076,
+      "sd": 11,
+      "competition": 0.36,
+      "volume": 33100,
+      "si": [
+        1
+      ],
+      "updated_at": 1794349259,
+      "old_position": null,
+      "new_position": null,
+      "status": "unstable",
+      "marked_unstable": true,
+      "pixel_status": null,
+      "last_checked_on": "2026-11-30"
+    },
+    {
+      "keyword": "hemograma caraguatatuba",
+      "language": "pt",
+      "loc_id": 2076,
+      "sd": 17,
+      "competition": 0,
+      "volume": 0,
+      "si": [
+        2
+      ],
+      "updated_at": 1780455661,
+      "old_position": {
+        "position": 10,
+        "date": "2026-11-16",
+        "url": "https://totalquality.med.br/exames/raio-x",
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "new_position": {
+        "position": 2,
+        "date": "2026-11-30",
+        "url": "https://totalquality.med.br/",
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "status": "ok",
+      "marked_unstable": false,
+      "pixel_status": null,
+      "last_checked_on": "2026-11-30"
+    },
+    {
+      "keyword": "holter caraguatatuba",
+      "language": "pt",
+      "loc_id": 2076,
+      "sd": 17,
+      "competition": 0,
+      "volume": 0,
+      "si": [
+        2
+      ],
+      "updated_at": 1780455661,
+      "old_position": {
+        "position": 7,
+        "date": "2026-11-16",
+        "url": "https://totalquality.med.br/outubro-rosa",
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "new_position": {
+        "position": 2,
+        "date": "2026-11-30",
+        "url": "https://totalquality.med.br/exames/holter",
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "status": "ok",
+      "marked_unstable": false,
+      "pixel_status": null,
+      "last_checked_on": "2026-11-30"
+    },
+    {
+      "keyword": "laboratorio caraguatatuba",
+      "language": "pt",
+      "loc_id": 2076,
+      "sd": 20,
+      "competition": 0.4,
+      "volume": 590,
+      "si": [
+        2
+      ],
+      "updated_at": 1795715908,
+      "old_position": {
+        "position": 3,
+        "date": "2026-11-09",
+        "url": "https://totalquality.med.br/checkup",
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "new_position": {
+        "position": 1,
+        "date": "2026-11-30",
+        "url": "https://totalquality.med.br/",
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "status": "ok",
+      "marked_unstable": false,
+      "pixel_status": null,
+      "last_checked_on": "2026-11-30"
+    },
+    {
+      "keyword": "laboratorios em caraguatatuba",
+      "language": "pt",
+      "loc_id": 2076,
+      "sd": 27,
+      "competition": 0.28,
+      "volume": 210,
+      "si": [
+        3,
+        2,
+        1
+      ],
+      "updated_at": 1791773403,
+      "old_position": {
+        "position": 14,
+        "date": "2026-11-09",
+        "url": "https://totalquality.med.br/exames/ultrassonografia",
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "new_position": {
+        "position": 1,
+        "date": "2026-11-30",
+        "url": "https://totalquality.med.br/",
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "status": "ok",
+      "marked_unstable": false,
+      "pixel_status": null,
+      "last_checked_on": "2026-11-30"
+    },
+    {
+      "keyword": "laboratório de análises clínicas caraguatatuba",
+      "language": "pt",
+      "loc_id": 2076,
+      "sd": 4,
+      "competition": 0,
+      "volume": 0,
+      "si": [
+        2
+      ],
+      "updated_at": 1780455661,
+      "old_position": {
+        "position": 1,
+        "date": "2026-11-09",
+        "url": "https://totalquality.med.br/",
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "new_position": {
+        "position": 1,
+        "date": "2026-11-30",
+        "url": "https://totalquality.med.br/",
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "status": "ok",
+      "marked_unstable": false,
+      "pixel_status": null,
+      "last_checked_on": "2026-11-30"
+    },
+    {
+      "keyword": "laboratório em caraguatatuba",
+      "language": "pt",
+      "loc_id": 2076,
+      "sd": 10,
+      "competition": 0.26,
+      "volume": 210,
+      "si": [
+        2,
+        1,
+        3
+      ],
+      "updated_at": 1791773370,
+      "old_position": {
+        "position": 1,
+        "date": "2026-11-09",
+        "url": "https://totalquality.med.br/",
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "new_position": {
+        "position": 1,
+        "date": "2026-11-30",
+        "url": "https://totalquality.med.br/",
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "status": "ok",
+      "marked_unstable": false,
+      "pixel_status": null,
+      "last_checked_on": "2026-11-30"
+    },
+    {
+      "keyword": "laboratórios em caraguatatuba",
+      "language": "pt",
+      "loc_id": 2076,
+      "sd": 7,
+      "competition": 0.26,
+      "volume": 210,
+      "si": [
+        3,
+        2,
+        1
+      ],
+      "updated_at": 1791773397,
+      "old_position": {
+        "position": 2,
+        "date": "2026-11-30",
+        "url": "https://totalquality.med.br/",
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "new_position": {
+        "position": 2,
+        "date": "2026-11-30",
+        "url": "https://totalquality.med.br/",
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "status": "ok",
+      "marked_unstable": false,
+      "pixel_status": null,
+      "last_checked_on": "2026-11-30"
+    },
+    {
+      "keyword": "mamografia caraguatatuba",
+      "language": "pt",
+      "loc_id": 2076,
+      "sd": 39,
+      "competition": 0.68,
+      "volume": 20,
+      "si": [
+        2,
+        1
+      ],
+      "updated_at": 1780455661,
+      "old_position": {
+        "position": 3,
+        "date": "2026-11-09",
+        "url": "https://totalquality.med.br/exames/mamografia",
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "new_position": {
+        "position": 3,
+        "date": "2026-11-30",
+        "url": "https://totalquality.med.br/exames/ultrassonografia",
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "status": "ok",
+      "marked_unstable": false,
+      "pixel_status": null,
+      "last_checked_on": "2026-11-30"
+    },
+    {
+      "keyword": "mapa 24 horas caraguatatuba",
+      "language": "pt",
+      "loc_id": 2076,
+      "sd": 4,
+      "competition": 0,
+      "volume": 0,
+      "si": [
+        2
+      ],
+      "updated_at": 1780455661,
+      "old_position": {
+        "position": null,
+        "date": "2026-11-09",
+        "url": null,
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "new_position": {
+        "position": 1,
+        "date": "2026-11-30",
+        "url": "https://totalquality.med.br/exames/mapa",
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "status": "ok",
+      "marked_unstable": false,
+      "pixel_status": null,
+      "last_checked_on": "2026-11-30"
+    },
+    {
+      "keyword": "raio x caraguatatuba",
+      "language": "pt",
+      "loc_id": 2076,
+      "sd": 35,
+      "competition": 0.73,
+      "volume": 50,
+      "si": [
+        1,
+        2
+      ],
+      "updated_at": 1780455661,
+      "old_position": {
+        "position": 2,
+        "date": "2026-11-30",
+        "url": "https://totalquality.med.br/",
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "new_position": {
+        "position": 2,
+        "date": "2026-11-30",
+        "url": "https://totalquality.med.br/",
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "status": "ok",
+      "marked_unstable": false,
+      "pixel_status": null,
+      "last_checked_on": "2026-11-30"
+    },
+    {
+      "keyword": "sexagem fetal caraguatatuba",
+      "language": "pt",
+      "loc_id": 2076,
+      "sd": 26,
+      "competition": 0.43,
+      "volume": 40,
+      "si": [
+        2
+      ],
+      "updated_at": 1780455661,
+      "old_position": {
+        "position": 23,
+        "date": "2026-11-09",
+        "url": "https://totalquality.med.br/outubro-rosa",
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "new_position": {
+        "position": 3,
+        "date": "2026-11-30",
+        "url": "https://totalquality.med.br/exames/sexagem-fetal",
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "status": "ok",
+      "marked_unstable": false,
+      "pixel_status": null,
+      "last_checked_on": "2026-11-30"
+    },
+    {
+      "keyword": "tomografia caraguatatuba",
+      "language": "pt",
+      "loc_id": 2076,
+      "sd": 33,
+      "competition": 0.48,
+      "volume": 70,
+      "si": [
+        2
+      ],
+      "updated_at": 1780455661,
+      "old_position": {
+        "position": 3,
+        "date": "2026-11-30",
+        "url": "https://totalquality.med.br/",
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "new_position": {
+        "position": 3,
+        "date": "2026-11-30",
+        "url": "https://totalquality.med.br/",
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "status": "ok",
+      "marked_unstable": false,
+      "pixel_status": null,
+      "last_checked_on": "2026-11-30"
+    },
+    {
+      "keyword": "tomografia computadorizada caraguatatuba",
+      "language": "pt",
+      "loc_id": 2076,
+      "sd": 12,
+      "competition": 0,
+      "volume": 0,
+      "si": [
+        2
+      ],
+      "updated_at": 1780455661,
+      "old_position": {
+        "position": 4,
+        "date": "2026-11-09",
+        "url": "https://totalquality.med.br/outubro-rosa",
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "new_position": {
+        "position": 3,
+        "date": "2026-11-30",
+        "url": "https://totalquality.med.br/exames/tomografia-computadorizada",
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "status": "ok",
+      "marked_unstable": false,
+      "pixel_status": null,
+      "last_checked_on": "2026-11-30"
+    },
+    {
+      "keyword": "ultrassom caraguatatuba",
+      "language": "pt",
+      "loc_id": 2076,
+      "sd": 8,
+      "competition": 0.62,
+      "volume": 480,
+      "si": [
+        2,
+        1
+      ],
+      "updated_at": 1795772228,
+      "old_position": {
+        "position": 2,
+        "date": "2026-11-09",
+        "url": "https://totalquality.med.br/checkup",
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "new_position": {
+        "position": 2,
+        "date": "2026-11-30",
+        "url": "https://totalquality.med.br/exames/ultrassonografia",
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "status": "ok",
+      "marked_unstable": false,
+      "pixel_status": null,
+      "last_checked_on": "2026-11-30"
+    },
+    {
+      "keyword": "ultrassonografia caraguatatuba",
+      "language": "pt",
+      "loc_id": 2076,
+      "sd": 17,
+      "competition": 0,
+      "volume": 0,
+      "si": [
+        2
+      ],
+      "updated_at": 1780455661,
+      "old_position": {
+        "position": 1,
+        "date": "2026-11-09",
+        "url": "https://totalquality.med.br/exames/ultrassonografia",
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "new_position": {
+        "position": 1,
+        "date": "2026-11-30",
+        "url": "https://totalquality.med.br/exames/ultrassonografia",
+        "pixel_y": null,
+        "above_fold": null
+      },
+      "status": "ok",
+      "marked_unstable": false,
+      "pixel_status": null,
+      "last_checked_on": "2026-11-30"
+    }
+  ],
+  "average_positions": {
+    "positions": [
+      {
+        "position": 5.3,
+        "date": "2026-11-09"
+      },
+      {
+        "position": 23.82,
+        "date": "2026-11-16"
+      },
+      {
+        "position": 37.1,
+        "date": "2026-11-23"
+      },
+      {
+        "position": 2.5,
+        "date": "2026-11-30"
+      }
+    ],
+    "has_gap": true,
+    "has_unstable": true
+  },
+  "above_fold": {
+    "binned": {
+      "above_fold": {
+        "old": 0,
+        "new": 0
+      },
+      "below_fold": {
+        "old": 0,
+        "new": 0
+      },
+      "not_ranking": {
+        "old": 4,
+        "new": 1
+      }
+    },
+    "visibility_trend": [],
+    "has_pixel_data": false
+  },
+  "done": true,
+  "next_update": "2026-12-07"
+}

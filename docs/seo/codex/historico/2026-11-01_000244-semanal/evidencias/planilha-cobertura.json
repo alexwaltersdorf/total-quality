@@ -1,0 +1,44 @@
+{
+  "titulo": "Total_Quality_Leads",
+  "aba": "Leads",
+  "url": "https://docs.google.com/spreadsheets/d/1yaOEHb3mwIh7GFP8F0796HyA3CoYtVs1OHs5BUHgNnU/edit?gid=519840611#gid=519840611",
+  "filtro_preservado": true,
+  "linhas_exibidas": 481,
+  "linhas_total_interface": 551,
+  "cabecalhos": [
+    [
+      "A",
+      "Data/Hora"
+    ],
+    [
+      "B",
+      "Nome"
+    ],
+    [
+      "C",
+      "Telefone"
+    ],
+    [
+      "D",
+      "Email"
+    ],
+    [
+      "E",
+      "Canal"
+    ],
+    [
+      "F",
+      "Origem (source)"
+    ],
+    [
+      "G",
+      "Página"
+    ],
+    [
+      "H",
+      "Referrer"
+    ]
+  ],
+  "estado": "estrutura_verificada_serie_nao_extraida",
+  "motivo": "Conector indisponível; cópia limitada de cabeçalhos pela interface retornou vazia. Não exportado arquivo com pacientes."
+}

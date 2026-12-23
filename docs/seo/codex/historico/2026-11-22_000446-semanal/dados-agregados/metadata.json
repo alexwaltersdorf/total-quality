@@ -1,0 +1,39 @@
+{
+  "panel_read_at": "2026-11-22T00:03:00-03:00",
+  "panel_period": [
+    "2026-08-16",
+    "2026-11-20"
+  ],
+  "panel_completeness_verified": false,
+  "panel_all_totals": {
+    "conversations": 2422,
+    "replied": 2093,
+    "exam": 982,
+    "date_discussed": 498,
+    "scheduled": 318
+  },
+  "panel_definition": "Fontes: ana_leads, ana_mensagens e ana_envios_log, lidos em 22/11/2026 00:03. Dados disponíveis de 16/08/2026 a 20/11/2026. O funil conta conversas iniciadas no período e classifica cada uma pelo estágio que alcançou até hoje. \"Agendou\" é agendamento confirmado na Agenda do Google. A taxa de conversão não usa todas as conversas como base: usa quem pediu um exame que a clínica realiza, mais quem agendou sem ter nomeado o exame na conversa — quem só perguntou outra coisa, ou pediu exame que não fazemos, não é venda perdida. Tempo de resposta mede o intervalo entre a mensagem do paciente e a resposta seguinte da Ana, limitado a 2h no topo, o que não afeta mediana nem percentil 90. A demanda por exame indisponível sai dos exames registrados na conversa. A tabela do que está travado mostra a situação de hoje e não acompanha o filtro.",
+  "sheet_filter_active": true,
+  "sheet_filter_preserved": true,
+  "sheet_displayed_count": "481 de 551; a API inclui todas as 551 linhas subjacentes",
+  "sheet_range": [
+    "Leads!A2:A994",
+    "Leads!E2:G994"
+  ],
+  "sheet_period": [
+    "2026-09-12",
+    "2026-10-29"
+  ],
+  "sheet_timezone_metadata": "America/Los_Angeles",
+  "sheet_date_method": "Datas civis textuais mostradas na coluna A, sem conversão de fuso; fuso da captura original não confirmado. Agrupamento conjunto exploratório condicionado a esta ressalva.",
+  "sheet_schema_extension": [
+    "referral",
+    "other_campaign",
+    "unknown"
+  ],
+  "sheet_definition": "Registros de CTAs e formulário; não comprovam pessoas únicas ou contatos recebidos. Sem identificação individual ou deduplicação pessoal.",
+  "unavailable": [
+    "GSC atual e GA4 atual: reautenticação no navegador; projeto OpenSEO sem vínculo às propriedades."
+  ],
+  "no_seo_attribution": true
+}

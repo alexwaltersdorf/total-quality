@@ -1,0 +1,28 @@
+{
+  "collected_date": "2026-12-06",
+  "historical_research": "2026-11-29",
+  "sources": [
+    "GSC OpenSEO",
+    "Ubersuggest",
+    "Sheets ranges",
+    "Ads browser",
+    "GA4 browser",
+    "Meta browser",
+    "GTM published version",
+    "Supabase SELECT",
+    "Panel UI daily filters",
+    "HTTP public"
+  ],
+  "limitations": [
+    "7x7 não extraído do GA4 nesta execução; alerta semanal disponível no GSC/Ads/painel.",
+    "Fuso administrativo GA4 não reaberto; datas do relatório visíveis. Não reconciliar contagens diárias com outras fontes sem confirmar fuso.",
+    "Eventos de clique/formulário não comprovam recebimento no WhatsApp. Não foi feito envio de teste.",
+    "Supabase: agregados, não auditoria do texto de todas as mensagens.",
+    "Ações Google Ads e diagnóstico Pixel/CAPI não revalidados integralmente.",
+    "Sem saúde/backups do VPS nesta execução.",
+    "Sem CWV/indexação/Maps padronizado.",
+    "Planilha original sem registros após 29/10.",
+    "Séries pagas diárias e desfechos confirmados não validados."
+  ],
+  "authority": "Somente leitura e arquivos locais. Nenhuma publicação/alteração operacional/envio de mensagens/conversões."
+}

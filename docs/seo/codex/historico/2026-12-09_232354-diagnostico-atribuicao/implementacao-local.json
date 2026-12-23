@@ -1,0 +1,12 @@
+{
+  "instalado_em": "2026-12-09T23:31:25.316079-03:00",
+  "modulo": "audit_site_attribution.py",
+  "versao": "1.0.0",
+  "escopo": "checagem somente leitura na skill semanal existente",
+  "roots": [
+    "[caminho local]",
+    "[caminho local]"
+  ],
+  "producao_alterada": false,
+  "agendamento_alterado": false
+}

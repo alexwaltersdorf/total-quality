@@ -1,0 +1,71 @@
+{
+  "config_id": "tq-semanal-20261101-gsc-ga4-publico-ml-v1",
+  "run_id": "2026-11-01_000244-semanal",
+  "coletado_em": "2026-11-01T00:21:50.419112-03:00",
+  "fuso_coleta": "America/Sao_Paulo",
+  "mercado_alvo": "Caraguatatuba, SP, Brasil",
+  "dominio": "https://totalquality.med.br/",
+  "skill": "[caminho local]",
+  "escopo": "leitura e arquivos locais",
+  "gsc_property": "sc-domain:totalquality.med.br",
+  "ga4_property": "294418772",
+  "gsc_periods": {
+    "28_atual": {
+      "start": "2026-10-02",
+      "end": "2026-10-29"
+    },
+    "28_anterior": {
+      "start": "2026-09-04",
+      "end": "2026-10-01"
+    },
+    "7_atual": {
+      "start": "2026-10-23",
+      "end": "2026-10-29"
+    },
+    "7_anterior": {
+      "start": "2026-10-16",
+      "end": "2026-10-22"
+    }
+  },
+  "comparacao": "28 dias completos disponíveis versus 28 anteriores; 7 versus 7; sem comparação anual validada",
+  "gsc_scope": "Web; todos os países e dispositivos; sem filtro de consulta/página",
+  "gsc_timezone": "datas civis da interface Search Console; fuso da coleta não transforma o fuso da fonte",
+  "ga4_timezone": "não revalidado; não unir dados individuais por data entre sistemas",
+  "local_ranks": "nao_medido nos três canais",
+  "ubersuggest": {
+    "plano": "Individual Mensal",
+    "palavras_chave": {
+      "uso": 47,
+      "limite": 125
+    },
+    "concorrentes": {
+      "uso": 5,
+      "limite": 5
+    },
+    "projetos": {
+      "uso": 1,
+      "limite": 1
+    },
+    "creditos": {
+      "usados": 64,
+      "limite": 250
+    },
+    "fonte": "https://ubersuggest.com/pt/settings/usage",
+    "coletado_em": "2026-11-01T03:07:59.012Z",
+    "acao": "Somente leitura; nenhum projeto ou assinatura alterado"
+  },
+  "panel_read_at": "2026-10-31T00:03:00-03:00",
+  "panel_days": 76,
+  "sheet_filter_preserved": true,
+  "pii_exported": false,
+  "model_script_sha256": "acd6e5a6efe872ccaf38d2e9af682b41dd92caaac28443d9570c6e2544e1e4c9",
+  "libraries": {
+    "python": "3.12.10",
+    "numpy": "2.4.4",
+    "scipy": "1.18.0",
+    "pandas": "2.3.3"
+  },
+  "model_results": "modelos/resultados-modelos.json",
+  "history_comparison": "18/10 parcial: apenas HTTP equivalente; nenhuma variação inferida de coleta incompleta",
+  "annual_comparison": "não realizada; cobertura adequada não validada"
+}

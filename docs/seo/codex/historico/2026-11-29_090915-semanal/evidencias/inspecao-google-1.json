@@ -1,0 +1,142 @@
+{
+  "ok": true,
+  "siteUrl": "sc-domain:totalquality.med.br",
+  "results": [
+    {
+      "url": "https://totalquality.med.br/exames/eletroencefalograma",
+      "result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:totalquality.med.br&id=AmSiQ9-UJofWbSYwq-PM0g&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "Enviada e indexada",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-11-20T06:03:58Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://totalquality.med.br/exames/eletroencefalograma",
+          "userCanonical": "https://totalquality.med.br/exames/eletroencefalograma",
+          "referringUrls": [
+            "https://totalquality.med.br/",
+            "https://totalquality.med.br/blog?q={search_term_string}",
+            "https://www.totalquality.med.br/blog/ultrassonografia-caraguatatuba"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "Indicadores de localização atual",
+              "items": [
+                {
+                  "name": "Item sem nome"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "url": "https://totalquality.med.br/exames/eletrocardiograma",
+      "result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:totalquality.med.br&id=Z7K5GvEAOUtF0UqkS5vJgg&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "Enviada e indexada",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-11-22T19:53:00Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://totalquality.med.br/exames/eletrocardiograma",
+          "userCanonical": "https://totalquality.med.br/exames/eletrocardiograma",
+          "sitemap": [
+            "https://totalquality.med.br/sitemap.xml"
+          ],
+          "referringUrls": [
+            "https://totalquality.med.br/blog?q={search_term_string}",
+            "https://www.totalquality.med.br/blog/ultrassonografia-caraguatatuba",
+            "https://totalquality.med.br/"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "Indicadores de localização atual",
+              "items": [
+                {
+                  "name": "Item sem nome"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "url": "https://totalquality.med.br/cartao",
+      "result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:totalquality.med.br&id=xMo_1wBYmmx5lRH1jKzVPA&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "Enviada e indexada",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-11-16T15:38:01Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://totalquality.med.br/cartao",
+          "userCanonical": "https://totalquality.med.br/cartao",
+          "sitemap": [
+            "https://totalquality.med.br/sitemap.xml"
+          ],
+          "referringUrls": [
+            "https://totalquality.med.br/",
+            "https://www.totalquality.med.br/blog/convenios-laboratorio-caraguatatuba"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        }
+      }
+    },
+    {
+      "url": "https://totalquality.med.br/exames/mamografia",
+      "result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:totalquality.med.br&id=lMFP7p2V6QaTxxuGw7fIwg&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "NEUTRAL",
+          "coverageState": "Página com redirecionamento",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-11-27T07:10:01Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://totalquality.med.br/exames/ultrassonografia",
+          "userCanonical": "https://totalquality.med.br/exames/ultrassonografia",
+          "referringUrls": [
+            "https://totalquality.med.br/exames/ultrassonografia",
+            "https://totalquality.med.br/blog",
+            "https://totalquality.med.br/blog?q={search_term_string}",
+            "https://totalquality.med.br/blog/saude-do-coracao-prevencao"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        }
+      }
+    }
+  ],
+  "meta": {
+    "projectId": "07b72cdb-4246-44ea-9f24-e825d49170e5",
+    "url": "https://app.openseo.so/p/07b72cdb-4246-44ea-9f24-e825d49170e5/settings/integrations"
+  }
+}

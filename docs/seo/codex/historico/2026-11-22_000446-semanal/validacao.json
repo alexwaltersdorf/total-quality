@@ -1,0 +1,89 @@
+{
+  "date_reference": "2026-11-22",
+  "original_queries": 15,
+  "extension_queries": 10,
+  "core_routes": 12,
+  "competitors": 10,
+  "ranking_observations": 100,
+  "ranking_coverage": {
+    "desktop": 7,
+    "mobile": 7
+  },
+  "panel_days": 97,
+  "panel_totals_reconciled": true,
+  "sheet_records": 551,
+  "sheet_pages_reconciled": true,
+  "model_input_hashes_match": true,
+  "future_predictions_published": false,
+  "missing_local_links": [],
+  "placeholders_resolved": true,
+  "unique_ids": true,
+  "remote_resources": [],
+  "tables": 20,
+  "visual_check": "Verificação estrutural; não houve inspeção visual nesta execução.",
+  "checked_at": "2026-11-22T00:18:25.925157-03:00",
+  "dashboard_tests": {
+    "method": "JavaScript do HTML executado em Node com controles simulados; não é inspeção visual.",
+    "checks": [
+      {
+        "filter": "panel",
+        "from": "2026-08-16",
+        "to": "2026-11-20",
+        "days": 97,
+        "conversations": 2422,
+        "scheduled": 318,
+        "passed": true
+      },
+      {
+        "filter": "panel",
+        "from": "2026-10-24",
+        "to": "2026-11-20",
+        "days": 28,
+        "conversations": 508,
+        "scheduled": 78,
+        "passed": true
+      },
+      {
+        "filter": "panel",
+        "from": "2026-11-14",
+        "to": "2026-11-20",
+        "days": 7,
+        "conversations": 52,
+        "scheduled": 11,
+        "passed": true
+      },
+      {
+        "filter": "panel",
+        "from": "2026-11-19",
+        "to": "2026-11-19",
+        "days": 1,
+        "conversations": 0,
+        "scheduled": 0,
+        "passed": true
+      },
+      {
+        "filter": "sheet",
+        "records": 551,
+        "days": 48,
+        "laboratorial": 96,
+        "passed": true
+      },
+      {
+        "filter": "sheet",
+        "from": "2026-10-24",
+        "to": "2026-10-29",
+        "records": 78,
+        "days": 6,
+        "passed": true
+      }
+    ],
+    "invalid_ranges_handled": true
+  },
+  "schema_tests": {
+    "channels_reconcile_551": true,
+    "additional_channels_preserved_12": true,
+    "negative_counts_rejected": true,
+    "duplicate_dates_rejected": true,
+    "unknown_column_rejected": true
+  }
+}

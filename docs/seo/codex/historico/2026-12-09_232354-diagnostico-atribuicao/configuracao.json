@@ -1,0 +1,11 @@
+{
+  "run": "2026-12-09_232354-diagnostico-atribuicao",
+  "data": "2026-12-09",
+  "timezone": "America/Sao_Paulo",
+  "objetivo": "rastrear falha de atribuição; preparar correção e incorporar verificação semanal",
+  "escopo": "leitura externa; arquivos locais; sem publicação",
+  "metricas_midia": "nao_recoletadas",
+  "supabase_ads_atual": "nao_medido",
+  "ml_novo": "nao_treinado",
+  "consentimento_producao": "nao_alterado"
+}

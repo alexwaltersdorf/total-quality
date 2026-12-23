@@ -1,0 +1,31 @@
+{
+  "ate": "2026-11-20",
+  "counts": [
+    {
+      "count": 2422,
+      "title": "Chamaram no WhatsApp: 2.422 pessoas, 100%"
+    },
+    {
+      "count": 2093,
+      "title": "Trocaram mais de uma mensagem: 2.093 pessoas, 86%"
+    },
+    {
+      "count": 982,
+      "title": "Disseram qual exame queriam: 982 pessoas, 41%"
+    },
+    {
+      "count": 498,
+      "title": "Chegaram a falar de data: 498 pessoas, 21%"
+    },
+    {
+      "count": 318,
+      "title": "Agendaram: 318 pessoas, 13%"
+    }
+  ],
+  "de": "2026-08-16",
+  "demanda": "Ressonância magnética\n41\nEcocardiograma\n20\nTeste ergométrico\n15\nMamografia\n14\nEndoscopia\n8\nEletroneuromiografia\n7\nColonoscopia\n5\nDensitometria óssea\n5\nCintilografia / PET\n2",
+  "footer": "Fontes: ana_leads, ana_mensagens e ana_envios_log, lidos em 22/11/2026 00:03. Dados disponíveis de 16/08/2026 a 20/11/2026. O funil conta conversas iniciadas no período e classifica cada uma pelo estágio que alcançou até hoje. \"Agendou\" é agendamento confirmado na Agenda do Google. A taxa de conversão não usa todas as conversas como base: usa quem pediu um exame que a clínica realiza, mais quem agendou sem ter nomeado o exame na conversa — quem só perguntou outra coisa, ou pediu exame que não fazemos, não é venda perdida. Tempo de resposta mede o intervalo entre a mensagem do paciente e a resposta seguinte da Ana, limitado a 2h no topo, o que não afeta mediana nem percentil 90. A demanda por exame indisponível sai dos exames registrados na conversa. A tabela do que está travado mostra a situação de hoje e não acompanha o filtro.",
+  "funil": "Chamaram no WhatsApp\n2.422 · 100%\n\n↓ saíram 329 aqui (14%)\n\nTrocaram mais de uma mensagem\n2.093 · 86%\n\n↓ saíram 1.111 aqui (53%)\n\nDisseram qual exame queriam\n982 · 41%\n\n↓ saíram 484 aqui (49%)\n\nChegaram a falar de data\n498 · 21%\n\n↓ saíram 180 aqui (36%)\n\nAgendaram\n318 · 13%",
+  "heading": "2.422 conversas iniciadas · 16/08/2026 a 20/11/2026 (97 dias)",
+  "hero": "29,7%\n318 agendamentos em 1.071 pessoas com pedido que a clínica atende. Para cada agendamento, 2,4 saíram sem marcar.\nFora da conta: 1.351 de 2.422 conversas — 80 pediram só exame que não fazemos e 1.271 nunca disseram o que queriam. Sobre todas as 2.422, a taxa seria 13,1%."
+}

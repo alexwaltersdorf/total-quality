@@ -1,0 +1,398 @@
+{
+  "id": "f90376faaf5c7d6eff0041c37bc37f224dd7386b73124070c74bceb5ab73397c",
+  "domain": "totalquality.med.br",
+  "subpath": null,
+  "title": "totalquality.med.br",
+  "mobile_rank_tracking": true,
+  "pixel_rank_tracking": false,
+  "alerts_enabled": true,
+  "display_upgrade_modal": true,
+  "competitors": {},
+  "locations": [
+    {
+      "lang": "pt",
+      "loc_id": 2076
+    },
+    {
+      "lang": "pt",
+      "loc_id": 1031546
+    }
+  ],
+  "keywords": {
+    "clínica caraguatatuba": [
+      {
+        "lang": "pt",
+        "loc_id": 2076
+      }
+    ],
+    "eletrocardiograma": [
+      {
+        "lang": "pt",
+        "loc_id": 1031546
+      }
+    ],
+    "eletrocardiograma caraguatatuba": [
+      {
+        "lang": "pt",
+        "loc_id": 2076
+      }
+    ],
+    "eletroencefalograma": [
+      {
+        "lang": "pt",
+        "loc_id": 1031546
+      }
+    ],
+    "eletroencefalograma caraguatatuba": [
+      {
+        "lang": "pt",
+        "loc_id": 2076
+      }
+    ],
+    "espirometria": [
+      {
+        "lang": "pt",
+        "loc_id": 1031546
+      }
+    ],
+    "espirometria caraguatatuba": [
+      {
+        "lang": "pt",
+        "loc_id": 2076
+      }
+    ],
+    "espirometria exame": [
+      {
+        "lang": "pt",
+        "loc_id": 1031546
+      }
+    ],
+    "exame de dna": [
+      {
+        "lang": "pt",
+        "loc_id": 1031546
+      }
+    ],
+    "exame de dna caraguatatuba": [
+      {
+        "lang": "pt",
+        "loc_id": 2076
+      }
+    ],
+    "exame de sangue": [
+      {
+        "lang": "pt",
+        "loc_id": 1031546
+      }
+    ],
+    "exame de sangue caraguatatuba": [
+      {
+        "lang": "pt",
+        "loc_id": 2076
+      }
+    ],
+    "exame de tomografia": [
+      {
+        "lang": "pt",
+        "loc_id": 1031546
+      }
+    ],
+    "exame mapa": [
+      {
+        "lang": "pt",
+        "loc_id": 1031546
+      }
+    ],
+    "exame toxicológico": [
+      {
+        "lang": "pt",
+        "loc_id": 1031546
+      }
+    ],
+    "exame toxicológico caraguatatuba": [
+      {
+        "lang": "pt",
+        "loc_id": 2076
+      }
+    ],
+    "exame toxicológico cnh": [
+      {
+        "lang": "pt",
+        "loc_id": 1031546
+      }
+    ],
+    "exames laboratoriais": [
+      {
+        "lang": "pt",
+        "loc_id": 2076
+      },
+      {
+        "lang": "pt",
+        "loc_id": 1031546
+      }
+    ],
+    "hemograma caraguatatuba": [
+      {
+        "lang": "pt",
+        "loc_id": 2076
+      }
+    ],
+    "hemograma completo": [
+      {
+        "lang": "pt",
+        "loc_id": 1031546
+      }
+    ],
+    "holter 24 horas": [
+      {
+        "lang": "pt",
+        "loc_id": 1031546
+      }
+    ],
+    "holter caraguatatuba": [
+      {
+        "lang": "pt",
+        "loc_id": 2076
+      }
+    ],
+    "laboratorio caraguatatuba": [
+      {
+        "lang": "pt",
+        "loc_id": 2076
+      }
+    ],
+    "laboratorios em caraguatatuba": [
+      {
+        "lang": "pt",
+        "loc_id": 2076
+      }
+    ],
+    "laboratório": [
+      {
+        "lang": "pt",
+        "loc_id": 1031546
+      }
+    ],
+    "laboratório de análises clínicas": [
+      {
+        "lang": "pt",
+        "loc_id": 1031546
+      }
+    ],
+    "laboratório de análises clínicas caraguatatuba": [
+      {
+        "lang": "pt",
+        "loc_id": 2076
+      }
+    ],
+    "laboratório em caraguatatuba": [
+      {
+        "lang": "pt",
+        "loc_id": 2076
+      }
+    ],
+    "laboratórios em caraguatatuba": [
+      {
+        "lang": "pt",
+        "loc_id": 2076
+      }
+    ],
+    "mamografia": [
+      {
+        "lang": "pt",
+        "loc_id": 1031546
+      }
+    ],
+    "mamografia caraguatatuba": [
+      {
+        "lang": "pt",
+        "loc_id": 2076
+      }
+    ],
+    "mapa 24 horas": [
+      {
+        "lang": "pt",
+        "loc_id": 1031546
+      }
+    ],
+    "mapa 24 horas caraguatatuba": [
+      {
+        "lang": "pt",
+        "loc_id": 2076
+      }
+    ],
+    "raio x": [
+      {
+        "lang": "pt",
+        "loc_id": 1031546
+      }
+    ],
+    "raio x caraguatatuba": [
+      {
+        "lang": "pt",
+        "loc_id": 2076
+      }
+    ],
+    "raio x tórax": [
+      {
+        "lang": "pt",
+        "loc_id": 1031546
+      }
+    ],
+    "sexagem fetal": [
+      {
+        "lang": "pt",
+        "loc_id": 1031546
+      }
+    ],
+    "sexagem fetal caraguatatuba": [
+      {
+        "lang": "pt",
+        "loc_id": 2076
+      }
+    ],
+    "teste de paternidade": [
+      {
+        "lang": "pt",
+        "loc_id": 1031546
+      }
+    ],
+    "tomografia": [
+      {
+        "lang": "pt",
+        "loc_id": 1031546
+      }
+    ],
+    "tomografia caraguatatuba": [
+      {
+        "lang": "pt",
+        "loc_id": 2076
+      }
+    ],
+    "tomografia computadorizada caraguatatuba": [
+      {
+        "lang": "pt",
+        "loc_id": 2076
+      }
+    ],
+    "ultrassom": [
+      {
+        "lang": "pt",
+        "loc_id": 1031546
+      }
+    ],
+    "ultrassom caraguatatuba": [
+      {
+        "lang": "pt",
+        "loc_id": 2076
+      }
+    ],
+    "ultrassonografia": [
+      {
+        "lang": "pt",
+        "loc_id": 1031546
+      }
+    ],
+    "ultrassonografia caraguatatuba": [
+      {
+        "lang": "pt",
+        "loc_id": 2076
+      }
+    ]
+  },
+  "competitors_locations": [],
+  "pstatus_detail": null,
+  "pstatus": "active",
+  "project_type": "standard",
+  "expires_at": null,
+  "days_until_expiration": null,
+  "created_at": 1768779768,
+  "update_freq": "WEEKLY",
+  "keywords_updated_at": 1794813273,
+  "additional_updated_at": 1794813273,
+  "audit_updated_at": 1794813273,
+  "traffic_value_updated_at": 1794813273,
+  "business_summary": {
+    "about": [
+      "A Total Quality é um laboratório de análises clínicas e clínica de medicina diagnóstica localizada no Centro de Caraguatatuba - SP, em funcionamento desde 2003, tendo atendido mais de 30.000 famílias ao longo de mais de 23 anos.",
+      "No mesmo endereço, oferece exames laboratoriais sem agendamento, diagnóstico por imagem com hora marcada, exames cardiológicos e check-up preventivo, com resultados disponíveis online.",
+      "A clínica conta com equipamentos digitais modernos, laboratório automatizado, equipe médica especializada e parceria académica com a UNITAU, além de 85% da sua energia proveniente de painéis solares."
+    ],
+    "business_name": "Total Quality Medicina Diagnóstica",
+    "business_type": "Laboratório de Análises Clínicas e Clínica de Diagnóstico por Imagem",
+    "geographic_focus": "Caraguatatuba e Litoral Norte de São Paulo, Brasil",
+    "key_features": [
+      "Exames de sangue sem agendamento: coleta por ordem de chegada, sem necessidade de marcação prévia, com mais de 3.000 tipos de exames laboratoriais disponíveis.",
+      "Diagnóstico por imagem completo: tomografia computadorizada multislice, ultrassonografia geral e Doppler, mamografia digital e raio-X digital com laudo médico online.",
+      "Exames cardiológicos e neurológicos: eletrocardiograma, holter 24h, MAPA 24h, espirometria, eletroencefalograma e bioimpedância no mesmo espaço.",
+      "Resultados online: acesso seguro aos laudos de exames laboratoriais e de imagem a qualquer momento, de qualquer lugar.",
+      "Cartão Total Quality: programa de fidelidade com descontos exclusivos em exames para toda a família, sem custo adicional por dependente.",
+      "Coleta domiciliar: serviço de coleta de exames ao domicílio para maior comodidade dos pacientes."
+    ],
+    "sitemaps": [
+      "https://totalquality.med.br/sitemap.xml"
+    ],
+    "suggested_topics": [
+      "Exames de Sangue e Análises Clínicas",
+      "Diagnóstico por Imagem",
+      "Exames Cardiológicos",
+      "Check-up Preventivo",
+      "Coleta Domiciliar de Exames"
+    ],
+    "target_customers": [
+      "Moradores de Caraguatatuba e do Litoral Norte de São Paulo que necessitam de exames de rotina, como hemograma, glicemia, colesterol e hormônios, sem necessidade de agendamento prévio.",
+      "Famílias que procuram uma clínica completa e de confiança para check-up preventivo anual, reunindo exames laboratoriais e de imagem num único local.",
+      "Pacientes com indicação médica para exames de diagnóstico por imagem, como tomografia, ultrassonografia ou mamografia, que precisam de agendamento rápido e laudos detalhados.",
+      "Idosos ou pessoas com mobilidade reduzida que necessitam de coleta domiciliar de exames de sangue e análises clínicas em Caraguatatuba.",
+      "Pacientes particulares ou beneficiários do Cartão de Todos, Solumedi e Leader que procuram exames acessíveis com qualidade técnica e atendimento humanizado."
+    ],
+    "unique_value_proposition": "Único centro de medicina diagnóstica em Caraguatatuba que reúne laboratório de análises clínicas, diagnóstico por imagem, cardiologia e check-up preventivo no mesmo endereço há mais de 23 anos, com exames de sangue sem agendamento, resultados online e compromisso com sustentabilidade energética."
+  },
+  "business_summary_pending": false,
+  "google_analytics_profile": null,
+  "limits": {
+    "keywords": {
+      "limit": 125,
+      "used": 47
+    },
+    "locations": {
+      "limit": 20,
+      "used": 2
+    },
+    "competitors": {
+      "limit": 5,
+      "used": 0
+    },
+    "add_ons": {
+      "2025_addon_trackedprompts": {
+        "limit": 5,
+        "used": 0
+      },
+      "2026_addon_trackedprompts": {
+        "limit": 20,
+        "used": 0
+      },
+      "2026_addon_trackedprompts_v2": {
+        "limit": 20,
+        "used": 0
+      },
+      "2026_addon_daily_rank_tracking": {
+        "limit": 1,
+        "used": 0
+      },
+      "2022_addon_trackedkeywords": {
+        "limit": 5,
+        "used": 0
+      },
+      "2026_addon_trackedkeywords": {
+        "limit": 5,
+        "used": 0
+      }
+    }
+  },
+  "has_brand": true,
+  "brand": {
+    "name": "Total Quality Medicina Diagnóstica",
+    "pending_changes": null
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "config_id": "tq-semanal-20261115-gsc-ga4-publico-ml-v1",
+  "run_id": "2026-11-14_235908-semanal",
+  "data_referencia": "2026-11-15",
+  "consolidado_em": "2026-11-15T00:16:23.398606-03:00",
+  "inicio_coleta_utc": "2026-11-15T02:59:08.507248+00:00",
+  "fuso_coleta": "America/Sao_Paulo",
+  "mercado": "Caraguatatuba, SP, Brasil",
+  "dominio": "https://totalquality.med.br/",
+  "escopo": "leitura e arquivos locais",
+  "gsc_property": "sc-domain:totalquality.med.br",
+  "ga4_property": "294418772",
+  "gsc_scope": "Web; todos os países e dispositivos; sem filtro de consulta/página",
+  "periodos": {
+    "28_atual": {
+      "start": "2026-10-16",
+      "end": "2026-11-12"
+    },
+    "28_anterior": {
+      "start": "2026-09-18",
+      "end": "2026-10-15"
+    },
+    "7_atual": {
+      "start": "2026-11-06",
+      "end": "2026-11-12"
+    },
+    "7_anterior": {
+      "start": "2026-10-30",
+      "end": "2026-11-05"
+    }
+  },
+  "panel_read_at": "2026-11-14T00:03:00-03:00",
+  "panel_days": 90,
+  "annual_comparison": "não realizada; adequação dos dados não validada",
+  "sheet_filter_preserved": true,
+  "pii_exported": false,
+  "ubersuggest_current": "desconectado; configuração atual não verificada",
+  "local_rank": "nao_medido",
+  "script_sha256": "acd6e5a6efe872ccaf38d2e9af682b41dd92caaac28443d9570c6e2544e1e4c9",
+  "libraries": {
+    "python": "3.12.10",
+    "numpy": "2.4.4",
+    "scipy": "1.18.0",
+    "pandas": "2.3.3"
+  },
+  "comparable_history": "HTTP/títulos e estados pontuais de 01/11; desempenho comparado dentro das mesmas fontes; janela de 7 dias sobrepõe 28 dias",
+  "history_gap": "08/11 sem relatório consolidado; nenhuma tendência inventada para essa execução",
+  "skill": "[caminho local]"
+}

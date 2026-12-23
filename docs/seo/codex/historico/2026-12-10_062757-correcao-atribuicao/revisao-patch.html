@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Revisão do patch de atribuição</title>
+  <style>
+    :root{--ink:#17323b;--muted:#49626b;--line:#d7e2e5;--teal:#09666b;--light:#eef6f5;--paper:#fff;--bg:#f4f7f8}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:2rem}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+    a{color:#075d80;text-underline-offset:3px}a:hover{color:#073b4c}a:focus-visible{outline:3px solid #ae6400;outline-offset:4px}.skip{position:absolute;left:-9999px}.skip:focus{left:1rem;top:1rem;background:white;padding:1rem;z-index:10}
+    .hero{background:#133f49;color:#fff;border-bottom:6px solid #54beb4}.wrap{width:min(1280px,calc(100% - 64px));margin:0 auto}.hero .wrap{padding:46px 0 38px}.eyebrow{margin:0 0 8px;color:#bfe8e5;text-transform:uppercase;letter-spacing:.13em;font-size:12px;font-weight:750}.hero h1{margin:0;max-width:980px;font-size:clamp(28px,3.2vw,45px);line-height:1.18;letter-spacing:-.035em}.subtitle{max-width:930px;color:#d6e7ea;margin:16px 0 0}
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:14px;margin:24px 0}.card{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:10px;padding:20px}.card .label{display:block;font-size:13px;font-weight:650;color:var(--muted)}.card .value{display:block;font-weight:750;font-size:32px;line-height:1.3;margin:7px 0}.card .note{display:block;font-size:13px;color:var(--muted)}.card.attention{border-top-color:#b86916}.card.attention .value{color:#844405}
+    nav{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:20px 24px;margin:24px 0}nav h2{font-size:14px;margin:0 0 12px}nav ol{display:flex;flex-wrap:wrap;gap:8px 26px;margin:0;padding-left:20px}nav li{font-size:14px}main{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:32px 36px;margin:24px 0 34px;min-width:0}main>h1{font-size:28px}h2{font-size:25px;line-height:1.25;letter-spacing:-.02em;margin:42px 0 18px;border-top:1px solid var(--line);padding-top:26px}main>h2:first-of-type{margin-top:24px}h3{font-size:20px;margin-top:30px}p{margin:0 0 18px;max-width:1050px}ul,ol{padding-left:24px}li{margin:8px 0}strong{font-weight:750}code{font-family:ui-monospace,Consolas,monospace;font-size:.87em;background:#edf3f5;border-radius:4px;padding:2px 5px;overflow-wrap:anywhere}pre{white-space:pre-wrap;background:#edf3f5;padding:16px;border-radius:8px;overflow:auto}
+    .table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:8px;margin:22px 0 26px;max-width:100%}.table-scroll:focus{outline:3px solid #ae6400}table{border-collapse:collapse;width:100%;font-size:13px;line-height:1.5}th{background:#e8f1f2;color:#1b424b;text-align:left;font-weight:750}th,td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top;min-width:95px;overflow-wrap:anywhere}td:first-child,th:first-child{min-width:180px}tr:last-child td{border-bottom:0}tbody tr:nth-child(even){background:#f8fafb}tbody tr:hover{background:#eff7f6}footer{color:var(--muted);font-size:13px;padding:0 0 36px}.footline{border-top:1px solid var(--line);padding-top:18px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    @media(max-width:700px){.wrap{width:calc(100% - 28px)}.hero .wrap{padding:28px 0}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{padding:14px}.card .value{font-size:27px}main{padding:20px 18px}nav{padding:18px}nav ol{display:block}h2{font-size:23px}th,td{padding:10px}body{font-size:15px}}
+    @media print{body{background:#fff;font-size:10pt}.wrap{width:100%}.hero{background:#fff;color:#17323b;border-bottom:2px solid #09666b}.hero .wrap{padding:0 0 12px}.eyebrow,.subtitle{color:#49626b}.hero h1{font-size:24pt}nav,.skip{display:none}.cards{margin:15px 0}.card{padding:10px;break-inside:avoid}.card .value{font-size:22pt}main{padding:0;border:0;margin:0}.table-scroll{overflow:visible;border-radius:0}table{font-size:8pt;table-layout:fixed}th,td,td:first-child,th:first-child{min-width:0;padding:6px}thead{display:table-header-group}tr{break-inside:avoid}h2,h3{break-after:avoid}h2{font-size:17pt;margin-top:22px}a{color:inherit}footer{padding-top:15px}}
+  </style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Ir para o relatório</a>
+<header class="hero"><div class="wrap"><p class="eyebrow">Total Quality · SEO</p><h1>Revisão do patch de atribuição</h1><p class="subtitle">Proposta local · não publicada · base 5903ebfa52f2</p></div></header>
+<div class="wrap">
+
+<nav aria-label="Seções do relatório"><h2>Neste relatório</h2><ol><li><a href="#escopo">Escopo e aplicação</a></li><li><a href="#diff">Diff completo</a></li><li><a href="#validacao">Validação</a></li><li><a href="#fontes">Fontes</a></li></ol></nav>
+<main id="conteudo"><section id="escopo"><h2>Escopo e aplicação</h2><p>Checkout local: <code>[caminho local]</code>. Branch: <code>codex/attribution-config-guard-20261210</code>. Oito arquivos, sem dependências adicionadas ou lockfile alterado. Não aplicar o bundle de teste.</p><ol>
+<li>Revisar o <a href="revisao-patch.html">patch de oito arquivos</a>. O repositório publica automaticamente ao receber push na main; esta entrega está somente no checkout local.</li>
+<li>Definir no ambiente que compila: <code>VITE_ADS_CLICK_TRACKING_MODE</code>, <code>VITE_ADS_CLICK_WEBHOOK_URL</code> e, quando pausado, <code>ADS_CLICK_TRACKING_PAUSE_REASON</code>. No GitHub, usar Repository variables mapeadas no passo Build. Caso a Hostinger compile novamente, aplicar o mesmo contrato naquele ambiente. Configuração apenas no processo servidor não altera o bundle.</li>
+<li>Em homologação, validar com dados sintéticos: consentimento aceito/negado, código da mensagem, gravação única, vínculo à mensagem e indisponibilidade do receptor. Confirmar a instância usada pelo ADS-01. Não usar pacientes, disparar conversões reais ou enviar mensagens a terceiros.</li>
+<li>Após autorização específica para publicação/configuração de tracking, ativar o destino validado e inspecionar o artefato servido. O build ativo feito nesta auditoria usa <code>collector.example.test</code> e não deve ser publicado.</li>
+<li>Reconciliar ao menos sete dias completos de recebimento e vínculo. Se necessário, pausar com motivo e recompilar. ADS-02, metas de campanhas e conversões offline exigem revisão separada.</li></ol></section><section id="diff"><h2>Diff completo</h2><p><a href="correcao-atribuicao.patch">Patch para revisão</a>. A aplicação foi validada contra o commit base.</p><pre>diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml
+index 860ba0313f0c96a46f92fcc0378f87efe14cad36..87b303f2eba8a5fec7d8b4a84c2d24fd88a0825e 100644
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -52,4 +52,7 @@ jobs:
+           fi
+ 
+       - name: Build
++        env:
++          VITE_ADS_CLICK_TRACKING_MODE: paused
++          ADS_CLICK_TRACKING_PAUSE_REASON: CI validates code without production tracking
+         run: pnpm build
+diff --git a/.github/workflows/deploy.yml b/.github/workflows/deploy.yml
+index 7e19b40209d044970049d27bd48ba9f5024b4ae6..412bd527157e2d72d644849ef0f2cec466a5580e 100644
+--- a/.github/workflows/deploy.yml
++++ b/.github/workflows/deploy.yml
+@@ -42,6 +42,10 @@ jobs:
+         run: pnpm install --frozen-lockfile
+ 
+       - name: Build (runner, sem limite de 1 GB)
++        env:
++          VITE_ADS_CLICK_TRACKING_MODE: ${{ vars.VITE_ADS_CLICK_TRACKING_MODE }}
++          VITE_ADS_CLICK_WEBHOOK_URL: ${{ vars.VITE_ADS_CLICK_WEBHOOK_URL }}
++          ADS_CLICK_TRACKING_PAUSE_REASON: ${{ vars.ADS_CLICK_TRACKING_PAUSE_REASON }}
+         run: pnpm build
+ 
+       - name: Compactar artefato
+diff --git a/client/src/contexts/ContatoLeadContext.tsx b/client/src/contexts/ContatoLeadContext.tsx
+index 9bcc99878c147fd83e59a7c73595498b113e2240..0b998b6ddbcaae7ae98dd1699ea173c3991891c2 100644
+--- a/client/src/contexts/ContatoLeadContext.tsx
++++ b/client/src/contexts/ContatoLeadContext.tsx
+@@ -189,11 +189,10 @@ function buildMessageWithName(name: string, message: string): string {
+ /**
+  * Acrescenta o codigo TQ-XXXXX que liga esta conversa ao clique no anuncio.
+  *
+- * Só acrescenta se o beacon do ADS-01 tiver mesmo sido enviado — ou seja, se
+- * VITE_ADS_CLICK_WEBHOOK_URL estiver configurada. Sem o webhook no ar o codigo
+- * nao liga coisa nenhuma, e seria apenas uma sigla estranha na frente de quem
+- * quer marcar um exame. Uma variavel de ambiente liga e desliga tudo, e
+- * enquanto ela nao existe a mensagem sai exatamente como sai hoje.
++ * So acrescenta com captura habilitada, destino valido, consentimento de
++ * marketing e beacon aceito na fila do navegador. Aceite nao comprova entrega
++ * ao ADS-01 nem persistencia no banco. Sem essas condicoes, preserva a mensagem
++ * original e o atendimento continua normalmente.
+  *
+  * Ver docs/gclid-e-conversoes-offline.md.
+  */
+diff --git a/client/src/lib/adsClickTracker.ts b/client/src/lib/adsClickTracker.ts
+index 18a4a2d802bb2c03655f84148963f81cfef0889c..a5275c023a434416f7628a0b900d12f70062bcf5 100644
+--- a/client/src/lib/adsClickTracker.ts
++++ b/client/src/lib/adsClickTracker.ts
+@@ -16,6 +16,8 @@
+  */
+ 
+ import { getAdClickIds } from &quot;./utmTracker&quot;;
++import { consentState } from &quot;./conversionContext&quot;;
++import { adsClickWebhook } from &quot;@shared/adsClickConfig&quot;;
+ 
+ /**
+  * Alfabeto do codigo: A-H, J-N, P-Z e 2-9.
+@@ -43,16 +45,16 @@ export function gerarCodigoTQ(): string {
+ }
+ 
+ /**
+- * URL do webhook ADS-01. Sem ela o registro simplesmente nao acontece.
+- *
+- * NAO tem valor padrao de proposito. O endereco do N8N nao entra no
+- * repositorio: ele acabaria no historico publico do git, e o webhook aceita
+- * POST de qualquer origem. Configure VITE_ADS_CLICK_WEBHOOK_URL no ambiente de
+- * build da Hostinger.
++ * Estado e destino definidos no ambiente que COMPILA o site (GitHub runner
++ * ou Hostinger). VITE_* fica publico no bundle; nao e local para segredos.
++ * O build exige ativacao configurada ou pausa justificada. Em runtime, uma
++ * configuracao invalida continua preservando a abertura do WhatsApp.
+  */
+ function urlDoWebhook(): string | null {
+-  const url = import.meta.env.VITE_ADS_CLICK_WEBHOOK_URL;
+-  return typeof url === &quot;string&quot; &amp;&amp; url.startsWith(&quot;https://&quot;) ? url : null;
++  return adsClickWebhook({
++    VITE_ADS_CLICK_TRACKING_MODE: import.meta.env.VITE_ADS_CLICK_TRACKING_MODE,
++    VITE_ADS_CLICK_WEBHOOK_URL: import.meta.env.VITE_ADS_CLICK_WEBHOOK_URL,
++  });
+ }
+ 
+ /**
+@@ -67,6 +69,7 @@ function urlDoWebhook(): string | null {
+  */
+ export function registrarCliqueWhatsApp(codigo: string, source: string): boolean {
+   try {
++    if (!consentState().marketing) return false;
+     const url = urlDoWebhook();
+     if (!url) return false;
+     if (!PADRAO_CODIGO.test(codigo)) return false;
+@@ -80,6 +83,7 @@ export function registrarCliqueWhatsApp(codigo: string, source: string): boolean
+       referrer: document.referrer || null,
+     });
+ 
++    // true significa enfileirado pelo navegador, nao persistido pelo ADS-01.
+     return navigator.sendBeacon(url, new Blob([corpo], { type: &quot;text/plain&quot; }));
+   } catch {
+     return false;
+diff --git a/docs/gclid-e-conversoes-offline.md b/docs/gclid-e-conversoes-offline.md
+index 5f7d572637bdb7c2762133bbc111dbdde79c9330..96365323ec51dfb144421df5d6abc0338a6ce2f6 100644
+--- a/docs/gclid-e-conversoes-offline.md
++++ b/docs/gclid-e-conversoes-offline.md
+@@ -1,6 +1,9 @@
+ # gclid, conversões offline e o `utm_term` que grudava
+ 
+-## O problema medido
++&gt; Revisao de engenharia: 10/12/2026. Mudanca preparada localmente, ainda nao publicada.
++&gt; Metricas de setembro abaixo sao historicas. Nao usar como leitura atual da conta.
++
++## O problema medido em setembro (historico)
+ 
+ Em 22/09/2026 a conta `920-715-3288` reportou **509 conversões em 30 dias sobre
+ R$ 4.457,59** — CPA de R$ 8,76. A clínica não teve 509 agendamentos. A campanha
+@@ -46,23 +49,37 @@ O formato tem de continuar casando com a validação do ADS-01,
+ `/^TQ-[A-HJ-NP-Z2-9]{5}$/`. Há um teste que gera 2.000 códigos e confere contra
+ esse mesmo regex.
+ 
+-### Uma variável liga e desliga tudo
++### Configuracao explicita de build
++
++O build exige `VITE_ADS_CLICK_TRACKING_MODE=enabled|paused`:
++
++- `enabled`: exige `VITE_ADS_CLICK_WEBHOOK_URL` HTTPS valido, caminho
++  `/webhook/ads-whatsapp-click`, sem credenciais, query ou fragmento.
++- `paused`: exige `ADS_CLICK_TRACKING_PAUSE_REASON` nao vazio; nao envia beacon.
++- Ausencia ou erro de configuracao interrompe o build, em vez de publicar uma
++  captura silenciosamente desativada. A CI usa pausa explicita somente para testes.
+ 
+-`VITE_ADS_CLICK_WEBHOOK_URL`. **Sem valor padrão, de propósito.**
++O workflow de deploy compila no **runner do GitHub**. As tres variaveis devem ser
++configuradas em Repository variables e mapeadas no passo Build. Se a Hostinger
++tambem recompilar o fonte, repetir a configuracao naquele ambiente. Mudar apenas
++o ambiente do processo servidor depois do build nao altera o JavaScript servido.
+ 
+-O endereço do N8N não entra no repositório: acabaria no histórico público do git,
+-e o webhook aceita POST de qualquer origem. Há uma trava que quebra o build se
+-alguém embutir um host de n8n ou um caminho `/webhook/` no código do site.
++`VITE_*` fica publico no bundle: URL de webhook nao e credencial. Nunca inserir
++tokens ou segredos nesse endereco. Autenticacao/validacao/limites no receptor
++continuam uma responsabilidade propria; esta mudanca nao os implementa.
+ 
+-Enquanto a variável não existir, `registrarCliqueWhatsApp` devolve `false` e **o
+-código não é acrescentado à mensagem** — o paciente vê exatamente o que vê hoje.
+-Nada de sigla misteriosa na frente de quem quer marcar exame por um pipeline que
+-não está no ar.
++Em runtime, a captura exige tambem consentimento de marketing, lido pela mesma
++funcao usada pelo banner existente. Sem consentimento, sem configuracao valida
++ou com falha no beacon, a mensagem e a abertura do WhatsApp sao preservadas.
++`sendBeacon=true` significa **aceite na fila do navegador**, nao entrega ou
++persistencia. Reconciliar pelo banco, sem chamar um clique de agendamento.
+ 
+-&gt; ⚠️ **Confirmar antes de ligar:** o formato `[TQ-XXXXX]` no fim da mensagem
+-&gt; precisa ser conferido contra o trigger de `ana_mensagens` que extrai o código.
+-&gt; Não consegui ler esse trigger. Se ele fizer busca por regex, o colchete não
+-&gt; atrapalha; se esperar o código isolado, o formato aqui muda.
++Em 10/12/2026, leitura estatica do Supabase confirmou o trigger ativo
++`trg_ana_ads_vincula_codigo` em `ana_mensagens`, que usa
++`substring(upper(new.conteudo) from &#x27;TQ-([A-HJ-NP-Z2-9]{5})&#x27;)` em mensagens `user`.
++Portanto `[TQ-XXXXX]` e compativel. A funcao liga somente registros cujo `phone`
++ainda e nulo. Isto valida o formato, mas nao prova entrega ponta a ponta nem
++resolve a eventual chegada da mensagem antes do registro do clique.
+ 
+ ## O `utm_term` que grudava
+ 
+@@ -82,8 +99,9 @@ Efeito: o `utm_term` da primeira página da sessão grudava em tudo o que viesse
+ depois. E pior que a contaminação do termo — quem chegava pelo orgânico e depois
+ clicava num anúncio tinha o **clique pago atribuído ao orgânico**.
+ 
+-A correção: vale a **última chegada com parâmetro de campanha**, que é como o
+-Google Ads e o GA4 atribuem. Navegação dentro do site não traz esses parâmetros e
++A correção: vale a **última chegada com parâmetro de campanha** neste coletor.
++Esta regra interna não substitui os modelos de atribuição do Google Ads ou GA4.
++Navegação dentro do site não traz esses parâmetros e
+ portanto não sobrescreve nada — o dado da campanha sobrevive até o fim da sessão,
+ que era a única coisa que o comportamento antigo acertava.
+ 
+@@ -91,33 +109,47 @@ Contam como chegada nova: `utm_source`, `utm_medium`, `utm_campaign`, `utm_term`
+ `utm_content`, `gclid`, `gbraid`, `wbraid`. Os identificadores de clique estão na
+ lista porque um anúncio pode mandar `gclid` sem mandar UTM nenhum.
+ 
+-## O gclid não entra no lead
+-
+-`getAdClickIds()` é separado de `getUTMForAPI()` de propósito.
+-
+-O schema de `lead.create` no servidor não aceita `gclid`. Mandar o campo faria o
+-tRPC devolver **HTTP 400 e o lead se perderia** — medição quebrada derrubando
+-atendimento. Há uma trava que falha se alguém acrescentar um identificador de
+-clique ao payload do lead.
+-
+-Pôr o `gclid` na planilha também não é o caminho: acrescentar coluna reabre
+-exatamente o problema de alinhamento de 21/09 enquanto a gravação por nome de
+-cabeçalho (PR #51) não estiver instalada.
+-
+-## O que falta, e não é código
+-
+-1. **Configurar `VITE_ADS_CLICK_WEBHOOK_URL`** no build da Hostinger.
+-2. **Conferir o formato da mensagem** contra o trigger de `ana_mensagens`.
+-3. **Criar a ação de conversão &quot;Exame agendado (WhatsApp)&quot;** no Google Ads e
+-   gravar o `ads_conversion_action_id` em `ana_config`. *Não existe ação do
+-   Windsor para isto — é painel.*
+-4. **Credencial Google OAuth2 com escopo `datamanager`.**
+-5. **Ligar o ADS-02.**
+-6. **Tornar &quot;Exame agendado&quot; a única conversão Primária**, rebaixando clique de
+-   WhatsApp para Secundária. *Só depois que 1–5 estiverem produzindo dado:* uma
+-   ação primária sem histórico deixa o Smart Bidding sem o que otimizar.
+-7. **Modelo de acompanhamento** com `{gclid}`, `{keyword}`, `{adgroupid}` e
+-   `{campaignid}`. *Também é painel — o Windsor não expõe essa ação.*
+-
+-Sem o item 7, `getAdClickIds()` devolve `gclid` mas não devolve palavra-chave nem
+-grupo de anúncios: o Google só manda ValueTrack se o modelo pedir.
++## Separacao dos identificadores
++
++`getAdClickIds()` continua separado de `getUTMForAPI()`. Desde 29/10/2026,
++`lead.create` aceita os identificadores pelo caminho proprio
++`getLeadClickIdsForAPI`. Nao generalizar a antiga restricao HTTP 400 a todos os
++payloads atuais. Esta mudanca nao altera o contrato do lead nem a planilha.
++
++## Procedimento de ativacao e aceite
++
++1. Revisar o patch e confirmar o ambiente/receptor de destino. Nenhuma variavel
++   de producao foi alterada por esta preparacao. O push na main dispara deploy:
++   configurar as variaveis antes do merge autorizado. Para manter a pausa, usar
++   `paused` com justificativa; para ativar, `enabled` e URL validada.
++2. Executar testes e build com a mesma configuracao no runner e em qualquer
++   build independente da Hostinger. Segredos nao pertencem a `VITE_*`.
++3. Em ambiente de homologacao, usar somente dados sinteticos: aceite de
++   consentimento, clique, uma linha gravada e uma mensagem com codigo vinculado;
++   repeticao do mesmo codigo nao deve duplicar. Testar tambem consentimento
++   negado, recusa da fila e indisponibilidade do receptor. Sem disparar conversao
++   real nem mensagem a paciente. Este teste integrado ainda esta pendente.
++4. Apos publicacao autorizada, inspecionar o artefato servido e reconciliar
++   registros agregados por 7 dias. So uma verificacao HTTP 200 nao comprova a
++   captura. Manter fallback do WhatsApp e possibilidade de pausa justificada.
++5. Tratar ADS-02 e conversoes offline como outra etapa: revalidar acao, credencial,
++   consentimento, deduplicacao, evidencia de agendamento e limites aplicaveis.
++   Nao criar/ativar automaticamente nem transformar clique em conversao primaria.
++6. Modelos de Machine Learning pagos permanecem inelegiveis enquanto o historico
++   tiver lacuna e atribuicao sem reconciliacao. Nao preencher dias perdidos com
++   previsoes nem atribuir automaticamente a origem paga ou organica.
++
++## Evidencias e limites da revisao de 10/12/2026
++
++Os totais agregados e datas da leitura ficam no relatorio local da auditoria,
++fora deste manual de codigo. Registros nao sao pessoas unicas; um marcador
++interno de envio nao substitui o recibo de conversao da plataforma.
++
++O fonte atual e o workflow explicam a dependencia da variavel de build. Nao foi
++inspecionado o conjunto de variaveis privadas do runner/Hostinger nem provada a
++identidade fisica entre a conexao Postgres account 2 do n8n e o banco do Studio.
++A compatibilidade do regex foi verificada; o teste integrado e a publicacao
++permanecem pendentes. Dados historicos nao permitem quantificar vendas perdidas.
++
++Referencias: [Vite: env e modo](https://vite.dev/guide/env-and-mode),
++[MDN: sendBeacon](https://developer.mozilla.org/en-US/docs/Web/API/Navigator/sendBeacon).
+diff --git a/server/ads-click-config.test.ts b/server/ads-click-config.test.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..f3ef6e643d27ee8dbbb22b878095cf43084997f6
+--- /dev/null
++++ b/server/ads-click-config.test.ts
+@@ -0,0 +1,86 @@
++import { afterEach, beforeEach, describe, expect, it, vi } from &quot;vitest&quot;;
++import { adsClickWebhook, validateAdsClickBuild } from &quot;../shared/adsClickConfig&quot;;
++import { registrarCliqueWhatsApp } from &quot;../client/src/lib/adsClickTracker&quot;;
++
++const endpoint = &quot;https://collector.example.test/webhook/ads-whatsapp-click&quot;;
++const enabled = { VITE_ADS_CLICK_TRACKING_MODE: &quot;enabled&quot;, VITE_ADS_CLICK_WEBHOOK_URL: endpoint };
++
++describe(&quot;attribution build contract&quot;, () =&gt; {
++  it(&quot;rejects the silent-off regression when config is absent&quot;, () =&gt; {
++    expect(() =&gt; validateAdsClickBuild({})).toThrow(/MODE/);
++    expect(() =&gt; validateAdsClickBuild({ VITE_ADS_CLICK_WEBHOOK_URL: endpoint })).toThrow(/MODE/);
++  });
++  it(&quot;permits only a documented pause&quot;, () =&gt; {
++    expect(() =&gt; validateAdsClickBuild({ VITE_ADS_CLICK_TRACKING_MODE: &quot;paused&quot; })).toThrow(/PAUSE_REASON/);
++    expect(validateAdsClickBuild({ ...enabled, VITE_ADS_CLICK_TRACKING_MODE: &quot;paused&quot;, ADS_CLICK_TRACKING_PAUSE_REASON: &quot;Pending review&quot; })).toBe(&quot;paused&quot;);
++    expect(adsClickWebhook({ ...enabled, VITE_ADS_CLICK_TRACKING_MODE: &quot;paused&quot; })).toBeNull();
++  });
++  it(&quot;validates the production webhook contract&quot;, () =&gt; {
++    expect(validateAdsClickBuild(enabled)).toBe(&quot;enabled&quot;);
++    expect(adsClickWebhook(enabled)).toBe(endpoint);
++  });
++  it.each([
++    &quot;&quot;, &quot;https://&quot;, &quot;http://collector.example.test/webhook/ads-whatsapp-click&quot;,
++    &quot;https://user:[email removido]/webhook/ads-whatsapp-click&quot;,
++    endpoint + &quot;?token=secret&quot;, endpoint + &quot;#secret&quot;, &quot; &quot; + endpoint,
++    &quot;https://collector.example.test/webhook-test/ads-whatsapp-click&quot;,
++  ])(&quot;rejects an invalid destination without exposing its value (%#)&quot;, (url) =&gt; {
++    const config = { ...enabled, VITE_ADS_CLICK_WEBHOOK_URL: url };
++    expect(adsClickWebhook(config)).toBeNull();
++    expect(() =&gt; validateAdsClickBuild(config)).toThrow(/configure an HTTPS/);
++    try { validateAdsClickBuild(config); } catch (error) {
++      expect(String(error)).not.toMatch(/password|token=secret/);
++    }
++  });
++});
++
++describe(&quot;WhatsApp capture respects consent and queue outcome&quot;, () =&gt; {
++  let consent: string | null;
++  const beacon = vi.fn();
++  beforeEach(() =&gt; {
++    consent = &quot;granted&quot;;
++    beacon.mockReset().mockReturnValue(true);
++    vi.stubEnv(&quot;VITE_ADS_CLICK_TRACKING_MODE&quot;, &quot;enabled&quot;);
++    vi.stubEnv(&quot;VITE_ADS_CLICK_WEBHOOK_URL&quot;, endpoint);
++    vi.stubGlobal(&quot;window&quot;, {
++      location: { href: &quot;https://clinic.example.test/&quot;, search: &quot;&quot;, pathname: &quot;/&quot; },
++      localStorage: { getItem: () =&gt; consent },
++    });
++    vi.stubGlobal(&quot;document&quot;, { referrer: &quot;&quot; });
++    vi.stubGlobal(&quot;sessionStorage&quot;, { getItem: () =&gt; null });
++    vi.stubGlobal(&quot;navigator&quot;, { sendBeacon: beacon });
++  });
++  afterEach(() =&gt; { vi.unstubAllEnvs(); vi.unstubAllGlobals(); });
++  it.each([null, &quot;denied&quot;])(&quot;does not send without marketing consent (%s)&quot;, (value) =&gt; {
++    consent = value;
++    expect(registrarCliqueWhatsApp(&quot;TQ-ABCDE&quot;, &quot;test&quot;)).toBe(false);
++    expect(beacon).not.toHaveBeenCalled();
++  });
++  it(&quot;does not send in paused mode, even with a destination&quot;, () =&gt; {
++    vi.stubEnv(&quot;VITE_ADS_CLICK_TRACKING_MODE&quot;, &quot;paused&quot;);
++    expect(registrarCliqueWhatsApp(&quot;TQ-ABCDE&quot;, &quot;test&quot;)).toBe(false);
++    expect(beacon).not.toHaveBeenCalled();
++  });
++  it(&quot;returns queue acceptance, with the existing ADS-01 payload format&quot;, async () =&gt; {
++    expect(registrarCliqueWhatsApp(&quot;TQ-ABCDE&quot;, &quot;test&quot;)).toBe(true);
++    expect(beacon).toHaveBeenCalledTimes(1);
++    const [url, blob] = beacon.mock.calls[0];
++    expect(url).toBe(endpoint);
++    expect(blob.type).toBe(&quot;text/plain&quot;);
++    expect(JSON.parse(await blob.text())).toMatchObject({ codigo: &quot;TQ-ABCDE&quot;, source: &quot;test&quot; });
++  });
++  it(&quot;preserves the safe fallback on queue refusal or exception&quot;, () =&gt; {
++    beacon.mockReturnValue(false);
++    expect(registrarCliqueWhatsApp(&quot;TQ-ABCDE&quot;, &quot;test&quot;)).toBe(false);
++    beacon.mockImplementation(() =&gt; { throw new Error(&quot;simulated failure&quot;); });
++    expect(registrarCliqueWhatsApp(&quot;TQ-ABCDE&quot;, &quot;test&quot;)).toBe(false);
++  });
++  it(&quot;rejects invalid codes before calling the transport&quot;, () =&gt; {
++    expect(registrarCliqueWhatsApp(&quot;TQ-00O1I&quot;, &quot;test&quot;)).toBe(false);
++    expect(beacon).not.toHaveBeenCalled();
++  });
++  it(&quot;preserves the fallback when the browser has no beacon support&quot;, () =&gt; {
++    vi.stubGlobal(&quot;navigator&quot;, {});
++    expect(registrarCliqueWhatsApp(&quot;TQ-ABCDE&quot;, &quot;test&quot;)).toBe(false);
++  });
++});
+diff --git a/shared/adsClickConfig.ts b/shared/adsClickConfig.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..c22f2eb2d933ed8b83a05296c5f3209714ce50ae
+--- /dev/null
++++ b/shared/adsClickConfig.ts
+@@ -0,0 +1,37 @@
++/** Pure validation shared by Vite and the browser. Never log environment values. */
++export interface AdsClickEnvironment {
++  VITE_ADS_CLICK_TRACKING_MODE?: unknown;
++  VITE_ADS_CLICK_WEBHOOK_URL?: unknown;
++  ADS_CLICK_TRACKING_PAUSE_REASON?: unknown;
++}
++
++export function adsClickWebhook(env: AdsClickEnvironment): string | null {
++  if (env.VITE_ADS_CLICK_TRACKING_MODE !== &quot;enabled&quot;) return null;
++  const raw = env.VITE_ADS_CLICK_WEBHOOK_URL;
++  if (typeof raw !== &quot;string&quot; || raw !== raw.trim()) return null;
++  try {
++    const url = new URL(raw);
++    if (url.protocol !== &quot;https:&quot; || url.username || url.password || url.search || url.hash) return null;
++    if (url.pathname !== &quot;/webhook/ads-whatsapp-click&quot;) return null;
++    return url.href;
++  } catch {
++    return null;
++  }
++}
++
++export function validateAdsClickBuild(env: AdsClickEnvironment): &quot;enabled&quot; | &quot;paused&quot; {
++  const mode = env.VITE_ADS_CLICK_TRACKING_MODE;
++  if (mode === &quot;paused&quot;) {
++    if (typeof env.ADS_CLICK_TRACKING_PAUSE_REASON !== &quot;string&quot; || !env.ADS_CLICK_TRACKING_PAUSE_REASON.trim()) {
++      throw new Error(&quot;Attribution paused: ADS_CLICK_TRACKING_PAUSE_REASON is required.&quot;);
++    }
++    return mode;
++  }
++  if (mode !== &quot;enabled&quot;) {
++    throw new Error(&quot;Set VITE_ADS_CLICK_TRACKING_MODE explicitly to enabled or paused.&quot;);
++  }
++  if (!adsClickWebhook(env)) {
++    throw new Error(&quot;Attribution enabled: configure an HTTPS VITE_ADS_CLICK_WEBHOOK_URL with /webhook/ads-whatsapp-click, without credentials, query or fragment.&quot;);
++  }
++  return mode;
++}
+diff --git a/vite.config.ts b/vite.config.ts
+index aec0f78b0fcd710992988f5203a3dfa59fd163e1..bd767180a79811d991ac3ea3a0e6e8481d747e5d 100644
+--- a/vite.config.ts
++++ b/vite.config.ts
+@@ -1,7 +1,8 @@
+ import tailwindcss from &quot;@tailwindcss/vite&quot;;
+ import react from &quot;@vitejs/plugin-react&quot;;
+ import path from &quot;node:path&quot;;
+-import { defineConfig, type Plugin } from &quot;vite&quot;;
++import { defineConfig, loadEnv, type Plugin } from &quot;vite&quot;;
++import { validateAdsClickBuild } from &quot;./shared/adsClickConfig&quot;;
+ 
+ /**
+  * P1.2 — tira a folha de estilo principal do caminho de renderizacao.
+@@ -36,7 +37,14 @@ function nonBlockingCss(): Plugin {
+   };
+ }
+ 
+-export default defineConfig({
++export default defineConfig(({ command, mode }) =&gt; {
++  const envDir = path.resolve(import.meta.dirname);
++  if (command === &quot;build&quot;) {
++    const env = loadEnv(mode, envDir, [&quot;VITE_&quot;, &quot;ADS_CLICK_TRACKING_&quot;]);
++    const state = validateAdsClickBuild(env);
++    console.info(`[attribution] build mode: ${state}`);
++  }
++  return {
+   plugins: [react(), tailwindcss(), nonBlockingCss()],
+   resolve: {
+     alias: {
+@@ -45,7 +53,7 @@ export default defineConfig({
+       &quot;@assets&quot;: path.resolve(import.meta.dirname, &quot;attached_assets&quot;),
+     },
+   },
+-  envDir: path.resolve(import.meta.dirname),
++  envDir,
+   root: path.resolve(import.meta.dirname, &quot;client&quot;),
+   publicDir: path.resolve(import.meta.dirname, &quot;client&quot;, &quot;public&quot;),
+   build: {
+@@ -77,4 +85,5 @@ export default defineConfig({
+       deny: [&quot;**/..*&quot;],
+     },
+   },
++  };
+ });
+</pre></section><section id="validacao"><h2>Validação</h2><div class="table-scroll" tabindex="0"><table><thead><tr><th scope="col">Verificação</th><th scope="col">Resultado</th><th scope="col">Alcance</th></tr></thead><tbody><tr><td>Regressão em 4 arquivos</td><td>35 passaram</td><td>18 novos cenários + 17 testes existentes; sem rede de produção</td></tr><tr><td>Build sem configuração</td><td>Falhou como esperado</td><td>Mensagem explícita de configuração obrigatória</td></tr><tr><td>Build pausado</td><td>Passou</td><td>Pausa declarada e justificada</td></tr><tr><td>Build ativo sintético</td><td>Passou</td><td>Destino de teste presente no bundle; não publicado</td></tr><tr><td>TypeScript</td><td>13 erros no original e 13 no patch</td><td>Mesmos diagnósticos; nenhum novo. Verificação global de tipos continua falhando</td></tr><tr><td>Aplicação do patch</td><td>git apply --check passou</td><td>Snapshot original do commit de referência</td></tr><tr><td>Teste integrado com n8n / banco</td><td>Pendente</td><td>Não simulou INSERT nem disparou webhook real</td></tr></tbody></table></div></section><section id="fontes"><h2>Fontes</h2><ul>
+<li><a href="https://github.com/alexwaltersdorf/total-quality/tree/5903ebfa52f2b4647021b2acc74a220a05f1283e">Código-fonte no commit 5903ebfa52f2</a>: tracker, configuração Vite, contexto WhatsApp e workflow de deploy. Inspecionados em 10/12/2026. A presença do código no repositório não comprova sua versão servida.</li>
+<li><a href="verificacao-site/verificacao-atribuicao.html">Inspeção pública de 10/12 às 06:28, horário de São Paulo</a>: bundle servido continua com destino nulo. Fonte: <a href="https://totalquality.med.br/">site Total Quality</a>.</li>
+<li><a href="supabase-agregado.json">Supabase: resultado agregado</a>, leitura autenticada em 10/12 às 06:24. Somente SELECT; esquema revalidado. <a href="trigger-atribuicao.sql">Corpo estático da função de vínculo</a>, sem dados de mensagens.</li>
+<li><a href="https://vite.dev/guide/env-and-mode">Vite: variáveis de ambiente e modo</a>, consultado em 10/12: valores são incorporados na compilação; VITE_* fica público.</li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Navigator/sendBeacon">MDN: sendBeacon</a>: retorno true indica enfileiramento, não confirmação de persistência.</li>
+<li><a href="../2026-12-09_232354-diagnostico-atribuicao/relatorio-diagnostico-atribuicao.html">Diagnóstico anterior</a> e <a href="../2026-12-05_235819-semanal/relatorio-semanal.html">última coleta semanal</a> preservados como históricos.</li></ul></section></main>
+<footer><div class="footline"><span>Relatório em HTML · Leitura local e impressão</span><span>2026-12-10T06:33:01.814999-03:00 · America/Sao_Paulo</span></div></footer>
+</div>
+</body>
+</html>

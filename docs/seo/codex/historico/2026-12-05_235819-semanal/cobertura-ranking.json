@@ -1,0 +1,30 @@
+{
+  "2076-desktop": {
+    "queries_25_matched": 9,
+    "found": 9,
+    "dates": [
+      "2026-11-30"
+    ]
+  },
+  "2076-mobile": {
+    "queries_25_matched": 9,
+    "found": 9,
+    "dates": [
+      "2026-11-30"
+    ]
+  },
+  "1031546-desktop": {
+    "queries_25_matched": 7,
+    "found": 4,
+    "dates": [
+      "2026-11-30"
+    ]
+  },
+  "1031546-mobile": {
+    "queries_25_matched": 7,
+    "found": 4,
+    "dates": [
+      "2026-11-30"
+    ]
+  }
+}

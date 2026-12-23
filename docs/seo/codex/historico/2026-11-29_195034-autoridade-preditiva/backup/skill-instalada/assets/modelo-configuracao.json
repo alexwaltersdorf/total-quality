@@ -1,0 +1,32 @@
+{
+  "config_id": "tq-publico-v1",
+  "dominio": "totalquality.med.br",
+  "mercado_alvo": {
+    "pais": "BR",
+    "cidade": "Caraguatatuba",
+    "fuso": "America/Sao_Paulo"
+  },
+  "canais": [
+    "organico",
+    "pacote_local",
+    "maps"
+  ],
+  "modo": "auditoria_publica_sem_ranking",
+  "localizacao_medida": null,
+  "dispositivo_medido": null,
+  "profundidade_medida": null,
+  "criterio_posicao": null,
+  "fontes_privadas": {
+    "gsc_ga4": "existencia_declarada_por_alex_acesso_a_validar",
+    "ubersuggest": "existencia_declarada_por_alex_acesso_a_validar"
+  },
+  "concorrentes_ubersuggest": [],
+  "palavras_chave": "15 originais e 10 extensões propostas; preservar consultas exatas",
+  "comparacao": "28 dias completos disponíveis versus 28 anteriores, sem substituir dados ausentes",
+  "agendamento_desejado": {
+    "dia": "domingo",
+    "hora": "00:00",
+    "fuso": "America/Sao_Paulo"
+  },
+  "nota": "Modelo: gerar novo config_id e registrar parâmetros efetivos ao habilitar fonte/medição ou trocar configuração."
+}

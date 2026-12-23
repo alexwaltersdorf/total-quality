@@ -1,0 +1,190 @@
+{
+  "period": [
+    "2026-09-12",
+    "2026-10-29"
+  ],
+  "pages": [
+    {
+      "page": "/blog/check-up-preventivo-quando-fazer",
+      "records": 2,
+      "organic": 1,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "page": "/exames/holter",
+      "records": 23,
+      "organic": 7,
+      "ads": 9,
+      "other": 7
+    },
+    {
+      "page": "/exames/exames-de-sangue",
+      "records": 71,
+      "organic": 2,
+      "ads": 67,
+      "other": 2
+    },
+    {
+      "page": "/",
+      "records": 200,
+      "organic": 94,
+      "ads": 80,
+      "other": 26
+    },
+    {
+      "page": "/exames/raio-x",
+      "records": 21,
+      "organic": 2,
+      "ads": 19,
+      "other": 0
+    },
+    {
+      "page": "/exames/ultrassonografia",
+      "records": 95,
+      "organic": 10,
+      "ads": 82,
+      "other": 3
+    },
+    {
+      "page": "/exames/mapa",
+      "records": 3,
+      "organic": 1,
+      "ads": 2,
+      "other": 0
+    },
+    {
+      "page": "/exames/eletroencefalograma",
+      "records": 6,
+      "organic": 5,
+      "ads": 1,
+      "other": 0
+    },
+    {
+      "page": "/exames/exame-toxicologico",
+      "records": 42,
+      "organic": 1,
+      "ads": 41,
+      "other": 0
+    },
+    {
+      "page": "/laboratorio-caraguatatuba",
+      "records": 18,
+      "organic": 4,
+      "ads": 12,
+      "other": 2
+    },
+    {
+      "page": "/checkup",
+      "records": 6,
+      "organic": 3,
+      "ads": 3,
+      "other": 0
+    },
+    {
+      "page": "/exames/tomografia-computadorizada",
+      "records": 21,
+      "organic": 2,
+      "ads": 19,
+      "other": 0
+    },
+    {
+      "page": "/exames/mamografia",
+      "records": 5,
+      "organic": 3,
+      "ads": 2,
+      "other": 0
+    },
+    {
+      "page": "/blog/ultrassonografia-caraguatatuba",
+      "records": 8,
+      "organic": 3,
+      "ads": 5,
+      "other": 0
+    },
+    {
+      "page": "/convenios",
+      "records": 3,
+      "organic": 2,
+      "ads": 0,
+      "other": 1
+    },
+    {
+      "page": "/exames/exame-admissional",
+      "records": 3,
+      "organic": 2,
+      "ads": 0,
+      "other": 1
+    },
+    {
+      "page": "/exames/espirometria",
+      "records": 8,
+      "organic": 3,
+      "ads": 5,
+      "other": 0
+    },
+    {
+      "page": "/blog/convenios-laboratorio-caraguatatuba",
+      "records": 2,
+      "organic": 2,
+      "ads": 0,
+      "other": 0
+    },
+    {
+      "page": "/bioimpedancia",
+      "records": 2,
+      "organic": 0,
+      "ads": 2,
+      "other": 0
+    },
+    {
+      "page": "/exames/hemograma",
+      "records": 1,
+      "organic": 1,
+      "ads": 0,
+      "other": 0
+    },
+    {
+      "page": "/exames/sexagem-fetal",
+      "records": 6,
+      "organic": 1,
+      "ads": 5,
+      "other": 0
+    },
+    {
+      "page": "/especialidades/endocrinologista",
+      "records": 1,
+      "organic": 1,
+      "ads": 0,
+      "other": 0
+    },
+    {
+      "page": "/exames/eletrocardiograma",
+      "records": 1,
+      "organic": 1,
+      "ads": 0,
+      "other": 0
+    },
+    {
+      "page": "/cartao",
+      "records": 1,
+      "organic": 0,
+      "ads": 0,
+      "other": 1
+    },
+    {
+      "page": "/blog/tomografia-computadorizada-como-funciona",
+      "records": 1,
+      "organic": 1,
+      "ads": 0,
+      "other": 0
+    },
+    {
+      "page": "/blog/siglas-exames-laboratoriais",
+      "records": 1,
+      "organic": 0,
+      "ads": 0,
+      "other": 1
+    }
+  ]
+}

@@ -1,0 +1,855 @@
+{
+  "ok": true,
+  "siteUrl": "sc-domain:totalquality.med.br",
+  "startDate": "2026-08-26",
+  "endDate": "2026-11-26",
+  "dimensions": [
+    "date"
+  ],
+  "rowCount": 93,
+  "rows": [
+    {
+      "keys": [
+        "2026-08-26"
+      ],
+      "clicks": 8,
+      "impressions": 1309,
+      "ctr": 0.0061,
+      "position": 6.4
+    },
+    {
+      "keys": [
+        "2026-08-27"
+      ],
+      "clicks": 15,
+      "impressions": 1556,
+      "ctr": 0.0096,
+      "position": 7.1
+    },
+    {
+      "keys": [
+        "2026-08-28"
+      ],
+      "clicks": 10,
+      "impressions": 1628,
+      "ctr": 0.0061,
+      "position": 7.4
+    },
+    {
+      "keys": [
+        "2026-08-29"
+      ],
+      "clicks": 4,
+      "impressions": 738,
+      "ctr": 0.0054,
+      "position": 8.1
+    },
+    {
+      "keys": [
+        "2026-08-30"
+      ],
+      "clicks": 1,
+      "impressions": 857,
+      "ctr": 0.0012,
+      "position": 9
+    },
+    {
+      "keys": [
+        "2026-08-31"
+      ],
+      "clicks": 8,
+      "impressions": 1846,
+      "ctr": 0.0043,
+      "position": 7
+    },
+    {
+      "keys": [
+        "2026-09-01"
+      ],
+      "clicks": 12,
+      "impressions": 1720,
+      "ctr": 0.007,
+      "position": 7.2
+    },
+    {
+      "keys": [
+        "2026-09-02"
+      ],
+      "clicks": 6,
+      "impressions": 1818,
+      "ctr": 0.0033,
+      "position": 7.2
+    },
+    {
+      "keys": [
+        "2026-09-03"
+      ],
+      "clicks": 5,
+      "impressions": 1655,
+      "ctr": 0.003,
+      "position": 7.3
+    },
+    {
+      "keys": [
+        "2026-09-04"
+      ],
+      "clicks": 12,
+      "impressions": 1467,
+      "ctr": 0.0082,
+      "position": 7.3
+    },
+    {
+      "keys": [
+        "2026-09-05"
+      ],
+      "clicks": 6,
+      "impressions": 789,
+      "ctr": 0.0076,
+      "position": 9.2
+    },
+    {
+      "keys": [
+        "2026-09-06"
+      ],
+      "clicks": 3,
+      "impressions": 598,
+      "ctr": 0.005,
+      "position": 10.5
+    },
+    {
+      "keys": [
+        "2026-09-07"
+      ],
+      "clicks": 3,
+      "impressions": 831,
+      "ctr": 0.0036,
+      "position": 8.4
+    },
+    {
+      "keys": [
+        "2026-09-08"
+      ],
+      "clicks": 10,
+      "impressions": 1878,
+      "ctr": 0.0053,
+      "position": 7.1
+    },
+    {
+      "keys": [
+        "2026-09-09"
+      ],
+      "clicks": 12,
+      "impressions": 1594,
+      "ctr": 0.0075,
+      "position": 6.7
+    },
+    {
+      "keys": [
+        "2026-09-10"
+      ],
+      "clicks": 12,
+      "impressions": 1676,
+      "ctr": 0.0072,
+      "position": 7
+    },
+    {
+      "keys": [
+        "2026-09-11"
+      ],
+      "clicks": 12,
+      "impressions": 1580,
+      "ctr": 0.0076,
+      "position": 7.2
+    },
+    {
+      "keys": [
+        "2026-09-12"
+      ],
+      "clicks": 6,
+      "impressions": 638,
+      "ctr": 0.0094,
+      "position": 7.9
+    },
+    {
+      "keys": [
+        "2026-09-13"
+      ],
+      "clicks": 1,
+      "impressions": 536,
+      "ctr": 0.0019,
+      "position": 9.2
+    },
+    {
+      "keys": [
+        "2026-09-14"
+      ],
+      "clicks": 17,
+      "impressions": 1435,
+      "ctr": 0.0118,
+      "position": 6.8
+    },
+    {
+      "keys": [
+        "2026-09-15"
+      ],
+      "clicks": 15,
+      "impressions": 2215,
+      "ctr": 0.0068,
+      "position": 7.6
+    },
+    {
+      "keys": [
+        "2026-09-16"
+      ],
+      "clicks": 15,
+      "impressions": 3168,
+      "ctr": 0.0047,
+      "position": 7.7
+    },
+    {
+      "keys": [
+        "2026-09-17"
+      ],
+      "clicks": 19,
+      "impressions": 2394,
+      "ctr": 0.0079,
+      "position": 7.3
+    },
+    {
+      "keys": [
+        "2026-09-18"
+      ],
+      "clicks": 8,
+      "impressions": 2372,
+      "ctr": 0.0034,
+      "position": 7.8
+    },
+    {
+      "keys": [
+        "2026-09-19"
+      ],
+      "clicks": 5,
+      "impressions": 1077,
+      "ctr": 0.0046,
+      "position": 8
+    },
+    {
+      "keys": [
+        "2026-09-20"
+      ],
+      "clicks": 6,
+      "impressions": 1123,
+      "ctr": 0.0053,
+      "position": 8.4
+    },
+    {
+      "keys": [
+        "2026-09-21"
+      ],
+      "clicks": 10,
+      "impressions": 2590,
+      "ctr": 0.0039,
+      "position": 7.8
+    },
+    {
+      "keys": [
+        "2026-09-22"
+      ],
+      "clicks": 10,
+      "impressions": 2506,
+      "ctr": 0.004,
+      "position": 7.8
+    },
+    {
+      "keys": [
+        "2026-09-23"
+      ],
+      "clicks": 13,
+      "impressions": 2430,
+      "ctr": 0.0053,
+      "position": 7.7
+    },
+    {
+      "keys": [
+        "2026-09-24"
+      ],
+      "clicks": 19,
+      "impressions": 2510,
+      "ctr": 0.0076,
+      "position": 7.4
+    },
+    {
+      "keys": [
+        "2026-09-25"
+      ],
+      "clicks": 15,
+      "impressions": 1961,
+      "ctr": 0.0076,
+      "position": 7.4
+    },
+    {
+      "keys": [
+        "2026-09-26"
+      ],
+      "clicks": 5,
+      "impressions": 1061,
+      "ctr": 0.0047,
+      "position": 8.3
+    },
+    {
+      "keys": [
+        "2026-09-27"
+      ],
+      "clicks": 9,
+      "impressions": 1380,
+      "ctr": 0.0065,
+      "position": 8.6
+    },
+    {
+      "keys": [
+        "2026-09-28"
+      ],
+      "clicks": 18,
+      "impressions": 3979,
+      "ctr": 0.0045,
+      "position": 8.1
+    },
+    {
+      "keys": [
+        "2026-09-29"
+      ],
+      "clicks": 20,
+      "impressions": 4200,
+      "ctr": 0.0048,
+      "position": 8.2
+    },
+    {
+      "keys": [
+        "2026-09-30"
+      ],
+      "clicks": 11,
+      "impressions": 3989,
+      "ctr": 0.0028,
+      "position": 8.1
+    },
+    {
+      "keys": [
+        "2026-10-01"
+      ],
+      "clicks": 4,
+      "impressions": 3855,
+      "ctr": 0.001,
+      "position": 7.9
+    },
+    {
+      "keys": [
+        "2026-10-02"
+      ],
+      "clicks": 13,
+      "impressions": 2889,
+      "ctr": 0.0045,
+      "position": 8.3
+    },
+    {
+      "keys": [
+        "2026-10-03"
+      ],
+      "clicks": 1,
+      "impressions": 1312,
+      "ctr": 0.0008,
+      "position": 8.8
+    },
+    {
+      "keys": [
+        "2026-10-04"
+      ],
+      "clicks": 1,
+      "impressions": 1008,
+      "ctr": 0.001,
+      "position": 9.4
+    },
+    {
+      "keys": [
+        "2026-10-05"
+      ],
+      "clicks": 15,
+      "impressions": 3449,
+      "ctr": 0.0043,
+      "position": 8.3
+    },
+    {
+      "keys": [
+        "2026-10-06"
+      ],
+      "clicks": 17,
+      "impressions": 3737,
+      "ctr": 0.0045,
+      "position": 8.1
+    },
+    {
+      "keys": [
+        "2026-10-07"
+      ],
+      "clicks": 9,
+      "impressions": 3632,
+      "ctr": 0.0025,
+      "position": 8.1
+    },
+    {
+      "keys": [
+        "2026-10-08"
+      ],
+      "clicks": 10,
+      "impressions": 3239,
+      "ctr": 0.0031,
+      "position": 7.9
+    },
+    {
+      "keys": [
+        "2026-10-09"
+      ],
+      "clicks": 6,
+      "impressions": 925,
+      "ctr": 0.0065,
+      "position": 6.5
+    },
+    {
+      "keys": [
+        "2026-10-10"
+      ],
+      "clicks": 5,
+      "impressions": 400,
+      "ctr": 0.0125,
+      "position": 7.8
+    },
+    {
+      "keys": [
+        "2026-10-11"
+      ],
+      "clicks": 3,
+      "impressions": 343,
+      "ctr": 0.0087,
+      "position": 9.1
+    },
+    {
+      "keys": [
+        "2026-10-12"
+      ],
+      "clicks": 1,
+      "impressions": 462,
+      "ctr": 0.0022,
+      "position": 6.3
+    },
+    {
+      "keys": [
+        "2026-10-13"
+      ],
+      "clicks": 10,
+      "impressions": 1036,
+      "ctr": 0.0097,
+      "position": 6.2
+    },
+    {
+      "keys": [
+        "2026-10-14"
+      ],
+      "clicks": 12,
+      "impressions": 1048,
+      "ctr": 0.0115,
+      "position": 6.1
+    },
+    {
+      "keys": [
+        "2026-10-15"
+      ],
+      "clicks": 10,
+      "impressions": 1742,
+      "ctr": 0.0057,
+      "position": 7.7
+    },
+    {
+      "keys": [
+        "2026-10-16"
+      ],
+      "clicks": 17,
+      "impressions": 2550,
+      "ctr": 0.0067,
+      "position": 7.8
+    },
+    {
+      "keys": [
+        "2026-10-17"
+      ],
+      "clicks": 7,
+      "impressions": 1196,
+      "ctr": 0.0059,
+      "position": 8.3
+    },
+    {
+      "keys": [
+        "2026-10-18"
+      ],
+      "clicks": 8,
+      "impressions": 1252,
+      "ctr": 0.0064,
+      "position": 9.1
+    },
+    {
+      "keys": [
+        "2026-10-19"
+      ],
+      "clicks": 21,
+      "impressions": 6426,
+      "ctr": 0.0033,
+      "position": 7.7
+    },
+    {
+      "keys": [
+        "2026-10-20"
+      ],
+      "clicks": 23,
+      "impressions": 7366,
+      "ctr": 0.0031,
+      "position": 7.8
+    },
+    {
+      "keys": [
+        "2026-10-21"
+      ],
+      "clicks": 16,
+      "impressions": 7065,
+      "ctr": 0.0023,
+      "position": 8.2
+    },
+    {
+      "keys": [
+        "2026-10-22"
+      ],
+      "clicks": 15,
+      "impressions": 7270,
+      "ctr": 0.0021,
+      "position": 8.3
+    },
+    {
+      "keys": [
+        "2026-10-23"
+      ],
+      "clicks": 20,
+      "impressions": 6191,
+      "ctr": 0.0032,
+      "position": 7.6
+    },
+    {
+      "keys": [
+        "2026-10-24"
+      ],
+      "clicks": 10,
+      "impressions": 2923,
+      "ctr": 0.0034,
+      "position": 8
+    },
+    {
+      "keys": [
+        "2026-10-25"
+      ],
+      "clicks": 7,
+      "impressions": 2269,
+      "ctr": 0.0031,
+      "position": 9
+    },
+    {
+      "keys": [
+        "2026-10-26"
+      ],
+      "clicks": 19,
+      "impressions": 7485,
+      "ctr": 0.0025,
+      "position": 7.3
+    },
+    {
+      "keys": [
+        "2026-10-27"
+      ],
+      "clicks": 23,
+      "impressions": 8385,
+      "ctr": 0.0027,
+      "position": 7.3
+    },
+    {
+      "keys": [
+        "2026-10-28"
+      ],
+      "clicks": 15,
+      "impressions": 8351,
+      "ctr": 0.0018,
+      "position": 7.7
+    },
+    {
+      "keys": [
+        "2026-10-29"
+      ],
+      "clicks": 30,
+      "impressions": 8031,
+      "ctr": 0.0037,
+      "position": 7.3
+    },
+    {
+      "keys": [
+        "2026-10-30"
+      ],
+      "clicks": 20,
+      "impressions": 6013,
+      "ctr": 0.0033,
+      "position": 7.1
+    },
+    {
+      "keys": [
+        "2026-10-31"
+      ],
+      "clicks": 8,
+      "impressions": 3075,
+      "ctr": 0.0026,
+      "position": 7.5
+    },
+    {
+      "keys": [
+        "2026-11-01"
+      ],
+      "clicks": 5,
+      "impressions": 2510,
+      "ctr": 0.002,
+      "position": 8.2
+    },
+    {
+      "keys": [
+        "2026-11-02"
+      ],
+      "clicks": 11,
+      "impressions": 3959,
+      "ctr": 0.0028,
+      "position": 7.7
+    },
+    {
+      "keys": [
+        "2026-11-03"
+      ],
+      "clicks": 33,
+      "impressions": 9834,
+      "ctr": 0.0034,
+      "position": 6.6
+    },
+    {
+      "keys": [
+        "2026-11-04"
+      ],
+      "clicks": 34,
+      "impressions": 9390,
+      "ctr": 0.0036,
+      "position": 6.9
+    },
+    {
+      "keys": [
+        "2026-11-05"
+      ],
+      "clicks": 38,
+      "impressions": 8976,
+      "ctr": 0.0042,
+      "position": 6.7
+    },
+    {
+      "keys": [
+        "2026-11-06"
+      ],
+      "clicks": 32,
+      "impressions": 8402,
+      "ctr": 0.0038,
+      "position": 6.3
+    },
+    {
+      "keys": [
+        "2026-11-07"
+      ],
+      "clicks": 12,
+      "impressions": 3720,
+      "ctr": 0.0032,
+      "position": 7.5
+    },
+    {
+      "keys": [
+        "2026-11-08"
+      ],
+      "clicks": 13,
+      "impressions": 3663,
+      "ctr": 0.0035,
+      "position": 7.3
+    },
+    {
+      "keys": [
+        "2026-11-09"
+      ],
+      "clicks": 36,
+      "impressions": 10221,
+      "ctr": 0.0035,
+      "position": 6.5
+    },
+    {
+      "keys": [
+        "2026-11-10"
+      ],
+      "clicks": 32,
+      "impressions": 10353,
+      "ctr": 0.0031,
+      "position": 6.6
+    },
+    {
+      "keys": [
+        "2026-11-11"
+      ],
+      "clicks": 24,
+      "impressions": 10140,
+      "ctr": 0.0024,
+      "position": 6.4
+    },
+    {
+      "keys": [
+        "2026-11-12"
+      ],
+      "clicks": 36,
+      "impressions": 11142,
+      "ctr": 0.0032,
+      "position": 6.4
+    },
+    {
+      "keys": [
+        "2026-11-13"
+      ],
+      "clicks": 32,
+      "impressions": 10130,
+      "ctr": 0.0032,
+      "position": 6.5
+    },
+    {
+      "keys": [
+        "2026-11-14"
+      ],
+      "clicks": 11,
+      "impressions": 5210,
+      "ctr": 0.0021,
+      "position": 7.2
+    },
+    {
+      "keys": [
+        "2026-11-15"
+      ],
+      "clicks": 14,
+      "impressions": 5650,
+      "ctr": 0.0025,
+      "position": 7.4
+    },
+    {
+      "keys": [
+        "2026-11-16"
+      ],
+      "clicks": 64,
+      "impressions": 15707,
+      "ctr": 0.0041,
+      "position": 6.8
+    },
+    {
+      "keys": [
+        "2026-11-17"
+      ],
+      "clicks": 36,
+      "impressions": 16124,
+      "ctr": 0.0022,
+      "position": 6.8
+    },
+    {
+      "keys": [
+        "2026-11-18"
+      ],
+      "clicks": 32,
+      "impressions": 15557,
+      "ctr": 0.0021,
+      "position": 6.7
+    },
+    {
+      "keys": [
+        "2026-11-19"
+      ],
+      "clicks": 44,
+      "impressions": 15129,
+      "ctr": 0.0029,
+      "position": 6.9
+    },
+    {
+      "keys": [
+        "2026-11-20"
+      ],
+      "clicks": 15,
+      "impressions": 7791,
+      "ctr": 0.0019,
+      "position": 7.3
+    },
+    {
+      "keys": [
+        "2026-11-21"
+      ],
+      "clicks": 16,
+      "impressions": 7722,
+      "ctr": 0.0021,
+      "position": 7.2
+    },
+    {
+      "keys": [
+        "2026-11-22"
+      ],
+      "clicks": 15,
+      "impressions": 8434,
+      "ctr": 0.0018,
+      "position": 7.2
+    },
+    {
+      "keys": [
+        "2026-11-23"
+      ],
+      "clicks": 58,
+      "impressions": 23463,
+      "ctr": 0.0025,
+      "position": 6.9
+    },
+    {
+      "keys": [
+        "2026-11-24"
+      ],
+      "clicks": 46,
+      "impressions": 22951,
+      "ctr": 0.002,
+      "position": 7
+    },
+    {
+      "keys": [
+        "2026-11-25"
+      ],
+      "clicks": 50,
+      "impressions": 24041,
+      "ctr": 0.0021,
+      "position": 7.1
+    },
+    {
+      "keys": [
+        "2026-11-26"
+      ],
+      "clicks": 45,
+      "impressions": 23876,
+      "ctr": 0.0019,
+      "position": 7.2
+    }
+  ],
+  "hasMore": false,
+  "meta": {
+    "projectId": "07b72cdb-4246-44ea-9f24-e825d49170e5",
+    "url": "https://app.openseo.so/p/07b72cdb-4246-44ea-9f24-e825d49170e5/search-performance"
+  },
+  "resultId": "6d44dc8c-28bf-4d4e-b0f8-ba3343727a2d"
+}

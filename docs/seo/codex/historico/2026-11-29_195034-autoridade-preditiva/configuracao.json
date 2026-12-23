@@ -1,0 +1,18 @@
+{
+  "type": "extensao_seo_semantico_preditivo",
+  "date": "2026-11-29",
+  "skill_path": "[caminho local]",
+  "original_run": "2026-11-29_090915-semanal",
+  "new_gsc_days": 184,
+  "semantic_groups": 17,
+  "query_page_pairs": 8752,
+  "query_scope": "web, todos países/dispositivos; intenção local deduzida do texto da consulta, não localização do usuário",
+  "experiment_state": "proposto",
+  "external_changes": [
+    "Atualização da automação autorizada; site, tracking e contas SEO não alterados."
+  ],
+  "report": "relatorio-implantacao.html",
+  "model_report": "crescimento/relatorio-crescimento.html",
+  "model_version": "seo_growth 1.0.0; ml_analysis 1.1.0",
+  "prior_output": "backup/ensaio-inicial é ensaio anterior à revisão da classificação; não usar para decisões."
+}

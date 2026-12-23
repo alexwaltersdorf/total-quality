@@ -1,0 +1,80 @@
+{
+  "spreadsheetId": "1yaOEHb3mwIh7GFP8F0796HyA3CoYtVs1OHs5BUHgNnU",
+  "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1yaOEHb3mwIh7GFP8F0796HyA3CoYtVs1OHs5BUHgNnU/edit",
+  "properties": {
+    "title": "Total_Quality_Leads",
+    "locale": "pt_BR",
+    "timeZone": "America/Los_Angeles"
+  },
+  "sheets": [
+    {
+      "properties": {
+        "sheetId": 775202962,
+        "title": "Instruções",
+        "index": 0,
+        "sheetType": "GRID",
+        "hidden": true,
+        "gridProperties": {
+          "rowCount": 1000,
+          "columnCount": 26,
+          "rowGroupControlAfter": true,
+          "columnGroupControlAfter": true
+        }
+      }
+    },
+    {
+      "properties": {
+        "sheetId": 519840611,
+        "title": "Leads",
+        "index": 1,
+        "sheetType": "GRID",
+        "gridProperties": {
+          "rowCount": 994,
+          "columnCount": 25,
+          "frozenRowCount": 1,
+          "rowGroupControlAfter": true,
+          "columnGroupControlAfter": true
+        }
+      }
+    },
+    {
+      "properties": {
+        "sheetId": 1900101201,
+        "title": "TQ_Atendimento",
+        "index": 2,
+        "sheetType": "GRID",
+        "gridProperties": {
+          "rowCount": 10000,
+          "columnCount": 10,
+          "frozenRowCount": 1
+        }
+      }
+    },
+    {
+      "properties": {
+        "sheetId": 1900101202,
+        "title": "TQ_Indicadores",
+        "index": 3,
+        "sheetType": "GRID",
+        "gridProperties": {
+          "rowCount": 1000,
+          "columnCount": 12,
+          "frozenRowCount": 1
+        }
+      }
+    },
+    {
+      "properties": {
+        "sheetId": 1900101203,
+        "title": "TQ_Leads_Integrados",
+        "index": 4,
+        "sheetType": "GRID",
+        "gridProperties": {
+          "rowCount": 10000,
+          "columnCount": 14,
+          "frozenRowCount": 1
+        }
+      }
+    }
+  ]
+}
