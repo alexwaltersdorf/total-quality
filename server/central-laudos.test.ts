@@ -36,7 +36,7 @@ describe("central de laudos — página do paciente", () => {
     for (const [nome, src] of [["Resultados.tsx", pagina], ["laudos.ts", api]] as const) {
       expect(src, `${nome}: storage`).not.toMatch(/localStorage|sessionStorage|indexedDB|document\.cookie/);
       expect(src, `${nome}: dataLayer`).not.toMatch(/dataLayer|pushToDataLayer|gtag\(/);
-      expect(src, `${nome}: query string`).not.toMatch(/[?&](cpf|nascimento|data_exame|codigo|sessao)=/);
+      expect(src, `${nome}: query string`).not.toMatch(/[?&](cpf|nascimento|senha|sessao)=/);
       expect(src, `${nome}: URLSearchParams`).not.toMatch(/URLSearchParams/);
     }
   });
@@ -71,14 +71,17 @@ describe("central de laudos — Edge Function", () => {
   it("CPF só entra no banco como HMAC, e o log não leva dado de paciente", () => {
     expect(edge).toMatch(/hmac\('cpf:' \+ cpf\)/);
     expect(edge).not.toMatch(/cpf:\s*cpf[,\s}]/);              // nunca a coluna com o CPF em claro
+    expect(edge).not.toMatch(/senha(_net)?:\s*senha[,\s}]/);    // nem a Senha NET
     for (const linha of edge.split("\n").filter((l) => /console\.(log|error|warn)/.test(l)))
       expect(linha, linha).not.toMatch(/cpf|telefone|codigo\b|nascimento|paciente\b/i);
   });
 
-  it("pedido de código responde igual com ou sem laudo", () => {
-    const solicitar = edge.slice(edge.indexOf("async function solicitar"), edge.indexOf("async function verificar"));
-    const retornosOk = solicitar.match(/status: 200[^\n]*/g) ?? [];
-    expect(retornosOk).toEqual(["status: 200, corpo: { ok: true, mensagem: MSG_SOLICITAR } };"]);
+  it("entrar: CPF sem laudo, senha errada e laudo não liberado dão a mesma resposta", () => {
+    const entrar = edge.slice(edge.indexOf("async function entrar"), edge.indexOf("async function baixar"));
+    expect(entrar.match(/status: 401[^\n]*/g) ?? []).toEqual([
+      "status: 401, corpo: { erro: 'dados_nao_conferem' } };",
+    ]);
+    expect(entrar).toMatch(/hmac\('senha:' \+ senha\)/);   // Senha NET só em HMAC
   });
 });
 
