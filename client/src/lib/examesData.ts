@@ -169,7 +169,7 @@ export const examesData: ExamData[] = [
     ],
     whatsappMessage: "Olá! Gostaria de agendar um exame de Raio-X.",
     category: "imagem",
-    keywords: ["raio-x", "radiografia", "raio-x digital", "raio-x de tórax", "raio-x de coluna", "diagnóstico por imagem", "Caraguatatuba"],
+    keywords: ["raio-x", "raio x", "radiografia", "raio-x digital", "raio-x de tórax", "raio-x de coluna", "diagnóstico por imagem", "Caraguatatuba"],
   },
   {
     slug: "ultrassonografia",
@@ -202,6 +202,7 @@ export const examesData: ExamData[] = [
       { q: "É seguro para gestantes?", a: "Sim! A ultrassonografia não utiliza radiação e é o principal exame para acompanhamento da gravidez, sendo totalmente seguro para mãe e bebê." },
       { q: "Preciso de preparo?", a: "Depende do tipo de ultrassom. Abdominal requer jejum de 6-8h. Pélvico requer bexiga cheia. Tireoide e mama não necessitam preparo." },
       { q: "Quanto tempo dura o exame?", a: "Em média, 20 a 30 minutos, dependendo da região examinada e da complexidade do caso." },
+      { q: "Vocês fazem ultrassom transvaginal e de abdome total?", a: "Sim. O ultrassom transvaginal e o ultrassom de abdome total são feitos com hora marcada pelo WhatsApp (12) 99774-3535, mediante pedido médico. O preparo do abdome total é jejum de 6 a 8 horas e bexiga cheia; o do transvaginal é orientado no agendamento." },
       // Migradas de /blog/ultrassonografia-caraguatatuba antes do 301 (22/10/2026).
       { q: "Para que serve o ultrassom com Doppler?", a: "O Doppler avalia o fluxo de sangue em artérias e veias. É pedido, por exemplo, na investigação de varizes, de trombose venosa e de estreitamento das artérias carótidas. O médico define no pedido a região a ser examinada." },
       // Fase 3 (15/11/2026): do artigo publicado diferenca-ultrassom-comum-doppler.
@@ -210,7 +211,7 @@ export const examesData: ExamData[] = [
     ],
     whatsappMessage: "Olá! Gostaria de agendar uma ultrassonografia.",
     category: "imagem",
-    keywords: ["ultrassonografia", "ecografia", "ultrassom", "ultrassom abdominal", "ultrassom obstétrico", "diagnóstico por imagem", "Caraguatatuba"],
+    keywords: ["ultrassonografia", "ecografia", "ultrassom", "ultrassom abdominal", "ultrassom de abdome total", "ultrassom transvaginal", "ultrassom obstétrico", "diagnóstico por imagem", "Caraguatatuba"],
   },
   // Mamografia saiu em 31/10/2026: a clinica NAO realiza no momento ("No
   // momento nao realizamos Mamografia", decisao do Alex). A pagina vendia o
@@ -326,6 +327,7 @@ export const examesData: ExamData[] = [
     faqs: [
       { q: "A espirometria dói?", a: "Não. O exame é indolor, mas requer esforço respiratório máximo. Você precisará soprar com toda a força no aparelho, o que pode causar leve tontura temporária." },
       { q: "Quanto tempo dura?", a: "O exame dura aproximadamente 15 a 30 minutos, incluindo as repetições necessárias e o teste com broncodilatador, quando indicado." },
+      { q: "O que é a espirometria com prova broncodilatadora?", a: "É a espirometria repetida alguns minutos depois da inalação de um broncodilatador, para ver se a obstrução das vias aéreas diminui. A prova broncodilatadora é feita quando o pedido médico indica." },
       { q: "Preciso suspender medicamentos?", a: "Depende do objetivo do exame. Seu médico orientará se deve suspender broncodilatadores antes do teste. Nunca suspenda medicamentos por conta própria." },
       { q: "Crianças podem fazer?", a: "Sim, geralmente a partir dos 6 anos de idade, quando a criança já consegue colaborar com as manobras respiratórias necessárias." },
       // Fase 3 (15/11/2026): do dado de medicina do trabalho e das indicacoes acima.
@@ -334,7 +336,7 @@ export const examesData: ExamData[] = [
     ],
     whatsappMessage: "Olá! Gostaria de agendar uma espirometria (prova de função pulmonar).",
     category: "outros",
-    keywords: ["espirometria", "prova de função pulmonar", "asma", "DPOC", "capacidade respiratória", "Caraguatatuba"],
+    keywords: ["espirometria", "prova de função pulmonar", "prova broncodilatadora", "asma", "DPOC", "capacidade respiratória", "Caraguatatuba"],
   },
   {
     slug: "eletrocardiograma",
