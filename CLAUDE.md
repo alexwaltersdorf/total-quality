@@ -9,6 +9,8 @@ Contexto permanente deste repositório. Ler antes de agir.
 | `SEO_STANDARDS.md` | 17 regras técnicas de SEO — canonical, prerender, sitemap, schema |
 | `docs/analytics.md` | Esquema completo de eventos, IDs oficiais e validação no Tag Assistant |
 | `server/seo-content.test.ts` | Guard-rails: o teste é o contrato, não a documentação |
+| `AGENTS.md` e `docs/seo/README.md` | Trabalho conjunto com o GPT Codex: protocolo, hub de SEO e registro de entregas |
+| `docs/seo/time-de-dados.md` | Time de dados e IA (Ads, Meta, SEO): camadas, papéis, métrica norte, autonomia, roteiro |
 
 A base de conhecimento do trabalho de SEO e do perfil no Google vive no outro
 repositório, `alexwaltersdorf/SEO---Total-Quality` (`CLAUDE.md` e
