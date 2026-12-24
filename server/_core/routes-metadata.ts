@@ -458,6 +458,20 @@ const staticRoutes: Record<string, RouteMetadata> = {
     changefreq: "yearly",
   },
 
+  "/resultados": {
+    title: "Resultados de Exames | Total Quality Medicina Diagnóstica",
+    description: "Consulte o resultado dos seus exames na Total Quality: informe CPF, data de nascimento e data do exame e receba um código pelo WhatsApp para baixar o laudo.",
+    ogTitle: "Resultados de Exames | Total Quality",
+    ogDescription: "Baixe o laudo dos seus exames com CPF, data de nascimento, data do exame e código pelo WhatsApp.",
+    canonical: "https://totalquality.med.br/resultados",
+    priority: 0.5,
+    changefreq: "yearly",
+    // Piloto: fora do Google e do sitemap ate a funcao 'laudos' e o modelo do
+    // WhatsApp estarem no ar. Ao liberar, apagar esta linha e trocar
+    // RESULTADOS_URL no Navbar para "/resultados" (automacao/laudos/README.md).
+    noindex: true,
+  },
+
   "/exames": {
     title: "Exames Laboratoriais e de Imagem | Total Quality",
     description: "Exames da Total Quality em Caraguatatuba: laboratoriais, hemograma, ultrassom, tomografia, raio-X, cardiológicos, ocupacionais e mais. Veja a lista completa.",
@@ -553,7 +567,8 @@ const LASTMOD_ESTATICO: Record<string, string> = {
   // /exames: introducoes por categoria e tabela "Preparo e jejum" (06/12/2026).
   // Vale a mais recente entre esta data e a das paginas que o indice lista.
   "/exames": "2026-12-06",
-  "/privacidade": "2026-09-20", // Privacidade.tsx
+  "/privacidade": "2026-12-24", // Privacidade.tsx: central de laudos
+  "/resultados": "2026-12-24", // Resultados.tsx: central de laudos
 };
 
 const maxData = (datas: Array<string | undefined>): string | undefined =>
@@ -667,8 +682,8 @@ function blogRoute(slug: string): RouteMetadata | null {
 export function getAllRoutes(): RouteMetadata[] {
   const routes: RouteMetadata[] = [];
 
-  // Adicionar rotas estáticas
-  routes.push(...Object.values(staticRoutes));
+  // Adicionar rotas estáticas — noindex fica fora do sitemap, como diz o tipo
+  routes.push(...Object.values(staticRoutes).filter((r) => !r.noindex));
 
   // Adicionar rotas de exames
   routes.push(...Object.values(examesMetadata));

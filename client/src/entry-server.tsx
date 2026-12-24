@@ -53,6 +53,7 @@ const SSR_PAGES: PageMap = {
   FormSubmissionSuccess: Nada,
   CartaoPage: Nada,
   Privacidade: Nada,
+  Resultados: Nada,
   Convenios: Nada,
   AutoSeoArticle: Nada,
   NotFound: Nada,

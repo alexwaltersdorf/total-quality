@@ -25,7 +25,7 @@ export default function Privacidade() {
           <h1 className="heading-display text-[clamp(2rem,5vw,3.5rem)] leading-[1.05] text-text mb-4">
             Política de Privacidade
           </h1>
-          <p className="text-text-muted text-sm mb-12">Última atualização: julho de 2026</p>
+          <p className="text-text-muted text-sm mb-12">Última atualização: dezembro de 2026</p>
 
           <div className="space-y-8 text-text-light leading-relaxed">
             <section>
@@ -52,9 +52,10 @@ export default function Privacidade() {
                   análise (Google Analytics, Google Ads e Meta).
                 </li>
                 <li>
-                  <strong>Dados de saúde</strong>: coletados exclusivamente no atendimento
-                  presencial, no âmbito da relação clínica. O site não coleta nem armazena
-                  resultados de exames.
+                  <strong>Dados de saúde</strong>: coletados no atendimento presencial, no
+                  âmbito da relação clínica. Para a entrega on-line de laudos, guardamos o PDF
+                  do laudo, a data do exame e o telefone do atendimento, com o CPF protegido por
+                  criptografia (código de hash), por até 180 dias.
                 </li>
               </ul>
             </section>
@@ -78,8 +79,10 @@ export default function Privacidade() {
               <p>
                 Resultados de exames são dados pessoais sensíveis e estão protegidos pelo sigilo
                 profissional. São entregues apenas ao próprio paciente, ao seu representante
-                legal ou ao médico solicitante, mediante identificação. O acesso online a
-                resultados ocorre em ambiente próprio e protegido por senha.
+                legal ou ao médico solicitante, mediante identificação. Na página{" "}
+                <a className="text-brand" href="/resultados">Resultados</a>, o laudo só é liberado
+                com CPF, data de nascimento, data do exame e um código enviado ao WhatsApp
+                cadastrado no atendimento, e cada acesso fica registrado.
               </p>
             </section>
 
@@ -87,7 +90,8 @@ export default function Privacidade() {
               <h2 className="heading-display text-2xl text-text mb-3">Por quanto tempo guardamos</h2>
               <p>
                 Prontuários e resultados de exames são mantidos pelo prazo exigido pela
-                legislação sanitária e pelas normas do Conselho Federal de Medicina. Dados de
+                legislação sanitária e pelas normas do Conselho Federal de Medicina. A cópia do
+                laudo disponível para download no site é apagada após 180 dias. Dados de
                 contato do formulário são mantidos enquanto necessários ao atendimento.
               </p>
             </section>

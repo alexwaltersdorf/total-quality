@@ -41,6 +41,7 @@ export type PageKey =
   | "FormSubmissionSuccess"
   | "CartaoPage"
   | "Privacidade"
+  | "Resultados"
   | "Convenios"
   | "AutoSeoArticle"
   | "NotFound";
@@ -70,6 +71,7 @@ function Routes({ pages }: { pages: PageMap }) {
       <Route path={"/formulario-sucesso"} component={pages.FormSubmissionSuccess} />
       <Route path={"/cartao"} component={pages.CartaoPage} />
       <Route path={"/privacidade"} component={pages.Privacidade} />
+      <Route path={"/resultados"} component={pages.Resultados} />
       <Route path={"/convenios"} component={pages.Convenios} />
       {/* /outubro-rosa saiu em 15/11/2026 (campanha encerrada): 301 para
           /exames/ultrassonografia em server/_core/legacy-redirects.ts. */}

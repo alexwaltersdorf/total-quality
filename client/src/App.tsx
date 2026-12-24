@@ -36,6 +36,7 @@ export const lazyPages: PageMap = {
   FormSubmissionSuccess: lazy(() => import("./pages/FormSubmissionSuccess")),
   CartaoPage: lazy(carregarCartao),
   Privacidade: lazy(() => import("./pages/Privacidade")),
+  Resultados: lazy(() => import("./pages/Resultados")),
   Convenios: lazy(() => import("./pages/Convenios")),
   AutoSeoArticle: lazy(() => import("./pages/AutoSeoArticle")),
   NotFound: lazy(() => import("./pages/NotFound")),
