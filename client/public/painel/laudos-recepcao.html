@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Laudos — recepção</title>
+<!--
+  Central de laudos — tela da recepção. Sobe o PDF do laudo e libera para o
+  paciente baixar em /resultados. Fica em /painel/ (robots.txt: Disallow) e
+  toda ação passa pela senha da recepção, conferida na Edge Function 'laudos'
+  (ana_config.laudos_recepcao_senha). A senha fica só na memória desta aba.
+  Arquitetura e implantação: automacao/laudos/README.md.
+-->
+<style>
+:root{--tinta:#1f1f1f;--fraca:#6b6b6b;--borda:#e3e0dc;--papel:#fff;--fundo:#f7f5f2;--marca:#9b1b30;--ok:#1e6b47}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tinta);background:var(--fundo)}
+main{max-width:980px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:22px;margin:0 0 4px}
+h2{font-size:17px;margin:0 0 12px}
+p.sub{color:var(--fraca);margin:0 0 20px}
+.cx{background:var(--papel);border:1px solid var(--borda);border-radius:14px;padding:20px;margin-bottom:20px}
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+label{display:block;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--fraca);margin-bottom:4px}
+input,select{width:100%;padding:10px 12px;border:1px solid var(--borda);border-radius:10px;font:inherit;background:#fff}
+input:focus,select:focus{outline:2px solid var(--marca);outline-offset:1px}
+button{font:inherit;font-weight:600;border:0;border-radius:999px;padding:10px 20px;background:var(--marca);color:#fff;cursor:pointer}
+button.sec{background:#fff;color:var(--tinta);border:1px solid var(--borda)}
+button:disabled{opacity:.55;cursor:default}
+.linha{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.msg{margin-top:12px;padding:10px 12px;border-radius:10px;font-size:14px}
+.msg.ok{background:#e8f4ee;color:var(--ok)}
+.msg.erro{background:#fbeaec;color:var(--marca)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--borda);vertical-align:top}
+th{font-size:12px;color:var(--fraca);text-transform:uppercase;letter-spacing:.04em}
+.tab{overflow-x:auto}
+.st{font-size:12px;padding:2px 8px;border-radius:999px;background:#eee}
+.st.disponivel{background:#e8f4ee;color:var(--ok)}
+.st.removido{background:#f2f2f2;color:var(--fraca)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <h1>Laudos — recepção</h1>
+  <p class="sub">Suba o PDF do laudo. O paciente baixa em totalquality.med.br/resultados com CPF, nascimento, data do exame e um código no WhatsApp deste cadastro.</p>
+
+  <section class="cx" id="cxSenha">
+    <h2>Entrar</h2>
+    <form id="fSenha" autocomplete="off">
+      <label for="senha">Senha da recepção</label>
+      <input id="senha" type="password" autocomplete="current-password" required>
+      <div class="linha"><button type="submit">Entrar</button></div>
+      <div id="msgSenha" class="msg erro" hidden></div>
+    </form>
+  </section>
+
+  <div id="app" hidden>
+    <section class="cx">
+      <h2>Enviar laudo</h2>
+      <form id="fEnviar" autocomplete="off">
+        <div class="grade">
+          <div><label for="paciente">Nome do paciente (opcional)</label><input id="paciente" maxlength="120"></div>
+          <div><label for="cpf">CPF *</label><input id="cpf" inputmode="numeric" placeholder="000.000.000-00" required></div>
+          <div><label for="nascimento">Data de nascimento *</label><input id="nascimento" type="date" required></div>
+          <div><label for="data_exame">Data do exame *</label><input id="data_exame" type="date" required></div>
+          <div><label for="telefone">WhatsApp do paciente *</label><input id="telefone" inputmode="tel" placeholder="(12) 99999-9999" required></div>
+          <div><label for="parceiro">Parceiro *</label>
+            <select id="parceiro" required>
+              <option value="">Escolha…</option>
+              <option value="alvaro">Álvaro Apoio — laboratório</option>
+              <option value="evacenter">Evacenter — radiologia</option>
+              <option value="quore">Quore — Holter</option>
+              <option value="neomed">Neomed — MAPA, espirometria, ECG, EEG</option>
+              <option value="sodre">Sodré — toxicológico</option>
+              <option value="total_quality">Total Quality — laudo próprio</option>
+              <option value="outro">Outro</option>
+            </select></div>
+          <div><label for="exame">Exame *</label><input id="exame" maxlength="120" placeholder="Ex.: Hemograma completo" required></div>
+          <div><label for="arquivo">Laudo em PDF (até 15 MB) *</label><input id="arquivo" type="file" accept="application/pdf,.pdf" required></div>
+        </div>
+        <div class="linha">
+          <button type="submit" id="btEnviar">Enviar e liberar</button>
+          <button type="button" class="sec" id="btLimpar">Limpar</button>
+        </div>
+        <div id="msgEnviar" class="msg" hidden></div>
+      </form>
+    </section>
+
+    <section class="cx">
+      <div class="linha" style="margin:0 0 12px;justify-content:space-between">
+        <h2 style="margin:0">Últimos enviados</h2>
+        <button type="button" class="sec" id="btAtualizar">Atualizar</button>
+      </div>
+      <div class="tab"><table>
+        <thead><tr><th>Enviado</th><th>Paciente</th><th>Exame</th><th>Data do exame</th><th>WhatsApp</th><th>Situação</th><th>Baixou</th><th></th></tr></thead>
+        <tbody id="lista"><tr><td colspan="8">Carregando…</td></tr></tbody>
+      </table></div>
+    </section>
+  </div>
+</main>
+<script>
+const API = 'https://supabase.srv1554023.hstgr.cloud/functions/v1/laudos';
+let SENHA = '';                       // só na memória desta aba
+const el = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dig = s => String(s).replace(/\D/g, '');
+const dataBr = iso => iso ? iso.slice(0, 10).split('-').reverse().join('/') : '';
+const quando = iso => new Date(iso).toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+const NOMES = { alvaro: 'Álvaro', evacenter: 'Evacenter', quore: 'Quore', neomed: 'Neomed', sodre: 'Sodré', total_quality: 'Total Quality', outro: 'Outro' };
+const CAMPOS = { cpf: 'CPF', nascimento: 'nascimento', data_exame: 'data do exame', telefone: 'WhatsApp', exame: 'exame', parceiro: 'parceiro', arquivo: 'PDF' };
+
+function cpfValido(v) {
+  const c = dig(v);
+  if (!/^\d{11}$/.test(c) || /^(\d)\1{10}$/.test(c)) return false;
+  const dv = n => { let s = 0; for (let i = 0; i < n; i++) s += +c[i] * (n + 1 - i); const r = s * 10 % 11; return r === 10 ? 0 : r; };
+  return dv(9) === +c[9] && dv(10) === +c[10];
+}
+el('cpf').addEventListener('input', e => {
+  const d = dig(e.target.value).slice(0, 11);
+  e.target.value = d.replace(/^(\d{3})(\d)/, '$1.$2').replace(/^(\d{3})\.(\d{3})(\d)/, '$1.$2.$3').replace(/\.(\d{3})(\d{1,2})$/, '.$1-$2');
+});
+
+async function chamar(corpo, multipart) {
+  const r = await fetch(API, {
+    method: 'POST',
+    headers: multipart ? { 'x-senha': SENHA } : { 'x-senha': SENHA, 'content-type': 'application/json' },
+    body: multipart ? corpo : JSON.stringify(corpo),
+    credentials: 'omit', cache: 'no-store',
+  });
+  const j = await r.json().catch(() => ({}));
+  return { status: r.status, ...j };
+}
+function mostrar(id, texto, tipo) {
+  const m = el(id); m.textContent = texto; m.className = 'msg ' + tipo; m.hidden = !texto;
+}
+
+el('fSenha').addEventListener('submit', async e => {
+  e.preventDefault();
+  SENHA = el('senha').value;
+  mostrar('msgSenha', '', 'erro');
+  try {
+    const r = await chamar({ acao: 'rec_listar' });
+    if (r.status === 401) { SENHA = ''; return mostrar('msgSenha', 'Senha incorreta.', 'erro'); }
+    if (r.status !== 200) { SENHA = ''; return mostrar('msgSenha', 'Não foi possível conectar. Tente de novo.', 'erro'); }
+    el('senha').value = '';
+    el('cxSenha').hidden = true; el('app').hidden = false;
+    desenhar(r.laudos || []);
+  } catch { SENHA = ''; mostrar('msgSenha', 'Sem conexão com o servidor de laudos.', 'erro'); }
+});
+
+function desenhar(laudos) {
+  el('lista').innerHTML = laudos.length ? laudos.map(l => `<tr>
+    <td>${esc(quando(l.enviado_em))}</td>
+    <td>${esc(l.paciente || '—')}<br><small>${esc(l.cpf_mascara)}</small></td>
+    <td>${esc(l.exame)}<br><small>${esc(NOMES[l.parceiro] || l.parceiro)}</small></td>
+    <td>${esc(dataBr(l.data_exame))}</td>
+    <td>${esc(l.telefone)}</td>
+    <td><span class="st ${esc(l.status)}">${l.status === 'disponivel' ? 'Liberado' : l.status === 'removido' ? 'Removido' : 'Pendente'}</span></td>
+    <td>${l.downloads ? esc(l.downloads) + '×' : '—'}</td>
+    <td>${l.status === 'disponivel' ? `<button class="sec" data-remover="${esc(l.id)}">Remover</button>` : ''}</td>
+  </tr>`).join('') : '<tr><td colspan="8">Nenhum laudo enviado ainda.</td></tr>';
+}
+async function atualizar() {
+  const r = await chamar({ acao: 'rec_listar' }).catch(() => ({ status: 0 }));
+  if (r.status === 200) desenhar(r.laudos || []);
+  else if (r.status === 401) location.reload();
+}
+el('btAtualizar').addEventListener('click', atualizar);
+el('lista').addEventListener('click', async e => {
+  const id = e.target.dataset && e.target.dataset.remover;
+  if (!id || !confirm('Remover este laudo? O paciente deixa de conseguir baixar.')) return;
+  e.target.disabled = true;
+  const r = await chamar({ acao: 'rec_remover', id }).catch(() => ({ status: 0 }));
+  if (r.status !== 200) alert('Não foi possível remover agora.');
+  atualizar();
+});
+
+el('btLimpar').addEventListener('click', () => { el('fEnviar').reset(); mostrar('msgEnviar', '', 'ok'); });
+el('fEnviar').addEventListener('submit', async e => {
+  e.preventDefault();
+  const arq = el('arquivo').files[0];
+  const tel = dig(el('telefone').value);
+  if (!cpfValido(el('cpf').value)) return mostrar('msgEnviar', 'CPF inválido: confira os números.', 'erro');
+  if (tel.length < 10 || tel.length > 13) return mostrar('msgEnviar', 'WhatsApp inválido: use DDD + número.', 'erro');
+  if (!arq || arq.type && arq.type !== 'application/pdf') return mostrar('msgEnviar', 'Escolha o laudo em PDF.', 'erro');
+  if (arq.size > 15 * 1024 * 1024) return mostrar('msgEnviar', 'PDF maior que 15 MB.', 'erro');
+  const f = new FormData();
+  f.append('acao', 'rec_enviar');
+  for (const k of ['paciente', 'cpf', 'nascimento', 'data_exame', 'telefone', 'parceiro', 'exame']) f.append(k, el(k).value.trim());
+  f.append('arquivo', arq, 'laudo.pdf');
+  el('btEnviar').disabled = true; mostrar('msgEnviar', 'Enviando…', 'ok');
+  try {
+    const r = await chamar(f, true);
+    if (r.status === 200) {
+      mostrar('msgEnviar', 'Laudo liberado. O paciente já pode baixar em totalquality.med.br/resultados.', 'ok');
+      const manter = { parceiro: el('parceiro').value };   // agiliza vários laudos do mesmo parceiro
+      el('fEnviar').reset(); el('parceiro').value = manter.parceiro;
+      atualizar();
+    } else if (r.status === 401) {
+      location.reload();
+    } else if (r.erro === 'dados') {
+      mostrar('msgEnviar', 'Confira: ' + (r.campos || []).map(c => CAMPOS[c] || c).join(', ') + '.', 'erro');
+    } else if (r.erro === 'pdf') {
+      mostrar('msgEnviar', 'O arquivo não é um PDF válido.', 'erro');
+    } else if (r.erro === 'tamanho') {
+      mostrar('msgEnviar', 'PDF maior que 15 MB.', 'erro');
+    } else {
+      mostrar('msgEnviar', 'Não foi possível enviar agora. Tente de novo.', 'erro');
+    }
+  } catch { mostrar('msgEnviar', 'Sem conexão com o servidor de laudos.', 'erro'); }
+  el('btEnviar').disabled = false;
+});
+</script>
+</body>
+</html>

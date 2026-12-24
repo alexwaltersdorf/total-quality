@@ -1,0 +1,93 @@
+{
+  "name": "LAUDOS — código do resultado pelo WhatsApp 0800",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "laudos-codigo",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "a1f0c6a2-0001-4c1e-9a10-000000000001",
+      "name": "Pedido da função laudos",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [0, 0],
+      "webhookId": "laudos-codigo"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "strict" },
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.headers['x-chave'] }}",
+              "rightValue": "TROCAR_PELO_VALOR_DE_laudos_otp_chave",
+              "operator": { "type": "string", "operation": "equals" }
+            },
+            {
+              "id": "c2",
+              "leftValue": "={{ /^55\\d{10,11}$/.test($json.body.telefone) && /^\\d{6}$/.test($json.body.codigo) }}",
+              "rightValue": true,
+              "operator": { "type": "boolean", "operation": "true", "singleValue": true }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a1f0c6a2-0002-4c1e-9a10-000000000002",
+      "name": "Chave e dados conferem?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [240, 0]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://graph.facebook.com/v21.0/TROCAR_PELO_PHONE_NUMBER_ID_DO_0800/messages",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ messaging_product: 'whatsapp', to: $json.body.telefone, type: 'template', template: { name: 'tq_codigo_laudo', language: { code: 'pt_BR' }, components: [ { type: 'body', parameters: [ { type: 'text', text: $json.body.codigo } ] }, { type: 'button', sub_type: 'url', index: '0', parameters: [ { type: 'text', text: $json.body.codigo } ] } ] } }) }}",
+        "options": { "timeout": 15000 }
+      },
+      "id": "a1f0c6a2-0003-4c1e-9a10-000000000003",
+      "name": "Envia modelo tq_codigo_laudo",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, -80],
+      "notes": "Credencial: Header Auth com 'Authorization: Bearer <token da Meta Cloud API do 0800>' — a mesma usada pelos modelos do ANA-11."
+    },
+    {
+      "parameters": { "respondWith": "json", "responseBody": "={\"ok\":true}", "options": { "responseCode": 200 } },
+      "id": "a1f0c6a2-0004-4c1e-9a10-000000000004",
+      "name": "OK",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [720, -80]
+    },
+    {
+      "parameters": { "respondWith": "json", "responseBody": "={\"ok\":false}", "options": { "responseCode": 401 } },
+      "id": "a1f0c6a2-0005-4c1e-9a10-000000000005",
+      "name": "Recusado",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [480, 120]
+    }
+  ],
+  "connections": {
+    "Pedido da função laudos": { "main": [[{ "node": "Chave e dados conferem?", "type": "main", "index": 0 }]] },
+    "Chave e dados conferem?": {
+      "main": [
+        [{ "node": "Envia modelo tq_codigo_laudo", "type": "main", "index": 0 }],
+        [{ "node": "Recusado", "type": "main", "index": 0 }]
+      ]
+    },
+    "Envia modelo tq_codigo_laudo": { "main": [[{ "node": "OK", "type": "main", "index": 0 }]] }
+  },
+  "settings": { "executionOrder": "v1", "saveDataSuccessExecution": "none", "saveDataErrorExecution": "all" },
+  "_privacidade": "saveDataSuccessExecution 'none': o n8n não guarda telefone nem código das execuções que deram certo."
+}
