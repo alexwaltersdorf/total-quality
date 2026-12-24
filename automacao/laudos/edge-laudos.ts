@@ -2,21 +2,22 @@
 // Edge Function 'laudos' no Supabase da VPS (verify_jwt desligado: a função se protege).
 //
 // Paciente (site, /resultados), sempre POST com JSON:
-//   { acao: 'solicitar', cpf, nascimento, data_exame }          -> manda código pelo WhatsApp
-//   { acao: 'verificar', cpf, nascimento, data_exame, codigo }  -> abre sessão de 15 min e lista
-//   { acao: 'baixar', sessao, id }                              -> devolve o PDF (application/pdf)
+//   { acao: 'entrar', cpf, nascimento, senha }   -> confere e abre acesso de 15 min com a lista
+//   { acao: 'baixar', sessao, id }               -> devolve o PDF (application/pdf)
+// A senha é a "Senha NET" do protocolo do Atria (Avantix), impressa na via do paciente.
 //
-// Recepção (/painel/laudos-recepcao.html), senha no cabeçalho x-senha:
-//   multipart { acao: 'rec_enviar', cpf, nascimento, data_exame, exame, parceiro,
-//               telefone, paciente?, arquivo (PDF) }            -> grava e libera o laudo
+// Recepção (/painel/laudos-recepcao.html), senha da recepção no cabeçalho x-senha:
+//   multipart { acao: 'rec_enviar', cpf, nascimento, os, senha_net, data_exame, exame,
+//               parceiro, telefone?, paciente?, arquivo (PDF) }  -> grava e libera o laudo
 //   { acao: 'rec_listar' }                                      -> últimos 200 enviados
 //   { acao: 'rec_remover', id }                                 -> apaga o PDF e tira da busca
 //
 // Regras de privacidade (LGPD, art. 11 — laudo é dado sensível de saúde):
-// - 'solicitar' responde igual com ou sem laudo: não confirma que um CPF fez exame.
-// - CPF nunca em claro no banco nem em log: HMAC-SHA256 com o pepper de ana_config.
-// - Código de 6 dígitos vale 10 min e aceita 5 tentativas; 3 pedidos por CPF e 10 por IP
-//   a cada hora. A sessão aberta pelo código vale 15 min e só vê os laudos daquela data.
+// - 'entrar' responde igual quando o CPF não tem laudo, quando a senha está errada e
+//   quando o laudo ainda não foi liberado: não confirma que um CPF fez exame.
+// - CPF e Senha NET nunca em claro no banco nem em log: HMAC-SHA256 com o pepper.
+// - 5 tentativas erradas por CPF e 20 por IP a cada hora; depois, 429 até a hora virar.
+// - O acesso vale 15 min e só vê os laudos daquele protocolo (CPF + nascimento + senha).
 // - O PDF passa por aqui (nunca uma URL pública do Storage) e cada download é registrado.
 // - Nada sensível vai para query string: tudo no corpo do POST.
 
@@ -40,8 +41,7 @@ const cors = (origem: string | null) => ({
 });
 
 const PARCEIROS = ['alvaro', 'evacenter', 'quore', 'neomed', 'sodre', 'total_quality', 'outro'];
-const LIMITE_CPF_HORA = 3, LIMITE_IP_HORA = 10, TENTATIVAS = 5;
-const CODIGO_MIN = 10, SESSAO_MIN = 15;
+const ERROS_CPF_HORA = 5, ERROS_IP_HORA = 20, SESSAO_MIN = 15;
 
 // ---------- utilidades ----------
 const rest = async (caminho: string, init: RequestInit = {}) => {
@@ -72,14 +72,6 @@ const hmac = async (texto: string) => {
   return hex(await crypto.subtle.sign('HMAC', k, new TextEncoder().encode(texto)));
 };
 const aleatorio = (n: number) => hex(crypto.getRandomValues(new Uint8Array(n)).buffer);
-const codigo6 = () => String(crypto.getRandomValues(new Uint32Array(1))[0] % 1_000_000).padStart(6, '0');
-
-const iguais = (a: string, b: string) => {
-  const x = new TextEncoder().encode(a), y = new TextEncoder().encode(b);
-  let d = x.length ^ y.length;
-  for (let i = 0; i < Math.max(x.length, y.length); i++) d |= (x[i] ?? 0) ^ (y[i] ?? 0);
-  return d === 0;
-};
 
 const deB64 = (s: string) => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 // Mesmo formato de ana_config.historico_senha: pbkdf2$<iteracoes>$<sal b64>$<hash b64>
@@ -109,6 +101,10 @@ export function cpfValido(cpf: string): boolean {
   };
   return dv(9) === Number(cpf[9]) && dv(10) === Number(cpf[10]);
 }
+// Senha NET do Atria: só dígitos (o protocolo imprime 8). Aceita de 4 a 12 por segurança
+// contra mudança de formato da Avantix, sem aceitar texto livre.
+const senhaNet = (s: unknown) => { const d = soDigitos(s); return /^\d{4,12}$/.test(d) ? d : ''; };
+const ordemServico = (s: unknown) => { const d = soDigitos(s); return /^\d{4,15}$/.test(d) ? d : ''; };
 const mascaraCpf = (cpf: string) => `***.${cpf.slice(3, 6)}.${cpf.slice(6, 9)}-**`;
 const dataIso = (s: unknown) => {
   const v = String(s ?? '');
@@ -129,91 +125,38 @@ const daqui = (min: number) => new Date(Date.now() + min * 60_000).toISOString()
 
 const evento = (e: Record<string, unknown>) => inserir('laudos_eventos', e).catch(() => null);
 
-// Manda o código pelo n8n (WhatsApp 0800, modelo de autenticação aprovado na Meta).
-async function enviarCodigo(telefone: string, codigo: string) {
-  const [url, chave] = await Promise.all([config('laudos_otp_webhook'), config('laudos_otp_chave')]);
-  if (!url || !chave) { console.error('laudos: webhook do código não configurado'); return false; }
-  const r = await fetch(url, {
-    method: 'POST',
-    headers: { 'content-type': 'application/json', 'x-chave': chave },
-    body: JSON.stringify({ telefone, codigo, validade_min: CODIGO_MIN }),
-  }).catch(() => null);
-  if (!r?.ok) console.error('laudos: n8n recusou o envio do código', r?.status);
-  return !!r?.ok;
-}
-
 // ---------- paciente ----------
-const MSG_SOLICITAR =
-  'Se encontrarmos laudo liberado com esses dados, enviaremos um código para o WhatsApp ' +
-  'cadastrado na clínica. O código vale 10 minutos.';
-
-async function solicitar(b: any, ipHash: string) {
-  const cpf = soDigitos(b.cpf), nasc = dataIso(b.nascimento), dexa = dataIso(b.data_exame);
-  if (!cpfValido(cpf) || !nasc || !dexa) return { status: 400, corpo: { erro: 'dados' } };
+async function entrar(b: any, ipHash: string) {
+  const cpf = soDigitos(b.cpf), nasc = dataIso(b.nascimento), senha = senhaNet(b.senha);
+  if (!cpfValido(cpf) || !nasc || !senha) return { status: 400, corpo: { erro: 'dados' } };
   const cpfHash = await hmac('cpf:' + cpf);
 
+  const falhas = (filtro: string) =>
+    rest(`laudos_eventos?${filtro}&evento=in.(login_falhou,limite)&criado_em=gte.${desde(60)}&select=id`);
   const [porCpf, porIp] = await Promise.all([
-    rest(`laudos_codigos?cpf_hash=eq.${cpfHash}&criado_em=gte.${desde(60)}&select=id`),
-    ipHash ? rest(`laudos_codigos?ip_hash=eq.${ipHash}&criado_em=gte.${desde(60)}&select=id`) : [],
+    falhas(`cpf_hash=eq.${cpfHash}`),
+    ipHash ? falhas(`ip_hash=eq.${ipHash}`) : [],
   ]);
-  if (porCpf.length >= LIMITE_CPF_HORA || porIp.length >= LIMITE_IP_HORA) {
-    await evento({ evento: 'limite', ip_hash: ipHash });
+  if (porCpf.length >= ERROS_CPF_HORA || porIp.length >= ERROS_IP_HORA) {
+    await evento({ cpf_hash: cpfHash, evento: 'limite', ip_hash: ipHash });
     return { status: 429, corpo: { erro: 'limite' } };
   }
 
+  const senhaHash = await hmac('senha:' + senha);
   const laudos = await rest(
-    `laudos?cpf_hash=eq.${cpfHash}&nascimento=eq.${nasc}&data_exame=eq.${dexa}` +
-    `&status=eq.disponivel&select=id,telefone&order=enviado_em.desc&limit=1`);
-
-  // Registra o pedido mesmo sem laudo, para o limite por hora valer igual.
-  const codigo = codigo6();
-  const id = crypto.randomUUID();
-  await inserir('laudos_codigos', {
-    id, cpf_hash: cpfHash, nascimento: nasc, data_exame: dexa,
-    codigo_hash: await hmac(`codigo:${id}:${codigo}`), ip_hash: ipHash,
-    expira_em: daqui(CODIGO_MIN), ...(laudos.length ? {} : { usado_em: new Date().toISOString() }),
-  });
-  if (laudos.length) {
-    // Envio em segundo plano: esperar o n8n deixaria a resposta com laudo mais lenta que
-    // a sem laudo, e o tempo de resposta contaria se o CPF fez exame naquela data.
-    const envio = enviarCodigo(laudos[0].telefone, codigo);
-    const rt = (globalThis as any).EdgeRuntime;
-    if (rt?.waitUntil) rt.waitUntil(envio); else await envio;
-    await evento({ codigo_id: id, evento: 'codigo_pedido', ip_hash: ipHash });
-  } else {
-    await evento({ codigo_id: id, evento: 'codigo_sem_laudo', ip_hash: ipHash });
-  }
-  return { status: 200, corpo: { ok: true, mensagem: MSG_SOLICITAR } };
-}
-
-async function verificar(b: any, ipHash: string) {
-  const cpf = soDigitos(b.cpf), nasc = dataIso(b.nascimento), dexa = dataIso(b.data_exame);
-  const cod = soDigitos(b.codigo);
-  if (!cpfValido(cpf) || !nasc || !dexa || cod.length !== 6) return { status: 400, corpo: { erro: 'dados' } };
-  const cpfHash = await hmac('cpf:' + cpf);
-  const agora = new Date().toISOString();
-  const pend = await rest(
-    `laudos_codigos?cpf_hash=eq.${cpfHash}&nascimento=eq.${nasc}&data_exame=eq.${dexa}` +
-    `&usado_em=is.null&expira_em=gt.${agora}&select=id,codigo_hash,tentativas&order=criado_em.desc&limit=1`);
-  if (!pend.length) return { status: 401, corpo: { erro: 'codigo' } };
-  const c = pend[0];
-  if (c.tentativas >= TENTATIVAS) {
-    await evento({ codigo_id: c.id, evento: 'codigo_bloqueado', ip_hash: ipHash });
-    return { status: 401, corpo: { erro: 'codigo' } };
-  }
-  if (!iguais(await hmac(`codigo:${c.id}:${cod}`), c.codigo_hash)) {
-    await atualizar('laudos_codigos', `id=eq.${c.id}`, { tentativas: c.tentativas + 1 });
-    await evento({ codigo_id: c.id, evento: 'codigo_errado', ip_hash: ipHash });
-    return { status: 401, corpo: { erro: 'codigo', restam: Math.max(TENTATIVAS - c.tentativas - 1, 0) } };
+    `laudos?cpf_hash=eq.${cpfHash}&nascimento=eq.${nasc}&senha_hash=eq.${senhaHash}` +
+    `&status=eq.disponivel&select=id,exame,parceiro,data_exame,liberado_em&order=liberado_em.desc`);
+  if (!laudos.length) {
+    // CPF sem laudo, senha errada e laudo ainda não liberado: a mesma resposta.
+    await evento({ cpf_hash: cpfHash, evento: 'login_falhou', ip_hash: ipHash });
+    return { status: 401, corpo: { erro: 'dados_nao_conferem' } };
   }
   const sessao = aleatorio(32);
-  await atualizar('laudos_codigos', `id=eq.${c.id}`, {
-    usado_em: agora, sessao_hash: await hmac('sessao:' + sessao), sessao_expira_em: daqui(SESSAO_MIN),
+  const [s] = await inserir('laudos_sessoes', {
+    cpf_hash: cpfHash, nascimento: nasc, senha_hash: senhaHash,
+    sessao_hash: await hmac('sessao:' + sessao), ip_hash: ipHash, expira_em: daqui(SESSAO_MIN),
   });
-  await evento({ codigo_id: c.id, evento: 'codigo_ok', ip_hash: ipHash });
-  const laudos = await rest(
-    `laudos?cpf_hash=eq.${cpfHash}&nascimento=eq.${nasc}&data_exame=eq.${dexa}` +
-    `&status=eq.disponivel&select=id,exame,parceiro,data_exame,liberado_em&order=liberado_em.desc`);
+  await evento({ sessao_id: s?.id ?? null, cpf_hash: cpfHash, evento: 'login_ok', ip_hash: ipHash });
   return { status: 200, corpo: { ok: true, sessao, validade_min: SESSAO_MIN, laudos } };
 }
 
@@ -221,21 +164,21 @@ async function baixar(b: any, ipHash: string): Promise<Response | { status: numb
   const sessao = String(b.sessao ?? ''), id = String(b.id ?? '');
   if (!/^[0-9a-f]{64}$/.test(sessao) || !/^[0-9a-f-]{36}$/.test(id)) return { status: 400, corpo: { erro: 'dados' } };
   const s = await rest(
-    `laudos_codigos?sessao_hash=eq.${await hmac('sessao:' + sessao)}` +
-    `&sessao_expira_em=gt.${new Date().toISOString()}&select=id,cpf_hash,nascimento,data_exame&limit=1`);
+    `laudos_sessoes?sessao_hash=eq.${await hmac('sessao:' + sessao)}` +
+    `&expira_em=gt.${new Date().toISOString()}&select=id,cpf_hash,nascimento,senha_hash&limit=1`);
   if (!s.length) return { status: 401, corpo: { erro: 'sessao' } };
   const l = await rest(
     `laudos?id=eq.${id}&cpf_hash=eq.${s[0].cpf_hash}&nascimento=eq.${s[0].nascimento}` +
-    `&data_exame=eq.${s[0].data_exame}&status=eq.disponivel&select=id,arquivo,exame&limit=1`);
+    `&senha_hash=eq.${s[0].senha_hash}&status=eq.disponivel&select=id,arquivo,data_exame&limit=1`);
   if (!l.length || !l[0].arquivo) return { status: 404, corpo: { erro: 'laudo' } };
   const r = await fetch(`${URL_SB}/storage/v1/object/${BUCKET}/${l[0].arquivo}`, { headers: H });
   if (!r.ok) return { status: 404, corpo: { erro: 'arquivo' } };
-  await evento({ laudo_id: id, codigo_id: s[0].id, evento: 'baixou', ip_hash: ipHash });
+  await evento({ laudo_id: id, sessao_id: s[0].id, cpf_hash: s[0].cpf_hash, evento: 'baixou', ip_hash: ipHash });
   return new Response(r.body, {
     status: 200,
     headers: {
       'content-type': 'application/pdf',
-      'content-disposition': `attachment; filename="laudo-total-quality-${s[0].data_exame}.pdf"`,
+      'content-disposition': `attachment; filename="laudo-total-quality-${l[0].data_exame}.pdf"`,
       'cache-control': 'no-store',
     },
   });
@@ -244,7 +187,10 @@ async function baixar(b: any, ipHash: string): Promise<Response | { status: numb
 // ---------- recepção ----------
 async function recEnviar(form: FormData) {
   const cpf = soDigitos(form.get('cpf')), nasc = dataIso(form.get('nascimento'));
-  const dexa = dataIso(form.get('data_exame')), tel = telefoneBr(form.get('telefone'));
+  const os = ordemServico(form.get('os')), senha = senhaNet(form.get('senha_net'));
+  const dexa = dataIso(form.get('data_exame'));
+  const telBruto = String(form.get('telefone') ?? '').trim();
+  const tel = telBruto ? telefoneBr(telBruto) : '';
   const exame = String(form.get('exame') ?? '').trim().slice(0, 120);
   const parceiro = String(form.get('parceiro') ?? '');
   const paciente = String(form.get('paciente') ?? '').trim().slice(0, 120) || null;
@@ -252,8 +198,10 @@ async function recEnviar(form: FormData) {
   const erros: string[] = [];
   if (!cpfValido(cpf)) erros.push('cpf');
   if (!nasc) erros.push('nascimento');
+  if (!os) erros.push('os');
+  if (!senha) erros.push('senha_net');
   if (!dexa) erros.push('data_exame');
-  if (!tel) erros.push('telefone');
+  if (telBruto && !tel) erros.push('telefone');
   if (!exame) erros.push('exame');
   if (!PARCEIROS.includes(parceiro)) erros.push('parceiro');
   if (!(arq instanceof File)) erros.push('arquivo');
@@ -266,16 +214,16 @@ async function recEnviar(form: FormData) {
     return { status: 415, corpo: { erro: 'pdf' } };
 
   const id = crypto.randomUUID();
-  const caminho = `${dexa.slice(0, 7)}/${id}.pdf`;   // sem CPF nem nome no caminho
+  const caminho = `${dexa.slice(0, 7)}/${id}.pdf`;   // sem CPF, nome ou O.S. no caminho
   const up = await fetch(`${URL_SB}/storage/v1/object/${BUCKET}/${caminho}`, {
     method: 'POST', headers: { ...H, 'content-type': 'application/pdf', 'x-upsert': 'false' }, body: bytes,
   });
   if (!up.ok) return { status: 502, corpo: { erro: 'storage', detalhe: up.status } };
-  const agora = new Date().toISOString();
   await inserir('laudos', {
-    id, cpf_hash: await hmac('cpf:' + cpf), cpf_mascara: mascaraCpf(cpf), paciente,
-    nascimento: nasc, data_exame: dexa, exame, parceiro, telefone: tel,
-    arquivo: caminho, tamanho: bytes.length, status: 'disponivel', liberado_em: agora,
+    id, cpf_hash: await hmac('cpf:' + cpf), cpf_mascara: mascaraCpf(cpf),
+    senha_hash: await hmac('senha:' + senha), os, paciente,
+    nascimento: nasc, data_exame: dexa, exame, parceiro, telefone: tel || null,
+    arquivo: caminho, tamanho: bytes.length, status: 'disponivel', liberado_em: new Date().toISOString(),
   });
   await evento({ laudo_id: id, evento: 'enviado' });
   return { status: 200, corpo: { ok: true, id } };
@@ -283,7 +231,7 @@ async function recEnviar(form: FormData) {
 
 async function recListar() {
   const rows = await rest(
-    'laudos?select=id,cpf_mascara,paciente,data_exame,exame,parceiro,status,enviado_em,telefone' +
+    'laudos?select=id,os,cpf_mascara,paciente,data_exame,exame,parceiro,status,enviado_em' +
     '&order=enviado_em.desc&limit=200');
   const ids = rows.map((r: any) => r.id);
   const baixados = ids.length
@@ -291,15 +239,7 @@ async function recListar() {
     : [];
   const conta: Record<string, number> = {};
   for (const e of baixados) conta[e.laudo_id] = (conta[e.laudo_id] ?? 0) + 1;
-  return {
-    status: 200,
-    corpo: {
-      laudos: rows.map((r: any) => ({
-        ...r, telefone: r.telefone ? `(${r.telefone.slice(2, 4)}) ****-${r.telefone.slice(-4)}` : '',
-        downloads: conta[r.id] ?? 0,
-      })),
-    },
-  };
+  return { status: 200, corpo: { laudos: rows.map((r: any) => ({ ...r, downloads: conta[r.id] ?? 0 })) } };
 }
 
 async function recRemover(b: any) {
@@ -354,9 +294,7 @@ Deno.serve(async (req) => {
       }
       return json(r.corpo, r.status);
     }
-    const r = acao === 'solicitar' ? await solicitar(b, ipHash)
-            : acao === 'verificar' ? await verificar(b, ipHash)
-            : { status: 400, corpo: { erro: 'acao' } };
+    const r = acao === 'entrar' ? await entrar(b, ipHash) : { status: 400, corpo: { erro: 'acao' } };
     return json(r.corpo, r.status);
   } catch (e) {
     console.error('laudos:', (e as Error).message);   // sem dado de paciente na mensagem

@@ -22,8 +22,8 @@ import CtaWhatsApp from "@/components/CtaWhatsApp";
 // Portal de laudos (Alex, 20/11/2026): o app.totalquality.med.br ficou com o certificado
 // vencido em 19/11/2026; os resultados passam a ser entregues pelo portal da Avantix.
 // Central de laudos propria: /resultados (automacao/laudos/README.md). Enquanto
-// a funcao 'laudos' e o modelo do WhatsApp nao estao no ar, o menu segue no
-// portal antigo; ao liberar, trocar por "/resultados".
+// a funcao 'laudos' nao esta no ar, o menu segue no portal antigo; ao liberar,
+// trocar por "/resultados".
 const RESULTADOS_URL = "https://unipacslaudos.avantix.com.br/";
 
 // Sobre e Contato viraram paginas (SEO nov/2026, Fase 2). Antes eram ancoras

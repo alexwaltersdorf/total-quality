@@ -2,7 +2,7 @@
  * Central de laudos — chamadas da página /resultados à Edge Function 'laudos'
  * (Supabase da VPS). Arquitetura e implantação: automacao/laudos/README.md.
  *
- * LGPD (dado sensível de saúde): CPF, datas e código vão SEMPRE no corpo do
+ * LGPD (dado sensível de saúde): CPF, nascimento e senha vão SEMPRE no corpo do
  * POST — nunca em URL, query string, hash, dataLayer ou armazenamento do
  * navegador. A sessão devolvida fica só na memória da página.
  */
@@ -52,7 +52,7 @@ export const NOME_PARCEIRO: Record<string, string> = {
   outro: "Exame",
 };
 
-type Resposta<T> = { ok: true; dados: T } | { ok: false; status: number; erro: string; restam?: number };
+type Resposta<T> = { ok: true; dados: T } | { ok: false; status: number; erro: string };
 
 async function postar<T>(corpo: Record<string, string>): Promise<Resposta<T>> {
   try {
@@ -64,25 +64,22 @@ async function postar<T>(corpo: Record<string, string>): Promise<Resposta<T>> {
       cache: "no-store",
     });
     const j = await r.json().catch(() => ({}));
-    if (!r.ok) return { ok: false, status: r.status, erro: String(j.erro ?? "erro"), restam: j.restam };
+    if (!r.ok) return { ok: false, status: r.status, erro: String(j.erro ?? "erro") };
     return { ok: true, dados: j as T };
   } catch {
     return { ok: false, status: 0, erro: "rede" };
   }
 }
 
-export type DadosPaciente = { cpf: string; nascimento: string; data_exame: string };
+export type DadosPaciente = { cpf: string; nascimento: string; senha: string };
 
-export const solicitarCodigo = (d: DadosPaciente) =>
-  postar<{ mensagem: string }>({ acao: "solicitar", cpf: soDigitos(d.cpf), nascimento: d.nascimento, data_exame: d.data_exame });
-
-export const verificarCodigo = (d: DadosPaciente, codigo: string) =>
+/** CPF + nascimento + Senha NET do protocolo do Atria. Mesma resposta para "não confere". */
+export const entrar = (d: DadosPaciente) =>
   postar<{ sessao: string; validade_min: number; laudos: LaudoResumo[] }>({
-    acao: "verificar",
+    acao: "entrar",
     cpf: soDigitos(d.cpf),
     nascimento: d.nascimento,
-    data_exame: d.data_exame,
-    codigo: soDigitos(codigo),
+    senha: soDigitos(d.senha),
   });
 
 /** Baixa o PDF e entrega ao navegador como arquivo, sem URL pública. */

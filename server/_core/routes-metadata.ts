@@ -460,14 +460,13 @@ const staticRoutes: Record<string, RouteMetadata> = {
 
   "/resultados": {
     title: "Resultados de Exames | Total Quality Medicina Diagnóstica",
-    description: "Consulte o resultado dos seus exames na Total Quality: informe CPF, data de nascimento e data do exame e receba um código pelo WhatsApp para baixar o laudo.",
+    description: "Consulte o resultado dos seus exames na Total Quality: informe CPF, data de nascimento e a senha impressa no protocolo de atendimento para baixar o laudo.",
     ogTitle: "Resultados de Exames | Total Quality",
-    ogDescription: "Baixe o laudo dos seus exames com CPF, data de nascimento, data do exame e código pelo WhatsApp.",
+    ogDescription: "Baixe o laudo dos seus exames com CPF, data de nascimento e a senha do protocolo de atendimento.",
     canonical: "https://totalquality.med.br/resultados",
     priority: 0.5,
     changefreq: "yearly",
-    // Piloto: fora do Google e do sitemap ate a funcao 'laudos' e o modelo do
-    // WhatsApp estarem no ar. Ao liberar, apagar esta linha e trocar
+    // Piloto: fora do Google e do sitemap ate a funcao 'laudos' estar no ar. Ao liberar, apagar esta linha e trocar
     // RESULTADOS_URL no Navbar para "/resultados" (automacao/laudos/README.md).
     noindex: true,
   },

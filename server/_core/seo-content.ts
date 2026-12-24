@@ -745,15 +745,16 @@ export function notFoundHtml(): string {
 
 const resultadosHtml = `
     <h1>Resultados de exames</h1>
-    <p>Informe o CPF, a data de nascimento e a data em que fez o exame. Se o laudo já estiver liberado, a Total Quality envia um código para o WhatsApp cadastrado no seu atendimento. Com o código, você baixa o laudo em PDF.</p>
-    <h2>Não recebeu o código?</h2>
+    <p>Informe o CPF, a data de nascimento e a senha impressa no protocolo que você recebeu no atendimento. Os laudos liberados aparecem para baixar em PDF.</p>
+    <h2>Onde está a senha?</h2>
     <ul>
-      <li>Confira se a data do exame é a do dia da coleta ou do atendimento.</li>
-      <li>Alguns laudos levam mais tempo para ficar prontos. A recepção informa o prazo de cada exame.</li>
-      <li>O código vai para o WhatsApp informado no atendimento. Se o número mudou, fale com a recepção.</li>
+      <li>Na via do paciente do protocolo de atendimento, no quadro “Senha NET”.</li>
+      <li>Cada atendimento tem a sua senha. Para exames de outro dia, use a senha daquele protocolo.</li>
+      <li>Os resultados ficam disponíveis a partir das 18h da data prevista no protocolo. Alguns laudos levam mais tempo para ficar prontos.</li>
+      <li>Perdeu o protocolo? Fale com a recepção.</li>
     </ul>
     <h2>Seus dados</h2>
-    <p>Laudo é dado de saúde, protegido pela LGPD. Por isso pedimos o código no WhatsApp cadastrado: só quem tem acesso a esse número consegue baixar o arquivo. Saiba mais na <a href="/privacidade">Política de Privacidade</a>.</p>
+    <p>Laudo é dado de saúde, protegido pela LGPD. Por isso o acesso pede a senha do protocolo, entregue só a você no atendimento, e cada download fica registrado. Saiba mais na <a href="/privacidade">Política de Privacidade</a>.</p>
     ${napHtml("Dúvidas sobre o seu resultado? Fale com a nossa equipe.")}`;
 
 const privacidadeHtml = `
@@ -763,10 +764,10 @@ const privacidadeHtml = `
     <ul>
       <li>Dados de contato informados no formulário do site ou pelo WhatsApp: nome, telefone, e-mail e exame de interesse.</li>
       <li>Dados de navegação: páginas visitadas, origem do acesso e dispositivo, por meio de cookies e ferramentas de análise.</li>
-      <li>Dados de saúde: coletados no atendimento presencial. Para a entrega on-line de laudos, guardamos o PDF do laudo, a data do exame e o telefone do atendimento, com o CPF protegido por criptografia (código de hash), por até 180 dias.</li>
+      <li>Dados de saúde: coletados no atendimento presencial. Para a entrega on-line de laudos, guardamos o PDF do laudo, a data do exame e o número do atendimento, com o CPF e a senha do protocolo protegidos por criptografia (código de hash), por até 180 dias.</li>
     </ul>
     <h2>Dados de saúde e sigilo profissional</h2>
-    <p>Resultados de exames são dados pessoais sensíveis, protegidos pelo sigilo profissional, e entregues somente ao paciente, ao seu representante legal ou ao médico solicitante, mediante identificação. Na página <a href="/resultados">Resultados</a>, o laudo só é liberado com CPF, data de nascimento, data do exame e um código enviado ao WhatsApp cadastrado no atendimento; cada acesso fica registrado.</p>
+    <p>Resultados de exames são dados pessoais sensíveis, protegidos pelo sigilo profissional, e entregues somente ao paciente, ao seu representante legal ou ao médico solicitante, mediante identificação. Na página <a href="/resultados">Resultados</a>, o laudo só é liberado com CPF, data de nascimento e a senha impressa no protocolo entregue ao paciente; cada acesso fica registrado.</p>
     <h2>Seus direitos</h2>
     <p>Você pode confirmar a existência de tratamento, acessar, corrigir, anonimizar ou excluir seus dados, revogar consentimento e solicitar portabilidade. Para exercer qualquer desses direitos, fale com a gente pelo telefone (12) 3887-3535 ou pelo e-mail contato@totalquality.med.br.</p>
     ${napHtml("Dúvidas sobre o tratamento dos seus dados? Fale com a nossa equipe.")}`;

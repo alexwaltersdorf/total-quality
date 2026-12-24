@@ -54,8 +54,8 @@ export default function Privacidade() {
                 <li>
                   <strong>Dados de saúde</strong>: coletados no atendimento presencial, no
                   âmbito da relação clínica. Para a entrega on-line de laudos, guardamos o PDF
-                  do laudo, a data do exame e o telefone do atendimento, com o CPF protegido por
-                  criptografia (código de hash), por até 180 dias.
+                  do laudo, a data do exame e o número do atendimento, com o CPF e a senha do
+                  protocolo protegidos por criptografia (código de hash), por até 180 dias.
                 </li>
               </ul>
             </section>
@@ -81,8 +81,8 @@ export default function Privacidade() {
                 profissional. São entregues apenas ao próprio paciente, ao seu representante
                 legal ou ao médico solicitante, mediante identificação. Na página{" "}
                 <a className="text-brand" href="/resultados">Resultados</a>, o laudo só é liberado
-                com CPF, data de nascimento, data do exame e um código enviado ao WhatsApp
-                cadastrado no atendimento, e cada acesso fica registrado.
+                com CPF, data de nascimento e a senha impressa no protocolo entregue ao paciente,
+                e cada acesso fica registrado.
               </p>
             </section>
 
