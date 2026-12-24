@@ -4,12 +4,12 @@
  * Layout: Editorial article with large hero image and clean typography
  */
 import { useEffect, useMemo, useState } from "react";
-import { trackWhatsAppConversion } from "@/lib/tracking";
+import { trackCtaClick, trackWhatsAppConversion } from "@/lib/tracking";
 import { useWhatsAppRedirect } from "@/contexts/ContatoLeadContext";
 import { Link, useParams } from "wouter";
 import { ArrowLeft, ArrowUpRight, Clock, Calendar, Tag, Share2 } from "lucide-react";
 import { allBlogPosts, blogPosts, loadBlogPost, extractFaqs } from "@/lib/blogData";
-import { linhaRevisao, datasArtigo, conteudoComCta, blogModifiedIso, relatedPosts as pickRelated, tableOfContents, isPublished } from "@/lib/blogMeta";
+import { linhaRevisao, datasArtigo, conteudoComCta, blogModifiedIso, relatedPosts as pickRelated, tableOfContents, isPublished, paginasAtalhoTopo, rotuloPaginaExame, TEXTO_ATALHO_TOPO } from "@/lib/blogMeta";
 import { renderBlogContent } from "@/lib/renderBlogContent";
 import { trpc } from "@/lib/trpc";
 import { trackEventDirect } from "@/hooks/useAnalyticsTracker";
@@ -54,6 +54,7 @@ export default function BlogPost() {
   // Os tres escolhidos a mao no campo related; sem eles, mesma categoria/tag.
   const relatedPosts = useMemo(() => (post ? pickRelated(post, blogPosts) : []), [post]);
   const toc = useMemo(() => tableOfContents(post?.content ?? []), [post?.content]);
+  const atalhoTopo = post ? paginasAtalhoTopo(post.slug, post.examPages) : [];
   // Quadro de contato do meio no primeiro terco do texto (Fase 4, 15/11/2026).
   const corpo = useMemo(() => conteudoComCta(post?.content ?? []), [post?.content]);
 
@@ -217,6 +218,24 @@ export default function BlogPost() {
       {/* Article Content */}
       <article className="pb-16">
         <div className="container max-w-3xl mx-auto">
+          {atalhoTopo.length > 0 && (
+            <p className="mb-8 p-4 border-l-4 border-brand bg-surface-light text-sm text-text-light">
+              {TEXTO_ATALHO_TOPO}{" "}
+              {atalhoTopo.map((href, i) => (
+                <span key={href}>
+                  {i > 0 && " · "}
+                  <Link
+                    href={href}
+                    onClick={() => trackCtaClick("artigo_atalho_topo")}
+                    className="font-semibold text-brand underline underline-offset-2"
+                  >
+                    {rotuloPaginaExame(href)}
+                  </Link>
+                </span>
+              ))}
+            </p>
+          )}
+
           {toc.length > 0 && (
             <nav aria-label="Sumário" className="mb-10 p-6 border border-black/10 bg-surface-light/50">
               <p className="text-xs font-semibold uppercase tracking-[0.15em] text-text-muted mb-3">Neste artigo</p>

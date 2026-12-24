@@ -53,6 +53,8 @@ import {
   tituloContato,
   mensagemContato,
   PAGINA_EXAME_LABEL,
+  paginasAtalhoTopo,
+  TEXTO_ATALHO_TOPO,
   type BlogPost as BlogPostFull,
   type BlogPostMeta,
 } from "../../client/src/lib/blogMeta";
@@ -959,6 +961,16 @@ function capaArtigoHtml(post: BlogPost): string {
   return `<img class="capa-artigo" src="${escapeHtml(post.image)}" alt="${escapeHtml(post.imageAlt ?? post.title)}" width="1024" height="576" fetchpriority="high" />`;
 }
 
+/** Atalho para a pagina do exame no topo dos 5 artigos mais lidos (22/12/2026). */
+function atalhoTopoHtml(post: BlogPost): string {
+  const paginas = paginasAtalhoTopo(post.slug, post.examPages);
+  if (!paginas.length) return "";
+  const links = paginas.map((h) => `<a href="${h}">${escapeHtml(rotuloPaginaExame(h))}</a>`).join(" · ");
+  // Fora do <article>: e navegacao, nao texto do artigo. Assim nao conta no
+  // teto de ancoras por destino (blog-exames.test.ts) nem no primeiro terco.
+  return `<nav aria-label="Atalho para a página do exame" class="atalho-topo"><p>${escapeHtml(TEXTO_ATALHO_TOPO)} ${links}</p></nav>`;
+}
+
 function renderBlogHtml(post: BlogPost): string {
   const currentPath = `/blog/${post.slug}`;
   const cta = post.examName ? examCtaHtml(post.examName, post.horaMarcada, post.examPages) : "";
@@ -983,6 +995,7 @@ function renderBlogHtml(post: BlogPost): string {
   const faqs = extractFaqs(post.content);
   return `
     <nav aria-label="Trilha de navegação"><a href="/">Início</a> › <a href="/blog">Blog</a> › ${escapeHtml(post.title)}</nav>
+    ${atalhoTopoHtml(post)}
     <article>
       <h1>${escapeHtml(post.title)}</h1>
       <p><em>${escapeHtml(post.subtitle)}</em></p>
