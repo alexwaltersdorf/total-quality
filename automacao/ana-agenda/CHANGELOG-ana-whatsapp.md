@@ -1,6 +1,8 @@
 # CHANGELOG — ANA · Atendimento WhatsApp (Total Quality Medicina Diagnóstica)
 
 > **REGRA DE GOVERNANÇA:** toda alteração na Ana (system prompt, workflows n8n, tabela de preços, regras de negócio, banco de dados) DEVE ser registrada neste documento, em Markdown, no formato: data · o que mudou · por quê · onde (prompt / workflow / banco). Alterações não registradas aqui são consideradas não oficiais.
+>
+> **Onde fica:** a versão oficial deste changelog é este arquivo no GitHub — `alexwaltersdorf/total-quality`, em `automacao/ana-agenda/CHANGELOG-ana-whatsapp.md`. Cada alteração entra como commit/Pull Request, com a entrada nova no topo (logo abaixo desta regra). O antigo documento do Google Docs ("CHANGELOG-ana-whatsapp.md") fica só como histórico até 25/12/2026 e não recebe mais atualizações.
 
 ---
 
@@ -89,4 +91,4 @@ Aprovado por: Alex · Origem: pedido de enviar ao Google Ads os pacientes que re
 
 ---
 
-*Documento mantido por Claude (Cowork) sob a regra de governança acima. Última atualização: 25/12/2026.*
+*Documento mantido por Claude sob a regra de governança acima, no GitHub (alexwaltersdorf/total-quality). Última atualização: 25/12/2026.*
