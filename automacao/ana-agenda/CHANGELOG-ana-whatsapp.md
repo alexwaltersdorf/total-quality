@@ -6,6 +6,15 @@
 
 ---
 
+## 25/12/2026 (noite) — ANA-12 em PRODUÇÃO: a Ana passa a responder os pacientes pelo 0800
+
+Aprovado por: Alex ("todas as mensagens enviadas devem ser respondidas a partir de agora pela Ana"). Decisões do Alex: a Ana envia por um agente próprio no Chatwoot; as travas continuam (opt-out, equipe respondeu há menos de 2 horas, conversa escalada ou Ana pausada); responde 24 horas, todos os dias.
+
+* Chatwoot: criado o agente "Ana (IA)" (id 7, função Agente, e-mail fictício alex+ana@totalquality.med.br, confirmado pelo Super Admin sem validação de e-mail) e incluído na caixa do 0800. No Super Admin, o formulário de edição gravou o tipo "Super Admin" ao confirmar; revertido na hora para usuário comum. Token de acesso colado pelo Alex na credencial do n8n "Chatwoot — Ana (IA)" (Header Auth, api_access_token).
+* Workflow ANA-12 (renomeado "PRODUÇÃO — responde pelo 0800"): depois de "Registrar decisão" (modo producao), novo nó "Atualizar lead" grava em ana\_leads o que a Ana decidiu (escalada, opt-out, pausa, exames, temperatura, funil, resumo) e confere de novo, logo antes do envio, se a equipe respondeu, se o paciente pediu para parar ou se chegou mensagem mais nova; "Enviar no Chatwoot" posta a resposta na conversa (3 tentativas); falha fica em ana\_v2\_decisoes.erro. Follow-up (ANA-02) não foi ligado ao 0800: continua pela Evolution.
+* Workflow ANA-10 (espelho): mensagens do agente "Ana (IA)" contam como IA (autoria "ia", origem "ana"), não como equipe — senão a trava de 2 horas calaria a Ana depois de cada resposta.
+* Publicado. Teste real (17:44, número final 0017, "Qual o valor do hemograma?"): resposta enviada pelo agente Ana (IA), entregue no WhatsApp (status sent, wamid gravado) e registrada no espelho como IA. Como o hemograma já estava no orçamento enviado antes, ela respondeu que o orçamento está logo acima (regra de 25/12).
+
 ## 25/12/2026 (tarde) — ANA-12 (sombra): orçamento sem repetição, nomes do pedido e horário de coleta
 
 Aprovado por: Alex · Origem: teste em modo sombra (número final 0017) com foto do pedido + áudio pedindo orçamento. A foto saiu completa (19 de 19 com preço, R$ 330,30); no áudio a Ana refez o orçamento inteiro, escreveu "TGO / AST" e "TGP / ALT" (não encontrados) e as duas respostas diziam que o orçamento ia "em anexo".
