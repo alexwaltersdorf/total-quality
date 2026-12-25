@@ -16,7 +16,7 @@ Aprovado por: Alex · Origem: teste em modo sombra (número final 0017) com foto
 * Nó "Extrair Resposta": trata o caso de orçamento repetido (texto de reserva: "O orçamento destes exames está logo acima, aqui na conversa 😊 Quer ajuda para agendar?"), troca "em anexo" por "logo acima" e grava orcamento\_itens/orcamento\_pendentes nos dados.
 * Banco: ana\_runtime\_kb, chave nova aprovada clinica.horario\_coleta — coleta laboratorial de segunda a sexta, das 8h às 11h; sem coleta aos sábados, domingos e feriados (confirmado pelo Alex).
 * Publicado (versão "Orçamento: barra, nome do pedido, sem anexo, sem repetir"). Fluxo temporário de teste arquivado.
-* Teste em sombra (16:40): "Quanto fica estes exames?" → a Ana respondeu que o orçamento está logo acima, sem repetir a lista (ok). "Pode mandar de novo o orçamento?" não foi reconhecido como pedido de reenvio; corrigido o reconhecimento ("mandar/enviar … de novo/novamente/outra vez", "reenvia", "repete") nos nós "Enviar Preços à Ana" e "Extrair Resposta" e publicado (versão "Reenvio do orçamento: reconhece \"mandar de novo\"").
+* Teste em sombra (16:40): "Quanto fica estes exames?" → a Ana respondeu que o orçamento está logo acima, sem repetir a lista (ok). "Pode mandar de novo o orçamento?" não foi reconhecido como pedido de reenvio; corrigido o reconhecimento ("mandar/enviar … de novo/novamente/outra vez", "reenvia", "repete") nos nós "Enviar Preços à Ana" e "Extrair Resposta" e publicado (versão "Reenvio do orçamento: reconhece \"mandar de novo\""). Reteste (16:48): a Ana reenviou a lista completa (19/19, R$ 330,30 / Pix R$ 297,27), sem escalar.
 
 ## 25/12/2026 — ANA-12 (sombra): busca de preços casando nomes com material e conectivos
 
