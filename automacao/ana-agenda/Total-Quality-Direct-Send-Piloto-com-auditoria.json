@@ -1,0 +1,203 @@
+{
+  "name": "Total Quality | Meta Direct Send - Piloto seguro (com auditoria no Supabase)",
+  "nodes": [
+    {
+      "id": "69efac1e-085b-41ba-abc3-6b0146578b7d",
+      "name": "Iniciar manualmente",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "b5a05854-157c-40d6-a871-16b0cc9358ca",
+      "name": "Configurar piloto",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "jsCode": "// PILOTO: configure somente um telefone próprio ou autorizado.\n// O modo de simulação não faz chamadas à Meta.\nconst cfg = {\n  sendTest: false,\n  graphVersion: 'vXX.X', // versão ativa do aplicativo Meta\n  phoneNumberId: '',    // ID do telefone 0800 na Cloud API, não o número em si\n  recipient: '',        // DDI + DDD + telefone, somente números\n  recipientAuthorized: false,\n  mediaId: '',          // opcional: ID de imagem já enviada à Cloud API\n};\nconst body = 'Comunicado de atendimento — Total Quality Medicina Diagnóstica\\n\\nInformamos que nosso número de atendimento pelo WhatsApp foi alterado devido a problemas técnicos.\\n\\nNovo WhatsApp oficial: 0800 155 0000.\\n\\nPedimos que atualize o contato para dar continuidade aos seus atendimentos e solicitações.\\n\\nObrigado pela compreensão.';\nconst payload = {\n  messaging_product: 'whatsapp',\n  recipient_type: 'individual',\n  to: cfg.recipient,\n  category: 'utility',\n  type: 'text',\n  text: {body},\n};\nif (cfg.mediaId) {\n  delete payload.text;\n  payload.type = 'interactive';\n  payload.interactive = {\n    type: 'button',\n    header: {type: 'image', image: {id: cfg.mediaId}},\n    body: {text: body},\n    action: {buttons: [{type: 'reply', reply: {id: 'confirmar_ciencia', title: 'Entendi'}}]},\n  };\n}\nif (cfg.sendTest) {\n  if (!cfg.recipientAuthorized) throw new Error('Confirme que o número de teste é próprio ou autorizado.');\n  if (!/^v\\d+\\.\\d+$/.test(cfg.graphVersion)) throw new Error('Informe a versão ativa da Graph API.');\n  if (!/^\\d+$/.test(cfg.phoneNumberId)) throw new Error('Informe o Phone Number ID da Meta.');\n  if (!/^\\d{10,15}$/.test(cfg.recipient)) throw new Error('Informe um telefone de teste válido com DDI.');\n}\nreturn [{json: {\n  sendTest: cfg.sendTest,\n  endpoint: 'https://graph.facebook.com/'+cfg.graphVersion+'/'+cfg.phoneNumberId+'/messages',\n  payload,\n  observacao: cfg.sendTest ? 'Envio individual autorizado' : 'SIMULAÇÃO: nenhuma mensagem enviada',\n}}];"
+      }
+    },
+    {
+      "id": "4039fff3-e39e-4d5c-b30f-e92b3c0dfeab",
+      "name": "Enviar somente se autorizado",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        480,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "82cb4dbb-5ca8-418e-b1cc-e5554d2101be",
+              "leftValue": "={{ $json.sendTest }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "bc6d1a9a-f7e3-40ae-856b-81406d487387",
+      "name": "Meta Direct Send - teste individual",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        740,
+        -100
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.endpoint }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.payload) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "retryOnFail": false,
+      "notes": "Configure uma credencial Header Auth: nome Authorization, valor Bearer TOKEN. Não grave o token no código. Um HTTP 200 significa aceitação, não entrega. Verifique o webhook de status. Não reexecute após timeout sem conciliar o resultado."
+    },
+    {
+      "id": "68dad671-75ff-48bb-90b4-dc46bcd060f9",
+      "name": "Simulação - sem envio",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        740,
+        120
+      ],
+      "parameters": {}
+    },
+    {
+      "parameters": {
+        "jsCode": "// Monta a linha de auditoria a partir da resposta da Meta. HTTP 200 = aceita, NÃO entregue:\n// o status final (delivered/read/failed) chega pelo webhook da Meta, que hoje aponta para o Chatwoot,\n// e NÃO atualiza esta linha: ela fica com status \"accepted\" até alguém conciliar.\nconst cfg = $('Configurar piloto').first().json;\nconst r = $json || {};\nconst wamid = (r.messages && r.messages[0] && r.messages[0].id) || '';\nreturn [{ json: {\n  phone: String(cfg.payload.to || '').replace(/\\D/g, ''),\n  conteudo: cfg.payload.text ? cfg.payload.text.body : (cfg.payload.interactive && cfg.payload.interactive.body.text) || '',\n  message_id: wamid ? 'meta-' + wamid : '',\n  dados: { canal: 'meta_direct_send', origem: 'piloto_comunicado_novo_numero', wamid, status: 'accepted', graph_response_wa_id: (r.contacts && r.contacts[0] && r.contacts[0].wa_id) || null },\n} }];"
+      },
+      "name": "Montar registro de auditoria",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1000,
+        -100
+      ],
+      "id": "bd597df5-3d5c-4dbc-a6b9-12b915f68a35"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- Registra o envio feito direto pela Graph API (que o Chatwoot não enxerga) na base de auditoria.\nINSERT INTO ana_mensagens (phone, role, tipo, conteudo, message_id, dados)\nSELECT j->>'phone', 'assistant', 'texto', j->>'conteudo', j->>'message_id', j->'dados'\nFROM (SELECT $1::jsonb AS j) t\nWHERE COALESCE(j->>'message_id','') <> ''\nON CONFLICT (message_id) WHERE message_id IS NOT NULL\nDO UPDATE SET dados = COALESCE(ana_mensagens.dados,'{}'::jsonb) || EXCLUDED.dados\nRETURNING id;",
+        "options": {
+          "queryReplacement": "={{ JSON.stringify($json) }}"
+        }
+      },
+      "name": "Registrar envio na auditoria",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [
+        1260,
+        -100
+      ],
+      "id": "1da29146-c882-41ae-84e2-b5b0ceb9e3e7",
+      "credentials": {
+        "postgres": {
+          "id": "yhHF1KyvjtG6Ev9q",
+          "name": "Postgres account 2"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Iniciar manualmente": {
+      "main": [
+        [
+          {
+            "node": "Configurar piloto",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Configurar piloto": {
+      "main": [
+        [
+          {
+            "node": "Enviar somente se autorizado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enviar somente se autorizado": {
+      "main": [
+        [
+          {
+            "node": "Meta Direct Send - teste individual",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Simulação - sem envio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Meta Direct Send - teste individual": {
+      "main": [
+        [
+          {
+            "node": "Montar registro de auditoria",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Montar registro de auditoria": {
+      "main": [
+        [
+          {
+            "node": "Registrar envio na auditoria",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

@@ -1,0 +1,90 @@
+{
+  "name": "ANA — 10 Espelho Chatwoot → Supabase (conversas e auditoria)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "chatwoot-espelho",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "name": "Webhook Chatwoot",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "4eb5501a-7e31-4cf9-bf36-419a142e713e",
+      "webhookId": "9ae3c6f5-e268-4131-9c26-71162d3d5729",
+      "notes": "URL de produção para colar no Chatwoot: Configurações > Integrações > Webhooks, com ?k=<token>. Eventos: message_created e message_updated."
+    },
+    {
+      "parameters": {
+        "jsCode": "// ANA-10 — normaliza um evento de webhook do Chatwoot para uma linha de ana_mensagens.\n// Devolve [] (descarta) para tudo que não é conversa de paciente: nota privada, atividade,\n// grupo, evento sem telefone, eventos que não sejam message_created / message_updated.\nconst TOKEN_ESPERADO = 'TROQUE_PELO_TOKEN';          // o mesmo ?k= da URL do webhook no Chatwoot\nconst req = $input.first().json;\nconst body = req.body ?? req;\nconst k = (req.query && req.query.k) || '';\nif (TOKEN_ESPERADO === 'TROQUE_PELO_TOKEN' || k !== TOKEN_ESPERADO) return [];   // fecha por padrão\n\nconst evento = String(body.event || '');\nif (evento !== 'message_created' && evento !== 'message_updated') return [];\nif (body.private === true) return [];                                  // nota interna da equipe\n\n// message_type pode vir como texto (\"incoming\") ou número (0/1/2/3), conforme a versão.\nconst MT = { 0: 'incoming', 1: 'outgoing', 2: 'activity', 3: 'template' };\nconst mtRaw = body.message_type;\nconst mt = typeof mtRaw === 'number' ? MT[mtRaw] : String(mtRaw || '').toLowerCase();\nif (mt !== 'incoming' && mt !== 'outgoing' && mt !== 'template') return [];\n\nconst conv = body.conversation || {};\nconst canal = String((conv.channel || (body.inbox && body.inbox.channel_type) || '')).toLowerCase();\nif (canal && !canal.includes('whatsapp')) return [];                    // só WhatsApp\n\n// Telefone do PACIENTE (nunca o do atendente): contato da conversa, não o remetente da mensagem.\nconst cand = [\n  conv.meta && conv.meta.sender && conv.meta.sender.phone_number,\n  conv.contact_inbox && conv.contact_inbox.source_id,\n  body.contact && body.contact.phone_number,\n  mt === 'incoming' && body.sender && body.sender.phone_number,\n];\nlet phone = '';\nfor (const c of cand) {\n  const d = String(c || '').replace(/\\D/g, '');\n  if (d.length >= 10 && d.length <= 15) { phone = d; break; }\n}\nif (!phone) return [];\n// A Meta/Chatwoot às vezes entregam celular brasileiro sem o 9: o banco guarda com 9 (13 dígitos).\nif (phone.length === 12 && /^55\\d{2}[6-9]/.test(phone)) phone = phone.slice(0, 4) + '9' + phone.slice(4);\n\n// Quem falou.\nconst sender = body.sender || {};\nconst st = String(sender.type || '').toLowerCase();                     // contact | user | agent_bot\nlet role, tipo, origem;\nif (mt === 'incoming') { role = 'user'; tipo = 'texto'; origem = 'paciente'; }\nelse if (st === 'agent_bot') { role = 'assistant'; tipo = 'texto'; origem = 'ana'; }\nelse if (mt === 'template') { role = 'assistant'; tipo = 'texto'; origem = 'modelo_aprovado'; }\nelse if (st === 'user') { role = 'assistant'; tipo = 'humano'; origem = 'equipe_chatwoot'; }\nelse { role = 'assistant'; tipo = 'humano'; origem = 'equipe_app_whatsapp_business'; }  // eco da coexistência\n\n// Conteúdo. Mídia: o texto é só um marcador; o arquivo em si não é copiado (LGPD).\nconst anexos = Array.isArray(body.attachments) ? body.attachments : [];\nconst tiposAnexo = anexos.map(a => String(a.file_type || 'arquivo').toLowerCase());\nlet conteudo = String(body.content || '').trim();\nif (anexos.length) {\n  const rot = { image: 'uma imagem', audio: 'um áudio', video: 'um vídeo', file: 'um arquivo', sticker: 'uma figurinha' };\n  const quem = role === 'user' ? 'Paciente enviou' : 'Clínica enviou';\n  const marc = '[' + quem + ' ' + (rot[tiposAnexo[0]] || 'um arquivo') + (anexos.length > 1 ? ' (+' + (anexos.length - 1) + ')' : '') + ']';\n  conteudo = (conteudo ? conteudo + ' ' : '') + marc;\n}\nif (tipo === 'texto' && tiposAnexo[0] === 'image') tipo = 'imagem';\nif (tipo === 'texto' && tiposAnexo[0] === 'audio') tipo = 'audio';\n\n// Quando é um message_updated sem conteúdo e sem anexo (o bug conhecido do Chatwoot 4.19.1: a Meta manda\n// primeiro uma mensagem vazia), grava mesmo assim: o conteúdo completo preenche a linha depois.\nconst ca = body.content_attributes || {};\nconst status = body.status || (conv.messages && conv.messages[0] && conv.messages[0].status) || null;\nconst erro = ca.external_error || null;\n\n// Horário da mensagem (ISO ou epoch em segundos).\nlet ts = body.created_at;\nif (typeof ts === 'number') ts = new Date(ts * 1000).toISOString();\nconst t = new Date(ts);\nconst tsIso = isNaN(t.getTime()) ? new Date().toISOString() : t.toISOString();\n\nconst conta = (body.account && body.account.id) || 0;\nconst idMsg = 'cw-' + conta + '-' + body.id;      // estável: o source_id (wamid) só chega depois do envio\n\nconst dados = {\n  canal: 'meta_cloud_chatwoot',\n  origem,\n  evento,\n  cw: { conta, conversa: conv.id || null, mensagem: body.id, caixa: (body.inbox && body.inbox.id) || conv.inbox_id || null },\n  wamid: body.source_id || null,\n};\nif (status) dados.status = status;\nif (erro) dados.erro = String(erro).slice(0, 300);\nif (tiposAnexo.length) dados.anexos = tiposAnexo;\n\nif (!body.id) return [];\nreturn [{ json: {\n  phone, role, tipo, conteudo, message_id: idMsg, ts: tsIso, dados,\n  nome: role === 'user' ? String((body.sender && body.sender.name) || (conv.meta && conv.meta.sender && conv.meta.sender.name) || '').slice(0, 120) : '',\n} }];\n"
+      },
+      "name": "Normalizar evento",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ],
+      "id": "9a478c83-cc39-4144-9637-5f7ae7d15ff8",
+      "notes": "Antes de ativar: trocar TROQUE_PELO_TOKEN pelo token (o mesmo ?k= da URL no Chatwoot). Com o valor de fábrica descarta tudo."
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- ANA-10: grava (ou completa) a mensagem do Chatwoot em ana_mensagens e mantém ana_leads em dia.\n-- Idempotente: o mesmo evento chegando duas vezes (created + updated, ou repetido) não duplica.\nWITH p AS (SELECT $1::jsonb AS j),\nm AS (\n  INSERT INTO ana_mensagens (phone, role, tipo, conteudo, message_id, dados, created_at)\n  SELECT j->>'phone', j->>'role', j->>'tipo', j->>'conteudo', j->>'message_id', j->'dados', (j->>'ts')::timestamptz\n  FROM p\n  ON CONFLICT (message_id) WHERE message_id IS NOT NULL\n  DO UPDATE SET\n    dados    = COALESCE(ana_mensagens.dados, '{}'::jsonb) || EXCLUDED.dados,\n    conteudo = CASE WHEN COALESCE(ana_mensagens.conteudo, '') = '' THEN EXCLUDED.conteudo ELSE ana_mensagens.conteudo END\n  RETURNING id, (xmax = 0) AS novo\n),\nl AS (\n  INSERT INTO ana_leads (phone, nome, last_patient_msg_at, human_msg_at)\n  SELECT j->>'phone',\n         NULLIF(j->>'nome', ''),\n         CASE WHEN j->>'role' = 'user'     THEN (j->>'ts')::timestamptz END,\n         CASE WHEN j->>'tipo' = 'humano'   THEN (j->>'ts')::timestamptz END\n  FROM p\n  WHERE EXISTS (SELECT 1 FROM m WHERE novo)\n  ON CONFLICT (phone) DO UPDATE SET\n    nome                = COALESCE(ana_leads.nome, EXCLUDED.nome),\n    last_patient_msg_at = GREATEST(ana_leads.last_patient_msg_at, EXCLUDED.last_patient_msg_at),\n    human_msg_at        = GREATEST(ana_leads.human_msg_at, EXCLUDED.human_msg_at),\n    followup_step       = CASE WHEN EXCLUDED.last_patient_msg_at IS NOT NULL THEN 0 ELSE ana_leads.followup_step END,\n    updated_at          = now()\n  RETURNING phone\n)\nSELECT (SELECT id FROM m) AS mensagem_id, (SELECT novo FROM m) AS nova, (SELECT count(*) FROM l) AS lead_atualizado;",
+        "options": {
+          "queryReplacement": "={{ JSON.stringify($json) }}"
+        }
+      },
+      "name": "Gravar no Supabase",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [
+        520,
+        0
+      ],
+      "id": "d34858f6-03bc-429d-9c05-312d4cd7f791",
+      "credentials": {
+        "postgres": {
+          "id": "yhHF1KyvjtG6Ev9q",
+          "name": "Postgres account 2"
+        }
+      },
+      "notes": "Credencial: a do banco NOVO (VPS). Não usar a do Supabase Cloud antigo."
+    }
+  ],
+  "connections": {
+    "Webhook Chatwoot": {
+      "main": [
+        [
+          {
+            "node": "Normalizar evento",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalizar evento": {
+      "main": [
+        [
+          {
+            "node": "Gravar no Supabase",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
