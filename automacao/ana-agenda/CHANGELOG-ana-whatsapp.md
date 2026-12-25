@@ -6,6 +6,17 @@
 
 ---
 
+## 25/12/2026 (tarde) — ANA-12 (sombra): orçamento sem repetição, nomes do pedido e horário de coleta
+
+Aprovado por: Alex · Origem: teste em modo sombra (número final 0017) com foto do pedido + áudio pedindo orçamento. A foto saiu completa (19 de 19 com preço, R$ 330,30); no áudio a Ana refez o orçamento inteiro, escreveu "TGO / AST" e "TGP / ALT" (não encontrados) e as duas respostas diziam que o orçamento ia "em anexo".
+
+* Workflow ANA-12, nó "Consultar Preços": nome com barra ("TGO / AST") passa a testar cada lado da barra; lados que apontam exames diferentes continuam "ambíguo". Teste: TGO / AST, TGP / ALT, Glicose / Glicemia e Hemograma / Hemoglobina encontrados.
+* Nó "Carregar contexto": traz o último orçamento da conversa nos últimos 7 dias (ana\_mensagens.dados ou ana\_v2\_decisoes.dados, campos orcamento\_itens/orcamento\_pendentes).
+* Nó "Enviar Preços à Ana": (1) orçamento repetido — se os exames (e pendências) já foram orçados, não monta a lista de novo e a Ana responde que o orçamento está logo acima, oferecendo o próximo passo; só refaz se houver exame novo ou se o paciente pedir para reenviar (decisão do Alex); (2) a lista mostra o nome que veio do pedido (ex.: "TGO", "Sódio"), com o preço da tabela; (3) a instrução à Ana deixou de dizer que o sistema "anexa" o orçamento — ela não deve falar em anexo/PDF.
+* Nó "Extrair Resposta": trata o caso de orçamento repetido (texto de reserva: "O orçamento destes exames está logo acima, aqui na conversa 😊 Quer ajuda para agendar?"), troca "em anexo" por "logo acima" e grava orcamento\_itens/orcamento\_pendentes nos dados.
+* Banco: ana\_runtime\_kb, chave nova aprovada clinica.horario\_coleta — coleta laboratorial de segunda a sexta, das 8h às 11h; sem coleta aos sábados, domingos e feriados (confirmado pelo Alex).
+* Publicado (versão "Orçamento: barra, nome do pedido, sem anexo, sem repetir"). Fluxo temporário de teste arquivado.
+
 ## 25/12/2026 — ANA-12 (sombra): busca de preços casando nomes com material e conectivos
 
 Aprovado por: Alex · Origem: teste do ANA-12 em modo sombra com foto de pedido laboratorial (número de teste final 0017): 8 de 19 exames saíram "valor a consultar" mesmo existindo na tabela, ativos e com preço.
